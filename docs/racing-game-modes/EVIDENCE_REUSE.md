@@ -21,3 +21,7 @@ Auf 2ca82eb änderten sich ausschließlich die Delta-Abfrage von `GhostPlayback`
 ## Sichtbarer Endstand
 
 Die zuvor vorgesehene Erneuerung liegt auf `43c1033` mit 1274,460 s aktiver Fahrt vor. Gegenüber ff04c44 unterscheiden sich im Messcommit ausschließlich Dokumente und Belege. Die ergänzte zeitlich begrenzte Fensterbeobachtung und der isolierte Treiber sind im Archiv enthalten. Der Prüfer registrierte null Unterbrechungen. Die Zeitmessung, Spielsteuerung und Ergebnispersistenz stammen aus dem unveränderten Produktivpfad. [Endmessung und Vergleich mit dem Vorlauf](VISIBLE_QA.md)
+
+## Quellabgleich nach der GPU-Nachrechnung
+
+Auf `b38f3a5` sind die drei historischen Evidenzverzeichnisse 02B/02C/02D, die ausgelieferten Modellpakete und das archivierte 03A-Paket Git-objektgleich mit der Übergabe `91c01475`. Gegenüber dem geprüften Laufzeitstand `ff04c44` stimmen die vollständigen Bäume für Produkt, Prüfrunner und Tests sowie beide Paketdateien und die drei Build-/Typkonfigurationen überein. Die fünf hinzugekommenen Dateien unter `tools/racing/gpu` sind selbständige lokale Prüfer und waren Gegenstand eigener Messungen. Der unabhängige Prüfer verglich alle 128 GPU-gesteuerten Sportergebnisse mit der gespeicherten G12-Generation und bestätigte die 3.798.018 für diesen Nachweis ausgewiesenen technischen Fahrzeugticks einschließlich Vorversuchen und Wiederleseprobe. [Git-Objekte und Vergleichsstände](evidence/protected-sources.json) · [Geprüfter Datenbestand](evidence/gpu-generation-r1-301.json)
