@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Batch 02D · Unabhängiges Review
+## Batch 02D · Abgenommen
 
-B hat alle 14 Arbeitspakete bis zur unabhängigen Abnahme bearbeitet. Die nominale Matrix ist mit 122 Laufplätzen und 1.512.448 ausgewerteten Episoden vollständig. Der Hauptcursor liegt beim unabhängigen Review von A. S17-42 und S21-43 erfüllen die gemessenen Starterkriterien. Der First Release wartet auf die offizielle Rollenfreigabe. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+A hat die 14 Arbeitspakete und sämtliche 158 Prüfpunkte von 02D abgenommen. Der aktive Starter ist S17-42. Der Merge von PR #8 ist nach grüner CI gesondert freigegeben. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
 
 ## Batch 02C
 

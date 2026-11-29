@@ -124,7 +124,8 @@ describe('D14 capability contract (synthetic boundary cases)', () => {
           evidence: 'synthetic software test fixture',
         },
       };
-      expect(await availableOfficial(db, 'Starter')).toBeNull();
+      expect(await currentOfficial(db, 'Starter')).toBeNull();
+      expect(await availableOfficial(db, 'Performance')).toBeNull();
       await expect(
         installReleasedModel(
           db,

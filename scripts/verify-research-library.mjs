@@ -7,6 +7,7 @@ import { preview } from 'vite';
 import { environment } from './evolution-runtime.mjs';
 import { publishJSON } from './research/campaign.mjs';
 import { sha } from './research/manifest.mjs';
+const { releaseCatalog } = await import('../src/storage/releaseCatalog.ts');
 const { chromium } = await import(
   process.env.ARENA_PLAYWRIGHT_MODULE
     ? pathToFileURL(process.env.ARENA_PLAYWRIGHT_MODULE).href
@@ -15,7 +16,7 @@ const { chromium } = await import(
 const root = 'docs/intelligence-validation/evidence/historical';
 const destination =
   process.argv[2] ??
-  'docs/intelligence-validation/evidence/browser-model-restore.json';
+  'docs/intelligence-validation/evidence/browser-official-starter.json';
 const original = JSON.parse(
   readFileSync(root + '/roles.json', 'utf8'),
 ).measured.find((row) => row.roles.includes('Finaler Champion'));
@@ -46,8 +47,13 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url + '#/models');
   const source = page.getByLabel('Modellquelle'),
-    starter = source.locator('option[value="starter"]');
-  assert(await starter.evaluate((option) => option.matches(':disabled')));
+    starter = source.locator('option[value="starter"]:enabled');
+  await starter.waitFor({ state: 'attached' });
+  await source.selectOption('starter');
+  const starterClone = 'Freigegebener Starter · Browserprüfung';
+  await page.getByLabel('Modellname', { exact: true }).fill(starterClone);
+  await page.getByRole('button', { name: 'Starter klonen' }).click();
+  await page.getByRole('button', { name: new RegExp(starterClone) }).waitFor();
   await source.selectOption('file');
   await page
     .getByRole('link', { name: 'Modellpaket im Speicher öffnen' })
@@ -66,7 +72,40 @@ try {
   await page.getByRole('button', { name: new RegExp(name) }).waitFor();
   await page.reload();
   await page.getByRole('button', { name: new RegExp(name) }).waitFor();
-  assert(await starter.evaluate((option) => option.matches(':disabled')));
+  await starter.waitFor({ state: 'attached' });
+  await page.getByRole('button', { name: new RegExp(starterClone) }).waitFor();
+  const official = await page.evaluate(async () => {
+    const request = (operation) =>
+      new Promise((resolve, reject) => {
+        operation.onsuccess = () => resolve(operation.result);
+        operation.onerror = () => reject(operation.error);
+      });
+    const db = await request(globalThis.indexedDB.open('arena-training'));
+    try {
+      const read = async (id) => {
+        const bytes = await request(
+          db.transaction('data').objectStore('data').get(id),
+        );
+        return JSON.parse(new globalThis.TextDecoder().decode(bytes));
+      };
+      const pointer = await read('settings:official-Starter');
+      const manifest = await read(pointer.id);
+      return {
+        role: manifest.role,
+        version: manifest.freeze.version,
+        genome: manifest.freeze.genome,
+        validationHash: manifest.validationHash,
+      };
+    } finally {
+      db.close();
+    }
+  });
+  assert.deepEqual(official, {
+    role: 'Starter',
+    version: releaseCatalog.Starter.freeze.version,
+    genome: releaseCatalog.Starter.freeze.genome,
+    validationHash: releaseCatalog.Starter.review.validationHash,
+  });
   const owned = await page
     .getByRole('button', { name: /Finaler Champion/ })
     .count();
@@ -87,7 +126,9 @@ try {
     version: original.version,
     imported: true,
     cloneSurvivedReload: true,
-    officialStarterAvailable: false,
+    officialStarterAvailable: true,
+    officialStarterCloneSurvivedReload: true,
+    official,
     pageErrors: errors,
   });
 } finally {

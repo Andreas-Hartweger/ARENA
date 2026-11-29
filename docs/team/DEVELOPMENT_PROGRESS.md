@@ -67,3 +67,7 @@ Alle 18 Bestätigungen sind mit je 25.600 Episoden abgeschlossen. Der Abgleich d
 ## 02D · Kampagnenabschluss und Abnahme
 
 Am 29.11.2026 waren alle vier Langzeitläufe, der Freeze und die 222 finalen Einzelfälle abgeschlossen. 30,122 aktive Maschinenstunden und 3.128.125.013 Fahrzeugticks wurden gebucht. Die Gesamtkopie enthielt 931 Dateien. Alle 121 terminalen Checkpoints wurden wiederhergestellt. 247 Tests, die lokale Kalibrierung und der getrennte Rechenabgleich der Rollengates bestanden. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+
+## 02D · Fachliche Abnahme und aktiver Starter
+
+A bestätigte die Übergabe zu Commit `2ecd4dc` im Auftragschat und erteilte gesondert die Mergefreigabe nach grüner CI. B übernahm den vor dem Holdout erstplatzierten S17-42 aus dem geprüften Archiv in die Modellbibliothek. Die Browserprüfung bestätigte den Starterklon und den gespeicherten Modellnachweis nach dem Neuladen. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)

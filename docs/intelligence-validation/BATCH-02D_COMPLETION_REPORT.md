@@ -1,6 +1,6 @@
 # Abschlussbericht · Batch 02D · Integration, Training und Validierung
 
-**Technical Gate.** B hat Implementierung, Fahrdaten und lokale Abnahme geprüft. Das unabhängige Review von A in PR #8 steht aus. **Model Readiness.** S17-42 und S21-43 erfüllen die gemessenen Starterkriterien. Die offizielle Rollenfreigabe steht aus. First Release ist bis zur Freigabe eines Starters gesperrt. [Review](https://github.com/Andreas-Hartweger/ARENA/pull/8) · [Messdaten](evidence/final.json)
+**Technical Gate und Model Readiness sind freigegeben.** Auftraggeber A nahm die vorgelegten Ergebnisse zu PR #8 im Auftragschat ab. S17-42 ist der offizielle Starter. S21-43 erfüllt ebenfalls die Starterkriterien. Die Modellvoraussetzung für First Release ist erfüllt. [Abnahmeentscheidung](evidence/acceptance-decision.json) · [Browserprüfung](evidence/browser-official-starter.json)
 
 ## Auftrag und technische Grundlage
 
@@ -96,11 +96,11 @@ Das herunterladbare Reviewpaket enthält die drei importierbaren D13-Modelle, de
 | RS-002, RS-005         | Historische Rekonstruktion und Wiederfahrt, Vergleich der Workerzahlen mit identischen Fahrten und detaillierte Diagnose der ausgewählten Fälle.        |
 | RS-006, RS-007, RS-008 | Sechs Baselines, getrennte Zufallssuche sowie gepaarte Evolutions-, Architektur-, Frequenz- und Fitnessversuche.                                        |
 | RS-009                 | Alle 18 Bestätigungen und vier Langzeitläufe, gepaarte Startzustände und D13-Checkpoint-Restore.                                                        |
-| RS-010, RS-011         | Drei eingefrorene Modellversionen, 222 reale Abnahmefälle, Rollengates, Export und Import. Zwei Starter sind für die unabhängige Freigabe qualifiziert. |
-| QA-D01, REL-D01        | Regression, Kalibrierung, Browser, Budgetgrenzen, Archiv und gesonderte Gate-Ergebnisse sind dokumentiert. Die unabhängige Abnahme ist offen.           |
+| RS-010, RS-011         | Drei eingefrorene Modellversionen, 222 reale Abnahmefälle, Rollengates, Export und Import. S17-42 ist als Starter im Katalog eingetragen.               |
+| QA-D01, REL-D01        | Regression, Kalibrierung, Browser, Budgetgrenzen, Archiv und gesonderte Gate-Ergebnisse sind dokumentiert. A hat die vorgelegten Ergebnisse abgenommen. |
 
 Die Baselines liefen auf `893fcb9b47d72ace062b6a818bed165d279d5773`, Screening, Bestätigungen und Langzeitläufe auf `160db2c83a2a2ee2fb26b8da8937fd3c0d0c0551`. Der lokal geprüfte Softwarestand war `e8c46f7fb281910a8997a53751caf93a01717f97`. `npm ci`, `npm run check` mit 247 bestandenen Tests in 39 Dateien sowie `npm run calibrate` bestanden. Alle Kalibrierwerte stimmen mit den gespeicherten Ergebnissen aus 02B und 02C überein. Die Referenzmessung ergab 229 Beschleunigungsticks, 248,341174 km/h Spitzengeschwindigkeit und 31,174882 m Bremsweg. Der Build meldete weiter einen JavaScript-Chunk über 500 kB. Die tatsächlichen Browserprüfungen umfassen Worker, IndexedDB, Migration, Export, Import und Modellklon. [Beleg der lokalen Prüfung](evidence/final-software-check.json) · [CI des Softwarestands](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46219393129) · [Browserbelege](RESEARCH_EXECUTION.md)
 
-Das Register enthält 158 Prüfpunkte zu 70 D14-Entscheidungen und den Systemverträgen. 157 sind belegt, einer ist teilbelegt. Für D-058A liegen die technische Prüfung und die ausgewählten Fahrspuren vor. Die unabhängige Begutachtung steht aus. Der Stand des Technical Gate und der offiziellen Modellfreigabe ist in PR #8 festgehalten. [Abnahmeregister](ACCEPTANCE_RESULTS.csv) · [PR und aktuelle CI](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+Alle 158 Prüfpunkte sind belegt. A erteilte am 29.11.2026 die fachliche Freigabe zum vorgelegten Stand `2ecd4dc702633bfe39139e0316b4990fbbf4cec2` einschließlich D-058A und der acht dokumentierten Trajektorien. S17-42 hatte vor dem Holdout den ersten Freeze-Platz. Der freigegebene Katalog verwendet seine unveränderte D13-Version. Die Browserprüfung klonte den Starter in einer leeren IndexedDB und prüfte nach dem Neuladen das offizielle Genom, die Modellversion und den Validierungshash. Das Abschlussregister der Messung bewahrt seinen Stand vor dieser Freigabe. [Abnahmeentscheidung](evidence/acceptance-decision.json) · [Abnahmeregister](ACCEPTANCE_RESULTS.csv) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
 
 **NÄCHSTER PLANUNGSAUFTRAG ERFORDERLICH**

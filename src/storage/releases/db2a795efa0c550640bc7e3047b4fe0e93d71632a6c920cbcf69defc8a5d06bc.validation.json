@@ -1,0 +1,4855 @@
+{
+  "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+  "standard": {
+    "expected": [
+      {
+        "id": "standard",
+        "group": 0,
+        "effective": "931c2269216ecc4c026616c319ecc1844c6458f0602a2997539478e596fad94b"
+      }
+    ],
+    "actual": [
+      {
+        "id": "standard",
+        "group": 0,
+        "effective": "931c2269216ecc4c026616c319ecc1844c6458f0602a2997539478e596fad94b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "0486f367bb2db35edfd8fe8f441cc9eb1abfe135fdeda1dd1765580db0da55e4",
+        "seed": 3273945512,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3580,
+          "duration": 59.664695489336495,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5027942042555292,
+            "Q": 0.7513971021277646,
+            "R": 981.3547826595824,
+            "F": 4281.354782659582
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.290950730239112,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.358670727674207,
+            "speedIntegral": 686.7430504133425,
+            "tangentialIntegral": 681.2174321273932,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.7430504133724,
+            "approach": 8,
+            "progress": 667.9114857512855,
+            "partial": 0,
+            "meanSpeed": 11.510040314143225,
+            "productiveMps": 11.19441707149343
+          },
+          "lapTimes": [
+            57.21126524483346
+          ]
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "expected": [
+      {
+        "id": "holdout-0-0",
+        "group": 0,
+        "effective": "e3d82e5362a4bd1b1f7a2357bf331d70642fe970adc010b4348db66d1941c551"
+      },
+      {
+        "id": "holdout-0-1",
+        "group": 0,
+        "effective": "e3c2d85e4c4bd55d6ed7bde7fea329efa9598fc18f101715663acddccd7a5053"
+      },
+      {
+        "id": "holdout-0-2",
+        "group": 0,
+        "effective": "9b319045a451654fcd5a2cdd9cf0d50fa5af5b205a494d7e319fd20301ae625b"
+      },
+      {
+        "id": "holdout-0-3",
+        "group": 0,
+        "effective": "dff17e71854dd76b6e8c51ebca4cabfc514ac0f8c36d3aa4524e61d532ca659b"
+      },
+      {
+        "id": "holdout-0-4",
+        "group": 0,
+        "effective": "fab4f9a8095e104b455c0951df1f24a27cafb074c5124665aedc5c80abf26963"
+      },
+      {
+        "id": "holdout-0-5",
+        "group": 0,
+        "effective": "5db25d1f06234e0a81c2fd4c21380fa45700aca29784c8efdae5f38f45d07d35"
+      },
+      {
+        "id": "holdout-0-6",
+        "group": 0,
+        "effective": "706092f917ffe8e145e2fd61df4e552296157b46053309343d5b9d3846200240"
+      },
+      {
+        "id": "holdout-0-7",
+        "group": 0,
+        "effective": "e59d7172420300febf68f5960efbfcb6bbb4cd27f5a3e8d379aca3ca33a28a1f"
+      },
+      {
+        "id": "holdout-0-8",
+        "group": 0,
+        "effective": "5d3fd27ab28483a87a4a5aeb7c0d7ecdd56326317ff514cb6e20f5c16fedfcef"
+      },
+      {
+        "id": "holdout-0-9",
+        "group": 0,
+        "effective": "102b5d2762e92fb15848644fcd035d6a3af1ed0f253807a53339e9a0e8b1f10a"
+      },
+      {
+        "id": "holdout-0-10",
+        "group": 0,
+        "effective": "dfef2f4c5cb03522fc442c5e165ee59093a28b81a82717335224b5f8f975a47c"
+      },
+      {
+        "id": "holdout-0-11",
+        "group": 0,
+        "effective": "8761f01c2c255a736ce65eba4aef2505e70aed16b065caa8d16e41bc3b52e420"
+      },
+      {
+        "id": "holdout-0-12",
+        "group": 0,
+        "effective": "7d95e474b6b3a0dbc632f4efb2bcbb506b0c1a01e253d32c960f20cb3f5d8acc"
+      },
+      {
+        "id": "holdout-0-13",
+        "group": 0,
+        "effective": "c66cee1ee6d35325a7aa204bd8ead1f6a08c906ffcfe8a386d8245aa95e10a8f"
+      },
+      {
+        "id": "holdout-0-14",
+        "group": 0,
+        "effective": "5290607689cd29eca0fd5299ca1ba4dc1126423cd0eb295df01270f67446603e"
+      },
+      {
+        "id": "holdout-0-15",
+        "group": 0,
+        "effective": "c67f755793c841f2bac9962bf95749332869b7fb383590379d3bf7722b263432"
+      },
+      {
+        "id": "holdout-0-16",
+        "group": 0,
+        "effective": "04cdf4289fcb7e654919c57eab61bad97ee3aa5118d559aa4111d8cf22b20673"
+      },
+      {
+        "id": "holdout-0-17",
+        "group": 0,
+        "effective": "a01a33a79f3a06464327dc2ec1b3033718caee4964fe3c3a50aa252fea99a8d9"
+      },
+      {
+        "id": "holdout-0-18",
+        "group": 0,
+        "effective": "d029d9176fa4dcf7ca79939fa79677a1336e16ccdc29e0d7564e62a6975e3125"
+      },
+      {
+        "id": "holdout-0-19",
+        "group": 0,
+        "effective": "554cacfc7b8e2d6a4c83f016ea2cf3494c04f794414c4944e26017af89e3342b"
+      },
+      {
+        "id": "holdout-1-0",
+        "group": 1,
+        "effective": "8a822d2df2b9cfe1700f1683022d4a8c1f2a255c339a410f09d7aea0b963b2bc"
+      },
+      {
+        "id": "holdout-1-1",
+        "group": 1,
+        "effective": "0f7a186fbb370d39dc74a813ed10a46a67715bf8e6e641c0a3ba0e91658672dd"
+      },
+      {
+        "id": "holdout-1-2",
+        "group": 1,
+        "effective": "c77678daf9acc122b5f5fe8f6e1f4cd4f453cfbf2281ac855217d240abbe536c"
+      },
+      {
+        "id": "holdout-1-3",
+        "group": 1,
+        "effective": "469334348f1349fc78ca5dee1429a5384ae52f6f39844824f24feb0194638b03"
+      },
+      {
+        "id": "holdout-1-4",
+        "group": 1,
+        "effective": "8039881fad46990db4cff65b90bbc9007573232ffd4d32fb42ed51e3e4511a7e"
+      },
+      {
+        "id": "holdout-1-5",
+        "group": 1,
+        "effective": "2148ae2783d7a931f4ea2a67629416cd01a84670d68900da6f7055e0e567244b"
+      },
+      {
+        "id": "holdout-1-6",
+        "group": 1,
+        "effective": "4fda51202ae6136a553dc82b234f2b07d1a7f472c55f99301a1c7002e817eb81"
+      },
+      {
+        "id": "holdout-1-7",
+        "group": 1,
+        "effective": "18fc29b81950d3a7be02f30b7b1132ae8f4f518e7e35fb994820b970263e4d8b"
+      },
+      {
+        "id": "holdout-1-8",
+        "group": 1,
+        "effective": "6683d088f18968484b570947e3fedb700c64d32ddffb27306b35ca006a7f75ea"
+      },
+      {
+        "id": "holdout-1-9",
+        "group": 1,
+        "effective": "dae745f39b6439b4d939d922d8848e73d79a8fb6943b352d153afe3dcbb33d77"
+      },
+      {
+        "id": "holdout-1-10",
+        "group": 1,
+        "effective": "18aa773d5a9047667a93e965c5b9dbf5f50e824d02ed59d7b8bc927221afa6ae"
+      },
+      {
+        "id": "holdout-1-11",
+        "group": 1,
+        "effective": "17bf0b78ac1fe4d37153c3c8b8d1ae655a79ce9e3c810221bba2032e05c0beb4"
+      },
+      {
+        "id": "holdout-1-12",
+        "group": 1,
+        "effective": "ed087fbe12a58b0f02f3bc507896152d5bb11d3e8e202fdf8c963b2078da345b"
+      },
+      {
+        "id": "holdout-1-13",
+        "group": 1,
+        "effective": "fc5649b2424edc951a7b8c73c05c16a8dd908df3c6904caf55e4f4f1ad9f98bd"
+      },
+      {
+        "id": "holdout-1-14",
+        "group": 1,
+        "effective": "dbecb54f6e453f5d48f64c13babd0a98d73afb966506d3e4a98fe11cdea732f4"
+      },
+      {
+        "id": "holdout-1-15",
+        "group": 1,
+        "effective": "f0acd16a8515e1cea673b2182dda297f5446253b35c3c4188a37e2609e8f3250"
+      },
+      {
+        "id": "holdout-1-16",
+        "group": 1,
+        "effective": "e42308cd6b8360626d52eae1c06772d74d31bfbb55040a93cd31d70c4f89e2ee"
+      },
+      {
+        "id": "holdout-1-17",
+        "group": 1,
+        "effective": "ca49b6ee7b6e0e6621df7f13f134702e9964958d80104b0b8b931cde2dd99589"
+      },
+      {
+        "id": "holdout-1-18",
+        "group": 1,
+        "effective": "9e766feb7f7aa183468d46bad0b99bde512f23ce6c991ed8e3fc5c5580c60ac1"
+      },
+      {
+        "id": "holdout-1-19",
+        "group": 1,
+        "effective": "b36d7fbc455527b99b4beb1d7b917589fcea3d09c4baa69d7bfee619ce35fadc"
+      },
+      {
+        "id": "holdout-2-0",
+        "group": 2,
+        "effective": "e7c31a376a152450eceb30cb4bc1eb5c1c818af6ae4d396ae8bd0defbb0a8816"
+      },
+      {
+        "id": "holdout-2-1",
+        "group": 2,
+        "effective": "4e4f9ff2e2dd3a0ac0296444a00f0ba1d203bf08e1411dde418c11fd70c1f0de"
+      },
+      {
+        "id": "holdout-2-2",
+        "group": 2,
+        "effective": "4c509583415f33966c9a641ffb8f68d0fd45878f5ab4be0568d9a7b7bed0e93c"
+      },
+      {
+        "id": "holdout-2-3",
+        "group": 2,
+        "effective": "d5f3563684567ee5db45431a308233610567ac1e37570cb64fa831fd6fd3290f"
+      },
+      {
+        "id": "holdout-2-4",
+        "group": 2,
+        "effective": "d0e4006745060c60453565932fa56f3cb193d6afa8e6cb6daa05e0d76e1af891"
+      },
+      {
+        "id": "holdout-2-5",
+        "group": 2,
+        "effective": "4e1762ebbd740eefc1d25fce62365f26349e501452a624a3233de3c22910dde5"
+      },
+      {
+        "id": "holdout-2-6",
+        "group": 2,
+        "effective": "fea076d3190f288adbbad09d80b1d0001427b00d0358f713944a79e249534f1b"
+      },
+      {
+        "id": "holdout-2-7",
+        "group": 2,
+        "effective": "b2caaaf9b665c48bdb33ef929e65e33b21bb6be256279902d5da3341013860cc"
+      },
+      {
+        "id": "holdout-2-8",
+        "group": 2,
+        "effective": "da1b72f6def37e44e68c78e682c4ea8b29332c992402e67ceb8838d5d322aea8"
+      },
+      {
+        "id": "holdout-2-9",
+        "group": 2,
+        "effective": "b1031f34d5bf6a29e3e42cc7eda5008a55f70784b3c918bf3ce65754605bb23a"
+      },
+      {
+        "id": "holdout-2-10",
+        "group": 2,
+        "effective": "fca0d5a5d3d090fce2bd7b9f4faef921bc6baf2e28ea46ea0f58fb16bf437b6b"
+      },
+      {
+        "id": "holdout-2-11",
+        "group": 2,
+        "effective": "7b767c80860763845a73d0da4c90c1fad89086e041823434f11e5011aae57ffb"
+      },
+      {
+        "id": "holdout-2-12",
+        "group": 2,
+        "effective": "14fdfcbf7c710313b3bece0baee9b73f053782e502fe4a969689396ce88ba9f1"
+      },
+      {
+        "id": "holdout-2-13",
+        "group": 2,
+        "effective": "fb5530b75f502fe7699d90423a194f5d3a71e3d69b6d152a49b5dca36df9f65a"
+      },
+      {
+        "id": "holdout-2-14",
+        "group": 2,
+        "effective": "d50c76530ebd48a0cc1325559b8eb1d848476bb1cc5a3c013294bbc3c2fe1be7"
+      },
+      {
+        "id": "holdout-2-15",
+        "group": 2,
+        "effective": "bb12f066f7f6d8ea6798ed960dd1198a98b58ea3297b6aebce5b624cfe674395"
+      },
+      {
+        "id": "holdout-2-16",
+        "group": 2,
+        "effective": "16a932ea0db389db7311e369977d790766ef9dace287c7e223d9ec679e84c9d7"
+      },
+      {
+        "id": "holdout-2-17",
+        "group": 2,
+        "effective": "ad3861407adfc2a4364716280cf82381e2d48f970488ee8b27dbb9e9d6603e18"
+      },
+      {
+        "id": "holdout-2-18",
+        "group": 2,
+        "effective": "a8265187c79637235c8eb775eefd62dc7e79b36ee930924088438cee6262d764"
+      },
+      {
+        "id": "holdout-2-19",
+        "group": 2,
+        "effective": "9194cbec0ca810dec60c2abd94137ddf66adf6297937a1de531faa598d5d4664"
+      }
+    ],
+    "actual": [
+      {
+        "id": "holdout-0-0",
+        "group": 0,
+        "effective": "e3d82e5362a4bd1b1f7a2357bf331d70642fe970adc010b4348db66d1941c551",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "9deca7e7c4b83641a4c70f1711d88663e0da7eac9f77b2925407b0956c588bfd",
+        "seed": 2959340307,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3611,
+          "duration": 60.17076132160784,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4985769889866013,
+            "Q": 0.7492884944933007,
+            "R": 981.1966370869975,
+            "F": 4281.196637086998
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.4538060973510079,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.05044887635781,
+            "speedIntegral": 686.1681528232443,
+            "tangentialIntegral": 680.440472010052,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.168152823273,
+            "approach": 8.85125641990453,
+            "progress": 668.76274217119,
+            "partial": 0,
+            "meanSpeed": 11.403680753775594,
+            "productiveMps": 11.114413836260228
+          },
+          "lapTimes": [
+            57.88729761622369
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-1",
+        "group": 0,
+        "effective": "e3c2d85e4c4bd55d6ed7bde7fea329efa9598fc18f101715663acddccd7a5053",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "18652d691a4fabb0b88de09946fda1a8c8644fd770c0c9d60fb000708e425240",
+        "seed": 1372372808,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3550,
+          "duration": 59.157685852078274,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5070192845660144,
+            "Q": 0.7535096422830072,
+            "R": 981.5132231712255,
+            "F": 4281.513223171225
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3717701716450049,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.588016713178092,
+            "speedIntegral": 691.4014708367233,
+            "tangentialIntegral": 685.6127682646606,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.401470836752,
+            "approach": 14.825326318852603,
+            "progress": 674.7368120701381,
+            "partial": 0,
+            "meanSpeed": 11.68743267891764,
+            "productiveMps": 11.405733715772687
+          },
+          "lapTimes": [
+            56.45382805890604
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-2",
+        "group": 0,
+        "effective": "9b319045a451654fcd5a2cdd9cf0d50fa5af5b205a494d7e319fd20301ae625b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7e325be4170f7b40cf010dc3876d6f47299ad3f02c26671b0a4e8438f18756e8",
+        "seed": 2372631961,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3438,
+          "duration": 57.28952532469201,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5225872889609,
+            "Q": 0.7612936444804501,
+            "R": 982.0970233360338,
+            "F": 4282.097023336034
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.6299495753981178,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.318490213769497,
+            "speedIntegral": 692.1978735805069,
+            "tangentialIntegral": 686.2365081855513,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.1978735805346,
+            "approach": 13.214200060348958,
+            "progress": 673.1256858116344,
+            "partial": 0,
+            "meanSpeed": 12.082450843455792,
+            "productiveMps": 11.749542032276441
+          },
+          "lapTimes": [
+            55.8457216082991
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-3",
+        "group": 0,
+        "effective": "dff17e71854dd76b6e8c51ebca4cabfc514ac0f8c36d3aa4524e61d532ca659b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "26a3b073dd67a9d0ec33c46fa3a6af23a86dbb8d971b8bb4c350243fd246d673",
+        "seed": 518502486,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3488,
+          "duration": 58.11705173809392,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.515691235515884,
+            "Q": 0.757845617757942,
+            "R": 981.8384213318457,
+            "F": 4281.838421331846
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3114278109107441,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.348241725955031,
+            "speedIntegral": 686.52467633819,
+            "tangentialIntegral": 680.5447310192721,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.5246763382157,
+            "approach": 8.067237725947052,
+            "progress": 667.9787234772325,
+            "partial": 0,
+            "meanSpeed": 11.81279255926526,
+            "productiveMps": 11.493678765528177
+          },
+          "lapTimes": [
+            56.86714208055172
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-4",
+        "group": 0,
+        "effective": "fab4f9a8095e104b455c0951df1f24a27cafb074c5124665aedc5c80abf26963",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "238b9075814716fb67f45aa392482aa8370c7c41f87abb80d8ac4deb6521ad4d",
+        "seed": 2252486911,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3612,
+          "duration": 60.19035402890185,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4984137164258179,
+            "Q": 0.749206858212909,
+            "R": 981.1905143659682,
+            "F": 4281.190514365968
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.20604037056722474,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.048938462050081,
+            "speedIntegral": 692.2901698729324,
+            "tangentialIntegral": 686.1632544284511,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.2901698729622,
+            "approach": 15.190547351259738,
+            "progress": 675.1020331025452,
+            "partial": 0,
+            "meanSpeed": 11.501679646883495,
+            "productiveMps": 11.21611666843459
+          },
+          "lapTimes": [
+            57.388495523444
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-5",
+        "group": 0,
+        "effective": "5db25d1f06234e0a81c2fd4c21380fa45700aca29784c8efdae5f38f45d07d35",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "29af9a17462606f5b6aeeb0f1c6ff4c28935b391b8aed9c894c569e8e6b19909",
+        "seed": 623942708,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3681,
+          "duration": 61.337205056959476,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.48885662452533774,
+            "Q": 0.7444283122626689,
+            "R": 980.8321234197001,
+            "F": 4280.8321234197
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.8078244154342316,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.033738926802917,
+            "speedIntegral": 686.0929693381768,
+            "tangentialIntegral": 680.2837724503736,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.0929693382051,
+            "approach": 9.787465951405466,
+            "progress": 669.6989517026909,
+            "partial": 0,
+            "meanSpeed": 11.185592312219823,
+            "productiveMps": 10.918315418525989
+          },
+          "lapTimes": [
+            58.53627409374823
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-6",
+        "group": 0,
+        "effective": "706092f917ffe8e145e2fd61df4e552296157b46053309343d5b9d3846200240",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "ba3b7afffd6509d695d9d7fcd4103f4d7206c9bdeefb2bbe9c145b2f702e0419",
+        "seed": 3813210629,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3430,
+          "duration": 57.16519846171452,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.523623346152379,
+            "Q": 0.7618116730761895,
+            "R": 982.1358754807142,
+            "F": 4282.135875480714
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.2811290607793276,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.095771806233014,
+            "speedIntegral": 694.067387360132,
+            "tangentialIntegral": 688.0378472816286,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 694.0673873601592,
+            "approach": 15.861204916611314,
+            "progress": 675.7726906678968,
+            "partial": 0,
+            "meanSpeed": 12.141432305618121,
+            "productiveMps": 11.821400237427406
+          },
+          "lapTimes": [
+            55.68814833359317
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-7",
+        "group": 0,
+        "effective": "e59d7172420300febf68f5960efbfcb6bbb4cd27f5a3e8d379aca3ca33a28a1f",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "cc09692797b5b633a3a87cd782e42678f7d6920082ef3fb3720e5396cd232fd3",
+        "seed": 4106616386,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3593,
+          "duration": 59.86871312383695,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5010940573013587,
+            "Q": 0.7505470286506795,
+            "R": 981.2910271488009,
+            "F": 4281.291027148801
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.4511473063259324,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.051003091786546,
+            "speedIntegral": 687.7823588622665,
+            "tangentialIntegral": 681.9245100812436,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.7823588622945,
+            "approach": 10.391339550726116,
+            "progress": 670.3028253020116,
+            "partial": 0,
+            "meanSpeed": 11.48817676170199,
+            "productiveMps": 11.19621235077338
+          },
+          "lapTimes": [
+            57.65941591154009
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-8",
+        "group": 0,
+        "effective": "5d3fd27ab28483a87a4a5aeb7c0d7ecdd56326317ff514cb6e20f5c16fedfcef",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "09aaebd5e0536d36c3f455fa69f2356b93c60dee06101fa6d7cd7ae82f55ce0a",
+        "seed": 3651488875,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3635,
+          "duration": 60.57366202927514,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4952194830893738,
+            "Q": 0.747609741544687,
+            "R": 981.0707306158515,
+            "F": 4281.070730615851
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.7068517819867535,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.171297945379942,
+            "speedIntegral": 689.3210591262534,
+            "tangentialIntegral": 683.6467014559811,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.3210591262813,
+            "approach": 12.821529526729137,
+            "progress": 672.7330152780146,
+            "partial": 0,
+            "meanSpeed": 11.379880892674208,
+            "productiveMps": 11.106031775871235
+          },
+          "lapTimes": [
+            57.5665222670685
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-9",
+        "group": 0,
+        "effective": "102b5d2762e92fb15848644fcd035d6a3af1ed0f253807a53339e9a0e8b1f10a",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7c594d8869f3e79c99832d26990ba379c0ed1b4376d7ec226750ad0a9b16e31c",
+        "seed": 1527637568,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3640,
+          "duration": 60.6602560891881,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4944978659234325,
+            "Q": 0.7472489329617162,
+            "R": 981.0436699721287,
+            "F": 4281.043669972129
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.849882718859803,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.427197378998475,
+            "speedIntegral": 684.4562517419712,
+            "tangentialIntegral": 678.5903480046419,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 684.4562517419986,
+            "approach": 7.535772615112364,
+            "progress": 667.4472583663978,
+            "partial": 0,
+            "meanSpeed": 11.283438215882615,
+            "productiveMps": 11.003040563908229
+          },
+          "lapTimes": [
+            58.27290251580556
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-10",
+        "group": 0,
+        "effective": "dfef2f4c5cb03522fc442c5e165ee59093a28b81a82717335224b5f8f975a47c",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "a22d603e30ad3ed7c8a2e02f723437d735109fab212aa48ee33a5e0e9f9c7948",
+        "seed": 875771184,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3410,
+          "duration": 56.830769473396195,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5264102543883651,
+            "Q": 0.7632051271941827,
+            "R": 982.2403845395637,
+            "F": 4282.240384539564
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.520671788655949,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.405049641229223,
+            "speedIntegral": 691.7873433267108,
+            "tangentialIntegral": 685.4785911113928,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.7873433267371,
+            "approach": 12.472527132369578,
+            "progress": 672.384012883655,
+            "partial": 0,
+            "meanSpeed": 12.17276045594548,
+            "productiveMps": 11.831337479926496
+          },
+          "lapTimes": [
+            55.67729117238031
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-11",
+        "group": 0,
+        "effective": "8761f01c2c255a736ce65eba4aef2505e70aed16b065caa8d16e41bc3b52e420",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "82d53682e9843ea4a15cc090f6404e00189e8e47ceef68a210dd8d00f1f28971",
+        "seed": 2999622491,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3489,
+          "duration": 58.13767941050435,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5155193382457971,
+            "Q": 0.7577596691228985,
+            "R": 981.8319751842174,
+            "F": 4281.831975184217
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3400402417269596,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.324662960135713,
+            "speedIntegral": 686.8266273219525,
+            "tangentialIntegral": 681.117020167999,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.8266273219793,
+            "approach": 9.735699396580458,
+            "progress": 669.6471851478659,
+            "partial": 0,
+            "meanSpeed": 11.813795017037716,
+            "productiveMps": 11.51829918114815
+          },
+          "lapTimes": [
+            56.666973984407875
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-12",
+        "group": 0,
+        "effective": "7d95e474b6b3a0dbc632f4efb2bcbb506b0c1a01e253d32c960f20cb3f5d8acc",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "ad424ed245ebcfa0333e63978c2150994ccd2339b7e1ff357604d0e9612b7727",
+        "seed": 558784670,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3510,
+          "duration": 58.49741017557869,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5125215818701776,
+            "Q": 0.7562607909350889,
+            "R": 981.7195593201317,
+            "F": 4281.719559320131
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.6117224098777811,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.111204932731585,
+            "speedIntegral": 686.4467031614417,
+            "tangentialIntegral": 680.7351972804582,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.4467031614662,
+            "approach": 9.584756470751017,
+            "progress": 669.4962422220365,
+            "partial": 0,
+            "meanSpeed": 11.734651176882652,
+            "productiveMps": 11.444886879821828
+          },
+          "lapTimes": [
+            57.147906026424096
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-13",
+        "group": 0,
+        "effective": "c66cee1ee6d35325a7aa204bd8ead1f6a08c906ffcfe8a386d8245aa95e10a8f",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "391c6b2be32cd9b625cf9354e82a21e0744c48fbf4847406eeb0e36fed526159",
+        "seed": 2412914145,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3662,
+          "duration": 61.030931639404905,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4914089030049591,
+            "Q": 0.7457044515024795,
+            "R": 980.9278338626859,
+            "F": 4280.927833862686
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.029695974805147865,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.890108088968924,
+            "speedIntegral": 687.1281753525685,
+            "tangentialIntegral": 681.4112870361255,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.1281753525975,
+            "approach": 10.615060814190656,
+            "progress": 670.5265465654761,
+            "partial": 0,
+            "meanSpeed": 11.258687306502152,
+            "productiveMps": 10.986667392318612
+          },
+          "lapTimes": [
+            58.12211519472147
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-14",
+        "group": 0,
+        "effective": "5290607689cd29eca0fd5299ca1ba4dc1126423cd0eb295df01270f67446603e",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "dc3d7eded110f1c752e7f55a6f44640b2e6e0e15902b99b240354309cbf38532",
+        "seed": 127341084,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3644,
+          "duration": 60.72657103203872,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4939452413996773,
+            "Q": 0.7469726206998388,
+            "R": 981.022946552488,
+            "F": 4281.022946552488
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.2659804510521546,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.040096164133713,
+            "speedIntegral": 691.2195378325638,
+            "tangentialIntegral": 685.1628662472061,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.2195378325898,
+            "approach": 14.402161427307874,
+            "progress": 674.3136471785933,
+            "partial": 0,
+            "meanSpeed": 11.382489182007056,
+            "productiveMps": 11.10409555024657
+          },
+          "lapTimes": [
+            57.89498697365814
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-15",
+        "group": 0,
+        "effective": "c67f755793c841f2bac9962bf95749332869b7fb383590379d3bf7722b263432",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "fb79bad5b2ab8080970ba9e91dd32376e05bac4dac6d95e7f4d519fa30bca349",
+        "seed": 2251192391,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3608,
+          "duration": 60.1295173300898,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.49892068891591834,
+            "Q": 0.7494603444579593,
+            "R": 981.209525834347,
+            "F": 4281.209525834347
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.2707828890052134,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.036902104341369,
+            "speedIntegral": 692.6732900099913,
+            "tangentialIntegral": 686.6321183157767,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.6732900100195,
+            "approach": 15.835058324038982,
+            "progress": 675.7465440753244,
+            "partial": 0,
+            "meanSpeed": 11.51968817922585,
+            "productiveMps": 11.238183409417953
+          },
+          "lapTimes": [
+            57.55908696191197
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-16",
+        "group": 0,
+        "effective": "04cdf4289fcb7e654919c57eab61bad97ee3aa5118d559aa4111d8cf22b20673",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "99df156feb92de388eedf91d16518a5877364612f869053018806152304621d4",
+        "seed": 1957786634,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3596,
+          "duration": 59.922655232236934,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5006445397313588,
+            "Q": 0.7503222698656795,
+            "R": 981.274170239926,
+            "F": 4281.274170239926
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.4739854700208284,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.226762293905422,
+            "speedIntegral": 689.853449098821,
+            "tangentialIntegral": 683.875374508202,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.8534490988472,
+            "approach": 11.344794966746122,
+            "progress": 671.2562807180316,
+            "partial": 0,
+            "meanSpeed": 11.512397880654937,
+            "productiveMps": 11.202045004789975
+          },
+          "lapTimes": [
+            57.01178718700246
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-17",
+        "group": 0,
+        "effective": "a01a33a79f3a06464327dc2ec1b3033718caee4964fe3c3a50aa252fea99a8d9",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "4d4af41b70268ed65293e0f12f237606bdfb58da797b2a9bced0b3cb1e1398da",
+        "seed": 3853492813,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3498,
+          "duration": 58.29356345822612,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5142203045147824,
+            "Q": 0.7571101522573913,
+            "R": 981.7832614193044,
+            "F": 4281.783261419305
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.8689796688622983,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.840761052016372,
+            "speedIntegral": 684.0344653711289,
+            "tangentialIntegral": 677.9835748019269,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 684.034465371155,
+            "approach": 7.23637073347345,
+            "progress": 667.1478564847589,
+            "partial": 0,
+            "meanSpeed": 11.734305209550561,
+            "productiveMps": 11.44462298934333
+          },
+          "lapTimes": [
+            57.47407721375354
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-18",
+        "group": 0,
+        "effective": "d029d9176fa4dcf7ca79939fa79677a1336e16ccdc29e0d7564e62a6975e3125",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "ea20798ec9a5420ceafa26366313f3c0065451d694b8cd8fac442784d77d435c",
+        "seed": 720506424,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3636,
+          "duration": 60.59400208172796,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4950499826522671,
+            "Q": 0.7475249913261337,
+            "R": 981.06437434946,
+            "F": 4281.06437434946
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.8870817888328226,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.003027645965481,
+            "speedIntegral": 688.1902743609833,
+            "tangentialIntegral": 682.2481417166421,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.1902743610115,
+            "approach": 11.312039762735367,
+            "progress": 671.2235255140208,
+            "partial": 0,
+            "meanSpeed": 11.357399259299068,
+            "productiveMps": 11.077392191535528
+          },
+          "lapTimes": [
+            57.82723207357707
+          ]
+        }
+      },
+      {
+        "id": "holdout-0-19",
+        "group": 0,
+        "effective": "554cacfc7b8e2d6a4c83f016ea2cf3494c04f794414c4944e26017af89e3342b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "bd6456565c1c0da2defde137b4fcacbd43670e530db7de18d8d46e545f9aed7b",
+        "seed": 2307473923,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3562,
+          "duration": 59.350717887201874,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5054106842733177,
+            "Q": 0.752705342136659,
+            "R": 981.4529006602494,
+            "F": 4281.45290066025
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.078829112207735,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.181970978209966,
+            "speedIntegral": 687.8306434116763,
+            "tangentialIntegral": 682.0246264418876,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.8306434117027,
+            "approach": 11.407111362088472,
+            "progress": 671.3185971133739,
+            "partial": 0,
+            "meanSpeed": 11.589255663578031,
+            "productiveMps": 11.311044263849318
+          },
+          "lapTimes": [
+            57.470222759726276
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-0",
+        "group": 1,
+        "effective": "8a822d2df2b9cfe1700f1683022d4a8c1f2a255c339a410f09d7aea0b963b2bc",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "f63fc67fe4f75160d11c139487dcdcb9ec2de3c6c5d66aa472ab36cfbb42eed4",
+        "seed": 1342885440,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3548,
+          "duration": 59.12150611199533,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.507320782400039,
+            "Q": 0.7536603912000195,
+            "R": 981.5245293400014,
+            "F": 4281.524529340001
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3301878890699175,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.440151450718908,
+            "speedIntegral": 686.8336912248163,
+            "tangentialIntegral": 680.7151571288076,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.833691224844,
+            "approach": 10.128300532698631,
+            "progress": 670.0397862839841,
+            "partial": 0,
+            "meanSpeed": 11.617323989069735,
+            "productiveMps": 11.333266527661037
+          },
+          "lapTimes": [
+            57.54743809838437
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-1",
+        "group": 1,
+        "effective": "0f7a186fbb370d39dc74a813ed10a46a67715bf8e6e641c0a3ba0e91658672dd",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "f99318a06593e8723d2f15f3d5548c003642af8fb391a627ea50234b8923a54c",
+        "seed": 3466736747,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3577,
+          "duration": 59.6076997609787,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5032691686585109,
+            "Q": 0.7516345843292556,
+            "R": 981.3725938246941,
+            "F": 4281.372593824694
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.8711069365123512,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.94642985795148,
+            "speedIntegral": 691.9192335197548,
+            "tangentialIntegral": 686.1443734223496,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.9192335197827,
+            "approach": 14.694169676396996,
+            "progress": 674.6056554276824,
+            "partial": 0,
+            "meanSpeed": 11.607883483078298,
+            "productiveMps": 11.317424730912082
+          },
+          "lapTimes": [
+            57.200905150151236
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-2",
+        "group": 1,
+        "effective": "c77678daf9acc122b5f5fe8f6e1f4cd4f453cfbf2281ac855217d240abbe536c",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "8fd8d0b18f344dc791b6d8d9410f5731c647684c231bc8c21b4c3f9e9142c584",
+        "seed": 1025898926,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3553,
+          "duration": 59.205591438744285,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5066200713437976,
+            "Q": 0.7533100356718989,
+            "R": 981.4982526753925,
+            "F": 4281.498252675392
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.880485379943585,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.231101990410217,
+            "speedIntegral": 689.3784248952383,
+            "tangentialIntegral": 682.1426605755325,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.3784248952663,
+            "approach": 8.873312301468104,
+            "progress": 668.7847980527536,
+            "partial": 0,
+            "meanSpeed": 11.643806068696872,
+            "productiveMps": 11.295973603180647
+          },
+          "lapTimes": [
+            56.42537239615887
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-3",
+        "group": 1,
+        "effective": "469334348f1349fc78ca5dee1429a5384ae52f6f39844824f24feb0194638b03",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "c410994f86d6e6408f60a58facc073f4c1a6d77c75fb44a7e065ffbc050b8f7d",
+        "seed": 2880028401,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3419,
+          "duration": 56.9702831573398,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5252476403555016,
+            "Q": 0.7626238201777509,
+            "R": 982.1967865133313,
+            "F": 4282.196786513331
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.736702214397094,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.36042876029621,
+            "speedIntegral": 690.8897380438249,
+            "tangentialIntegral": 684.673246884228,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.8897380438522,
+            "approach": 11.671591422520578,
+            "progress": 671.583077173806,
+            "partial": 0,
+            "meanSpeed": 12.127195087581615,
+            "productiveMps": 11.788305059306735
+          },
+          "lapTimes": [
+            55.39303556191554
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-4",
+        "group": 1,
+        "effective": "8039881fad46990db4cff65b90bbc9007573232ffd4d32fb42ed51e3e4511a7e",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "5bd6e1160b76f1afab4b557d0994a5bf39ed544176bc1a92ac6f97bcec635c5f",
+        "seed": 594455340,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3504,
+          "duration": 58.39147142870743,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5134044047607713,
+            "Q": 0.7567022023803858,
+            "R": 981.7526651785289,
+            "F": 4281.752665178529
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.6660026850020623,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.983310588371594,
+            "speedIntegral": 691.0144768580233,
+            "tangentialIntegral": 685.0257471141244,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.0144768580495,
+            "approach": 13.473050338681787,
+            "progress": 673.3845360899672,
+            "partial": 0,
+            "meanSpeed": 11.834167900730357,
+            "productiveMps": 11.532241260817178
+          },
+          "lapTimes": [
+            56.666017356683106
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-5",
+        "group": 1,
+        "effective": "2148ae2783d7a931f4ea2a67629416cd01a84670d68900da6f7055e0e567244b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "e3274b07f510578d4d1dbd6dbe1b5961508ca207aa9758ae63d5e29bde9bbb5d",
+        "seed": 2718306647,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3443,
+          "duration": 57.37077540950744,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5219102049207713,
+            "Q": 0.7609551024603858,
+            "R": 982.0716326845289,
+            "F": 4282.071632684529
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.3096468699857375,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.599740618981121,
+            "speedIntegral": 694.5155953396302,
+            "tangentialIntegral": 688.4369759752315,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 694.515595339657,
+            "approach": 16.300527297891676,
+            "progress": 676.2120130491771,
+            "partial": 0,
+            "meanSpeed": 12.105738337720561,
+            "productiveMps": 11.786698161606438
+          },
+          "lapTimes": [
+            55.27056080659426
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-6",
+        "group": 1,
+        "effective": "4fda51202ae6136a553dc82b234f2b07d1a7f472c55f99301a1c7002e817eb81",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "b5c5accfbeeedfae380e6cea1a8400187d9767f1e207d80ebafc7561b3dd239e",
+        "seed": 319045530,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3472,
+          "duration": 57.857080326160805,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.51785766394866,
+            "Q": 0.7589288319743299,
+            "R": 981.9196623980747,
+            "F": 4281.919662398075
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.631306162258291,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.182325701761972,
+            "speedIntegral": 695.285789045412,
+            "tangentialIntegral": 687.869112223022,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 695.2857890454395,
+            "approach": 13.35830146027729,
+            "progress": 673.2697872115627,
+            "partial": 0,
+            "meanSpeed": 12.017298230844702,
+            "productiveMps": 11.636774331094882
+          },
+          "lapTimes": [
+            55.6502031215151
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-7",
+        "group": 1,
+        "effective": "18fc29b81950d3a7be02f30b7b1132ae8f4f518e7e35fb994820b970263e4d8b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "e3c1d3f64d0a2808b1aea4b1e02d03295161569bc300d82f543a81df4adc113c",
+        "seed": 25639773,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3542,
+          "duration": 59.02461370860983,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5081282190949181,
+            "Q": 0.7540641095474592,
+            "R": 981.5548082160594,
+            "F": 4281.554808216059
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.12926138057944658,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.877691692456857,
+            "speedIntegral": 686.3751269009731,
+            "tangentialIntegral": 680.3713406404017,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.3751269010013,
+            "approach": 9.056678824592382,
+            "progress": 668.9681645758778,
+            "partial": 0,
+            "meanSpeed": 11.628625479692934,
+            "productiveMps": 11.333715251037662
+          },
+          "lapTimes": [
+            57.5898554200899
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-8",
+        "group": 1,
+        "effective": "6683d088f18968484b570947e3fedb700c64d32ddffb27306b35ca006a7f75ea",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "9d96b18383603465a918ea3c9092e39eb45f06e3a2d170237bf14a370c1519ca",
+        "seed": 1187620680,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3521,
+          "duration": 58.671432786370545,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5110713934469121,
+            "Q": 0.7555356967234561,
+            "R": 981.6651772542592,
+            "F": 4281.665177254259
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.9210003038528982,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.962941836984792,
+            "speedIntegral": 693.3773075733914,
+            "tangentialIntegral": 686.830197841783,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 693.3773075734176,
+            "approach": 15.150165874976665,
+            "progress": 675.0616516262621,
+            "partial": 0,
+            "meanSpeed": 11.817971279107127,
+            "productiveMps": 11.505797959361917
+          },
+          "lapTimes": [
+            56.994962791252505
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-9",
+        "group": 1,
+        "effective": "dae745f39b6439b4d939d922d8848e73d79a8fb6943b352d153afe3dcbb33d77",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "5f325390330e26d3212678b3df31e4a8e7c0c0ff3a36579a63a9de3fa510c639",
+        "seed": 2774588179,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3607,
+          "duration": 60.108649196293484,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.49909459003088763,
+            "Q": 0.7495472950154438,
+            "R": 981.2160471261583,
+            "F": 4281.216047126159
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.26546356709026137,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.345474116953508,
+            "speedIntegral": 690.3178199816324,
+            "tangentialIntegral": 684.5813234824038,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.3178199816591,
+            "approach": 13.391545517835766,
+            "progress": 673.3030312691212,
+            "partial": 0,
+            "meanSpeed": 11.484500636959911,
+            "productiveMps": 11.201433408865217
+          },
+          "lapTimes": [
+            57.06609543067123
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-10",
+        "group": 1,
+        "effective": "18aa773d5a9047667a93e965c5b9dbf5f50e824d02ed59d7b8bc927221afa6ae",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "4b24160060d2aa13dc70749e5a9880cb7f69785d96a589517b09b439a0bc02c6",
+        "seed": 4137370937,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1482,
+          "duration": 24.7,
+          "stalled": true,
+          "fitness": {
+            "P": 0.125,
+            "A": 1,
+            "K": 0,
+            "T": 0.125,
+            "Q": 0.5426000000000005,
+            "R": 127.586875,
+            "F": 127.586875
+          },
+          "errors": [
+            0,
+            0.2487499999999935,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 4.97499999999987,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.3910849261611595,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.4586754522899,
+            "speedIntegral": 240.35337818108567,
+            "tangentialIntegral": 232.39800419210744,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 240.35337818109124,
+            "approach": 10.424562776926905,
+            "progress": 92.91349849583759,
+            "partial": 82.48893571891068,
+            "meanSpeed": 9.730905999234238,
+            "productiveMps": 3.761680101046056
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "holdout-1-11",
+        "group": 1,
+        "effective": "17bf0b78ac1fe4d37153c3c8b8d1ae655a79ce9e3c810221bba2032e05c0beb4",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "e1f280a1233b96204b11dca4bc95ac7f6c3b32d3449777ddef97722173acbe89",
+        "seed": 135809398,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3284,
+          "duration": 54.732738099109774,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5438938491740852,
+            "Q": 0.7719469245870427,
+            "R": 982.8960193440282,
+            "F": 4282.896019344028
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.3341101871683643,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.544443591610486,
+            "speedIntegral": 695.5185494114195,
+            "tangentialIntegral": 689.192775281617,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 695.5185494114455,
+            "approach": 16.053010088391602,
+            "progress": 675.964495839677,
+            "partial": 0,
+            "meanSpeed": 12.707541657279743,
+            "productiveMps": 12.350277353485291
+          },
+          "lapTimes": [
+            53.26918552805794
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-12",
+        "group": 1,
+        "effective": "ed087fbe12a58b0f02f3bc507896152d5bb11d3e8e202fdf8c963b2078da345b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "4e93a6be47a9d643c3530b22504416e5c913f6a6192cda8a5cbe61403afec6d3",
+        "seed": 2535070515,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3483,
+          "duration": 58.04113217898266,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5163238985084779,
+            "Q": 0.7581619492542391,
+            "R": 981.8621461940679,
+            "F": 4281.8621461940675
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.20642758311788867,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.192476388118324,
+            "speedIntegral": 686.9237822169397,
+            "tangentialIntegral": 681.079905500851,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 686.9237822169658,
+            "approach": 9.976252695079893,
+            "progress": 669.8877384463653,
+            "partial": 0,
+            "meanSpeed": 11.835120309139704,
+            "productiveMps": 11.541603571422737
+          },
+          "lapTimes": [
+            56.6950666312733
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-13",
+        "group": 1,
+        "effective": "fc5649b2424edc951a7b8c73c05c16a8dd908df3c6904caf55e4f4f1ad9f98bd",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "8c6a7d4a2bd10a9fa644c78904735f834406bedca145e5aa208fe2b8f0eafe30",
+        "seed": 948103016,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3464,
+          "duration": 57.720368361227194,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5189969303231068,
+            "Q": 0.7594984651615535,
+            "R": 981.9623848871165,
+            "F": 4281.962384887116
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.3596211857855764,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.308706746453723,
+            "speedIntegral": 691.7985251820207,
+            "tangentialIntegral": 686.2635687031702,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.7985251820459,
+            "approach": 13.633965694345534,
+            "progress": 673.545451445631,
+            "partial": 0,
+            "meanSpeed": 11.985344945350802,
+            "productiveMps": 11.66911214478796
+          },
+          "lapTimes": [
+            55.9250304369448
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-14",
+        "group": 1,
+        "effective": "dbecb54f6e453f5d48f64c13babd0a98d73afb966506d3e4a98fe11cdea732f4",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "18249ee6c4ea2185a5bb6c43d324c5c0d6d8e81a4a9bd0bb56f7e44e4eb66e42",
+        "seed": 3388940837,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3607,
+          "duration": 60.10356533545795,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4991369555378504,
+            "Q": 0.7495684777689253,
+            "R": 981.2176358326694,
+            "F": 4281.21763583267
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.6454537595856152,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.278043276033928,
+            "speedIntegral": 688.5697997332077,
+            "tangentialIntegral": 681.4296094129958,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.5697997332359,
+            "approach": 8.863173162564635,
+            "progress": 668.7746589138501,
+            "partial": 0,
+            "meanSpeed": 11.45638858344045,
+            "productiveMps": 11.12703805807853
+          },
+          "lapTimes": [
+            56.610011070992385
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-15",
+        "group": 1,
+        "effective": "f0acd16a8515e1cea673b2182dda297f5446253b35c3c4188a37e2609e8f3250",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7bdba2060fe0657667df084fdc45742726ab382c4a8e8c60a004f8346c39dc3e",
+        "seed": 1534811362,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3555,
+          "duration": 59.24210736262751,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5063157719781042,
+            "Q": 0.7531578859890522,
+            "R": 981.4868414491789,
+            "F": 4281.486841449179
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.4010174588964925,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.31725000696775,
+            "speedIntegral": 685.2905403802988,
+            "tangentialIntegral": 679.0678954726699,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 685.2905403803255,
+            "approach": 8.82973885210231,
+            "progress": 668.7412246033878,
+            "partial": 0,
+            "meanSpeed": 11.567625982404026,
+            "productiveMps": 11.28827542393029
+          },
+          "lapTimes": [
+            57.87648707124421
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-16",
+        "group": 1,
+        "effective": "e42308cd6b8360626d52eae1c06772d74d31bfbb55040a93cd31d70c4f89e2ee",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "cd937e8aa3505ba57731fdea12877fe7c5a906a7c70047c52b4abe2fded4b1b8",
+        "seed": 3975649183,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3615,
+          "duration": 60.24764230519454,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4979363141233788,
+            "Q": 0.7489681570616895,
+            "R": 981.1726117796267,
+            "F": 4281.172611779627
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.5291143029476983,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.179473546251193,
+            "speedIntegral": 690.070086987614,
+            "tangentialIntegral": 682.612482658615,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.0700869876408,
+            "approach": 8.798361809924245,
+            "progress": 668.7098475612097,
+            "partial": 0,
+            "meanSpeed": 11.45389363938838,
+            "productiveMps": 11.099352970092138
+          },
+          "lapTimes": [
+            57.08822797710611
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-17",
+        "group": 1,
+        "effective": "ca49b6ee7b6e0e6621df7f13f134702e9964958d80104b0b8b931cde2dd99589",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "b0b72596a98f39f51dc6dcff4b507a04145ecb60d461da7d3ff89e8ab62606dc",
+        "seed": 2388681684,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3551,
+          "duration": 59.17438618727349,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5068801151060542,
+            "Q": 0.7534400575530271,
+            "R": 981.508004316477,
+            "F": 4281.508004316477
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.475138280836344,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.1511272576667,
+            "speedIntegral": 690.4417962802219,
+            "tangentialIntegral": 684.4243267910163,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.4417962802487,
+            "approach": 13.161085884086788,
+            "progress": 673.0725716353722,
+            "partial": 0,
+            "meanSpeed": 11.667916488311858,
+            "productiveMps": 11.374390424688993
+          },
+          "lapTimes": [
+            57.00342274777987
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-18",
+        "group": 1,
+        "effective": "9e766feb7f7aa183468d46bad0b99bde512f23ce6c991ed8e3fc5c5580c60ac1",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "2e3d62f69bc632ba7cfe21ffe94be31c75f35450213386af595511c344222603",
+        "seed": 534552209,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3533,
+          "duration": 58.87699215675896,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5093583986936754,
+            "Q": 0.7546791993468378,
+            "R": 981.6009399510128,
+            "F": 4281.600939951013
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.653397199201769,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.216323340805271,
+            "speedIntegral": 688.0711646570188,
+            "tangentialIntegral": 682.301395724534,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.0711646570476,
+            "approach": 9.812675386667252,
+            "progress": 669.7241611379527,
+            "partial": 0,
+            "meanSpeed": 11.686588248683652,
+            "productiveMps": 11.374972406111098
+          },
+          "lapTimes": [
+            57.288516738618675
+          ]
+        }
+      },
+      {
+        "id": "holdout-1-19",
+        "group": 1,
+        "effective": "b36d7fbc455527b99b4beb1d7b917589fcea3d09c4baa69d7bfee619ce35fadc",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "dc9370c6a8dd73b18f47cfbd800c53b32b1156dc947bc1ca78f8f30a651bb060",
+        "seed": 786381262,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3500,
+          "duration": 58.31883626697811,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5140096977751825,
+            "Q": 0.7570048488875913,
+            "R": 981.7753636665693,
+            "F": 4281.775363666569
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.425530431759504,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.125154713546936,
+            "speedIntegral": 684.3824702175087,
+            "tangentialIntegral": 678.6192228849594,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 684.3824702175343,
+            "approach": 7.0507259531877935,
+            "progress": 666.9622117044732,
+            "partial": 0,
+            "meanSpeed": 11.735187360126162,
+            "productiveMps": 11.436480121982946
+          },
+          "lapTimes": [
+            57.2667526017458
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-0",
+        "group": 2,
+        "effective": "e7c31a376a152450eceb30cb4bc1eb5c1c818af6ae4d396ae8bd0defbb0a8816",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7618b60777efbe64e194cb47179eca578b713e8c1b77f8dffb003ac8360a3544",
+        "seed": 1112106233,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3591,
+          "duration": 59.84328301759627,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5013059748533644,
+            "Q": 0.7506529874266823,
+            "R": 981.2989740570011,
+            "F": 4281.298974057001
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.285657431286073,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.295631955144566,
+            "speedIntegral": 692.8386153114925,
+            "tangentialIntegral": 686.7137580175547,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.8386153115234,
+            "approach": 15.772311019711196,
+            "progress": 675.6837967709967,
+            "partial": 0,
+            "meanSpeed": 11.577550234130216,
+            "productiveMps": 11.2908878440429
+          },
+          "lapTimes": [
+            57.611930683041635
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-1",
+        "group": 2,
+        "effective": "4e4f9ff2e2dd3a0ac0296444a00f0ba1d203bf08e1411dde418c11fd70c1f0de",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "26e48cec2442d229b72ad6f6fc1848314325f5dfeb7ec4cd377a9f10a6e19ac6",
+        "seed": 1405511990,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1200,
+          "duration": 20,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 0.2120254208980986,
+            "K": 0,
+            "T": 0,
+            "Q": 0.43,
+            "R": 2.120254208980986,
+            "F": 2.120254208980986
+          },
+          "errors": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 14.416666666666385,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 8.743006318923108e-15,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 2.388455813952073,
+            "speedIntegral": 3.5051267961322456,
+            "tangentialIntegral": 3.3109207082126315,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 3.5051267961322914,
+            "approach": 3.31093431852662,
+            "progress": 3.31093431852662,
+            "partial": 0,
+            "meanSpeed": 0.1752563398066123,
+            "productiveMps": 0.165546715926331
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "holdout-2-2",
+        "group": 2,
+        "effective": "4c509583415f33966c9a641ffb8f68d0fd45878f5ab4be0568d9a7b7bed0e93c",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "280cb1b64b856fc3df47226286df590f7fc083a26cf73221b0dda7a24064f9da",
+        "seed": 3846349811,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3449,
+          "duration": 57.46861376620511,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5210948852816241,
+            "Q": 0.7605474426408121,
+            "R": 982.0410581980609,
+            "F": 4282.041058198061
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.0310427974482095,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.183639778595499,
+            "speedIntegral": 689.1161186930048,
+            "tangentialIntegral": 683.3169188810107,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.1161186930302,
+            "approach": 11.709277322981507,
+            "progress": 671.620763074267,
+            "partial": 0,
+            "meanSpeed": 11.99117350379252,
+            "productiveMps": 11.686740275423505
+          },
+          "lapTimes": [
+            56.24682900424969
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-3",
+        "group": 2,
+        "effective": "d5f3563684567ee5db45431a308233610567ac1e37570cb64fa831fd6fd3290f",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "b5f1e31d33b1025b9aecc42a30e4989ba78fff77b2d720ff49a03c496467952e",
+        "seed": 2259382312,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3494,
+          "duration": 58.21885231302511,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5148428973914574,
+            "Q": 0.7574214486957287,
+            "R": 981.8066086521796,
+            "F": 4281.806608652179
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3725657931055286,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.233942328247691,
+            "speedIntegral": 687.7321262306725,
+            "tangentialIntegral": 681.0188766348306,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.7321262307,
+            "approach": 9.021108530461788,
+            "progress": 668.9325942817472,
+            "partial": 0,
+            "meanSpeed": 11.812876738499506,
+            "productiveMps": 11.489965324034552
+          },
+          "lapTimes": [
+            56.41977888856136
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-4",
+        "group": 2,
+        "effective": "d0e4006745060c60453565932fa56f3cb193d6afa8e6cb6daa05e0d76e1af891",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "3b7733be086bfa6df2dc8800e39de6a7e3c809b68dba141ddebbf9ea2273339d",
+        "seed": 405252837,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3544,
+          "duration": 59.06125158110881,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5078229034907599,
+            "Q": 0.75391145174538,
+            "R": 981.5433588809035,
+            "F": 4281.543358880904
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3974939060226716,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.257208443746325,
+            "speedIntegral": 687.7247912026158,
+            "tangentialIntegral": 681.9813588644638,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.7247912026431,
+            "approach": 10.569604284130037,
+            "progress": 670.4810900354155,
+            "partial": 0,
+            "meanSpeed": 11.64426375655388,
+            "productiveMps": 11.35230074009935
+          },
+          "lapTimes": [
+            57.38554757692156
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-5",
+        "group": 2,
+        "effective": "4e1762ebbd740eefc1d25fce62365f26349e501452a624a3233de3c22910dde5",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "209e5e14dcabbc435565fa8b4804b5b59248f6aaf171f628c902663723dd13c7",
+        "seed": 2804513954,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3612,
+          "duration": 60.18880127173373,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4984266560688856,
+            "Q": 0.7492133280344428,
+            "R": 981.1909996025832,
+            "F": 4281.190999602583
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.45433657933216764,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.021517922976708,
+            "speedIntegral": 689.8051872663286,
+            "tangentialIntegral": 683.9199700394821,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.8051872663548,
+            "approach": 12.803779880516231,
+            "progress": 672.7152656318017,
+            "partial": 0,
+            "meanSpeed": 11.460689907281466,
+            "productiveMps": 11.176751346063554
+          },
+          "lapTimes": [
+            57.284429879077535
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-6",
+        "group": 2,
+        "effective": "fea076d3190f288adbbad09d80b1d0001427b00d0358f713944a79e249534f1b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "40a17f46c1a03ecfdf59597624ad6fcbf28338cb02e5b3cdf363f36e8127935c",
+        "seed": 950384479,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3424,
+          "duration": 57.06162716817974,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5244864402651688,
+            "Q": 0.7622432201325844,
+            "R": 982.1682415099439,
+            "F": 4282.168241509944
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.27363123418972785,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.298483911417428,
+            "speedIntegral": 688.9777601563835,
+            "tangentialIntegral": 682.3319526975797,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.9777601564097,
+            "approach": 10.950610652100295,
+            "progress": 670.8620964033857,
+            "partial": 0,
+            "meanSpeed": 12.074274680701535,
+            "productiveMps": 11.756799265925773
+          },
+          "lapTimes": [
+            56.03223629752791
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-7",
+        "group": 2,
+        "effective": "b2caaaf9b665c48bdb33ef929e65e33b21bb6be256279902d5da3341013860cc",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "9fff9dc2d543d25fddeb492c72e509e225e47f1c5ddf88522caed62bd1f2c8cd",
+        "seed": 3658384276,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3497,
+          "duration": 58.28117942554098,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5143235047871586,
+            "Q": 0.7571617523935794,
+            "R": 981.7871314295185,
+            "F": 4281.787131429519
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.40869204533746,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.794555293761348,
+            "speedIntegral": 695.4975368533725,
+            "tangentialIntegral": 687.9427664896303,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 695.4975368534014,
+            "approach": 15.082367402967066,
+            "progress": 674.9938531542525,
+            "partial": 0,
+            "meanSpeed": 11.933484251840305,
+            "productiveMps": 11.581677992920733
+          },
+          "lapTimes": [
+            55.25280307661618
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-8",
+        "group": 2,
+        "effective": "da1b72f6def37e44e68c78e682c4ea8b29332c992402e67ceb8838d5d322aea8",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7bfdb58edf191ac515ebf45bf845423bc26b53a4f27d36875e8793c908a0bd23",
+        "seed": 1804254801,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3599,
+          "duration": 59.96928700020606,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5002559416649495,
+            "Q": 0.7501279708324748,
+            "R": 981.2595978124356,
+            "F": 4281.2595978124355
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.507167054376203,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.310782813126833,
+            "speedIntegral": 691.5114556592096,
+            "tangentialIntegral": 685.6395284457202,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.5114556592388,
+            "approach": 12.885326908901334,
+            "progress": 672.7968126601868,
+            "partial": 0,
+            "meanSpeed": 11.531093502192771,
+            "productiveMps": 11.219023041876003
+          },
+          "lapTimes": [
+            56.78797874613502
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-9",
+        "group": 2,
+        "effective": "b1031f34d5bf6a29e3e42cc7eda5008a55f70784b3c918bf3ce65754605bb23a",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "b30e99ec93062a438c2102dcbadc30ebfaf11f4dc08b706310a77ca64cf74735",
+        "seed": 2097660558,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3439,
+          "duration": 57.30890414173,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5224257988189167,
+            "Q": 0.7612128994094585,
+            "R": 982.0909674557093,
+            "F": 4282.09096745571
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.8134303780513195,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.399692378168677,
+            "speedIntegral": 685.3621596082842,
+            "tangentialIntegral": 679.2683805245165,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 685.3621596083098,
+            "approach": 7.264735757373273,
+            "progress": 667.1762215086587,
+            "partial": 0,
+            "meanSpeed": 11.959086809849353,
+            "productiveMps": 11.641755003003945
+          },
+          "lapTimes": [
+            56.452909363898264
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-10",
+        "group": 2,
+        "effective": "fca0d5a5d3d090fce2bd7b9f4faef921bc6baf2e28ea46ea0f58fb16bf437b6b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "fb682ef141a2560c4ee92816188908731d31943fad17fca4145ba5f5d81e82b0",
+        "seed": 1428148658,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3483,
+          "duration": 58.04677915043351,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5162768404130541,
+            "Q": 0.7581384202065271,
+            "R": 981.8603815154895,
+            "F": 4281.860381515489
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.16841837952822125,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.919923799039069,
+            "speedIntegral": 688.0722544458017,
+            "tangentialIntegral": 681.5014184221262,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.0722544458284,
+            "approach": 10.888398916460574,
+            "progress": 670.799884667746,
+            "partial": 0,
+            "meanSpeed": 11.853754239534977,
+            "productiveMps": 11.556194753361028
+          },
+          "lapTimes": [
+            56.8706505073182
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-11",
+        "group": 2,
+        "effective": "7b767c80860763845a73d0da4c90c1fad89086e041823434f11e5011aae57ffb",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "2e2bb558fc4d7445d10749a0ed2369e50b577a199e57cb64352fb64d404e48e8",
+        "seed": 3282278133,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3574,
+          "duration": 59.55252406308306,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5037289661409745,
+            "Q": 0.7518644830704873,
+            "R": 981.3898362302865,
+            "F": 4281.389836230286
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.8696817799392056,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.374468484577227,
+            "speedIntegral": 693.1427721831249,
+            "tangentialIntegral": 683.6802426058586,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 693.1427721831524,
+            "approach": 14.862394566182047,
+            "progress": 674.7738803174675,
+            "partial": 0,
+            "meanSpeed": 11.639183780840078,
+            "productiveMps": 11.330735194409057
+          },
+          "lapTimes": [
+            57.16183035329344
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-12",
+        "group": 2,
+        "effective": "14fdfcbf7c710313b3bece0baee9b73f053782e502fe4a969689396ce88ba9f1",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "8f4832f09d3747a0cfc7eaaf94e21d81da0382b96432c38aab3bedec54b0d7cb",
+        "seed": 2240442276,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3715,
+          "duration": 61.91235972197682,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4840636689835265,
+            "Q": 0.7420318344917634,
+            "R": 980.6523875868822,
+            "F": 4280.6523875868825
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.5588556691639925,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.181850730816908,
+            "speedIntegral": 688.4038616915666,
+            "tangentialIntegral": 682.4701157895763,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.4038616915967,
+            "approach": 10.254538418259472,
+            "progress": 670.1660241695449,
+            "partial": 0,
+            "meanSpeed": 11.11900539380033,
+            "productiveMps": 10.82443032665832
+          },
+          "lapTimes": [
+            58.62973594114827
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-13",
+        "group": 2,
+        "effective": "fb5530b75f502fe7699d90423a194f5d3a71e3d69b6d152a49b5dca36df9f65a",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "0f180572ed95889fbda88d8f73560527d8dfd60d337f0ae4631041b73a712c78",
+        "seed": 1679977711,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3548,
+          "duration": 59.12302943344788,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.507308088054601,
+            "Q": 0.7536540440273005,
+            "R": 981.5240533020475,
+            "F": 4281.524053302048
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.7245318100400324,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.964856862800731,
+            "speedIntegral": 691.7655622852967,
+            "tangentialIntegral": 685.89199330638,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.7655622853227,
+            "approach": 14.602571472525597,
+            "progress": 674.514057223811,
+            "partial": 0,
+            "meanSpeed": 11.700441755339785,
+            "productiveMps": 11.408651817868721
+          },
+          "lapTimes": [
+            57.10487840873364
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-14",
+        "group": 2,
+        "effective": "d50c76530ebd48a0cc1325559b8eb1d848476bb1cc5a3c013294bbc3c2fe1be7",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "749065491a77cefa87e5702a96bc465f542da8a431ff4d3019b0cfb515f71c76",
+        "seed": 4282537286,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3349,
+          "duration": 55.81216697371753,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5348986085523539,
+            "Q": 0.7669159709428437,
+            "R": 982.5186978207133,
+            "F": 4282.518697820713
+          },
+          "errors": [
+            0,
+            0.006666666666666645,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0.13333333333333292,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.1849307604793515,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.379973260095413,
+            "speedIntegral": 696.5137561175962,
+            "tangentialIntegral": 686.4256459018866,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 696.513756117622,
+            "approach": 12.909792326856405,
+            "progress": 672.8212780781419,
+            "partial": 0,
+            "meanSpeed": 12.479604249116345,
+            "productiveMps": 12.055100429893354
+          },
+          "lapTimes": [
+            54.44208327103283
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-15",
+        "group": 2,
+        "effective": "bb12f066f7f6d8ea6798ed960dd1198a98b58ea3297b6aebce5b624cfe674395",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "6501e1f310ca74d6760d6bec5ddd41ab15334faaeb99facc25fd8743ca24adfa",
+        "seed": 1841699465,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3553,
+          "duration": 59.21444247788172,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.506546312684319,
+            "Q": 0.7532731563421595,
+            "R": 981.495486725662,
+            "F": 4281.495486725662
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3661976451352509,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.199066145386121,
+            "speedIntegral": 692.7562865521271,
+            "tangentialIntegral": 685.2495200827877,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.7562865521521,
+            "approach": 14.45422443607822,
+            "progress": 674.3657101873637,
+            "partial": 0,
+            "meanSpeed": 11.699110175881353,
+            "productiveMps": 11.388534316425567
+          },
+          "lapTimes": [
+            56.93979016023903
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-16",
+        "group": 2,
+        "effective": "16a932ea0db389db7311e369977d790766ef9dace287c7e223d9ec679e84c9d7",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "7608c5a9e7c682524cfb76ab9030a5fe1465cfc20a7bed220e4fc09031e185fe",
+        "seed": 841440312,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3483,
+          "duration": 58.04927271050911,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5162560607457574,
+            "Q": 0.7581280303728788,
+            "R": 981.8596022779659,
+            "F": 4281.859602277966
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.03872698184326166,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.854860267773281,
+            "speedIntegral": 689.0481423298664,
+            "tangentialIntegral": 682.8319117166492,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 689.0481423298886,
+            "approach": 11.435263143386692,
+            "progress": 671.3467488946721,
+            "partial": 0,
+            "meanSpeed": 11.870056422001007,
+            "productiveMps": 11.565119036765005
+          },
+          "lapTimes": [
+            56.904770575881145
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-17",
+        "group": 2,
+        "effective": "ad3861407adfc2a4364716280cf82381e2d48f970488ee8b27dbb9e9d6603e18",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "75ec96dd05aa946109e30445c2a4f43df2e949620b46946951d6668d308d2224",
+        "seed": 2428407811,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3424,
+          "duration": 57.06307716918118,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5244743569234902,
+            "Q": 0.7622371784617452,
+            "R": 982.1677883846309,
+            "F": 4282.1677883846305
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.10597354260830288,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.268984344164986,
+            "speedIntegral": 691.4478847651685,
+            "tangentialIntegral": 685.6715835487354,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.4478847651949,
+            "approach": 13.333784179296345,
+            "progress": 673.2452699305818,
+            "partial": 0,
+            "meanSpeed": 12.117255484052446,
+            "productiveMps": 11.798264365143464
+          },
+          "lapTimes": [
+            55.71375021874323
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-18",
+        "group": 2,
+        "effective": "a8265187c79637235c8eb775eefd62dc7e79b36ee930924088438cee6262d764",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "55de8807175965ed6917e81a86ee0cfad86a0313af391362481bdf3c4cd3a9f5",
+        "seed": 2078720522,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3653,
+          "duration": 60.87881727903717,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.4926765226746902,
+            "Q": 0.7463382613373453,
+            "R": 980.9753696003008,
+            "F": 4280.975369600301
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.4210731510758894,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.199624845585557,
+            "speedIntegral": 687.2982531848112,
+            "tangentialIntegral": 681.6708072639956,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 687.2982531848395,
+            "approach": 10.663468698505312,
+            "progress": 670.5749544497908,
+            "partial": 0,
+            "meanSpeed": 11.289612444909855,
+            "productiveMps": 11.014914290733019
+          },
+          "lapTimes": [
+            57.214900746468146
+          ]
+        }
+      },
+      {
+        "id": "holdout-2-19",
+        "group": 2,
+        "effective": "9194cbec0ca810dec60c2abd94137ddf66adf6297937a1de531faa598d5d4664",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "dda3cae2c13596bc481e69b5ba3cb7c58e25aa51ba93f114ff47d15879647278",
+        "seed": 3974426701,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 3482,
+          "duration": 58.03005991407486,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5164161673827095,
+            "Q": 0.7582080836913547,
+            "R": 981.8656062768516,
+            "F": 4281.865606276851
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.221292097929223,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.122799651210446,
+            "speedIntegral": 690.474911575316,
+            "tangentialIntegral": 683.3120469847657,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.4749115753416,
+            "approach": 10.616027145180851,
+            "progress": 670.5275128964663,
+            "partial": 0,
+            "meanSpeed": 11.898573129128293,
+            "productiveMps": 11.55483061519007
+          },
+          "lapTimes": [
+            56.14354212779656
+          ]
+        }
+      }
+    ]
+  },
+  "endurance": {
+    "expected": [
+      {
+        "id": "endurance-0-0",
+        "group": 0,
+        "effective": "c720ba4d8c198d3fcfa7f8931bf35810a790da9516189e9390a9105d277d410e"
+      },
+      {
+        "id": "endurance-0-1",
+        "group": 0,
+        "effective": "abad1c74a812eaea7de9c01a8426d11aa3cf30d2b2e07e5432cfc88a4f84674a"
+      },
+      {
+        "id": "endurance-0-2",
+        "group": 0,
+        "effective": "933e5f4421bcb03febfbbe897718b4ca93c9b415547d9ac843d7ff028c9603a8"
+      },
+      {
+        "id": "endurance-0-3",
+        "group": 0,
+        "effective": "b5f0beac4278ece31b03610f3de91a85e8bdf15be3b48096e8aa08cda0a6bfd3"
+      },
+      {
+        "id": "endurance-1-0",
+        "group": 1,
+        "effective": "862c59a19366cc8adc9e89b269d6d7d964794f976fbff477290f964523ff159d"
+      },
+      {
+        "id": "endurance-1-1",
+        "group": 1,
+        "effective": "d727456965cc6d1bce4df023ede0203495a0bb161e2e609f6294bc9f224c09a1"
+      },
+      {
+        "id": "endurance-1-2",
+        "group": 1,
+        "effective": "94ba202624ab8380891b3226687f807b90fe38b5b9123c8c8057dd65884276f6"
+      },
+      {
+        "id": "endurance-1-3",
+        "group": 1,
+        "effective": "0125ebcd28b93b362104662c78450561d6380c2265fd8cf790ee7c0e1c944ba8"
+      },
+      {
+        "id": "endurance-2-0",
+        "group": 2,
+        "effective": "5c263f7fe9f350bd081ea67fddbef86da1953570c4a7426c04852c7aa8d3ef6b"
+      },
+      {
+        "id": "endurance-2-1",
+        "group": 2,
+        "effective": "915e4ac07ff4436bc32e0e14465181e219aa84c1809f4e717dd96eb3402aa413"
+      },
+      {
+        "id": "endurance-2-2",
+        "group": 2,
+        "effective": "4ba0e9fac71e4d7a4420201d761a7f81d719b961b722c4bcb19051904b1136b2"
+      },
+      {
+        "id": "endurance-2-3",
+        "group": 2,
+        "effective": "b459d107be6da5034750fcf5178bc08840f0a829bc44a475271d55690556bb6e"
+      }
+    ],
+    "actual": [
+      {
+        "id": "endurance-0-0",
+        "group": 0,
+        "effective": "c720ba4d8c198d3fcfa7f8931bf35810a790da9516189e9390a9105d277d410e",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "c98186a2b14af521af6f363eddf6b1574ded580872de9f28c9ec0ef2c823fa44",
+        "seed": 780712156,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10133,
+          "duration": 168.87344694811793,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5309070918107835,
+            "Q": 0.7654535459053917,
+            "R": 982.4090159429044,
+            "F": 8682.409015942905
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.0692238250383914,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.369630220814665,
+            "speedIntegral": 2043.2340373687587,
+            "tangentialIntegral": 2024.9764864301073,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2043.2340373690458,
+            "approach": 8.446413167286664,
+            "progress": 1988.180870421143,
+            "partial": 0,
+            "meanSpeed": 12.099202534762558,
+            "productiveMps": 11.773200028492111
+          },
+          "lapTimes": [
+            57.508826113870654,
+            55.10315144821522,
+            55.21942982973323
+          ]
+        }
+      },
+      {
+        "id": "endurance-0-1",
+        "group": 0,
+        "effective": "abad1c74a812eaea7de9c01a8426d11aa3cf30d2b2e07e5432cfc88a4f84674a",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "02b790593bbe8399734917f78649d815424d1ad64b2059df07cdb76beeddbde1",
+        "seed": 2904563463,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10075,
+          "duration": 167.90140045520914,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5336072209577524,
+            "Q": 0.7668036104788762,
+            "R": 982.5102707859157,
+            "F": 8682.510270785915
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.3671926522217572,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.822822331706089,
+            "speedIntegral": 2050.2539139581104,
+            "tangentialIntegral": 2031.4787844811228,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2050.2539139583996,
+            "approach": 14.058315970934927,
+            "progress": 1993.7927732247913,
+            "partial": 0,
+            "meanSpeed": 12.21105904060076,
+            "productiveMps": 11.874783461122309
+          },
+          "lapTimes": [
+            57.14111199813182,
+            54.2973842733668,
+            53.19136786326335
+          ]
+        }
+      },
+      {
+        "id": "endurance-0-2",
+        "group": 0,
+        "effective": "933e5f4421bcb03febfbbe897718b4ca93c9b415547d9ac843d7ff028c9603a8",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "e935f20bc3a76da24c0a6eec30ce4b31344e59d193eef01f7e440d7a1a678ba1",
+        "seed": 2611157706,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10118,
+          "duration": 168.6191962847548,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5316133436534589,
+            "Q": 0.7658066718267296,
+            "R": 982.4355003870047,
+            "F": 8682.435500387004
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.8039695860748852,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.504211585431179,
+            "speedIntegral": 2053.100418706825,
+            "tangentialIntegral": 2034.239798793247,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2053.1004187071085,
+            "approach": 14.999996452126652,
+            "progress": 1994.734453705983,
+            "partial": 0,
+            "meanSpeed": 12.175958988914065,
+            "productiveMps": 11.8298182986081
+          },
+          "lapTimes": [
+            56.34562723116277,
+            54.831841170800345,
+            54.458800305442736
+          ]
+        }
+      },
+      {
+        "id": "endurance-0-3",
+        "group": 0,
+        "effective": "b5f0beac4278ece31b03610f3de91a85e8bdf15be3b48096e8aa08cda0a6bfd3",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "d4e40d9185414ea946d529a11ba56490a3338c2fe7d366b5f243ac777c1bde3e",
+        "seed": 170319885,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10146,
+          "duration": 169.09995986145955,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5302778892737234,
+            "Q": 0.7651389446368617,
+            "R": 982.3854208477646,
+            "F": 8682.385420847764
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.217679919775572,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.401202639130224,
+            "speedIntegral": 2043.4318304135995,
+            "tangentialIntegral": 2025.1002708267456,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2043.4318304138874,
+            "approach": 7.478814849629998,
+            "progress": 1987.2132721034864,
+            "partial": 0,
+            "meanSpeed": 12.084165082521281,
+            "productiveMps": 11.751707532820074
+          },
+          "lapTimes": [
+            58.079584895111104,
+            54.63775719967571,
+            54.17428515761307
+          ]
+        }
+      },
+      {
+        "id": "endurance-1-0",
+        "group": 1,
+        "effective": "862c59a19366cc8adc9e89b269d6d7d964794f976fbff477290f964523ff159d",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "1f3b32bb58890ff8c8a056f904707def1e9b0228bd1ea6e22325fe3408dd8a69",
+        "seed": 3139497647,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 9981,
+          "duration": 166.3434961517295,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5379347329118624,
+            "Q": 0.7689673664559313,
+            "R": 982.6725524841949,
+            "F": 8682.672552484195
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.4541403488730085,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.447055107278613,
+            "speedIntegral": 2048.4220616623784,
+            "tangentialIntegral": 2029.5532717828482,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2048.422061662657,
+            "approach": 10.881765261758119,
+            "progress": 1990.6162225156145,
+            "partial": 0,
+            "meanSpeed": 12.314410295873058,
+            "productiveMps": 11.966901433284066
+          },
+          "lapTimes": [
+            55.780134423718124,
+            54.692688490539155,
+            54.8057388863092
+          ]
+        }
+      },
+      {
+        "id": "endurance-1-1",
+        "group": 1,
+        "effective": "d727456965cc6d1bce4df023ede0203495a0bb161e2e609f6294bc9f224c09a1",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "e20024874b62c51ff5880af6dd4181c38a03bd853ca7818d5a4b16964decac1a",
+        "seed": 3699962212,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 9961,
+          "duration": 166.01287787562276,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.538853117012159,
+            "Q": 0.7694265585060795,
+            "R": 982.706991887956,
+            "F": 8682.706991887955
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.005025334102325474,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.866249251698074,
+            "speedIntegral": 2050.8440344574497,
+            "tangentialIntegral": 2032.7272999595732,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2050.8440344577225,
+            "approach": 12.749756693840027,
+            "progress": 1992.4842139476964,
+            "partial": 0,
+            "meanSpeed": 12.353523779004343,
+            "productiveMps": 12.001985866665539
+          },
+          "lapTimes": [
+            56.402388683840265,
+            53.94100123333644,
+            53.79229410370897
+          ]
+        }
+      },
+      {
+        "id": "endurance-1-2",
+        "group": 1,
+        "effective": "94ba202624ab8380891b3226687f807b90fe38b5b9123c8c8057dd65884276f6",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "312a77f116831233032ba1da3ba5ced77acdbf5f3c07072c08f1f137e73f77a5",
+        "seed": 405254069,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 9998,
+          "duration": 166.62550880539374,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5371513644294619,
+            "Q": 0.7685756822147309,
+            "R": 982.6431761661048,
+            "F": 8682.643176166104
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.6392780194912329,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 15.025422339332664,
+            "speedIntegral": 2048.5070279815677,
+            "tangentialIntegral": 2028.2237885948568,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2048.507027981835,
+            "approach": 7.901603801175952,
+            "progress": 1987.6360610550323,
+            "partial": 0,
+            "meanSpeed": 12.294078155668664,
+            "productiveMps": 11.928762140354177
+          },
+          "lapTimes": [
+            54.63249404251951,
+            55.22153665284126,
+            55.238153944397595
+          ]
+        }
+      },
+      {
+        "id": "endurance-1-3",
+        "group": 1,
+        "effective": "0125ebcd28b93b362104662c78450561d6380c2265fd8cf790ee7c0e1c944ba8",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "af9c2ea2dfd1ffd037183e851a864745dc9d3bbfb362180e7f3ecc8a3ad6acac",
+        "seed": 2846091890,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 9903,
+          "duration": 165.0376435160966,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.541562101344176,
+            "Q": 0.770781050672088,
+            "R": 982.8085788004066,
+            "F": 8682.808578800406
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.19711992156026342,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.557824231942757,
+            "speedIntegral": 2048.115094535205,
+            "tangentialIntegral": 2029.426443041071,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2048.1150945354702,
+            "approach": 10.05691443849355,
+            "progress": 1989.79137169235,
+            "partial": 0,
+            "meanSpeed": 12.409987508913058,
+            "productiveMps": 12.056591025539454
+          },
+          "lapTimes": [
+            55.416340597874196,
+            54.5467624766458,
+            53.868589370643434
+          ]
+        }
+      },
+      {
+        "id": "endurance-2-0",
+        "group": 2,
+        "effective": "5c263f7fe9f350bd081ea67fddbef86da1953570c4a7426c04852c7aa8d3ef6b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "342a5c93f79a541fde57c89d2e91499dd564906dece146b7a5c661bcc1e67043",
+        "seed": 1930015522,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1200,
+          "duration": 20,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 0.031188928750702956,
+            "K": 0,
+            "T": 0,
+            "Q": 0.43,
+            "R": 0.31188928750702954,
+            "F": 0.31188928750702954
+          },
+          "errors": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 16.416666666666423,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 0.8645141874093446,
+            "speedIntegral": 0.2581279724107254,
+            "tangentialIntegral": 0.24939707400948322,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 0.2581279724107383,
+            "approach": 0.2494145269290584,
+            "progress": 0.2494145269290584,
+            "partial": 0,
+            "meanSpeed": 0.01290639862053627,
+            "productiveMps": 0.01247072634645292
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "endurance-2-1",
+        "group": 2,
+        "effective": "915e4ac07ff4436bc32e0e14465181e219aa84c1809f4e717dd96eb3402aa413",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "f5def01a93cbd55dc7dcbf390a21b1d65c287835fd808ecef0ad525c0d7064e5",
+        "seed": 3825721701,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10027,
+          "duration": 167.1067337408769,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5358146284975642,
+            "Q": 0.7679073142487822,
+            "R": 982.5930485686587,
+            "F": 8682.593048568659
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.03427411776238318,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.320759223477742,
+            "speedIntegral": 2053.942210472072,
+            "tangentialIntegral": 2034.354377853341,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2053.9422104723453,
+            "approach": 14.669061811175197,
+            "progress": 1994.4035190650316,
+            "partial": 0,
+            "meanSpeed": 12.291199549486771,
+            "productiveMps": 11.934908153717144
+          },
+          "lapTimes": [
+            56.67918781422241,
+            54.574178501473455,
+            54.23701708593235
+          ]
+        }
+      },
+      {
+        "id": "endurance-2-2",
+        "group": 2,
+        "effective": "4ba0e9fac71e4d7a4420201d761a7f81d719b961b722c4bcb19051904b1136b2",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "0ecc7a554366436ac5cbb83db8e6409872c881b9d3fb3742d80e1ac1022ab873",
+        "seed": 2783885844,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10099,
+          "duration": 168.3138100188786,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5324616388364483,
+            "Q": 0.7662308194182241,
+            "R": 982.4673114563668,
+            "F": 8682.467311456367
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.8121488529184626,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.461952075843124,
+            "speedIntegral": 2049.0737431448406,
+            "tangentialIntegral": 2031.4152534352054,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2049.073743145119,
+            "approach": 14.602880240883678,
+            "progress": 1994.33733749474,
+            "partial": 0,
+            "meanSpeed": 12.174127262136185,
+            "productiveMps": 11.848922778654044
+          },
+          "lapTimes": [
+            57.38362050888473,
+            54.07383610821785,
+            54.51119742620416
+          ]
+        }
+      },
+      {
+        "id": "endurance-2-3",
+        "group": 2,
+        "effective": "b459d107be6da5034750fcf5178bc08840f0a829bc44a475271d55690556bb6e",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "c4ecbeaa284643bde2aa3a5752cfc918e46c041c1118dfed27fbb6b6ec6963be",
+        "seed": 75886047,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10274,
+          "duration": 171.23008177846123,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5243608839487188,
+            "Q": 0.7621804419743594,
+            "R": 982.1635331480769,
+            "F": 8682.163533148077
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.8259230090444691,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.531531459236305,
+            "speedIntegral": 2053.355803482462,
+            "tangentialIntegral": 2033.3400496085699,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2053.3558034827493,
+            "approach": 16.42734924843535,
+            "progress": 1996.1618065022917,
+            "partial": 0,
+            "meanSpeed": 11.991793627355204,
+            "productiveMps": 11.657775233004566
+          },
+          "lapTimes": [
+            57.6210304705915,
+            54.630172237704635,
+            54.416653771235076
+          ]
+        }
+      }
+    ]
+  },
+  "standardEndurance": {
+    "expected": [
+      {
+        "id": "standard-3",
+        "group": 0,
+        "effective": "931c2269216ecc4c026616c319ecc1844c6458f0602a2997539478e596fad94b"
+      }
+    ],
+    "actual": [
+      {
+        "id": "standard-3",
+        "group": 0,
+        "effective": "931c2269216ecc4c026616c319ecc1844c6458f0602a2997539478e596fad94b",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "contract": "67ea9aa845025726211c51bf8958e5a4affc4a9fd397ea45ea3ff646fb038108",
+        "seed": 3273945512,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 10082,
+          "duration": 168.01910151085292,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.5332802735809641,
+            "Q": 0.766640136790482,
+            "R": 982.4980102592862,
+            "F": 8682.498010259285
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.18911623799129224,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.571701788795911,
+            "speedIntegral": 2046.4488314494267,
+            "tangentialIntegral": 2028.651644003478,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 2046.4488314497087,
+            "approach": 8,
+            "progress": 1987.7344572538564,
+            "partial": 0,
+            "meanSpeed": 12.179858200927468,
+            "productiveMps": 11.830407610681467
+          },
+          "lapTimes": [
+            57.21126524483346,
+            53.944947878563596,
+            54.40945814295283
+          ]
+        }
+      }
+    ]
+  }
+}

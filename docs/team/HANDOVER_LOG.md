@@ -49,3 +49,7 @@ Am 29.11.2026 wechselte der Hauptcursor von der Bestätigung zur Langzeitphase. 
 ## 29.11.2026 · Batch 02D zur unabhängigen Prüfung
 
 B übergibt den geprüften Softwarestand sowie das portable Reviewpaket. Zwei Starterkandidaten erfüllen die gemessenen Kriterien, der dritte scheiterte an Zuverlässigkeit, schweren Kontakten und Drei-Runden-Fällen. Für die fachliche Begutachtung stehen alle 222 Einzelfahrten, acht Trajektorien und drei importierbare Forschungsmodelle bereit. Das Technical Gate und die offizielle Rollenentscheidung liegen bei A. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+
+## 29.11.2026 · Freigabe des Technical Gate und des Starters
+
+A bestätigte die Übergabe zu Commit `2ecd4dc` im Auftragschat und erteilte gesondert die Mergefreigabe nach grüner CI. B übernahm den vor dem Holdout erstplatzierten S17-42 aus dem geprüften Archiv in die Modellbibliothek. Die Browserprüfung bestätigte den Starterklon und den gespeicherten Modellnachweis nach dem Neuladen. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
