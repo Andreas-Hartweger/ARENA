@@ -1,0 +1,99 @@
+{
+  "source": "f0f7cc7a3a610abbd74df10d7aa730c91f1e9a3d",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "testWorkers": 2,
+  "started": "2026-11-29T16:51:29.6143122Z",
+  "ended": "2026-11-29T16:52:57.6013351Z",
+  "steps": [
+    {
+      "name": "ci",
+      "exit": 0,
+      "ms": 18100
+    },
+    {
+      "name": "check",
+      "exit": 0,
+      "ms": 68962
+    },
+    {
+      "name": "calibrate",
+      "exit": 0,
+      "ms": 732
+    },
+    {
+      "name": "plan",
+      "exit": 0,
+      "ms": 163
+    }
+  ],
+  "installedPackages": 194,
+  "files": 51,
+  "tests": 301,
+  "verifiedPlan": {
+    "tasks": 24,
+    "decisions": 192,
+    "checks": 226
+  },
+  "calibration": {
+    "straight": {
+      "accelerationTicks": 229,
+      "accelerationSeconds": 3.816666666666667,
+      "topSpeedKmh": 248.3411744176448,
+      "finalSecondSpreadKmh": 0,
+      "brakeDistanceM": 31.174882008147208,
+      "brakeTicks": 137,
+      "brakeSeconds": 2.283333333333333,
+      "reversePeakKmh": 29.675641478334406
+    },
+    "turn": {
+      "ticks": 120,
+      "maxEnergyGainJ": 0,
+      "maxUtilization": 1.0000000000000002,
+      "maxSteeringRad": 0.5019795168012625,
+      "maxYawRadPerSecond": 0.6297941838642575,
+      "combinedForceTicks": 120
+    },
+    "surface": {
+      "asphaltGripN": 7970.625,
+      "transition": [
+        {
+          "elapsedSeconds": 0.016666666666666666,
+          "gripN": 2869.425,
+          "rollingResistance": 0.025833333333333333
+        },
+        {
+          "elapsedSeconds": 0.03333333333333333,
+          "gripN": 2869.425,
+          "rollingResistance": 0.03666666666666667
+        },
+        {
+          "elapsedSeconds": 0.05,
+          "gripN": 2869.425,
+          "rollingResistance": 0.0475
+        },
+        {
+          "elapsedSeconds": 0.06666666666666667,
+          "gripN": 2869.425,
+          "rollingResistance": 0.05833333333333333
+        },
+        {
+          "elapsedSeconds": 0.08333333333333333,
+          "gripN": 2869.425,
+          "rollingResistance": 0.06916666666666667
+        },
+        {
+          "elapsedSeconds": 0.1,
+          "gripN": 2869.425,
+          "rollingResistance": 0.08
+        }
+      ]
+    }
+  },
+  "identicalTo": [
+    "docs/training-management/evidence/checks/calibrate.json",
+    "docs/first-evolution/evidence/calibration.json"
+  ],
+  "archive": "local-final-check.zip",
+  "archiveSHA256": "d31970d21db95e9725218b20065d5918351b963dc321bcf064f8e46e2df1617f"
+}

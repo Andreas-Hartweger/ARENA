@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**Alle drei lokalen Dauerprüfungen sind abgeschlossen. REL-A01 wartet auf die tatsächliche 03A-PR-CI.** Der Headless-Endbeleg umfasst 163 vollständige Viererrennen, 7240,243 s aktive Rennrechnung, 7.115.928 Fahrzeugticks und null Browserfehler. Das Register führt 221 belegte und vier bedingte Punkte. AC-A226 ist offen. Die Forschung und ihr unabhängiges Review sind abgeschlossen, die Rennfreigabe wurde mit 13/24 verfehlt. [Technischer Bericht und Modellreife](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md) · [Register](../racing-game-modes/ACCEPTANCE_RESULTS.csv)
+**03A ist lokal geprüft. Einziger offener technischer Pflichtpunkt ist die tatsächliche PR-CI (AC-A226).** Die frische Installation auf `f0f7cc7a` bestand alle 301 Tests, den Build, die Kalibrierung und die Planprüfung. Das unabhängige Endreview bestätigte die drei Dauernachweise und den Prozessübergang. Das Register führt 221 belegte und vier bedingt dokumentierte Punkte. S17-42 verfehlte mit 13/24 Finalfällen die Rennfreigabe. [Abschlussbericht und Lieferindex](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md)
 
 ## Übergabe · Batch 02D
 
