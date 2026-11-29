@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**QA-A03 auf ff04c44 und Nacht-Einreihung v2 sind aktiv.** Der vollständige lokale Check bestand mit 301 Tests. Der Browser bestätigte die gespeicherte Versions- und Gegnerangabe. Das unabhängige Nachreview schloss Ghost- und Serienbefund. Der erste neue sichtbare Lauf wurde nach 452 s beobachteter Aktivität abgebrochen. Der neue Vierer-Prüfer mit temporärer Displayanforderung hat PID 53332. Der Nacht-Supervisor 46684 wartet auf 17:00 MEZ. Seit den 5.803.200 Forschungsticks und 705.627 ms der Vorbereitung gab es keinen regulären Dispatch. [Abnahmebelege](../racing-game-modes/MODE_ACCEPTANCE.md) · [Sichtbare Prüfung](../racing-game-modes/VISIBLE_QA.md) · [Laufjournal](../racing-game-modes/NIGHT_RUN.md)
+**AI-003 läuft seit 13:37 MEZ.** Der lokale Supervisor 49964 fährt R1-301 mit acht Workern auf Benjamins-Yoga. Um 13:39:56 waren zwei vollständige Generationen, 256 reguläre Bewertungen und 5.529.600 Trainingsticks publiziert. Letzter Checkpoint zu diesem Zeitpunkt `checkpoint:78a3168a-3ffc-4c8d-bba4-8256f7f51da5`, SHA-256 des Generationsblocks beginnt mit `f30115c4ed37`. Die Endreserve ist unberührt. Der sichtbare Endlauf ist nach 495,040 aktiven Sekunden mit zwei gespeicherten Rennen abgebrochen. AC-A222 ist für den aktuellen Stand wieder offen. [Forschung und Ressourcen](../racing-game-modes/NIGHT_RUN.md) · [Sichtbare Prüfung](../racing-game-modes/VISIBLE_QA.md)
 
 ## Batch 02D · Abgenommen
 

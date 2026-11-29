@@ -1,0 +1,101 @@
+{
+  "source": "b90763e7d61088f438b8e9c4f2c60c64c7c5acc5",
+  "scope": "isolated technical SQLite, no campaign dispatch",
+  "staticSplit": [
+    {
+      "machine": "qa-1",
+      "research": {
+        "charged": {
+          "ms": 0,
+          "ticks": 0,
+          "episodes": 0
+        },
+        "reserved": {
+          "ms": 17280000,
+          "ticks": 120000000,
+          "episodes": 12000
+        }
+      },
+      "validation": {
+        "charged": {
+          "ms": 0,
+          "ticks": 0,
+          "episodes": 0
+        },
+        "reserved": {
+          "ms": 4320000,
+          "ticks": 30000000,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "machine": "qa-2",
+      "research": {
+        "charged": {
+          "ms": 0,
+          "ticks": 0,
+          "episodes": 0
+        },
+        "reserved": {
+          "ms": 17280000,
+          "ticks": 120000000,
+          "episodes": 12000
+        }
+      },
+      "validation": {
+        "charged": {
+          "ms": 0,
+          "ticks": 0,
+          "episodes": 0
+        },
+        "reserved": {
+          "ms": 4320000,
+          "ticks": 30000000,
+          "episodes": 0
+        }
+      }
+    }
+  ],
+  "syntheticReservationsSettledAt": {
+    "ms": 0,
+    "ticks": 0,
+    "episodes": 0
+  },
+  "ordinaryTotal": {
+    "ms": 34560000,
+    "ticks": 240000000,
+    "episodes": 24000
+  },
+  "protectedTotal": {
+    "ms": 8640000,
+    "ticks": 60000000
+  },
+  "dispatches": 8,
+  "minimumGenerationVehicleTicks": 1040,
+  "worstCaseNextGeneration": 2080,
+  "ordinaryAvailableAfter": 2079,
+  "state": {
+    "phase": "Faulted",
+    "error": "Error: Budget exhausted: research"
+  },
+  "usage": {
+    "charged": {
+      "ms": 861,
+      "ticks": 1040,
+      "episodes": 8
+    },
+    "reserved": {
+      "ms": 0,
+      "ticks": 0,
+      "episodes": 0
+    }
+  },
+  "checkpoint": {
+    "id": "checkpoint:a7bb792e-a5d4-4ca7-9baa-1dd12918c79e",
+    "objectSHA256": "83e88440cd9f84ece6e376bcb1006de4a31cd7c903410661141eef0ed68f9d69",
+    "generationSHA256": "4b57e73f9ec29997dd9528c9dcf6a6ae6451bbc0d00c6c3228a5e6b22b2fe82e",
+    "completedGeneration": 1,
+    "regularEpisodes": 8
+  }
+}
