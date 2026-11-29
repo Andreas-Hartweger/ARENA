@@ -190,6 +190,7 @@ export default function TrainingLab({
         </a>
       </header>
       <nav aria-label="Trainingslabor">
+        <a href="#/racing">Spielmodi</a>
         {Object.entries(screens).map(([path, name]) => (
           <a
             key={path}

@@ -20,3 +20,16 @@ Für einen freigegebenen zweistündigen Headless-Abnahmelauf genügt ein vollst�
 ## Bedingter Übergang von 02C zu 02D
 
 A hat mit v0.11 den Merge des Vorgängerbatches bedingt freigegeben. B prüft den freigegebenen Codestand, sämtliche Pflichtnachweise und die unabhängige Bewertung durch A/B. Sobald diese Bedingungen erfüllt sind, gilt die erteilte Mergefreigabe. Der Folgebranch beginnt auf dem geprüften Mergecommit mit grüner Main-CI. Forschungsarbeit und ihre Verbrauchszähler beginnen erst im freigegebenen Kampagnenkontext. [PRE-D01](../intelligence-validation/PRE-D01.md)
+
+## Compute- und Nachtlaufplanung
+
+Vor einem neuen Langlauf dokumentiert B im Repository den Zweck, die offene Prüf- oder Forschungsfrage, den Quellstand und die vorhandenen Belege. Die Laufzeitspanne ergibt sich aus der vorgesehenen Arbeitsmenge und dem gemessenen Durchsatz auf dem freigegebenen Rechner. Feldgröße, Workerzahl, aktive Maschinenzeit, Ein-/Ausgabe und bekannte Unsicherheiten gehören zur Schätzung. Ein langsamerer Lauf verbraucht weiterhin nur das für den Batch genehmigte Budget.
+
+- Tagsüber haben Implementierung, kurze Tests, Reviews, Auswertung und unabhängige Entwicklung Vorrang. Läufe über etwa eine Stunde bevorzugt abends, mehrstündige Läufe bevorzugt nachts oder in einem anderen geeigneten unbeaufsichtigten Zeitfenster ausführen. Bereits laufende sinnvolle Experimente behalten ihren Ressourcenanteil.
+- Lange Trainings und Headless-Prüfungen nach Möglichkeit als eigenständige lokale Prozesse auf einem für den Lauf freigegebenen Rechner ausführen. Vor dem Start Lauf-ID, Datenverzeichnis, statische CPU-/RAM-Zuteilung, Budgetrest und Logpfad vermerken. Budget für parallele Prozesse aus derselben Zuteilung reservieren.
+- Für Stopps bevorzugt eine vollständig berechnete und dauerhaft veröffentlichte Generation verwenden. Checkpoint-ID, Generation, Hash, Ledgerstand und Ablage im Repository protokollieren. Den unterstützten Wiederanlauf an einer isolierten Kopie prüfen. Vor der Fortsetzung reservierte und bereits verbuchte Arbeit abgleichen.
+- Je Batch führt ein eigener Hauptchat die Warteschlange. Eine zweite Aufgabe übernimmt bei Bedarf einen klar freigegebenen, unabhängigen Umfang auf einem eigenen Worktree mit eigener Ausgabe. Der Hauptchat dokumentiert Zuständigkeit und Übergabe. Während vergleichender Benchmarks bleibt die Messmaschine frei von konkurrierenden Entwicklungs- oder Simulationslasten.
+- An Generations- oder Phasengrenzen Ist-Laufzeit, Maschinenstunden, Fahrzeugticks, Auswertungen, Ressourcen, Restbudget und letzten verifizierten Checkpoint dokumentieren. Fahrfähigkeiten auf vergleichbaren Fällen gegen die bisherige Referenz ausweisen, einschließlich ausbleibender Verbesserungen. Forschung und technische Abnahmeläufe getrennt abrechnen. Entwicklungsdaten und geschützten Holdout getrennt halten.
+- Vor Wiederholung eines vollständigen Langtests SHA, Pfad, Konfiguration, Rohdaten und relevante Änderungen prüfen. Den betroffenen Nachweis wiederholen, wenn er fehlt oder durch eine Änderung seine Gültigkeit verloren hat.
+
+Die geltenden Budgetobergrenzen, Qualitätskriterien, Batch-Gates und TR-01 bis TR-08 gelten weiter. [Zeitfenster und Zahlen für 03A](../racing-game-modes/PRE-A01.md)

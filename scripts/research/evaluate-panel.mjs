@@ -4,6 +4,8 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import process from 'node:process';
+import { setInterval, clearInterval } from 'node:timers';
+import { performance } from 'node:perf_hooks';
 import { sha, hashJSON, matrixHash } from './manifest.mjs';
 import { digest } from '../evolution-runtime.mjs';
 import { nodeComputePort } from '../node-compute-port.mjs';
@@ -14,29 +16,37 @@ const { scenario } = await import('../../src/training/episode.ts');
 const { sameAssignment } = await import('../../src/runtime/compute.ts');
 const { canonical } = await import('../../src/ai/schema.ts');
 
-let sourceHash;
-function evaluationSources() {
-  return (sourceHash ??= sha(
-    execFileSync('git', [
-      'ls-tree',
-      '-r',
-      'HEAD',
-      '--',
-      'src/ai',
-      'src/physics',
-      'src/collision',
-      'src/vehicles',
-      'src/tracks',
-      'src/core',
-      'src/input',
-      'src/game',
-      'src/training',
-      'src/runtime/compute.ts',
-      'src/runtime/simulationWorker.ts',
-      'scripts/episode-worker.mjs',
-      'scripts/node-compute-port.mjs',
-    ]),
-  ));
+const sourceHashes = new Map();
+function evaluationSources(race = false) {
+  if (!sourceHashes.has(race))
+    sourceHashes.set(
+      race,
+      sha(
+        execFileSync('git', [
+          'ls-tree',
+          '-r',
+          'HEAD',
+          '--',
+          'src/ai',
+          'src/physics',
+          'src/collision',
+          'src/vehicles',
+          'src/tracks',
+          'src/core',
+          'src/input',
+          'src/game',
+          'src/training',
+          ...(race
+            ? ['src/racing', 'scripts/research/evaluate-panel.mjs']
+            : []),
+          'src/runtime/compute.ts',
+          'src/runtime/simulationWorker.ts',
+          'scripts/episode-worker.mjs',
+          'scripts/node-compute-port.mjs',
+        ]),
+      ),
+    );
+  return sourceHashes.get(race);
 }
 export function loadCandidate(directory, experimentId, role = 'champion') {
   if (!/^[\w-]+$/.test(experimentId)) throw Error('Invalid experiment ID');
@@ -193,7 +203,7 @@ export async function evaluatePanel(
         s.key,
         genome.hash,
         process.version,
-        evaluationSources(),
+        evaluationSources(!!s.race),
         tracing,
       ]);
     const existing = ledger.readManifest(cache);
@@ -216,9 +226,40 @@ export async function evaluatePanel(
     }
   }
   let next = 0,
-    stopped = false;
+    stopped = false,
+    clockError;
   async function lane() {
     let worker, current, reply, fail, ready;
+    // A live but silent port must still account real time and release its reservation.
+    async function waitForPort(response, timeoutMs) {
+      const start = performance.now();
+      let timer;
+      try {
+        const watchdog = new Promise((_, reject) => {
+          timer = setInterval(() => {
+            try {
+              if (clockError) throw clockError;
+              try {
+                clock.pulse();
+              } catch (e) {
+                stopped = true;
+                clockError = e;
+                throw e;
+              }
+              if (performance.now() - start >= timeoutMs)
+                throw Object.assign(Error('Panel worker response timed out'), {
+                  transient: true,
+                });
+            } catch (e) {
+              reject(e);
+            }
+          }, 1000);
+        });
+        return await Promise.race([response, watchdog]);
+      } finally {
+        clearInterval(timer);
+      }
+    }
     function connect() {
       const port = portFactory();
       worker = port;
@@ -230,7 +271,8 @@ export async function evaluatePanel(
         (event) => {
           if (worker !== port) return;
           if (event.type === 'ready' && !current) {
-            reply();
+            if (event.protocolVersion === 1) reply();
+            else fail(Error('Incompatible panel worker protocol'));
             return;
           }
           if (!current || !event.key || !sameAssignment(current, event.key))
@@ -250,6 +292,21 @@ export async function evaluatePanel(
         },
       );
     }
+    async function ensureReady() {
+      if (worker) return;
+      current = undefined;
+      for (let connection = 0; connection < 2; connection++) {
+        try {
+          connect();
+          await waitForPort(ready, 60000);
+          return;
+        } catch (error) {
+          worker?.close();
+          worker = undefined;
+          if (clockError || !error.transient || connection === 1) throw error;
+        }
+      }
+    }
     try {
       while (!stopped && next < pending.length) {
         clock.pulse();
@@ -257,7 +314,8 @@ export async function evaluatePanel(
         const runId = candidate.experimentId,
           sessionId = ledger.token,
           jobId = randomUUID(),
-          max = s.task.maxTicks;
+          field = s.race?.vehicles.length ?? 1,
+          max = s.task.maxTicks * field;
         const context = {
           experimentId: runId,
           panel: panel.name,
@@ -271,130 +329,183 @@ export async function evaluatePanel(
           jobId,
           attempt: 0,
         };
-        ledger.reserve(jobId, scope, context, {
-          ms: 0,
-          ticks: 2 * max,
-          episodes: 0,
-        });
-        let ticks = 0,
-          last;
-        for (let attempt = 0; attempt <= 1; attempt++) {
-          const assignment = {
-            protocolVersion: 1,
-            runId,
-            sessionId,
-            segmentId: 0,
-            generation: 0,
-            slot,
-            scenarioIndex: slot,
-            jobId,
-            attempt,
-            workerLease: randomUUID(),
-            contractId: s.key,
-            modelKey: m.key,
-            genomeHash: genome.hash,
-            scenarioSeed: s.seed,
-          };
-          let spent,
-            uncertain = false;
-          try {
-            if (!worker) {
-              current = undefined;
-              connect();
-              await ready;
-            }
-            current = assignment;
-            const result = new Promise((ok, bad) => {
-              reply = ok;
-              fail = bad;
-            });
-            const parameters = genome.parameters();
-            worker.send(
-              {
-                type: 'assign',
-                rate: 'max',
-                job: {
-                  key: current,
-                  model: spec,
-                  scenario: { ...options, seed: s.seed },
-                  parameters,
-                  trace,
-                },
-              },
-              [parameters.buffer],
-            );
-            last = await result;
-            if (
-              !Number.isSafeInteger(last.tick) ||
-              last.tick < 0 ||
-              last.tick > max
-            )
-              throw Error('Invalid measured ticks');
-            spent = last.tick;
-          } catch (error) {
-            worker?.close();
-            worker = undefined;
-            uncertain = true;
-            spent = max;
-            last = {
-              ok: false,
-              reason: 'infrastructureFault',
-              tick: 0,
-              ticksUnknown: true,
-              transient: error.transient === true,
-              contract: s.key,
-              seed: s.seed,
-              modelSignature: m.signature,
-              message: String(error),
-            };
-          }
-          ticks += spent;
-          ledger.event(
-            ledger.token,
-            'measurement-attempt',
-            scope,
-            {
-              ...context,
-              attempt,
-              workerLease: assignment.workerLease,
-              result: last.reason,
-              ticks: uncertain ? null : last.tick,
-              chargedTicks: spent,
-              uncertain,
-              ...(!last.ok ? { failure: last.message } : {}),
-            },
-            { ms: 0, ticks: 0, episodes: 0 },
-            { ms: 0, ticks: 0, episodes: 0 },
-          );
-          current = undefined;
-          if (
-            last.ok ||
-            last.reason !== 'infrastructureFault' ||
-            !last.transient
-          )
-            break;
-        }
-        current = undefined;
-        const value = {
+        const hold = 'panel-hold:' + jobId;
+        const attemptId = (n) => 'panel-attempt:' + cache + ':' + n;
+        let first = 0;
+        while (
+          first < 2 &&
+          ledger.readManifest('reservation:' + attemptId(first))
+        )
+          first++;
+        const makeRow = (result) => ({
           id: c.id,
           group: c.group,
           effective: c.effective,
           genome: genome.hash,
           contract: s.key,
           seed: s.seed,
-          result: last,
-        };
-        ledger.transaction(() => {
-          ledger.assertLease();
-          ledger.closeReservation(
-            ledger.token,
-            jobId,
-            { ms: 0, ticks, episodes: 0 },
-            last.ok ? 'evaluated' : 'measurement-failed',
-          );
-          ledger.manifest(cache, value);
+          result,
         });
-        rows[slot] = value;
+        if (first === 2) {
+          // Both grants are durable. Lost receipts cannot authorize a third observation.
+          const row = makeRow({
+            ok: false,
+            reason: 'infrastructureFault',
+            tick: 0,
+            ticksUnknown: true,
+            transient: false,
+            contract: s.key,
+            seed: s.seed,
+            modelSignature: m.signature,
+            message: 'Panel receipts lost after both authorized attempts',
+          });
+          ledger.transaction(() => {
+            ledger.assertLease();
+            ledger.manifest(cache, row);
+          });
+          rows[slot] = row;
+          continue;
+        }
+        ledger.reserve(hold, scope, context, {
+          ms: 0,
+          ticks: (2 - first) * max,
+          episodes: 0,
+        });
+        try {
+          for (let attempt = first; attempt <= 1; attempt++) {
+            const id = attemptId(attempt);
+            await ensureReady();
+            const assignment = {
+              protocolVersion: 1,
+              runId,
+              sessionId,
+              segmentId: 0,
+              generation: 0,
+              slot,
+              scenarioIndex: slot,
+              jobId,
+              attempt,
+              workerLease: randomUUID(),
+              contractId: s.key,
+              modelKey: m.key,
+              genomeHash: genome.hash,
+              scenarioSeed: s.seed,
+            };
+            let spent,
+              last,
+              uncertain = false;
+            const parameters = genome.parameters();
+            ledger.reserve(
+              id,
+              scope,
+              { ...context, attempt, cache },
+              { ms: 0, ticks: max, episodes: 0 },
+              hold,
+            );
+            try {
+              current = assignment;
+              const result = new Promise((ok, bad) => {
+                reply = ok;
+                fail = bad;
+              });
+              worker.send(
+                {
+                  type: 'assign',
+                  rate: 'max',
+                  job: {
+                    key: current,
+                    model: spec,
+                    scenario: { ...options, seed: s.seed },
+                    parameters,
+                    trace,
+                  },
+                },
+                [parameters.buffer],
+              );
+              last = await waitForPort(
+                result,
+                Math.max(60000, (1000 * max) / 200),
+              );
+              if (
+                !Number.isSafeInteger(last.tick) ||
+                last.tick < 0 ||
+                last.tick > s.task.maxTicks
+              )
+                throw Error('Invalid measured ticks');
+              spent =
+                last.ok && s.race ? last.race?.vehicleTicks : last.tick * field;
+              if (
+                !Number.isSafeInteger(spent) ||
+                spent < 0 ||
+                spent > max ||
+                (s.race &&
+                  last.ok &&
+                  (spent !== max || last.race?.effective !== c.effective))
+              )
+                throw Error('Invalid measured vehicle work');
+            } catch (error) {
+              worker?.close();
+              worker = undefined;
+              uncertain = true;
+              spent = max;
+              last = {
+                ok: false,
+                reason: 'infrastructureFault',
+                tick: 0,
+                ticksUnknown: true,
+                transient: error.transient === true,
+                contract: s.key,
+                seed: s.seed,
+                modelSignature: m.signature,
+                message: String(error),
+              };
+            }
+            const complete =
+              last.ok ||
+              !last.transient ||
+              last.reason !== 'infrastructureFault' ||
+              attempt === 1;
+            const value = makeRow(last);
+            ledger.transaction(() => {
+              ledger.assertLease();
+              ledger.closeReservation(
+                ledger.token,
+                id,
+                { ms: 0, ticks: spent, episodes: 0 },
+                last.ok ? 'evaluated' : 'measurement-failed',
+              );
+              ledger.event(
+                ledger.token,
+                'measurement-attempt',
+                scope,
+                {
+                  ...context,
+                  attempt,
+                  workerLease: assignment.workerLease,
+                  result: last.reason,
+                  ticks: uncertain ? null : last.tick,
+                  chargedTicks: spent,
+                  uncertain,
+                  ...(!last.ok ? { failure: last.message } : {}),
+                },
+                { ms: 0, ticks: 0, episodes: 0 },
+                { ms: 0, ticks: 0, episodes: 0 },
+              );
+              if (complete && !clockError) ledger.manifest(cache, value);
+            });
+            current = undefined;
+            if (complete || clockError) {
+              rows[slot] = value;
+              break;
+            }
+          }
+        } finally {
+          ledger.settle(
+            hold,
+            { ms: 0, ticks: 0, episodes: 0 },
+            'panel-hold-released',
+          );
+        }
       }
     } catch (error) {
       stopped = true;
@@ -407,6 +518,7 @@ export async function evaluatePanel(
     Array.from({ length: Math.min(workers, pending.length) }, () => lane()),
   );
   const failed = lanes.find((r) => r.status === 'rejected');
+  if (clockError) throw clockError;
   if (failed) throw failed.reason;
   return {
     expected: panel.cases.map(({ id, group, effective }) => ({

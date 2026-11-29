@@ -430,6 +430,100 @@ try {
       evaluatePanel(ledger, clock, standardPanel(), candidate, 1),
       /frozen/i,
     );
+    const handshake = globalThis.structuredClone(panel);
+    handshake.cases[0].id = handshake.cases[0].scenario.id = 'qa-handshake';
+    let connections = 0;
+    await assert.rejects(
+      evaluatePanel(ledger, clock, handshake, candidate, 1, {
+        portFactory() {
+          connections++;
+          return {
+            listen(_, fail) {
+              globalThis.queueMicrotask(() =>
+                fail(Error('Handshake connection lost')),
+              );
+            },
+            send() {
+              assert.fail('No assignment before ready');
+            },
+            close() {},
+          };
+        },
+      }),
+      /Handshake connection lost/,
+    );
+    assert.equal(connections, 2);
+    assert.equal(ledger.usage().charged.ticks - before.ticks, 260);
+    assert.equal(ledger.usage().reserved.ticks, 0);
+    const recovered = await evaluatePanel(
+      ledger,
+      clock,
+      handshake,
+      candidate,
+      1,
+    );
+    assert(recovered.actual[0].result.ok);
+    assert.equal(ledger.usage().charged.ticks - before.ticks, 325);
+    // Results lost after a dispatch consume one durable grant at the worst-case horizon.
+    const silent = globalThis.structuredClone(panel);
+    silent.cases[0].id = silent.cases[0].scenario.id = 'qa-silent-port';
+    let assignments = 0;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let pulses = 0,
+        closed = false;
+      await assert.rejects(
+        evaluatePanel(
+          ledger,
+          {
+            pulse() {
+              if (++pulses === 3)
+                throw Error('Budget boundary: technical check');
+            },
+          },
+          silent,
+          candidate,
+          1,
+          {
+            portFactory() {
+              return {
+                listen(onEvent) {
+                  globalThis.queueMicrotask(() =>
+                    onEvent({ type: 'ready', protocolVersion: 1 }),
+                  );
+                },
+                send(message) {
+                  if (message.type === 'assign') assignments++;
+                },
+                close() {
+                  closed = true;
+                },
+              };
+            },
+          },
+        ),
+        /Budget boundary/,
+      );
+      assert(closed && pulses === 3);
+      assert.equal(assignments, attempt + 1);
+      assert.equal(
+        ledger.usage().charged.ticks - before.ticks,
+        325 + (attempt + 1) * 65,
+      );
+      assert.equal(ledger.usage().reserved.ticks, 0);
+    }
+    const exhausted = await evaluatePanel(ledger, clock, silent, candidate, 1, {
+      portFactory() {
+        assert.fail(
+          'A recovered case requested an unauthorized third observation',
+        );
+      },
+    });
+    assert.equal(exhausted.actual[0].result.reason, 'infrastructureFault');
+    assert.equal(exhausted.actual[0].result.ticksUnknown, true);
+    assert.deepEqual(
+      await evaluatePanel(ledger, clock, silent, candidate, 1),
+      exhausted,
+    );
     // Minimal typed fixtures for the backup preconditions, never part of campaign results.
     for (const id of [
       'historical-reference',
@@ -448,7 +542,7 @@ try {
       evaluatePanel(ledger, clock, afterFreeze, candidate, 1),
       /freeze/,
     );
-    assert.equal(ledger.usage().charged.ticks - before.ticks, 260);
+    assert.equal(ledger.usage().charged.ticks - before.ticks, 455);
   } finally {
     clock.finish();
     ledger.release();

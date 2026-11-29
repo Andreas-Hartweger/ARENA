@@ -1,0 +1,13 @@
+# Rennsitzung, Wertung und Speicherung
+
+Der Sitzungskern verwendet die freigegebenen technischen Vorgaben von drei simulierten Sekunden für den Countdown und zwei Sektorgrenzen bei einem und zwei Dritteln der Academy-Rundenlänge. Die Meldungen für den Rennverlauf gelangen ausschließlich in den Ereigniskanal. Jeder Fahrer erhält vor GO den ursprünglichen Startzustand. Pause, Neustart und veraltete Befehle werden an der Sitzungsgrenze behandelt.
+
+Die Regeltests verwenden zwei Arten von Belegen. Die reale Fahrt des ausgelieferten S17-42 lädt das originale D13-Paket und die geprüften D14-Daten, baut eine neue Rennwelt und fährt vom stehenden Academy-Start bis zum Ziel. In Node sind der Zielzeitpunkt 59,664695489336495 s und die Rundenzeit 57,21126524483346 s exakt gleich der archivierten D14-Standardfahrt. Der Sektorensummenfehler liegt unter 1e−12 s. Für enge Grenzfälle speisen die Tests zeitlich bestimmte Bewegungsfakten in denselben Rennleiter ein. Die Prioritäten für gleiche Zielzeit, Fristablauf, festgehaltenen Führenden im Zeitrennen und Ranggleichheit lassen sich damit unabhängig von einem bestimmten Genom prüfen.
+
+Recovery und Entfernung greifen zwischen zwei vollständigen Weltticks. Ein besetzter oder zu weit vorne liegender Rücksetzpunkt lässt Frame und Uhr unverändert. Ein angenommener Reset schließt die laufende Runde als ungültig und setzt Eingaben und Fahrzustand zurück. Während der Zielphase laufen physisch anwesende Fahrzeuge weiter. Bereits gewertete Fahrer behalten ihre Zielzeit. Kontaktcluster, Warnungen, Überholungen und Überrundungen werden aus angenommenen Bewegungen und Solverfakten gewonnen. Die Ergebnisdaten unterscheiden Rohzeit und Wertungszeit.
+
+Der Speicherpfad schreibt die Sitzungszusammenfassung und zulässige Runden im selben D13-Schreibvorgang. Die Chromium-Prüfung fährt einen echten Zeitversuch, erzeugt einen Trainingscheckpoint, injiziert einen Konflikt nach Beginn des Schreibvorgangs und prüft einen Quotenfehler. Nach Wiederöffnung prüft sie die Wiederherstellung des Checkpoints auf G0, den doppelten Retry derselben Sitzung, den Konflikt bei geänderten Bytes, den Dateiimport und ein CSV-Namensfeld mit Formelpräfix.
+
+Die Bedienoberfläche, dauerhafte Rekordanzeige, Ressourcenmessungen und Langzeittests erhalten eigene Nachweise in den zugehörigen GM- und QA-Paketen. Die exakte Soloreproduktion ist ein technischer Test. Eine neue kompetitive Modellfähigkeit erfordert den Entwicklungsvergleich und die unabhängige Finalprüfung.
+
+[Sitzungsprüfungen](../../tests/racing/session.test.ts) · [Regel- und Kontaktprüfungen](../../tests/racing/rules.test.ts) · [Chromium-Prüfung](../../tests/racing/storageBrowser.ts)

@@ -1,0 +1,174 @@
+{
+  "source": "f0f7cc7a3a610abbd74df10d7aa730c91f1e9a3d",
+  "branch": "feature/batch-03a-racing-game-modes",
+  "registerObject": "b6fa6748102607ad7a9e9ef66df81d3eb2fdcd76",
+  "tasks": 24,
+  "decisions": 192,
+  "checks": 226,
+  "statuses": {
+    "Belegt": 221,
+    "Bedingt dokumentiert": 4,
+    "Offen": 1
+  },
+  "open": [
+    "AC-A226"
+  ],
+  "conditional": [
+    "AC-A165",
+    "AC-A168",
+    "AC-A211",
+    "AC-A219"
+  ],
+  "resolvedLocalLinks": 266,
+  "evidenceObjects": {
+    "docs/racing-game-modes/BATCH-03A_COMPLETION_REPORT.md": "46a806487b311a68556a6273dbae62fba0dc3ae4",
+    "docs/racing-game-modes/COMPETITION_MODES.md": "a69fa4f1836cd55b0b65d91a7b49eda8395be808",
+    "docs/racing-game-modes/COMPETITIVE_EVALUATION.md": "a9a60078259472fb3a4886b841a0d44f971e8e1a",
+    "docs/racing-game-modes/CORE_PERFORMANCE.md": "3e4f585845424b7b2edda48258b847feb75749f4",
+    "docs/racing-game-modes/DRIVING_MODES.md": "8736307dc9b800383b3d0bef29cd711a5492a617",
+    "docs/racing-game-modes/EVIDENCE_REUSE.md": "e601213bae48d01e608619762e0c5e350a9d80f6",
+    "docs/racing-game-modes/INTEGRATION.md": "219ef168e9b70b0cfaefbd8fee650426f4d8e9e5",
+    "docs/racing-game-modes/MODE_ACCEPTANCE.md": "49bc4da61ffdf26cd1a2cb5af43c57e7a25a4d0e",
+    "docs/racing-game-modes/NIGHT_RUN.md": "4842dae988d0ab9c0230c3778556ccb2327a9f52",
+    "docs/racing-game-modes/PRE-A01.md": "5f71686ba2d0ba90871cceb36546026d94eb0cac",
+    "docs/racing-game-modes/RESEARCH_ALLOCATION.md": "2acccbaaee8b390d91acf0c990302d9addf022ef",
+    "docs/racing-game-modes/RESEARCH_OUTCOME.md": "862e53188605e810493f98b1a7ed344640c75275",
+    "docs/racing-game-modes/RESEARCH_PROTOCOL.md": "905d49597dfb97a2feef503ebef8ff5b6b581980",
+    "docs/racing-game-modes/SCENARIO_PANELS.md": "ab7403ff2f5c36caa3a5b3b9d3b8345ca8323894",
+    "docs/racing-game-modes/SCOPE_AND_REGRESSIONS.md": "81a7fa4f9007e98e3570ee489162b338fe6fbb9d",
+    "docs/racing-game-modes/SESSION_AND_RESULTS.md": "2cabfa3050d63d1144933b39c5f824ea4b5a0468",
+    "docs/racing-game-modes/TIME_TRIAL.md": "e5af5b924a1ddfbf64a1ed3886518182e21cfe0d",
+    "docs/racing-game-modes/VISIBLE_QA.md": "a2fa9b548b982b0a4adb6d7d2728389dd87d5230",
+    "docs/racing-game-modes/WORLD_AND_GRID.md": "b095959f0182294b2719d25f5d985fbf6f57e29f",
+    "docs/team/DECISION_REQUESTS.md": "c9bc98caedcce7b3e42a46710be8c36b715b6d0b"
+  },
+  "verifiedArchives": [
+    {
+      "manifest": "curriculum-r3-301.json",
+      "archive": "curriculum-r3-301.zip",
+      "sha256": "a2d35f3f4d616d443a9afbfc1e32bf2921412b4c15502a2749ef0368d2d542a9"
+    },
+    {
+      "manifest": "curriculum-r3-302.json",
+      "archive": "curriculum-r3-302.zip",
+      "sha256": "6d2204c0cff98d912a0e8af3720bc3f5598d94d1a3909b9761ccd88dd84c8d64"
+    },
+    {
+      "manifest": "gpu-checked.json",
+      "archive": "gpu-checked.zip",
+      "sha256": "b63d35bd634052d7d477ecc598ac3213a7dcaea68702bc7c2df1ed0c5b982af6"
+    },
+    {
+      "manifest": "gpu-generation-r1-301.json",
+      "archive": "gpu-generation-r1-301.zip",
+      "sha256": "478d35a1f0dca8105a1ace3fe040c41bea61b4c368984144516d66871d38329a"
+    },
+    {
+      "manifest": "gpu-published-policies.json",
+      "archive": "gpu-published-policies.zip",
+      "sha256": "c2f558c6ff4cf2a76fb9306b5735cac64a173379d89961d220651c5feaff183d"
+    },
+    {
+      "manifest": "gpu-qualification.json",
+      "archive": "gpu-qualification.zip",
+      "sha256": "02bb5eb1f1920167a2a62a3047c4b85421b1b2544cb6996fe9eca06a3907cc81"
+    },
+    {
+      "manifest": "gpu-review-fixes.json",
+      "archive": "gpu-review-fixes.zip",
+      "sha256": "7e20edab9ed59e0be403f795bdf6c4ca2521d99b91e31caed57438c19b442e36"
+    },
+    {
+      "manifest": "headless-endurance.json",
+      "archive": "headless-endurance.zip",
+      "sha256": "70913eb805d116546655074db8c9a1baafcf6cf8bf9d4fe8e887924984a72c3a"
+    },
+    {
+      "manifest": "local-check-0cde81a.json",
+      "archive": "local-check-0cde81a.zip",
+      "sha256": "3762e2367942fdcc4b34a69b53c7f54b068e0f71bdae300e2d1ae9437a7f5092"
+    },
+    {
+      "manifest": "local-check-280bca9.json",
+      "archive": "local-check-280bca9.zip",
+      "sha256": "408694e80506f2609e140dd9577870b9fbf4017067ae16dae5c24532aa7555d3"
+    },
+    {
+      "manifest": "local-check-ff04c44.json",
+      "archive": "local-check-ff04c44.zip",
+      "sha256": "d17ba33c39491fce39601a3b682c1b94bab647774d906f0bceabe4c865b40344"
+    },
+    {
+      "manifest": "local-supervision.json",
+      "archive": "local-supervision.zip",
+      "sha256": "6c0c518285cac5082feca3abbee59704776087fe65441d97bbbaa32ec19fc88d"
+    },
+    {
+      "manifest": "research-archive.json",
+      "archive": "research-review.zip",
+      "sha256": "dbb7e040e745ad5a481407c172a6dd6fac6c4352eb07319515dd0612bb752fbd"
+    },
+    {
+      "manifest": "training-endurance.json",
+      "archive": "training-endurance.zip",
+      "sha256": "df3f439063b0d82a04003571510cc5db40415f774fef7ded0d635e496435cc6e"
+    },
+    {
+      "manifest": "training-reload-pilot.json",
+      "archive": "training-reload-pilot.zip",
+      "sha256": "5d1c5b546e34209d877793ba6d18bb93f7b7a991ecce213ed6cab0478e3c76f3"
+    },
+    {
+      "manifest": "visible-endurance.json",
+      "archive": "visible-endurance.zip",
+      "sha256": "e89b8c15ed1c2e1ac1ce0a167776a059c5bd9bcbac5c2f8d64795d4a35f8d81b"
+    },
+    {
+      "manifest": "visible-final-endurance.json",
+      "archive": "visible-final-endurance.zip",
+      "sha256": "5abd78d58380bbb995a259bb35d67cb977e401500d36801d9b45dc212e5cda7e"
+    }
+  ],
+  "protectedSources": {
+    "reviewedAt": "b38f3a557c68e63fefd62bc0b4ca33479eea6417",
+    "inheritedFrom": "91c01475a712f67db020f18e18bc99baf0600117",
+    "inheritedObjects": {
+      "docs/first-evolution/evidence": "a49bcf70eebb8d031e89c8b118baffe1873cecf6",
+      "docs/training-management/evidence": "fd149a48939d3e9d7dba14680004ff4ab47ef3e3",
+      "docs/intelligence-validation/evidence": "2fa920187c69f2dda11cd71a1f43ee2bf00b8156",
+      "docs/racing-game-modes/specification": "7af927dd788fa16c57b2b53d74b73162dabf026e",
+      "src/storage/releases": "f997ca4a55084bf2cadbe2a16f38cd49918d3685"
+    },
+    "frozenRuntime": "ff04c44c83f24b95bb4f1cf08b585ee9eff41d76",
+    "runtimeObjects": {
+      "src": "5ee0e7348a0062a2fd2812b6872515fef2797ee1",
+      "scripts": "112109131c04b633a180d6846905196202771d7e",
+      "tests": "a1705af08a680de79ae2098c466b26877ed0f456",
+      "package.json": "ef2c858d531847b4a86dd9858daeca63d51284d9",
+      "package-lock.json": "f3df4587715935b6635b7038fe433cb7a470056f",
+      "vite.config.ts": "82d6bbc98a21e72cf3b84a828090ff3b90095072",
+      "tsconfig.json": "5f814aee49ae58e9eeac4a96f26acbce5bda125a",
+      "tsconfig.headless.json": "444d0cff19d785d0bf1722e38383d5e3bc57db23"
+    },
+    "additionalTechnicalToolFiles": [
+      "tools/racing/gpu/compare-policies.mjs",
+      "tools/racing/gpu/first-layer.cl",
+      "tools/racing/gpu/inference.mjs",
+      "tools/racing/gpu/opencl_worker.py",
+      "tools/racing/gpu/replay-generation.mjs"
+    ]
+  },
+  "handoverSource": "91c01475a712f67db020f18e18bc99baf0600117",
+  "untouchedHandoverObjects": {
+    "docs/first-drive": "b232c670000a31bb05d6c612f43d09b4fe8d014b",
+    "docs/first-intelligence": "e39a8611ac25f9cac281922d7ee53ee603330647",
+    "docs/first-evolution": "0b6cb5f3a3ffef3d0db9ee407dfc90ab8e6c14cc",
+    "docs/training-management": "961ad9d268ff889f70b492be57fcd41e7d6a8d3f",
+    "docs/intelligence-validation": "08817be27e8f08c4f6eee2d5322a9f0699ef7c5f",
+    "docs/racing-game-modes/specification": "7af927dd788fa16c57b2b53d74b73162dabf026e",
+    "src/storage/releases": "f997ca4a55084bf2cadbe2a16f38cd49918d3685",
+    ".github": "9193d55a46208c14f4a3a673b94540527aad52fb",
+    "package-lock.json": "f3df4587715935b6635b7038fe433cb7a470056f",
+    "package.json": "ef2c858d531847b4a86dd9858daeca63d51284d9"
+  }
+}

@@ -1,0 +1,193 @@
+﻿Decision,Task,Tests,Plan,Implementation
+D15.1.1,RA-004,AC-A001,Bestätigt,Offen
+D15.1.2,RA-004,AC-A002,Bestätigt,Offen
+D15.1.3,RA-004,"AC-A003, AC-A198",Bestätigt,Offen
+D15.1.4,RA-004,AC-A004,Bestätigt,Offen
+D15.1.5,RA-004,AC-A005,Bestätigt,Offen
+D15.1.6,RA-004,AC-A006,Bestätigt,Offen
+D15.1.7,RA-004,AC-A007,Bestätigt,Offen
+D15.1.8,RA-004,AC-A008,Bestätigt,Offen
+D15.2.1,RA-003,AC-A009,Bestätigt,Offen
+D15.2.2,RA-003,AC-A010,Bestätigt,Offen
+D15.2.3,RA-003,AC-A011,Bestätigt,Offen
+D15.2.4,RA-003,"AC-A012, AC-A197",Bestätigt,Offen
+D15.2.5,RA-003,AC-A013,Bestätigt,Offen
+D15.2.6,RA-003,AC-A014,Bestätigt,Offen
+D15.2.7,RA-003,AC-A015,Bestätigt,Offen
+D15.2.8,RA-003,AC-A016,Bestätigt,Offen
+D15.2.9,RA-003,AC-A017,Bestätigt,Offen
+D15.3.1,RA-005,AC-A018,Bestätigt,Offen
+D15.3.2,RA-005,AC-A019,Bestätigt,Offen
+D15.3.3,RA-005,AC-A020,Bestätigt,Offen
+D15.3.4,RA-005,AC-A021,Bestätigt,Offen
+D15.3.5,RA-005,AC-A022,Bestätigt,Offen
+D15.3.6,RA-005,"AC-A023, AC-A200",Bestätigt,Offen
+D15.3.7,RA-005,AC-A024,Bestätigt,Offen
+D15.3.8,RA-005,"AC-A025, AC-A199",Bestätigt,Offen
+D15.3.9,RA-005,AC-A026,Bestätigt,Offen
+D15.3.10,RA-005,AC-A027,Bestätigt,Offen
+D15.4.1,RA-002,AC-A028,Bestätigt,Offen
+D15.4.2,RA-002,"AC-A029, AC-A195",Bestätigt,Offen
+D15.4.3,RA-002,"AC-A030, AC-A196",Bestätigt,Offen
+D15.4.4,RA-002,AC-A031,Bestätigt,Offen
+D15.4.5,RA-002,AC-A032,Bestätigt,Offen
+D15.4.6,RA-002,AC-A033,Bestätigt,Offen
+D15.4.7,RA-003,AC-A034,Bestätigt,Offen
+D15.4.8,RA-006,AC-A035,Bestätigt,Offen
+D15.4.9,RA-007,AC-A036,Bestätigt,Offen
+D15.4.10,RA-005,AC-A037,Bestätigt,Offen
+D15.4.11,QA-A01,AC-A038,Bestätigt,Offen
+D15.4.12,RA-002,AC-A039,Bestätigt,Offen
+D15.5.1,AI-001,AC-A040,Bestätigt,Offen
+D15.5.2,AI-001,AC-A041,Bestätigt,Offen
+D15.5.3,AI-001,AC-A042,Bestätigt,Offen
+D15.5.4,AI-001,AC-A043,Bestätigt,Offen
+D15.5.5,AI-001,AC-A044,Bestätigt,Offen
+D15.5.6,AI-001,AC-A045,Bestätigt,Offen
+D15.5.7,AI-001,AC-A046,Bestätigt,Offen
+D15.5.8,AI-001,AC-A047,Bestätigt,Offen
+D15.5.9,AI-001,AC-A048,Bestätigt,Offen
+D15.5.10,AI-002,AC-A049,Bestätigt,Offen
+D15.5.11,AI-001,AC-A050,Bestätigt,Offen
+D15.5.12,AI-002,AC-A051,Bestätigt,Offen
+D15.5.13,AI-003,AC-A052,Bestätigt,Offen
+D15.5.14,AI-001,AC-A053,Bestätigt,Offen
+D15.5.15,AI-004,AC-A054,Bestätigt,Offen
+D15.5.16,AI-003,"AC-A055, AC-A209",Bestätigt,Offen
+D15.5.17,AI-001,AC-A056,Bestätigt,Offen
+D15.6.1,RA-006,AC-A057,Bestätigt,Offen
+D15.6.2,RA-006,AC-A058,Bestätigt,Offen
+D15.6.3,RA-006,AC-A059,Bestätigt,Offen
+D15.6.4,RA-006,AC-A060,Bestätigt,Offen
+D15.6.5,RA-006,AC-A061,Bestätigt,Offen
+D15.6.6,RA-006,AC-A062,Bestätigt,Offen
+D15.6.7,RA-006,AC-A063,Bestätigt,Offen
+D15.6.8,RA-006,AC-A064,Bestätigt,Offen
+D15.6.9,RA-006,"AC-A065, AC-A201",Bestätigt,Offen
+D15.6.10,RA-006,AC-A066,Bestätigt,Offen
+D15.6.11,RA-006,AC-A067,Bestätigt,Offen
+D15.6.12,RA-006,AC-A068,Bestätigt,Offen
+D15.7.1,RA-007,AC-A069,Bestätigt,Offen
+D15.7.2,RA-007,AC-A070,Bestätigt,Offen
+D15.7.3,RA-007,AC-A071,Bestätigt,Offen
+D15.7.4,RA-007,AC-A072,Bestätigt,Offen
+D15.7.5,RA-007,"AC-A073, AC-A202",Bestätigt,Offen
+D15.7.6,RA-007,AC-A074,Bestätigt,Offen
+D15.7.7,RA-007,AC-A075,Bestätigt,Offen
+D15.7.8,RA-007,AC-A076,Bestätigt,Offen
+D15.7.9,RA-007,"AC-A077, AC-A203",Bestätigt,Offen
+D15.7.10,RA-007,AC-A078,Bestätigt,Offen
+D15.7.11,RA-007,AC-A079,Bestätigt,Offen
+D15.8.1,QA-A01,AC-A080,Bestätigt,Offen
+D15.8.2,QA-A01,AC-A081,Bestätigt,Offen
+D15.8.3,QA-A01,AC-A082,Bestätigt,Offen
+D15.8.4,QA-A01,AC-A083,Bestätigt,Offen
+D15.8.5,QA-A01,"AC-A084, AC-A212",Bestätigt,Offen
+D15.8.6,QA-A01,AC-A085,Bestätigt,Offen
+D15.8.7,QA-A01,AC-A086,Bestätigt,Offen
+D15.8.8,QA-A01,AC-A087,Bestätigt,Offen
+D15.8.9,QA-A01,AC-A088,Bestätigt,Offen
+D15.8.10,QA-A01,"AC-A089, AC-A225",Bestätigt,Offen
+D15.8.11,AI-002,"AC-A090, AC-A207",Bestätigt,Offen
+D15.8.12,RA-008,AC-A091,Bestätigt,Offen
+D15.8.13,QA-A01,AC-A092,Bestätigt,Offen
+D16.1.1,GM-001,AC-A093,Bestätigt,Offen
+D16.1.2,GM-001,AC-A094,Bestätigt,Offen
+D16.1.3,GM-001,AC-A095,Bestätigt,Offen
+D16.1.4,GM-001,AC-A096,Bestätigt,Offen
+D16.1.5,GM-001,AC-A097,Bestätigt,Offen
+D16.1.6,GM-001,AC-A098,Bestätigt,Offen
+D16.1.7,GM-001,AC-A099,Bestätigt,Offen
+D16.1.8,GM-001,AC-A100,Bestätigt,Offen
+D16.1.9,GM-001,AC-A101,Bestätigt,Offen
+D16.1.10,GM-001,AC-A102,Bestätigt,Offen
+D16.2.1,GM-002,AC-A103,Bestätigt,Offen
+D16.2.2,GM-002,AC-A104,Bestätigt,Offen
+D16.2.3,GM-002,AC-A105,Bestätigt,Offen
+D16.2.4,GM-002,"AC-A106, AC-A213",Bestätigt,Offen
+D16.2.5,GM-002,AC-A107,Bestätigt,Offen
+D16.2.6,GM-002,AC-A108,Bestätigt,Offen
+D16.2.7,GM-002,AC-A109,Bestätigt,Offen
+D16.2.8,GM-002,AC-A110,Bestätigt,Offen
+D16.2.9,GM-002,AC-A111,Bestätigt,Offen
+D16.2.10,GM-002,AC-A112,Bestätigt,Offen
+D16.2.11,GM-002,AC-A113,Bestätigt,Offen
+D16.2.12,GM-002,AC-A114,Bestätigt,Offen
+D16.3.1,GM-003,AC-A115,Bestätigt,Offen
+D16.3.2,GM-003,AC-A116,Bestätigt,Offen
+D16.3.3,GM-003,AC-A117,Bestätigt,Offen
+D16.3.4,GM-003,AC-A118,Bestätigt,Offen
+D16.3.5,GM-003,AC-A119,Bestätigt,Offen
+D16.3.6,GM-003,AC-A120,Bestätigt,Offen
+D16.3.7,GM-003,AC-A121,Bestätigt,Offen
+D16.3.8,GM-003,"AC-A122, AC-A215",Bestätigt,Offen
+D16.3.9,GM-003,AC-A123,Bestätigt,Offen
+D16.3.10,GM-003,AC-A124,Bestätigt,Offen
+D16.3.11,GM-003,AC-A125,Bestätigt,Offen
+D16.3.12,GM-003,AC-A126,Bestätigt,Offen
+D16.4.1,GM-004,AC-A127,Bestätigt,Offen
+D16.4.2,GM-004,AC-A128,Bestätigt,Offen
+D16.4.3,GM-004,AC-A129,Bestätigt,Offen
+D16.4.4,GM-004,AC-A130,Bestätigt,Offen
+D16.4.5,GM-004,"AC-A131, AC-A216",Bestätigt,Offen
+D16.4.6,GM-004,AC-A132,Bestätigt,Offen
+D16.4.7,GM-004,AC-A133,Bestätigt,Offen
+D16.4.8,GM-004,AC-A134,Bestätigt,Offen
+D16.4.9,GM-004,AC-A135,Bestätigt,Offen
+D16.4.10,GM-004,AC-A136,Bestätigt,Offen
+D16.4.11,GM-004,AC-A137,Bestätigt,Offen
+D16.4.12,GM-004,AC-A138,Bestätigt,Offen
+D16.5.1,GM-005,AC-A139,Bestätigt,Offen
+D16.5.2,GM-005,AC-A140,Bestätigt,Offen
+D16.5.3,GM-005,AC-A141,Bestätigt,Offen
+D16.5.4,GM-005,"AC-A142, AC-A217",Bestätigt,Offen
+D16.5.5,GM-005,AC-A143,Bestätigt,Offen
+D16.5.6,GM-005,AC-A144,Bestätigt,Offen
+D16.5.7,GM-005,AC-A145,Bestätigt,Offen
+D16.5.8,GM-005,AC-A146,Bestätigt,Offen
+D16.5.9,GM-005,AC-A147,Bestätigt,Offen
+D16.5.10,GM-005,AC-A148,Bestätigt,Offen
+D16.5.11,GM-005,AC-A149,Bestätigt,Offen
+D16.5.12,GM-005,AC-A150,Bestätigt,Offen
+D16.6.1,GM-006,AC-A151,Bestätigt,Offen
+D16.6.2,GM-006,AC-A152,Bestätigt,Offen
+D16.6.3,GM-006,AC-A153,Bestätigt,Offen
+D16.6.4,GM-006,AC-A154,Bestätigt,Offen
+D16.6.5,GM-006,AC-A155,Bestätigt,Offen
+D16.6.6,GM-006,AC-A156,Bestätigt,Offen
+D16.6.7,GM-006,AC-A157,Bestätigt,Offen
+D16.6.8,GM-006,AC-A158,Bestätigt,Offen
+D16.6.9,GM-006,AC-A159,Bestätigt,Offen
+D16.6.10,GM-006,"AC-A160, AC-A218",Bestätigt,Offen
+D16.6.11,GM-006,AC-A161,Bestätigt,Offen
+D16.6.12,GM-006,AC-A162,Bestätigt,Offen
+D16.7.1,GM-007,AC-A163,Bestätigt,Offen
+D16.7.2,GM-007,AC-A164,Bestätigt,Offen
+D16.7.3,GM-007,"AC-A165, AC-A219",Bestätigt,Offen
+D16.7.4,GM-007,AC-A166,Bestätigt,Offen
+D16.7.5,GM-007,AC-A167,Bestätigt,Offen
+D16.7.6,GM-007,AC-A168,Bestätigt,Offen
+D16.7.7,GM-007,AC-A169,Bestätigt,Offen
+D16.7.8,GM-007,AC-A170,Bestätigt,Offen
+D16.7.9,GM-007,AC-A171,Bestätigt,Offen
+D16.7.10,GM-007,AC-A172,Bestätigt,Offen
+D16.7.11,GM-007,AC-A173,Bestätigt,Offen
+D16.7.12,GM-007,AC-A174,Bestätigt,Offen
+D16.8.1,PRE-A01,"AC-A175, AC-A193",Bestätigt,Offen
+D16.8.2,RA-001,"AC-A176, AC-A194",Bestätigt,Offen
+D16.8.3,AI-002,"AC-A177, AC-A205, AC-A206",Bestätigt,Offen
+D16.8.4,AI-001,"AC-A178, AC-A204",Bestätigt,Offen
+D16.8.5,AI-003,"AC-A179, AC-A208",Bestätigt,Offen
+D16.8.6,AI-004,AC-A180,Bestätigt,Offen
+D16.8.7,AI-004,"AC-A181, AC-A210",Bestätigt,Offen
+D16.8.8,AI-004,"AC-A182, AC-A211",Bestätigt,Offen
+D16.8.9,QA-A01,AC-A183,Bestätigt,Offen
+D16.8.10,QA-A01,AC-A184,Bestätigt,Offen
+D16.8.11,QA-A02,AC-A185,Bestätigt,Offen
+D16.8.12,GM-003,"AC-A186, AC-A214",Bestätigt,Offen
+D16.8.13,RA-008,AC-A187,Bestätigt,Offen
+D16.8.14,QA-A01,"AC-A188, AC-A220, AC-A221",Bestätigt,Offen
+D16.8.15,QA-A03,"AC-A189, AC-A222, AC-A223, AC-A224",Bestätigt,Offen
+D16.8.16,AI-003,AC-A190,Bestätigt,Offen
+D16.8.17,REL-A01,"AC-A191, AC-A226",Bestätigt,Offen
+D16.8.18,REL-A01,AC-A192,Bestätigt,Offen

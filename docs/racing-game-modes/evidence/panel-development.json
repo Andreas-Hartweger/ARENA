@@ -1,0 +1,1210 @@
+{
+  "schema": "arena.race.panel.v1",
+  "group": "development",
+  "root": 3303770653,
+  "contracts": {
+    "track": "academy.v1",
+    "physics": "first-drive.v1",
+    "world": "arena.race.world.v1",
+    "sensorHz": 30,
+    "decisionHz": 30,
+    "physicsHz": 60,
+    "task": {
+      "laps": 1,
+      "maxTicks": 7200,
+      "graceTicks": 300,
+      "noProgressTicks": 900,
+      "progressM": 2
+    },
+    "precision": "float64",
+    "terminal": "certified-goal-before-timeout-before-no-progress",
+    "postFinish": "active-through-common-horizon"
+  },
+  "cases": [
+    {
+      "id": "D-RACE-01",
+      "class": "following",
+      "seed": 3533782867,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -12.083413591142744,
+          "lateralM": 0,
+          "headingRad": 0.010537490886636077,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -19.083413591142744,
+          "lateralM": 0,
+          "headingRad": 0.0013773556658998132,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "30cb70fbfdc246a290616486d4e132f319a9af982cd871d04115ea6097cdeeba",
+      "evaluation": "e756db27e36f5001f8bbaccafe343d4b8f84810ffe83289acc4af190ea6cfa8b"
+    },
+    {
+      "id": "D-RACE-02",
+      "class": "duel",
+      "seed": 393369275,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8.813824631739408,
+          "lateralM": -2.0957778358832,
+          "headingRad": 0.020035096169449387,
+          "speedMps": 2.7557280091568828
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.813824631739408,
+          "lateralM": 2.2654105039313435,
+          "headingRad": 0.0025725384894758462,
+          "speedMps": 2.7557280091568828
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "d6d038692315988300f0ed2b6291530c7f2114ea1ef8ebd46110edfc89b6cadb",
+      "evaluation": "0ff1d05ca3f68016b588f1e44d57eec4682c1444c6fe3342c9f8eed489cb87ca"
+    },
+    {
+      "id": "D-RACE-03",
+      "class": "duel",
+      "seed": 2790483116,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.278605889063329,
+          "lateralM": 1.765599339827895,
+          "headingRad": 0.025181334014050663,
+          "speedMps": 0.7766062645241618
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -18.27860588906333,
+          "lateralM": -1.9672070398926735,
+          "headingRad": 0.02843288619071245,
+          "speedMps": 0.7766062645241618
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.662610574159771,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "9b0945c0ee9508f37cac16320595cefac03bb0523b9a46d23108dd8d990efe21",
+      "evaluation": "3e46ade09e20711e842e33fefa1390563e23dde19b29ed492062cbb3fb281c10"
+    },
+    {
+      "id": "D-RACE-04",
+      "class": "duel",
+      "seed": 3566158579,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.866460504941642,
+          "lateralM": 2.2121728925034403,
+          "headingRad": -0.018409673790447414,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -18.866460504941642,
+          "lateralM": -1.693152174912393,
+          "headingRad": -0.012228774824179708,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.230879929382354,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "4208f63f5462b91d85fab5883d59d8488c363d779b0f9f9177d52d21a727d87b",
+      "evaluation": "58eca69b2a5d8855f8945877ea258ef29c53577f1899a411150ff09dc5097734"
+    },
+    {
+      "id": "D-RACE-05",
+      "class": "duel",
+      "seed": 3940630534,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.858265177346766,
+          "lateralM": -1.6102301960811018,
+          "headingRad": 0.029947596020065248,
+          "speedMps": 0.45184009289368987
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15.858265177346766,
+          "lateralM": 1.6682656375691294,
+          "headingRad": 0.028381956545636057,
+          "speedMps": 0.45184009289368987
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.019601101521403,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "b6e3b522a67f0610c8ead09887ea30c7a6ad9e7e4cdb225f575ffefb9bc98c9f",
+      "evaluation": "0fbae8c98faf556197de1683fe3a159cb08077ad84a812de8dd9ca409e53d15e"
+    },
+    {
+      "id": "D-RACE-06",
+      "class": "duel",
+      "seed": 2847817744,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.761161236092448,
+          "lateralM": -2.24521997384727,
+          "headingRad": -0.017296758452430366,
+          "speedMps": 1.5705498377792537
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.76116123609245,
+          "lateralM": 1.7564586030319334,
+          "headingRad": -0.0247695547202602,
+          "speedMps": 1.5705498377792537
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 10.947160119190812,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "c7ff2db1cc397d6def7bdb00ab205bc7bae6c8e8851969ed9284be4a33eecfdb",
+      "evaluation": "d7231b58d0851786399732211e47409aad1fcac23f08127df90c55f49f129308"
+    },
+    {
+      "id": "D-RACE-07",
+      "class": "following",
+      "seed": 1099896738,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -9.010850474704057,
+          "lateralM": 0,
+          "headingRad": 0.00027976954355835915,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.010850474704057,
+          "lateralM": 0,
+          "headingRad": -0.020951015115715562,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "5a0257379def5690a1db45f9b33aca928394dd7b9cfb802dea4783b0821a69f0",
+      "evaluation": "7508eab3390c0f591138658c280f4257dfe05c01828c651a2a578253977c0c20"
+    },
+    {
+      "id": "D-RACE-08",
+      "class": "duel",
+      "seed": 1674260198,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8.21236003888771,
+          "lateralM": 2.08414815608412,
+          "headingRad": 0.023157768161036072,
+          "speedMps": 0.874938057968393
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.21236003888771,
+          "lateralM": -1.9626036981120705,
+          "headingRad": -0.00004458316136151552,
+          "speedMps": 0.874938057968393
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "e5d2ac52cd2c7851c9cdd760e0482bc13b9647defb38ad93edd9b56f89764804",
+      "evaluation": "e1c601ab16511456b0b60cb54cb9d935d6214d414d087063f43232f7fa77b8e3"
+    },
+    {
+      "id": "D-RACE-09",
+      "class": "duel",
+      "seed": 2278133134,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -9.28373775491491,
+          "lateralM": -2.149436180666089,
+          "headingRad": 0.020110282455570994,
+          "speedMps": 0.17466321727260947
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -14.28373775491491,
+          "lateralM": 1.689682992734015,
+          "headingRad": 0.004537181896157563,
+          "speedMps": 0.17466321727260947
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.292577722109854,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "72f85cdd27dc86f84373ee8ce43f90a0794b5e27c93672adbc887bda6d0f7869",
+      "evaluation": "1bb1dc0e19edc9fa27d5fa43b70284688ad5ecf847e93dd548acb497d8afd467"
+    },
+    {
+      "id": "D-RACE-10",
+      "class": "duel",
+      "seed": 657875939,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.166546846739948,
+          "lateralM": -2.213641832768917,
+          "headingRad": 0.01820539191830903,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15.166546846739948,
+          "lateralM": 1.6729451710358263,
+          "headingRad": 0.013347566490992903,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.66355302138254,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "19880c5432ea036141a4b6376b9798ad285100556144f1ce8d7567e56224eb95",
+      "evaluation": "af898a4cfa4c0897825e962e904b4dc2f65a7369b4febce20c8f48091d232964"
+    },
+    {
+      "id": "D-RACE-11",
+      "class": "duel",
+      "seed": 1038116281,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8.377346274908632,
+          "lateralM": 2.131342666223645,
+          "headingRad": 0.012478418606333435,
+          "speedMps": 2.0716141811572015
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.377346274908632,
+          "lateralM": -2.2351663583889603,
+          "headingRad": -0.016338445907458664,
+          "speedMps": 2.0716141811572015
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.414166900329292,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "4c0ad5406baf76f9f3c394a7b0b099f96683a17f767cc613a2f872d07565dd47",
+      "evaluation": "826866d89981d5002e1cea46e92df60bfb979d1e2061e2f85e3c6287b9d81a24"
+    },
+    {
+      "id": "D-RACE-12",
+      "class": "duel",
+      "seed": 3933693480,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.623779312707484,
+          "lateralM": 2.0755092015489938,
+          "headingRad": 0.010030272337608039,
+          "speedMps": 0.016813724767416716
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15.623779312707484,
+          "lateralM": -2.1125381918624044,
+          "headingRad": -0.006121729700826108,
+          "speedMps": 0.016813724767416716
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 10.116065122187138,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "579a26352953d4df95ab5bfdb64d75550ee3d172ee41509c62cc38dcd22d911d",
+      "evaluation": "f30d61eda03f162f4cae3651dccb5702307e2267a30ff46314244af2dac4d049"
+    },
+    {
+      "id": "D-RACE-13",
+      "class": "following",
+      "seed": 2714783337,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.655982157215476,
+          "lateralM": 0,
+          "headingRad": 0.02680742359254509,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -17.655982157215476,
+          "lateralM": 0,
+          "headingRad": -0.01390821820590645,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -24.655982157215476,
+          "lateralM": 0,
+          "headingRad": 0.010650845509953797,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -31.655982157215476,
+          "lateralM": 0,
+          "headingRad": -0.0211934161093086,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+          "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe"
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 13.386143647599965,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "ff22b23766b493d1695e0cf15e3f51c2169ded5ee9de9af2b15cb96685688f8a",
+      "evaluation": "2587649ff27b053ddaee0739443f5b59e2929280b7b675ce8ba5e015ddf84ae9"
+    },
+    {
+      "id": "D-RACE-14",
+      "class": "field",
+      "seed": 2949542606,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.42699942458421,
+          "lateralM": -1.6373402455821633,
+          "headingRad": -0.006594900665804744,
+          "speedMps": 2.238252354087308
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.42699942458421,
+          "lateralM": 2.2131932828575374,
+          "headingRad": -0.006392910503782332,
+          "speedMps": 2.238252354087308
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -21.42699942458421,
+          "lateralM": -1.681366861052811,
+          "headingRad": 0.023566071423701943,
+          "speedMps": 2.238252354087308
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -26.42699942458421,
+          "lateralM": 1.9738809073343873,
+          "headingRad": 0.01910329522099346,
+          "speedMps": 2.238252354087308
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 9.36559412209317,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.059652855154127,
+          "delayTicks": 0,
+          "brakeTick": 150,
+          "brakeDuration": 36
+        }
+      ],
+      "effective": "96e5e0cba6889fc889047e93f8a0745a2b3008ff17e3c3147a26fffb44a78071",
+      "evaluation": "a37bd4a7416c36f3da95e2d585299d5c056b7b30902569638ed0e9fed41b53c8"
+    },
+    {
+      "id": "D-RACE-15",
+      "class": "field",
+      "seed": 3259123362,
+      "purpose": "validation",
+      "focal": 2,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.791722065769136,
+          "lateralM": 2.3601342963054774,
+          "headingRad": -0.019222551179118454,
+          "speedMps": 0.5708107994869351
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.791722065769136,
+          "lateralM": -2.0118848964571954,
+          "headingRad": 0.01140601033810526,
+          "speedMps": 0.5708107994869351
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -21.791722065769136,
+          "lateralM": 1.6265928031876684,
+          "headingRad": 0.012589869643561541,
+          "speedMps": 0.5708107994869351
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -26.791722065769136,
+          "lateralM": -2.095097534172237,
+          "headingRad": -0.029348852564580738,
+          "speedMps": 0.5708107994869351
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+          "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe"
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.193302913568914,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.395800477825105,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "17cb6f5c3c7884f058eda5a91021a8561665bb519ea0d36465034d32959e2d77",
+      "evaluation": "068598d99f73dd467cea418119144763b62c130d212710f601ee3e6823335e5f"
+    },
+    {
+      "id": "D-RACE-16",
+      "class": "field",
+      "seed": 740508157,
+      "purpose": "validation",
+      "focal": 3,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.274927468970418,
+          "lateralM": 1.6028179844841361,
+          "headingRad": 0.027878488940186796,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.274927468970418,
+          "lateralM": -2.364862694218755,
+          "headingRad": 0.016322854603640736,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -21.274927468970418,
+          "lateralM": 2.315973141975701,
+          "headingRad": 0.008778944662772119,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -26.274927468970418,
+          "lateralM": -2.33410409539938,
+          "headingRad": 0.009753858712501824,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 11.617591501679271,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 11.56339901778847,
+          "delayTicks": 0,
+          "brakeTick": 150,
+          "brakeDuration": 36
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.81710410863161,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "bdcf48a8f11056e45d8639881792c25e9e1f6e506faf178749b033428288611d",
+      "evaluation": "24bba342dad7c92094f6d5f6bb43e688cb5ae020d32107690918cf2f451fe4f3"
+    },
+    {
+      "id": "D-RACE-17",
+      "class": "field",
+      "seed": 1731497211,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -9.850042630452663,
+          "lateralM": -2.0395293585956096,
+          "headingRad": -0.020445550228469073,
+          "speedMps": 0.2341463123448193
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -14.850042630452663,
+          "lateralM": 2.269792671315372,
+          "headingRad": 0.021627859957516194,
+          "speedMps": 0.2341463123448193
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -19.850042630452663,
+          "lateralM": -2.1635096333920956,
+          "headingRad": -0.006702892477624118,
+          "speedMps": 0.2341463123448193
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -24.850042630452663,
+          "lateralM": 1.72484399266541,
+          "headingRad": -0.008907625065185129,
+          "speedMps": 0.2341463123448193
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 9.679814621806145,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "9804ce5823f4c9838491bd13f65a9b18ae2a5c08e81f54c3ade248b24a6c21ef",
+      "evaluation": "d44ddc1e0b86faf71be5b5a17a7654dcb837b7bccfc3714963fd16eabe53586b"
+    },
+    {
+      "id": "D-RACE-18",
+      "class": "field",
+      "seed": 4227801628,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.847569157835096,
+          "lateralM": -2.106009456515312,
+          "headingRad": -0.013468704563565552,
+          "speedMps": 2.8648898138199
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -18.847569157835096,
+          "lateralM": 1.843858466297388,
+          "headingRad": -0.028423623810522256,
+          "speedMps": 2.8648898138199
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -23.847569157835096,
+          "lateralM": -1.9750579277053475,
+          "headingRad": 0.010994742438197135,
+          "speedMps": 2.8648898138199
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -28.847569157835096,
+          "lateralM": 2.260330144315958,
+          "headingRad": -0.005461996556259691,
+          "speedMps": 2.8648898138199
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 13.968266068492085,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+          "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe"
+        }
+      ],
+      "effective": "591aee3083e9a87922c2279365fcab5c14af47eeae885a70cf5503c1b00ed7d5",
+      "evaluation": "98abea920eae65d6878987592541b0287d52dd5e2d1795c28c0d611cfb7b102f"
+    },
+    {
+      "id": "D-RACE-19",
+      "class": "following",
+      "seed": 2644814794,
+      "purpose": "validation",
+      "focal": 2,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.689424877986312,
+          "lateralM": 0,
+          "headingRad": -0.002415393185801804,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -17.689424877986312,
+          "lateralM": 0,
+          "headingRad": -0.011198309054598211,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -24.689424877986312,
+          "lateralM": 0,
+          "headingRad": 0.012868371368385851,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -31.689424877986312,
+          "lateralM": 0,
+          "headingRad": 0.00016279082279652357,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.338794632349163,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "4f722d9de99fe1de1985dfed2a348631f47932314b7715224c20d797a48ec0b8",
+      "evaluation": "c46f54e30609df81c09e546821329d69586170924fcf49f0aae4040629204596"
+    },
+    {
+      "id": "D-RACE-20",
+      "class": "field",
+      "seed": 2180029396,
+      "purpose": "validation",
+      "focal": 3,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -10.288489204831421,
+          "lateralM": 1.6273226169869304,
+          "headingRad": -0.007146341535262763,
+          "speedMps": 0.004324087640270591
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15.288489204831421,
+          "lateralM": -2.3137322099879385,
+          "headingRad": -0.02466156947426498,
+          "speedMps": 0.004324087640270591
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -20.28848920483142,
+          "lateralM": 2.1593581650406124,
+          "headingRad": -0.010897146239876747,
+          "speedMps": 0.004324087640270591
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -25.28848920483142,
+          "lateralM": -1.8819526225328445,
+          "headingRad": -0.010802583564072847,
+          "speedMps": 0.004324087640270591
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+          "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe"
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 10.621604049578309,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "dea73eacadcbc16c9b692ad774ccbdd841edd49df7855969810a688a64758b5b",
+      "evaluation": "470edd3b76186d8395d2f6719105f918484fa0777db9bb2d4e7a3f77a01d39af"
+    },
+    {
+      "id": "D-RACE-21",
+      "class": "field",
+      "seed": 1408626459,
+      "purpose": "validation",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.560132377780974,
+          "lateralM": -1.7618058297783135,
+          "headingRad": -0.020489112292416393,
+          "speedMps": 1.7208362489473075
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.560132377780974,
+          "lateralM": 2.3126235922798513,
+          "headingRad": 0.014196916823275387,
+          "speedMps": 1.7208362489473075
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -21.560132377780974,
+          "lateralM": -2.399841901473701,
+          "headingRad": -0.00835915275849402,
+          "speedMps": 1.7208362489473075
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -26.560132377780974,
+          "lateralM": 2.036397707462311,
+          "headingRad": 0.023895294447429476,
+          "speedMps": 1.7208362489473075
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 11.933815653435886,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.968289970420301,
+          "delayTicks": 0,
+          "brakeTick": 150,
+          "brakeDuration": 36
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 11.67936002323404,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "e4a83a04774724b68fb4a1129ed885db43131394e9a267126553e7a9f7e247b4",
+      "evaluation": "e8d68fb88aa1ed4435dcd63f51cd996d9340cd67b98571e00e6cd1397c9c10b9"
+    },
+    {
+      "id": "D-RACE-22",
+      "class": "field",
+      "seed": 1463788300,
+      "purpose": "validation",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -11.294507822487503,
+          "lateralM": -1.7216506490483878,
+          "headingRad": 0.002964404351077974,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -16.294507822487503,
+          "lateralM": 2.1441956048831345,
+          "headingRad": -0.016994717186316847,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -21.294507822487503,
+          "lateralM": -2.266845414787531,
+          "headingRad": -0.027645136937499044,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -26.294507822487503,
+          "lateralM": 1.750819748453796,
+          "headingRad": -0.014713171985931695,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 10.582026031333953,
+          "delayTicks": 24,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.778914952650666,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        }
+      ],
+      "effective": "cfb96a525eb90ac90a71846925918583e8890b9ebf70614b6362e4241cca7da2",
+      "evaluation": "4985b2fb55862acc8934dfe9605a373139dce5ab9f1bfbfd55992f5c355f347d"
+    },
+    {
+      "id": "D-RACE-23",
+      "class": "field",
+      "seed": 627850455,
+      "purpose": "validation",
+      "focal": 2,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -9.507816687691957,
+          "lateralM": 2.0756678292527795,
+          "headingRad": 0.007683614515699446,
+          "speedMps": 1.3609442012384534
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -14.507816687691957,
+          "lateralM": -1.6396112814545631,
+          "headingRad": 0.02627301421947777,
+          "speedMps": 1.3609442012384534
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -19.507816687691957,
+          "lateralM": 1.676975709758699,
+          "headingRad": -0.002790155285038054,
+          "speedMps": 1.3609442012384534
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -24.507816687691957,
+          "lateralM": -2.15879031624645,
+          "headingRad": -0.010450412244535983,
+          "speedMps": 1.3609442012384534
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12.110539076849818,
+          "delayTicks": 0,
+          "brakeTick": 150,
+          "brakeDuration": 36
+        },
+        {
+          "kind": "pace-v1",
+          "speedMps": 13.62958224536851,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "2615bdbaac80f9e217bd7f25deb79f3945cbb19e86bbfff6bee38fef62e1d189",
+      "evaluation": "43aaa7f6674161ca476f084f30b4d6d882b65a61b2d84f7c1afd10b9d24023d7"
+    },
+    {
+      "id": "D-RACE-24",
+      "class": "field",
+      "seed": 1361330398,
+      "purpose": "validation",
+      "focal": 3,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13.967979302629828,
+          "lateralM": 2.1325173458084463,
+          "headingRad": 0.022320423047058283,
+          "speedMps": 1.3851443314924836
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -18.96797930262983,
+          "lateralM": -1.9758337080478667,
+          "headingRad": 0.004782207054086029,
+          "speedMps": 1.3851443314924836
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -23.96797930262983,
+          "lateralM": 2.3876672646030785,
+          "headingRad": -0.0013065002392977476,
+          "speedMps": 1.3851443314924836
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -28.96797930262983,
+          "lateralM": -1.8491929907351732,
+          "headingRad": 0.0004901911038905382,
+          "speedMps": 1.3851443314924836
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 8.014306256081909,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        }
+      ],
+      "effective": "e69d6a5a27025955b1dc0a49cf10ae38ea53ea14024eb748956d5e48f9a62f13",
+      "evaluation": "0f13d2d85ca62694030553674967b626bba566d854946b9b67c886dbdec55931"
+    }
+  ],
+  "hash": "f1abe6f56985bac8b10998bdd08b561544ddd0aa468857864d0a0c34839dd019"
+}

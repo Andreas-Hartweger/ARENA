@@ -26,6 +26,7 @@ import { restore, type Checkpoint, type RunIndex } from './checkpoint';
 import { validateQueue, type QueueState } from '../runtime/queue';
 import { preflight, type Draft } from '../runtime/runConfig';
 import { fingerprint } from '../runtime/fingerprint';
+import { checkRaceObject } from '../racing/resultValidation';
 import type { PerformanceRecord } from './library';
 export type PackageType = 'model' | 'checkpoint' | 'backup';
 function inertQueue(bytes: Uint8Array) {
@@ -396,6 +397,8 @@ export async function previewPackage(db: TransferStore, file: Blob) {
         )
       )
         throw Error('Fehlende Modellversion der Warteschlange.');
+    } else if (e.role === 'record' && e.id.startsWith('record:race:')) {
+      await checkRaceObject(sandbox, value);
     } else if (e.role === 'record') {
       const r = decode<PerformanceRecord>(value);
       allowedFields(

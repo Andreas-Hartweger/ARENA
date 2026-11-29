@@ -1,0 +1,2103 @@
+{
+  "schema": "arena.race.benchmark.v1",
+  "runtime": {
+    "sha": "a2a72a8a9c8c94d76dfad24ddbc0ba7d98b901ec",
+    "sourceDiff": "",
+    "node": "v24.22.3",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCpus": 16,
+    "totalRam": 33820106752,
+    "power": "GUID des Energieschemas: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (Höchstleistung)",
+    "backgroundLoad": "No active project training, Vite, Vitest or simulation in Windows process sample immediately before start. Single Node worker; normal desktop processes, no simultaneous project build.",
+    "renderer": null
+  },
+  "started": "2026-11-29T11:37:49.755Z",
+  "ended": "2026-11-29T11:41:46.249Z",
+  "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+  "track": "academy.v1",
+  "engine": "arena.race.world.v1",
+  "physicsHz": 60,
+  "sensorHz": 30,
+  "decisionHz": 30,
+  "workers": 1,
+  "renderer": null,
+  "persistence": null,
+  "viewport": null,
+  "seed": null,
+  "caseGeneration": "explicit physical starts; all driver weights fixed",
+  "measurementMs": 5000,
+  "repeats": 3,
+  "rows": [
+    {
+      "field": 1,
+      "kind": "normal",
+      "warmup": {
+        "elapsedMs": 500.3271000000002,
+        "worldTicks": 1301,
+        "vehicleTicks": 1301,
+        "inferences": 651,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 2600.298884469779,
+        "vehiclePerS": 2600.298884469779,
+        "inferencesPerS": 1301.1487884625872,
+        "simRealRatio": 43.338314741162975,
+        "medianTickMs": 0.3237999999996646,
+        "p95TickMs": 1.2313999999998941,
+        "before": {
+          "rss": 117186560,
+          "heapTotal": 36859904,
+          "heapUsed": 20434296,
+          "external": 28656920,
+          "arrayBuffers": 7916286
+        },
+        "after": {
+          "rss": 138809344,
+          "heapTotal": 56520704,
+          "heapUsed": 35319464,
+          "external": 28662736,
+          "arrayBuffers": 7922062
+        },
+        "cpu": {
+          "user": 641000,
+          "system": 79000
+        }
+      },
+      "parityFirst64Ticks": "e7f5228340300771f30423ed6040670edca919534fcdea1fc820f72580dd531b",
+      "trials": [
+        {
+          "elapsedMs": 5000.037200000001,
+          "worldTicks": 18207,
+          "vehicleTicks": 18207,
+          "inferences": 9104,
+          "contactEvents": 0,
+          "resets": 2,
+          "worldPerS": 3641.3729081855627,
+          "vehiclePerS": 3641.3729081855627,
+          "inferencesPerS": 1820.7864533487868,
+          "simRealRatio": 60.68954846975938,
+          "medianTickMs": 0.2727000000004409,
+          "p95TickMs": 0.9621999999999389,
+          "before": {
+            "rss": 140034048,
+            "heapTotal": 58880000,
+            "heapUsed": 33270696,
+            "external": 28867864,
+            "arrayBuffers": 8121430
+          },
+          "after": {
+            "rss": 179970048,
+            "heapTotal": 97222656,
+            "heapUsed": 54663408,
+            "external": 29009608,
+            "arrayBuffers": 8268934
+          },
+          "cpu": {
+            "user": 4625000,
+            "system": 563000
+          }
+        },
+        {
+          "elapsedMs": 5000.156500000001,
+          "worldTicks": 20189,
+          "vehicleTicks": 20189,
+          "inferences": 10095,
+          "contactEvents": 0,
+          "resets": 2,
+          "worldPerS": 4037.6736208156676,
+          "vehiclePerS": 4037.6736208156676,
+          "inferencesPerS": 2018.9368072779318,
+          "simRealRatio": 67.2945603469278,
+          "medianTickMs": 0.2422999999998865,
+          "p95TickMs": 0.8734999999996944,
+          "before": {
+            "rss": 180342784,
+            "heapTotal": 97222656,
+            "heapUsed": 62527200,
+            "external": 29077984,
+            "arrayBuffers": 8337310
+          },
+          "after": {
+            "rss": 163811328,
+            "heapTotal": 97501184,
+            "heapUsed": 31630752,
+            "external": 9986578,
+            "arrayBuffers": 645674
+          },
+          "cpu": {
+            "user": 4890000,
+            "system": 172000
+          }
+        },
+        {
+          "elapsedMs": 5000.234,
+          "worldTicks": 18483,
+          "vehicleTicks": 18483,
+          "inferences": 9242,
+          "contactEvents": 0,
+          "resets": 2,
+          "worldPerS": 3696.427007216062,
+          "vehiclePerS": 3696.427007216062,
+          "inferencesPerS": 1848.31349892825,
+          "simRealRatio": 61.60711678693436,
+          "medianTickMs": 0.2502999999996973,
+          "p95TickMs": 0.9429000000000087,
+          "before": {
+            "rss": 163815424,
+            "heapTotal": 97501184,
+            "heapUsed": 40142248,
+            "external": 10054954,
+            "arrayBuffers": 714050
+          },
+          "after": {
+            "rss": 164012032,
+            "heapTotal": 97673216,
+            "heapUsed": 50022312,
+            "external": 10197850,
+            "arrayBuffers": 856946
+          },
+          "cpu": {
+            "user": 4344000,
+            "system": 296000
+          }
+        }
+      ],
+      "minVehiclePerS": 3641.3729081855627,
+      "medianVehiclePerS": 3696.427007216062,
+      "maxVehiclePerS": 4037.6736208156676
+    },
+    {
+      "field": 1,
+      "kind": "dense",
+      "warmup": {
+        "elapsedMs": 500.0211999999992,
+        "worldTicks": 1051,
+        "vehicleTicks": 1051,
+        "inferences": 526,
+        "contactEvents": 0,
+        "resets": 5,
+        "worldPerS": 2101.9108789787347,
+        "vehiclePerS": 2101.9108789787347,
+        "inferencesPerS": 1051.955397091165,
+        "simRealRatio": 35.0318479829789,
+        "medianTickMs": 0.3025999999990745,
+        "p95TickMs": 1.2740999999987253,
+        "before": {
+          "rss": 163819520,
+          "heapTotal": 97521664,
+          "heapUsed": 24420344,
+          "external": 10266226,
+          "arrayBuffers": 914954
+        },
+        "after": {
+          "rss": 230436864,
+          "heapTotal": 164630528,
+          "heapUsed": 54365872,
+          "external": 10602346,
+          "arrayBuffers": 1261442
+        },
+        "cpu": {
+          "user": 406000,
+          "system": 79000
+        }
+      },
+      "parityFirst64Ticks": "465f28b360d72e9782b21c2b1844c8e5a00cce982246805b15921d9a2036a974",
+      "trials": [
+        {
+          "elapsedMs": 5000.7029,
+          "worldTicks": 11191,
+          "vehicleTicks": 11191,
+          "inferences": 5596,
+          "contactEvents": 0,
+          "resets": 62,
+          "worldPerS": 2237.885398070739,
+          "vehiclePerS": 2237.885398070739,
+          "inferencesPerS": 1119.0426849793455,
+          "simRealRatio": 37.298089967845655,
+          "medianTickMs": 0.2789999999986321,
+          "p95TickMs": 1.1998999999996158,
+          "before": {
+            "rss": 233086976,
+            "heapTotal": 166989824,
+            "heapUsed": 67497168,
+            "external": 10807090,
+            "arrayBuffers": 1466186
+          },
+          "after": {
+            "rss": 259760128,
+            "heapTotal": 188641280,
+            "heapUsed": 117696864,
+            "external": 12452338,
+            "arrayBuffers": 2956795
+          },
+          "cpu": {
+            "user": 4453000,
+            "system": 343000
+          }
+        },
+        {
+          "elapsedMs": 5000.625500000002,
+          "worldTicks": 12649,
+          "vehicleTicks": 12649,
+          "inferences": 6325,
+          "contactEvents": 0,
+          "resets": 70,
+          "worldPerS": 2529.483561606442,
+          "vehiclePerS": 2529.483561606442,
+          "inferencesPerS": 1264.8417682947859,
+          "simRealRatio": 42.158059360107366,
+          "medianTickMs": 0.243399999999383,
+          "p95TickMs": 1.0843999999997322,
+          "before": {
+            "rss": 259760128,
+            "heapTotal": 188903424,
+            "heapUsed": 58015336,
+            "external": 12520714,
+            "arrayBuffers": 2949115
+          },
+          "after": {
+            "rss": 292708352,
+            "heapTotal": 186281984,
+            "heapUsed": 90910688,
+            "external": 12380506,
+            "arrayBuffers": 2884963
+          },
+          "cpu": {
+            "user": 4672000,
+            "system": 391000
+          }
+        },
+        {
+          "elapsedMs": 5000.146999999997,
+          "worldTicks": 11607,
+          "vehicleTicks": 11607,
+          "inferences": 5804,
+          "contactEvents": 0,
+          "resets": 64,
+          "worldPerS": 2321.3317528464677,
+          "vehiclePerS": 2321.3317528464677,
+          "inferencesPerS": 1160.7658734833203,
+          "simRealRatio": 38.688862547441126,
+          "medianTickMs": 0.2492000000020198,
+          "p95TickMs": 1.1436999999968975,
+          "before": {
+            "rss": 292745216,
+            "heapTotal": 186806272,
+            "heapUsed": 98155160,
+            "external": 12448882,
+            "arrayBuffers": 2953339
+          },
+          "after": {
+            "rss": 292495360,
+            "heapTotal": 179466240,
+            "heapUsed": 93724584,
+            "external": 11905330,
+            "arrayBuffers": 2409787
+          },
+          "cpu": {
+            "user": 4453000,
+            "system": 437000
+          }
+        }
+      ],
+      "minVehiclePerS": 2237.885398070739,
+      "medianVehiclePerS": 2321.3317528464677,
+      "maxVehiclePerS": 2529.483561606442
+    },
+    {
+      "field": 1,
+      "kind": "contact",
+      "warmup": {
+        "elapsedMs": 500.10809999999765,
+        "worldTicks": 2793,
+        "vehicleTicks": 2793,
+        "inferences": 1397,
+        "contactEvents": 32,
+        "resets": 31,
+        "worldPerS": 5584.792567846858,
+        "vehiclePerS": 5584.792567846858,
+        "inferencesPerS": 2793.396067770161,
+        "simRealRatio": 93.07987613078096,
+        "medianTickMs": 0.1584999999977299,
+        "p95TickMs": 0.29359999999724096,
+        "before": {
+          "rss": 292503552,
+          "heapTotal": 179728384,
+          "heapUsed": 100980352,
+          "external": 11973706,
+          "arrayBuffers": 2478163
+        },
+        "after": {
+          "rss": 293785600,
+          "heapTotal": 198340608,
+          "heapUsed": 116527160,
+          "external": 12129274,
+          "arrayBuffers": 2633731
+        },
+        "cpu": {
+          "user": 453000,
+          "system": 79000
+        }
+      },
+      "parityFirst64Ticks": "eec6ca610769b752b2eb9288731cade78855e4707dc94e3c15789d93666f4e79",
+      "trials": [
+        {
+          "elapsedMs": 5000.023300000001,
+          "worldTicks": 29642,
+          "vehicleTicks": 29642,
+          "inferences": 14821,
+          "contactEvents": 330,
+          "resets": 329,
+          "worldPerS": 5928.372373784738,
+          "vehiclePerS": 5928.372373784738,
+          "inferencesPerS": 2964.186186892369,
+          "simRealRatio": 98.80620622974563,
+          "medianTickMs": 0.16649999999935972,
+          "p95TickMs": 0.29989999999816064,
+          "before": {
+            "rss": 293785600,
+            "heapTotal": 199913472,
+            "heapUsed": 112921144,
+            "external": 12126202,
+            "arrayBuffers": 2630659
+          },
+          "after": {
+            "rss": 290222080,
+            "heapTotal": 218587136,
+            "heapUsed": 86230480,
+            "external": 10150850,
+            "arrayBuffers": 418435
+          },
+          "cpu": {
+            "user": 5156000,
+            "system": 296000
+          }
+        },
+        {
+          "elapsedMs": 5000.0429,
+          "worldTicks": 35033,
+          "vehicleTicks": 35033,
+          "inferences": 17517,
+          "contactEvents": 390,
+          "resets": 389,
+          "worldPerS": 7006.539883887795,
+          "vehiclePerS": 7006.539883887795,
+          "inferencesPerS": 3503.3699410859053,
+          "simRealRatio": 116.77566473146327,
+          "medianTickMs": 0.1411999999982072,
+          "p95TickMs": 0.2511000000013155,
+          "before": {
+            "rss": 290222080,
+            "heapTotal": 219111424,
+            "heapUsed": 93445568,
+            "external": 9978386,
+            "arrayBuffers": 486811
+          },
+          "after": {
+            "rss": 289484800,
+            "heapTotal": 199258112,
+            "heapUsed": 94361904,
+            "external": 10058282,
+            "arrayBuffers": 566707
+          },
+          "cpu": {
+            "user": 5188000,
+            "system": 157000
+          }
+        },
+        {
+          "elapsedMs": 5000.013399999996,
+          "worldTicks": 38709,
+          "vehicleTicks": 38709,
+          "inferences": 19355,
+          "contactEvents": 431,
+          "resets": 430,
+          "worldPerS": 7741.779252031611,
+          "vehiclePerS": 7741.779252031611,
+          "inferencesPerS": 3870.989625747806,
+          "simRealRatio": 129.02965420052683,
+          "medianTickMs": 0.14059999999881256,
+          "p95TickMs": 0.1889999999984866,
+          "before": {
+            "rss": 289484800,
+            "heapTotal": 199520256,
+            "heapUsed": 101615752,
+            "external": 10126658,
+            "arrayBuffers": 635083
+          },
+          "after": {
+            "rss": 292409344,
+            "heapTotal": 186458112,
+            "heapUsed": 51764424,
+            "external": 10153538,
+            "arrayBuffers": 420739
+          },
+          "cpu": {
+            "user": 4891000,
+            "system": 343000
+          }
+        }
+      ],
+      "minVehiclePerS": 5928.372373784738,
+      "medianVehiclePerS": 7006.539883887795,
+      "maxVehiclePerS": 7741.779252031611
+    },
+    {
+      "field": 2,
+      "kind": "normal",
+      "warmup": {
+        "elapsedMs": 500.5063999999984,
+        "worldTicks": 1089,
+        "vehicleTicks": 2178,
+        "inferences": 1090,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 2175.7963534532296,
+        "vehiclePerS": 4351.592706906459,
+        "inferencesPerS": 2177.7943299026815,
+        "simRealRatio": 36.263272557553826,
+        "medianTickMs": 0.4720999999990454,
+        "p95TickMs": 1.5607999999992899,
+        "before": {
+          "rss": 292409344,
+          "heapTotal": 186458112,
+          "heapUsed": 60315696,
+          "external": 10049066,
+          "arrayBuffers": 557491
+        },
+        "after": {
+          "rss": 292888576,
+          "heapTotal": 186302464,
+          "heapUsed": 76179520,
+          "external": 10062122,
+          "arrayBuffers": 570547
+        },
+        "cpu": {
+          "user": 515000,
+          "system": 63000
+        }
+      },
+      "parityFirst64Ticks": "18f57ed9e2ee08d3759d8f4bac98f21fa2478c255119b428131f6cd23809f5e7",
+      "trials": [
+        {
+          "elapsedMs": 5000.487999999998,
+          "worldTicks": 12579,
+          "vehicleTicks": 25158,
+          "inferences": 12580,
+          "contactEvents": 0,
+          "resets": 1,
+          "worldPerS": 2515.5544818825697,
+          "vehiclePerS": 5031.108963765139,
+          "inferencesPerS": 2515.7544623644744,
+          "simRealRatio": 41.92590803137616,
+          "medianTickMs": 0.4366999999983818,
+          "p95TickMs": 1.4470000000001164,
+          "before": {
+            "rss": 292892672,
+            "heapTotal": 186302464,
+            "heapUsed": 65763976,
+            "external": 10462778,
+            "arrayBuffers": 971203
+          },
+          "after": {
+            "rss": 293085184,
+            "heapTotal": 188399616,
+            "heapUsed": 75984472,
+            "external": 10605674,
+            "arrayBuffers": 1114099
+          },
+          "cpu": {
+            "user": 4984000,
+            "system": 62000
+          }
+        },
+        {
+          "elapsedMs": 5000.3364,
+          "worldTicks": 13167,
+          "vehicleTicks": 26334,
+          "inferences": 13168,
+          "contactEvents": 0,
+          "resets": 1,
+          "worldPerS": 2633.222836767542,
+          "vehiclePerS": 5266.445673535084,
+          "inferencesPerS": 2633.4228233124477,
+          "simRealRatio": 43.88704727945903,
+          "medianTickMs": 0.3536000000021886,
+          "p95TickMs": 1.3773999999975786,
+          "before": {
+            "rss": 293085184,
+            "heapTotal": 188399616,
+            "heapUsed": 84556296,
+            "external": 10742426,
+            "arrayBuffers": 1250851
+          },
+          "after": {
+            "rss": 293093376,
+            "heapTotal": 191021056,
+            "heapUsed": 109583168,
+            "external": 10878794,
+            "arrayBuffers": 1387219
+          },
+          "cpu": {
+            "user": 5000000,
+            "system": 16000
+          }
+        },
+        {
+          "elapsedMs": 5000.0602,
+          "worldTicks": 13565,
+          "vehicleTicks": 27130,
+          "inferences": 13566,
+          "contactEvents": 0,
+          "resets": 1,
+          "worldPerS": 2712.967335873276,
+          "vehiclePerS": 5425.934671746552,
+          "inferencesPerS": 2713.167333465305,
+          "simRealRatio": 45.216122264554606,
+          "medianTickMs": 0.3473000000012689,
+          "p95TickMs": 1.3427000000010594,
+          "before": {
+            "rss": 293093376,
+            "heapTotal": 191021056,
+            "heapUsed": 118124440,
+            "external": 11015546,
+            "arrayBuffers": 1523971
+          },
+          "after": {
+            "rss": 293044224,
+            "heapTotal": 193642496,
+            "heapUsed": 88116056,
+            "external": 11154218,
+            "arrayBuffers": 1662643
+          },
+          "cpu": {
+            "user": 5000000,
+            "system": 31000
+          }
+        }
+      ],
+      "minVehiclePerS": 5031.108963765139,
+      "medianVehiclePerS": 5266.445673535084,
+      "maxVehiclePerS": 5425.934671746552
+    },
+    {
+      "field": 2,
+      "kind": "dense",
+      "warmup": {
+        "elapsedMs": 500.1545999999944,
+        "worldTicks": 1293,
+        "vehicleTicks": 2586,
+        "inferences": 1294,
+        "contactEvents": 0,
+        "resets": 7,
+        "worldPerS": 2585.200655957207,
+        "vehiclePerS": 5170.401311914414,
+        "inferencesPerS": 2587.2000377483573,
+        "simRealRatio": 43.08667759928679,
+        "medianTickMs": 0.47409999999945285,
+        "p95TickMs": 1.0561000000016065,
+        "before": {
+          "rss": 293044224,
+          "heapTotal": 193642496,
+          "heapUsed": 96683576,
+          "external": 11290970,
+          "arrayBuffers": 1799395
+        },
+        "after": {
+          "rss": 294498304,
+          "heapTotal": 202555392,
+          "heapUsed": 93749432,
+          "external": 12249002,
+          "arrayBuffers": 2757427
+        },
+        "cpu": {
+          "user": 547000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "d7a2a0102c95a027b127c71662a883ccf05fa22f541e3595b3209e195c4cc53e",
+      "trials": [
+        {
+          "elapsedMs": 5002.216099999998,
+          "worldTicks": 12241,
+          "vehicleTicks": 24482,
+          "inferences": 12242,
+          "contactEvents": 0,
+          "resets": 68,
+          "worldPerS": 2447.115389517059,
+          "vehiclePerS": 4894.230779034118,
+          "inferencesPerS": 2447.3153009123307,
+          "simRealRatio": 40.785256491950996,
+          "medianTickMs": 0.40200000000186265,
+          "p95TickMs": 1.1261999999987893,
+          "before": {
+            "rss": 294518784,
+            "heapTotal": 204390400,
+            "heapUsed": 114558640,
+            "external": 12525194,
+            "arrayBuffers": 3033619
+          },
+          "after": {
+            "rss": 297467904,
+            "heapTotal": 206880768,
+            "heapUsed": 78553992,
+            "external": 17501666,
+            "arrayBuffers": 8010091
+          },
+          "cpu": {
+            "user": 5125000,
+            "system": 141000
+          }
+        },
+        {
+          "elapsedMs": 5000.809899999993,
+          "worldTicks": 12055,
+          "vehicleTicks": 24110,
+          "inferences": 12056,
+          "contactEvents": 0,
+          "resets": 66,
+          "worldPerS": 2410.60952946842,
+          "vehiclePerS": 4821.21905893684,
+          "inferencesPerS": 2410.809497077667,
+          "simRealRatio": 40.176825491140335,
+          "medianTickMs": 0.5028999999922235,
+          "p95TickMs": 1.132500000006985,
+          "before": {
+            "rss": 297603072,
+            "heapTotal": 206880768,
+            "heapUsed": 87092168,
+            "external": 17638418,
+            "arrayBuffers": 8146843
+          },
+          "after": {
+            "rss": 297259008,
+            "heapTotal": 210026496,
+            "heapUsed": 120014120,
+            "external": 17919986,
+            "arrayBuffers": 8428411
+          },
+          "cpu": {
+            "user": 5063000,
+            "system": 187000
+          }
+        },
+        {
+          "elapsedMs": 5000.165299999993,
+          "worldTicks": 12815,
+          "vehicleTicks": 25630,
+          "inferences": 12816,
+          "contactEvents": 0,
+          "resets": 71,
+          "worldPerS": 2562.9152700211766,
+          "vehiclePerS": 5125.830540042353,
+          "inferencesPerS": 2563.115263409395,
+          "simRealRatio": 42.71525450035294,
+          "medianTickMs": 0.47220000000379514,
+          "p95TickMs": 1.070400000011432,
+          "before": {
+            "rss": 297394176,
+            "heapTotal": 210026496,
+            "heapUsed": 128548472,
+            "external": 18056738,
+            "arrayBuffers": 8565163
+          },
+          "after": {
+            "rss": 298668032,
+            "heapTotal": 218415104,
+            "heapUsed": 129242608,
+            "external": 19155746,
+            "arrayBuffers": 9664171
+          },
+          "cpu": {
+            "user": 5031000,
+            "system": 203000
+          }
+        }
+      ],
+      "minVehiclePerS": 4821.21905893684,
+      "medianVehiclePerS": 4894.230779034118,
+      "maxVehiclePerS": 5125.830540042353
+    },
+    {
+      "field": 2,
+      "kind": "contact",
+      "warmup": {
+        "elapsedMs": 501.5595999999932,
+        "worldTicks": 901,
+        "vehicleTicks": 1802,
+        "inferences": 902,
+        "contactEvents": 11,
+        "resets": 10,
+        "worldPerS": 1796.3966794773985,
+        "vehiclePerS": 3592.793358954797,
+        "inferencesPerS": 1798.3904604757086,
+        "simRealRatio": 29.93994465795664,
+        "medianTickMs": 0.5100999999995111,
+        "p95TickMs": 1.0728999999992084,
+        "before": {
+          "rss": 298807296,
+          "heapTotal": 218415104,
+          "heapUsed": 137802328,
+          "external": 19292498,
+          "arrayBuffers": 9800923
+        },
+        "after": {
+          "rss": 292216832,
+          "heapTotal": 195870720,
+          "heapUsed": 58919440,
+          "external": 11355122,
+          "arrayBuffers": 1863547
+        },
+        "cpu": {
+          "user": 563000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "74e627a39531b2bc5775121f92c2f131c6ad2878ce5590f77776c25e32b6fbdb",
+      "trials": [
+        {
+          "elapsedMs": 5000.574100000013,
+          "worldTicks": 9191,
+          "vehicleTicks": 18382,
+          "inferences": 9192,
+          "contactEvents": 103,
+          "resets": 102,
+          "worldPerS": 1837.9889621073662,
+          "vehiclePerS": 3675.9779242147324,
+          "inferencesPerS": 1838.1889391460027,
+          "simRealRatio": 30.633149368456106,
+          "medianTickMs": 0.5097999999998137,
+          "p95TickMs": 1.082299999994575,
+          "before": {
+            "rss": 292229120,
+            "heapTotal": 195870720,
+            "heapUsed": 43666248,
+            "external": 11622866,
+            "arrayBuffers": 2131291
+          },
+          "after": {
+            "rss": 299864064,
+            "heapTotal": 197967872,
+            "heapUsed": 56665232,
+            "external": 15449618,
+            "arrayBuffers": 5958043
+          },
+          "cpu": {
+            "user": 4859000,
+            "system": 297000
+          }
+        },
+        {
+          "elapsedMs": 5000.441000000006,
+          "worldTicks": 8955,
+          "vehicleTicks": 17910,
+          "inferences": 8956,
+          "contactEvents": 100,
+          "resets": 99,
+          "worldPerS": 1790.842047731388,
+          "vehiclePerS": 3581.684095462776,
+          "inferencesPerS": 1791.0420300929436,
+          "simRealRatio": 29.847367462189794,
+          "medianTickMs": 0.5136000000056811,
+          "p95TickMs": 1.131100000013248,
+          "before": {
+            "rss": 299999232,
+            "heapTotal": 197967872,
+            "heapUsed": 65203968,
+            "external": 15586370,
+            "arrayBuffers": 6094795
+          },
+          "after": {
+            "rss": 314679296,
+            "heapTotal": 204783616,
+            "heapUsed": 125731768,
+            "external": 17376818,
+            "arrayBuffers": 7885243
+          },
+          "cpu": {
+            "user": 4891000,
+            "system": 297000
+          }
+        },
+        {
+          "elapsedMs": 5000.488700000002,
+          "worldTicks": 8989,
+          "vehicleTicks": 17978,
+          "inferences": 8990,
+          "contactEvents": 100,
+          "resets": 99,
+          "worldPerS": 1797.6243002008978,
+          "vehiclePerS": 3595.2486004017956,
+          "inferencesPerS": 1797.8242806548083,
+          "simRealRatio": 29.960405003348296,
+          "medianTickMs": 0.4798999999911757,
+          "p95TickMs": 1.157099999996717,
+          "before": {
+            "rss": 314679296,
+            "heapTotal": 204783616,
+            "heapUsed": 134275672,
+            "external": 17513570,
+            "arrayBuffers": 8021995
+          },
+          "after": {
+            "rss": 316694528,
+            "heapTotal": 220774400,
+            "heapUsed": 116959432,
+            "external": 19285970,
+            "arrayBuffers": 9794395
+          },
+          "cpu": {
+            "user": 5140000,
+            "system": 63000
+          }
+        }
+      ],
+      "minVehiclePerS": 3581.684095462776,
+      "medianVehiclePerS": 3595.2486004017956,
+      "maxVehiclePerS": 3675.9779242147324
+    },
+    {
+      "field": 4,
+      "kind": "normal",
+      "warmup": {
+        "elapsedMs": 500.44959999999264,
+        "worldTicks": 571,
+        "vehicleTicks": 2284,
+        "inferences": 1144,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 1140.9740361467136,
+        "vehiclePerS": 4563.8961445868545,
+        "inferencesPerS": 2285.9444787247644,
+        "simRealRatio": 19.016233935778565,
+        "medianTickMs": 1.0420000000012806,
+        "p95TickMs": 3.08179999999993,
+        "before": {
+          "rss": 316719104,
+          "heapTotal": 220774400,
+          "heapUsed": 128128216,
+          "external": 19559474,
+          "arrayBuffers": 10067899
+        },
+        "after": {
+          "rss": 316719104,
+          "heapTotal": 221822976,
+          "heapUsed": 141161928,
+          "external": 19575986,
+          "arrayBuffers": 10084411
+        },
+        "cpu": {
+          "user": 469000,
+          "system": 31000
+        }
+      },
+      "parityFirst64Ticks": "06cf892ba334d4733bd5aa5b5bc175763b8274391afa7ddcd7ef7100ad315deb",
+      "trials": [
+        {
+          "elapsedMs": 5000.559500000003,
+          "worldTicks": 5919,
+          "vehicleTicks": 23676,
+          "inferences": 11840,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 1183.6675476014227,
+          "vehiclePerS": 4734.670190405691,
+          "inferencesPerS": 2367.7350504478536,
+          "simRealRatio": 19.72779246002371,
+          "medianTickMs": 0.8754000000044471,
+          "p95TickMs": 2.432699999990291,
+          "before": {
+            "rss": 317497344,
+            "heapTotal": 224444416,
+            "heapUsed": 101093080,
+            "external": 20372690,
+            "arrayBuffers": 10881115
+          },
+          "after": {
+            "rss": 317501440,
+            "heapTotal": 225755136,
+            "heapUsed": 133709168,
+            "external": 20383442,
+            "arrayBuffers": 10891867
+          },
+          "cpu": {
+            "user": 4907000,
+            "system": 93000
+          }
+        },
+        {
+          "elapsedMs": 5001.703800000003,
+          "worldTicks": 5121,
+          "vehicleTicks": 20484,
+          "inferences": 10244,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 1023.8511124949056,
+          "vehiclePerS": 4095.4044499796223,
+          "inferencesPerS": 2048.1020887322425,
+          "simRealRatio": 17.064185208248425,
+          "medianTickMs": 0.8960999999981141,
+          "p95TickMs": 2.743400000006659,
+          "before": {
+            "rss": 317779968,
+            "heapTotal": 225755136,
+            "heapUsed": 144849208,
+            "external": 20656946,
+            "arrayBuffers": 11165371
+          },
+          "after": {
+            "rss": 317779968,
+            "heapTotal": 227328000,
+            "heapUsed": 91586312,
+            "external": 20660786,
+            "arrayBuffers": 11154235
+          },
+          "cpu": {
+            "user": 4641000,
+            "system": 282000
+          }
+        },
+        {
+          "elapsedMs": 5003.3223,
+          "worldTicks": 5195,
+          "vehicleTicks": 20780,
+          "inferences": 10392,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 1038.3100844812657,
+          "vehiclePerS": 4153.240337925063,
+          "inferencesPerS": 2077.0199033550166,
+          "simRealRatio": 17.30516807468776,
+          "medianTickMs": 0.9149000000033993,
+          "p95TickMs": 2.690600000001723,
+          "before": {
+            "rss": 318054400,
+            "heapTotal": 227328000,
+            "heapUsed": 102739848,
+            "external": 20919314,
+            "arrayBuffers": 11427739
+          },
+          "after": {
+            "rss": 318054400,
+            "heapTotal": 228900864,
+            "heapUsed": 98454768,
+            "external": 20920850,
+            "arrayBuffers": 11429275
+          },
+          "cpu": {
+            "user": 4750000,
+            "system": 171000
+          }
+        }
+      ],
+      "minVehiclePerS": 4095.4044499796223,
+      "medianVehiclePerS": 4153.240337925063,
+      "maxVehiclePerS": 4734.670190405691
+    },
+    {
+      "field": 4,
+      "kind": "dense",
+      "warmup": {
+        "elapsedMs": 501.09739999999874,
+        "worldTicks": 507,
+        "vehicleTicks": 2028,
+        "inferences": 1016,
+        "contactEvents": 0,
+        "resets": 2,
+        "worldPerS": 1011.7793466898876,
+        "vehiclePerS": 4047.1173867595503,
+        "inferencesPerS": 2027.5499334061653,
+        "simRealRatio": 16.862989111498127,
+        "medianTickMs": 0.9805999999953201,
+        "p95TickMs": 2.468699999997625,
+        "before": {
+          "rss": 318324736,
+          "heapTotal": 228900864,
+          "heapUsed": 109591408,
+          "external": 21194354,
+          "arrayBuffers": 11702779
+        },
+        "after": {
+          "rss": 318873600,
+          "heapTotal": 232833024,
+          "heapUsed": 140112504,
+          "external": 21757490,
+          "arrayBuffers": 12265915
+        },
+        "cpu": {
+          "user": 375000,
+          "system": 47000
+        }
+      },
+      "parityFirst64Ticks": "25698f0503442a7018c3f52875036a454ac8db177a9a096d1956a1723f3e944f",
+      "trials": [
+        {
+          "elapsedMs": 5000.165200000003,
+          "worldTicks": 6767,
+          "vehicleTicks": 27068,
+          "inferences": 13536,
+          "contactEvents": 0,
+          "resets": 37,
+          "worldPerS": 1353.355285141378,
+          "vehiclePerS": 5413.421140565512,
+          "inferencesPerS": 2707.110557067193,
+          "simRealRatio": 22.55592141902297,
+          "medianTickMs": 0.9682999999931781,
+          "p95TickMs": 1.7717999999877065,
+          "before": {
+            "rss": 319696896,
+            "heapTotal": 235454464,
+            "heapUsed": 149406152,
+            "external": 22575698,
+            "arrayBuffers": 13084123
+          },
+          "after": {
+            "rss": 316538880,
+            "heapTotal": 205570048,
+            "heapUsed": 94307000,
+            "external": 19705826,
+            "arrayBuffers": 10214251
+          },
+          "cpu": {
+            "user": 5047000,
+            "system": 63000
+          }
+        },
+        {
+          "elapsedMs": 5000.020499999999,
+          "worldTicks": 7032,
+          "vehicleTicks": 28128,
+          "inferences": 14064,
+          "contactEvents": 0,
+          "resets": 39,
+          "worldPerS": 1406.3942337836418,
+          "vehiclePerS": 5625.576935134567,
+          "inferencesPerS": 2812.7884675672835,
+          "simRealRatio": 23.439903896394032,
+          "medianTickMs": 0.8865999999979977,
+          "p95TickMs": 1.696799999990617,
+          "before": {
+            "rss": 316768256,
+            "heapTotal": 205570048,
+            "heapUsed": 105445616,
+            "external": 19979330,
+            "arrayBuffers": 10487755
+          },
+          "after": {
+            "rss": 313810944,
+            "heapTotal": 206356480,
+            "heapUsed": 73584880,
+            "external": 16690370,
+            "arrayBuffers": 7198795
+          },
+          "cpu": {
+            "user": 4937000,
+            "system": 281000
+          }
+        },
+        {
+          "elapsedMs": 5000.003400000001,
+          "worldTicks": 7049,
+          "vehicleTicks": 28196,
+          "inferences": 14100,
+          "contactEvents": 0,
+          "resets": 39,
+          "worldPerS": 1409.7990413366515,
+          "vehiclePerS": 5639.196165346606,
+          "inferencesPerS": 2819.9980824013032,
+          "simRealRatio": 23.49665068894419,
+          "medianTickMs": 0.9431000000040513,
+          "p95TickMs": 1.6970000000001164,
+          "before": {
+            "rss": 313896960,
+            "heapTotal": 206356480,
+            "heapUsed": 84742016,
+            "external": 16963874,
+            "arrayBuffers": 7472299
+          },
+          "after": {
+            "rss": 308871168,
+            "heapTotal": 205832192,
+            "heapUsed": 75457576,
+            "external": 12054242,
+            "arrayBuffers": 2562667
+          },
+          "cpu": {
+            "user": 5031000,
+            "system": 172000
+          }
+        }
+      ],
+      "minVehiclePerS": 5413.421140565512,
+      "medianVehiclePerS": 5625.576935134567,
+      "maxVehiclePerS": 5639.196165346606
+    },
+    {
+      "field": 4,
+      "kind": "contact",
+      "warmup": {
+        "elapsedMs": 500.28439999998955,
+        "worldTicks": 497,
+        "vehicleTicks": 1988,
+        "inferences": 996,
+        "contactEvents": 24,
+        "resets": 5,
+        "worldPerS": 993.4349342094424,
+        "vehiclePerS": 3973.7397368377697,
+        "inferencesPerS": 1990.867594512283,
+        "simRealRatio": 16.55724890349071,
+        "medianTickMs": 1.5227000000013504,
+        "p95TickMs": 2.0472999999910826,
+        "before": {
+          "rss": 310374400,
+          "heapTotal": 205832192,
+          "heapUsed": 21310272,
+          "external": 12327746,
+          "arrayBuffers": 2539627
+        },
+        "after": {
+          "rss": 311500800,
+          "heapTotal": 205832192,
+          "heapUsed": 77440656,
+          "external": 13413698,
+          "arrayBuffers": 3922123
+        },
+        "cpu": {
+          "user": 532000,
+          "system": 78000
+        }
+      },
+      "parityFirst64Ticks": "bd95e6e62d138ff7af66f8100da26b327282d684ab1600df940e9e6cf735d66e",
+      "trials": [
+        {
+          "elapsedMs": 5000.196199999991,
+          "worldTicks": 4953,
+          "vehicleTicks": 19812,
+          "inferences": 9908,
+          "contactEvents": 223,
+          "resets": 55,
+          "worldPerS": 990.5611303812456,
+          "vehiclePerS": 3962.2445215249822,
+          "inferencesPerS": 1981.522245067107,
+          "simRealRatio": 16.50935217302076,
+          "medianTickMs": 1.4259000000020023,
+          "p95TickMs": 2.0773000000044703,
+          "before": {
+            "rss": 312668160,
+            "heapTotal": 206094336,
+            "heapUsed": 76035488,
+            "external": 14229602,
+            "arrayBuffers": 4738027
+          },
+          "after": {
+            "rss": 315510784,
+            "heapTotal": 204259328,
+            "heapUsed": 45570120,
+            "external": 14494658,
+            "arrayBuffers": 5003083
+          },
+          "cpu": {
+            "user": 5047000,
+            "system": 140000
+          }
+        },
+        {
+          "elapsedMs": 5000.115099999995,
+          "worldTicks": 4986,
+          "vehicleTicks": 19944,
+          "inferences": 9972,
+          "contactEvents": 223,
+          "resets": 55,
+          "worldPerS": 997.1770449844254,
+          "vehiclePerS": 3988.7081799377015,
+          "inferencesPerS": 1994.3540899688508,
+          "simRealRatio": 16.61961741640709,
+          "medianTickMs": 1.3410000000149012,
+          "p95TickMs": 2.134699999995064,
+          "before": {
+            "rss": 315510784,
+            "heapTotal": 204259328,
+            "heapUsed": 56722088,
+            "external": 14768162,
+            "arrayBuffers": 5276587
+          },
+          "after": {
+            "rss": 311701504,
+            "heapTotal": 203735040,
+            "heapUsed": 90807248,
+            "external": 13142882,
+            "arrayBuffers": 3651307
+          },
+          "cpu": {
+            "user": 4875000,
+            "system": 219000
+          }
+        },
+        {
+          "elapsedMs": 5000.723800000007,
+          "worldTicks": 4841,
+          "vehicleTicks": 19364,
+          "inferences": 9684,
+          "contactEvents": 216,
+          "resets": 53,
+          "worldPerS": 968.059863654136,
+          "vehiclePerS": 3872.239454616544,
+          "inferencesPerS": 1936.519669412653,
+          "simRealRatio": 16.134331060902266,
+          "medianTickMs": 1.4208999999973457,
+          "p95TickMs": 2.1490000000048894,
+          "before": {
+            "rss": 311705600,
+            "heapTotal": 203735040,
+            "heapUsed": 35603408,
+            "external": 13124450,
+            "arrayBuffers": 3632875
+          },
+          "after": {
+            "rss": 308228096,
+            "heapTotal": 202424320,
+            "heapUsed": 44848472,
+            "external": 10399394,
+            "arrayBuffers": 907819
+          },
+          "cpu": {
+            "user": 5016000,
+            "system": 141000
+          }
+        }
+      ],
+      "minVehiclePerS": 3872.239454616544,
+      "medianVehiclePerS": 3962.2445215249822,
+      "maxVehiclePerS": 3988.7081799377015
+    },
+    {
+      "field": 8,
+      "kind": "normal",
+      "warmup": {
+        "elapsedMs": 500.44780000002356,
+        "worldTicks": 257,
+        "vehicleTicks": 2056,
+        "inferences": 1032,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 513.5400735101401,
+        "vehiclePerS": 4108.320588081121,
+        "inferencesPerS": 2062.1531356516134,
+        "simRealRatio": 8.559001225169002,
+        "medianTickMs": 2.306299999996554,
+        "p95TickMs": 5.339299999992363,
+        "before": {
+          "rss": 308236288,
+          "heapTotal": 202424320,
+          "heapUsed": 64757008,
+          "external": 10946402,
+          "arrayBuffers": 1454827
+        },
+        "after": {
+          "rss": 308465664,
+          "heapTotal": 202424320,
+          "heapUsed": 61024112,
+          "external": 10951010,
+          "arrayBuffers": 1459435
+        },
+        "cpu": {
+          "user": 484000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "43aa99078ac277f920780ba2de045075044263aa20cd5355971f02792605a4ba",
+      "trials": [
+        {
+          "elapsedMs": 5003.255399999995,
+          "worldTicks": 2729,
+          "vehicleTicks": 21832,
+          "inferences": 10920,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 545.4448717528998,
+          "vehiclePerS": 4363.558974023198,
+          "inferencesPerS": 2182.5789664865024,
+          "simRealRatio": 9.09074786254833,
+          "medianTickMs": 2.0670000000100117,
+          "p95TickMs": 4.720500000024913,
+          "before": {
+            "rss": 309755904,
+            "heapTotal": 202686464,
+            "heapUsed": 60384912,
+            "external": 12588194,
+            "arrayBuffers": 3096619
+          },
+          "after": {
+            "rss": 310484992,
+            "heapTotal": 202686464,
+            "heapUsed": 27530976,
+            "external": 12580514,
+            "arrayBuffers": 3088939
+          },
+          "cpu": {
+            "user": 4937000,
+            "system": 78000
+          }
+        },
+        {
+          "elapsedMs": 5003.372499999998,
+          "worldTicks": 2577,
+          "vehicleTicks": 20616,
+          "inferences": 10312,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 515.0525970233081,
+          "vehiclePerS": 4120.4207761864645,
+          "inferencesPerS": 2061.009848856947,
+          "simRealRatio": 8.584209950388468,
+          "medianTickMs": 2.1036000000021886,
+          "p95TickMs": 5.035900000017136,
+          "before": {
+            "rss": 310878208,
+            "heapTotal": 202686464,
+            "heapUsed": 45233040,
+            "external": 13127522,
+            "arrayBuffers": 3635947
+          },
+          "after": {
+            "rss": 311001088,
+            "heapTotal": 202686464,
+            "heapUsed": 37226104,
+            "external": 13129442,
+            "arrayBuffers": 3637867
+          },
+          "cpu": {
+            "user": 4797000,
+            "system": 125000
+          }
+        },
+        {
+          "elapsedMs": 5000.883400000021,
+          "worldTicks": 2657,
+          "vehicleTicks": 21256,
+          "inferences": 10632,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 531.3061288331555,
+          "vehiclePerS": 4250.449030665244,
+          "inferencesPerS": 2126.0243740135907,
+          "simRealRatio": 8.85510214721926,
+          "medianTickMs": 2.0125000000116415,
+          "p95TickMs": 4.746199999994133,
+          "before": {
+            "rss": 311021568,
+            "heapTotal": 202686464,
+            "heapUsed": 54962888,
+            "external": 13676450,
+            "arrayBuffers": 4184875
+          },
+          "after": {
+            "rss": 311095296,
+            "heapTotal": 202686464,
+            "heapUsed": 77349304,
+            "external": 13689506,
+            "arrayBuffers": 4197931
+          },
+          "cpu": {
+            "user": 4797000,
+            "system": 219000
+          }
+        }
+      ],
+      "minVehiclePerS": 4120.4207761864645,
+      "medianVehiclePerS": 4250.449030665244,
+      "maxVehiclePerS": 4363.558974023198
+    },
+    {
+      "field": 8,
+      "kind": "dense",
+      "warmup": {
+        "elapsedMs": 500.6039999999921,
+        "worldTicks": 385,
+        "vehicleTicks": 3080,
+        "inferences": 1544,
+        "contactEvents": 0,
+        "resets": 2,
+        "worldPerS": 769.0709622775809,
+        "vehiclePerS": 6152.567698220647,
+        "inferencesPerS": 3084.27419677035,
+        "simRealRatio": 12.817849371293015,
+        "medianTickMs": 1.862299999978859,
+        "p95TickMs": 2.8207000000111293,
+        "before": {
+          "rss": 311771136,
+          "heapTotal": 202686464,
+          "heapUsed": 28036800,
+          "external": 14236514,
+          "arrayBuffers": 4727659
+        },
+        "after": {
+          "rss": 312463360,
+          "heapTotal": 202686464,
+          "heapUsed": 48602336,
+          "external": 15322466,
+          "arrayBuffers": 5830891
+        },
+        "cpu": {
+          "user": 500000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "ad9884ac6ac602cb237147c6ebfb0e2630ab584f52c4ec8719e2a83bedddd047",
+      "trials": [
+        {
+          "elapsedMs": 5001.39810000002,
+          "worldTicks": 3509,
+          "vehicleTicks": 28072,
+          "inferences": 14040,
+          "contactEvents": 0,
+          "resets": 19,
+          "worldPerS": 701.6038175405365,
+          "vehiclePerS": 5612.830540324292,
+          "inferencesPerS": 2807.215046528678,
+          "simRealRatio": 11.69339695900894,
+          "medianTickMs": 1.8518999999796506,
+          "p95TickMs": 3.080999999976484,
+          "before": {
+            "rss": 314785792,
+            "heapTotal": 202686464,
+            "heapUsed": 47904448,
+            "external": 16954274,
+            "arrayBuffers": 7462699
+          },
+          "after": {
+            "rss": 324677632,
+            "heapTotal": 202686464,
+            "heapUsed": 123282168,
+            "external": 27374306,
+            "arrayBuffers": 17882731
+          },
+          "cpu": {
+            "user": 4844000,
+            "system": 140000
+          }
+        },
+        {
+          "elapsedMs": 5002.13559999998,
+          "worldTicks": 3601,
+          "vehicleTicks": 28808,
+          "inferences": 14408,
+          "contactEvents": 0,
+          "resets": 20,
+          "worldPerS": 719.892519507071,
+          "vehiclePerS": 5759.140156056568,
+          "inferencesPerS": 2880.3697364781674,
+          "simRealRatio": 11.998208658451185,
+          "medianTickMs": 1.9052999999839813,
+          "p95TickMs": 3.0212000000174157,
+          "before": {
+            "rss": 325173248,
+            "heapTotal": 202686464,
+            "heapUsed": 73393264,
+            "external": 27921314,
+            "arrayBuffers": 18402859
+          },
+          "after": {
+            "rss": 316837888,
+            "heapTotal": 203210752,
+            "heapUsed": 44871880,
+            "external": 19145762,
+            "arrayBuffers": 9654187
+          },
+          "cpu": {
+            "user": 5094000,
+            "system": 31000
+          }
+        },
+        {
+          "elapsedMs": 5000.17730000001,
+          "worldTicks": 3756,
+          "vehicleTicks": 30048,
+          "inferences": 15024,
+          "contactEvents": 0,
+          "resets": 20,
+          "worldPerS": 751.1733633925326,
+          "vehiclePerS": 6009.3869071402605,
+          "inferencesPerS": 3004.6934535701303,
+          "simRealRatio": 12.519556056542209,
+          "medianTickMs": 0.9106000000028871,
+          "p95TickMs": 2.881699999998091,
+          "before": {
+            "rss": 317145088,
+            "heapTotal": 203210752,
+            "heapUsed": 61227328,
+            "external": 19692770,
+            "arrayBuffers": 10201195
+          },
+          "after": {
+            "rss": 327581696,
+            "heapTotal": 203210752,
+            "heapUsed": 91449128,
+            "external": 30092066,
+            "arrayBuffers": 20600491
+          },
+          "cpu": {
+            "user": 4844000,
+            "system": 172000
+          }
+        }
+      ],
+      "minVehiclePerS": 5612.830540324292,
+      "medianVehiclePerS": 5759.140156056568,
+      "maxVehiclePerS": 6009.3869071402605
+    },
+    {
+      "field": 8,
+      "kind": "contact",
+      "warmup": {
+        "elapsedMs": 514.2482999999775,
+        "worldTicks": 271,
+        "vehicleTicks": 2168,
+        "inferences": 1088,
+        "contactEvents": 28,
+        "resets": 3,
+        "worldPerS": 526.9827824418902,
+        "vehiclePerS": 4215.862259535122,
+        "inferencesPerS": 2115.7094734198395,
+        "simRealRatio": 8.783046374031503,
+        "medianTickMs": 2.7884999999951106,
+        "p95TickMs": 3.7501000000047497,
+        "before": {
+          "rss": 328126464,
+          "heapTotal": 203210752,
+          "heapUsed": 107786760,
+          "external": 30639074,
+          "arrayBuffers": 21147499
+        },
+        "after": {
+          "rss": 309510144,
+          "heapTotal": 202686464,
+          "heapUsed": 77308296,
+          "external": 11498018,
+          "arrayBuffers": 2006443
+        },
+        "cpu": {
+          "user": 578000,
+          "system": 32000
+        }
+      },
+      "parityFirst64Ticks": "2dd4e2721b60d2638533f2c9e105ce6fcca81eea87f737dc4c6eda56d99df7aa",
+      "trials": [
+        {
+          "elapsedMs": 5001.450200000021,
+          "worldTicks": 2587,
+          "vehicleTicks": 20696,
+          "inferences": 10352,
+          "contactEvents": 232,
+          "resets": 28,
+          "worldPerS": 517.2499768167219,
+          "vehiclePerS": 4137.999814533775,
+          "inferencesPerS": 2069.7996753021666,
+          "simRealRatio": 8.620832946945365,
+          "medianTickMs": 2.3796999999904074,
+          "p95TickMs": 4.426899999991292,
+          "before": {
+            "rss": 310587392,
+            "heapTotal": 202686464,
+            "heapUsed": 68560264,
+            "external": 12587810,
+            "arrayBuffers": 3096235
+          },
+          "after": {
+            "rss": 325423104,
+            "heapTotal": 202686464,
+            "heapUsed": 77592592,
+            "external": 27899426,
+            "arrayBuffers": 18407851
+          },
+          "cpu": {
+            "user": 4672000,
+            "system": 281000
+          }
+        },
+        {
+          "elapsedMs": 5002.517800000001,
+          "worldTicks": 2849,
+          "vehicleTicks": 22792,
+          "inferences": 11400,
+          "contactEvents": 256,
+          "resets": 31,
+          "worldPerS": 569.5132159249887,
+          "vehiclePerS": 4556.1057273999095,
+          "inferencesPerS": 2278.8524610547106,
+          "simRealRatio": 9.491886932083144,
+          "medianTickMs": 2.332800000003772,
+          "p95TickMs": 3.7430999999924097,
+          "before": {
+            "rss": 325967872,
+            "heapTotal": 202686464,
+            "heapUsed": 93945592,
+            "external": 28446434,
+            "arrayBuffers": 18954859
+          },
+          "after": {
+            "rss": 322961408,
+            "heapTotal": 202162176,
+            "heapUsed": 96110976,
+            "external": 25173986,
+            "arrayBuffers": 15682411
+          },
+          "cpu": {
+            "user": 4985000,
+            "system": 172000
+          }
+        },
+        {
+          "elapsedMs": 5001.993600000016,
+          "worldTicks": 2829,
+          "vehicleTicks": 22632,
+          "inferences": 11320,
+          "contactEvents": 256,
+          "resets": 31,
+          "worldPerS": 565.5744941376956,
+          "vehiclePerS": 4524.595953101565,
+          "inferencesPerS": 2263.0976577019137,
+          "simRealRatio": 9.426241568961592,
+          "medianTickMs": 2.336699999985285,
+          "p95TickMs": 3.9386999999987893,
+          "before": {
+            "rss": 323510272,
+            "heapTotal": 202162176,
+            "heapUsed": 112469808,
+            "external": 25720994,
+            "arrayBuffers": 16229419
+          },
+          "after": {
+            "rss": 317919232,
+            "heapTotal": 202948608,
+            "heapUsed": 90770528,
+            "external": 20798690,
+            "arrayBuffers": 11307115
+          },
+          "cpu": {
+            "user": 5015000,
+            "system": 110000
+          }
+        }
+      ],
+      "minVehiclePerS": 4137.999814533775,
+      "medianVehiclePerS": 4524.595953101565,
+      "maxVehiclePerS": 4556.1057273999095
+    },
+    {
+      "field": 16,
+      "kind": "normal",
+      "warmup": {
+        "elapsedMs": 500.9394999999786,
+        "worldTicks": 125,
+        "vehicleTicks": 2000,
+        "inferences": 1008,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 249.53113100485257,
+        "vehiclePerS": 3992.498096077641,
+        "inferencesPerS": 2012.2190404231312,
+        "simRealRatio": 4.1588521834142105,
+        "medianTickMs": 5.559700000012526,
+        "p95TickMs": 8.880600000004051,
+        "before": {
+          "rss": 319008768,
+          "heapTotal": 202948608,
+          "heapUsed": 51958160,
+          "external": 21892706,
+          "arrayBuffers": 12385771
+        },
+        "after": {
+          "rss": 319008768,
+          "heapTotal": 202948608,
+          "heapUsed": 54668224,
+          "external": 21880802,
+          "arrayBuffers": 12389227
+        },
+        "cpu": {
+          "user": 500000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "b7968c6ea81bdd8daf1c0b2803ddd3270d8bf46041e81bc19bd0895961b295d8",
+      "trials": [
+        {
+          "elapsedMs": 5000.374400000001,
+          "worldTicks": 1443,
+          "vehicleTicks": 23088,
+          "inferences": 11552,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 288.57839125006313,
+          "vehiclePerS": 4617.25426000101,
+          "inferencesPerS": 2310.227010201476,
+          "simRealRatio": 4.809639854167719,
+          "medianTickMs": 4.539199999999255,
+          "p95TickMs": 8.659699999989243,
+          "before": {
+            "rss": 322740224,
+            "heapTotal": 202948608,
+            "heapUsed": 75256528,
+            "external": 25159394,
+            "arrayBuffers": 15667819
+          },
+          "after": {
+            "rss": 322748416,
+            "heapTotal": 202948608,
+            "heapUsed": 54217376,
+            "external": 25160546,
+            "arrayBuffers": 15668971
+          },
+          "cpu": {
+            "user": 4859000,
+            "system": 125000
+          }
+        },
+        {
+          "elapsedMs": 5004.138099999982,
+          "worldTicks": 1323,
+          "vehicleTicks": 21168,
+          "inferences": 10592,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 264.38119283718504,
+          "vehiclePerS": 4230.099085394961,
+          "inferencesPerS": 2116.6482196005018,
+          "simRealRatio": 4.406353213953084,
+          "medianTickMs": 4.535799999983283,
+          "p95TickMs": 9.122600000002421,
+          "before": {
+            "rss": 323846144,
+            "heapTotal": 202948608,
+            "heapUsed": 80952912,
+            "external": 26254562,
+            "arrayBuffers": 16762987
+          },
+          "after": {
+            "rss": 323956736,
+            "heapTotal": 202948608,
+            "heapUsed": 101602216,
+            "external": 26270690,
+            "arrayBuffers": 16779115
+          },
+          "cpu": {
+            "user": 4875000,
+            "system": 63000
+          }
+        },
+        {
+          "elapsedMs": 5001.189100000018,
+          "worldTicks": 1155,
+          "vehicleTicks": 18480,
+          "inferences": 9248,
+          "contactEvents": 0,
+          "resets": 0,
+          "worldPerS": 230.94507664187222,
+          "vehiclePerS": 3695.1212262699555,
+          "inferencesPerS": 1849.1602327134494,
+          "simRealRatio": 3.84908461069787,
+          "medianTickMs": 4.630699999979697,
+          "p95TickMs": 10.135399999999208,
+          "before": {
+            "rss": 325046272,
+            "heapTotal": 202948608,
+            "heapUsed": 63035064,
+            "external": 27364706,
+            "arrayBuffers": 17855851
+          },
+          "after": {
+            "rss": 325046272,
+            "heapTotal": 202948608,
+            "heapUsed": 76422912,
+            "external": 27354338,
+            "arrayBuffers": 17862763
+          },
+          "cpu": {
+            "user": 4375000,
+            "system": 297000
+          }
+        }
+      ],
+      "minVehiclePerS": 3695.1212262699555,
+      "medianVehiclePerS": 4230.099085394961,
+      "maxVehiclePerS": 4617.25426000101
+    },
+    {
+      "field": 16,
+      "kind": "dense",
+      "warmup": {
+        "elapsedMs": 500.2881000000052,
+        "worldTicks": 157,
+        "vehicleTicks": 2512,
+        "inferences": 1264,
+        "contactEvents": 0,
+        "resets": 0,
+        "worldPerS": 313.81917738998465,
+        "vehiclePerS": 5021.106838239754,
+        "inferencesPerS": 2526.544205228921,
+        "simRealRatio": 5.23031962316641,
+        "medianTickMs": 3.997399999992922,
+        "p95TickMs": 7.495400000014342,
+        "before": {
+          "rss": 326139904,
+          "heapTotal": 202948608,
+          "heapUsed": 103177208,
+          "external": 28448354,
+          "arrayBuffers": 18956779
+        },
+        "after": {
+          "rss": 326144000,
+          "heapTotal": 202948608,
+          "heapUsed": 83599960,
+          "external": 28451042,
+          "arrayBuffers": 18959467
+        },
+        "cpu": {
+          "user": 484000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "23dd221063b7affa09501f00d1aa124deb60adc4c0d2af5ba6d84b08ea15d77c",
+      "trials": [
+        {
+          "elapsedMs": 5001.760200000019,
+          "worldTicks": 1987,
+          "vehicleTicks": 31792,
+          "inferences": 15904,
+          "contactEvents": 0,
+          "resets": 11,
+          "worldPerS": 397.26014853730743,
+          "vehiclePerS": 6356.162376596919,
+          "inferencesPerS": 3179.680625232681,
+          "simRealRatio": 6.62100247562179,
+          "medianTickMs": 3.753100000001723,
+          "p95TickMs": 5.192700000014156,
+          "before": {
+            "rss": 329445376,
+            "heapTotal": 202948608,
+            "heapUsed": 87616336,
+            "external": 31748066,
+            "arrayBuffers": 22231915
+          },
+          "after": {
+            "rss": 319778816,
+            "heapTotal": 199540736,
+            "heapUsed": 46616432,
+            "external": 21881186,
+            "arrayBuffers": 12389611
+          },
+          "cpu": {
+            "user": 5110000,
+            "system": 94000
+          }
+        },
+        {
+          "elapsedMs": 5000.5390999999945,
+          "worldTicks": 2063,
+          "vehicleTicks": 33008,
+          "inferences": 16512,
+          "contactEvents": 0,
+          "resets": 11,
+          "worldPerS": 412.5555182640212,
+          "vehiclePerS": 6600.888292224339,
+          "inferencesPerS": 3302.043973618768,
+          "simRealRatio": 6.875925304400353,
+          "medianTickMs": 3.127600000007078,
+          "p95TickMs": 4.939799999992829,
+          "before": {
+            "rss": 320876544,
+            "heapTotal": 199540736,
+            "heapUsed": 73345640,
+            "external": 22975202,
+            "arrayBuffers": 13483627
+          },
+          "after": {
+            "rss": 333017088,
+            "heapTotal": 199540736,
+            "heapUsed": 111403928,
+            "external": 35025890,
+            "arrayBuffers": 25534315
+          },
+          "cpu": {
+            "user": 4985000,
+            "system": 31000
+          }
+        },
+        {
+          "elapsedMs": 5003.085299999977,
+          "worldTicks": 2067,
+          "vehicleTicks": 33072,
+          "inferences": 16544,
+          "contactEvents": 0,
+          "resets": 11,
+          "worldPerS": 413.14506470637417,
+          "vehiclePerS": 6610.321035301987,
+          "inferencesPerS": 3306.7595309638386,
+          "simRealRatio": 6.8857510784395695,
+          "medianTickMs": 3.696700000000419,
+          "p95TickMs": 4.911099999997532,
+          "before": {
+            "rss": 334110720,
+            "heapTotal": 199540736,
+            "heapUsed": 72592408,
+            "external": 36119906,
+            "arrayBuffers": 26606443
+          },
+          "after": {
+            "rss": 321056768,
+            "heapTotal": 197967872,
+            "heapUsed": 52976480,
+            "external": 22978658,
+            "arrayBuffers": 13487083
+          },
+          "cpu": {
+            "user": 5016000,
+            "system": 62000
+          }
+        }
+      ],
+      "minVehiclePerS": 6356.162376596919,
+      "medianVehiclePerS": 6600.888292224339,
+      "maxVehiclePerS": 6610.321035301987
+    },
+    {
+      "field": 16,
+      "kind": "contact",
+      "warmup": {
+        "elapsedMs": 500.3177999999898,
+        "worldTicks": 172,
+        "vehicleTicks": 2752,
+        "inferences": 1376,
+        "contactEvents": 42,
+        "resets": 1,
+        "worldPerS": 343.78149248338457,
+        "vehiclePerS": 5500.503879734153,
+        "inferencesPerS": 2750.2519398670765,
+        "simRealRatio": 5.729691541389743,
+        "medianTickMs": 1.116600000008475,
+        "p95TickMs": 5.915999999997439,
+        "before": {
+          "rss": 322146304,
+          "heapTotal": 197967872,
+          "heapUsed": 79738648,
+          "external": 24072674,
+          "arrayBuffers": 14581099
+        },
+        "after": {
+          "rss": 323293184,
+          "heapTotal": 197967872,
+          "heapUsed": 46508112,
+          "external": 25160930,
+          "arrayBuffers": 15669355
+        },
+        "cpu": {
+          "user": 515000,
+          "system": 0
+        }
+      },
+      "parityFirst64Ticks": "d45145cc7edb06ab67da2044ab673040b5c65f25d5e9e86dd9bf678438bb0c55",
+      "trials": [
+        {
+          "elapsedMs": 5004.095000000001,
+          "worldTicks": 1649,
+          "vehicleTicks": 26384,
+          "inferences": 13200,
+          "contactEvents": 393,
+          "resets": 18,
+          "worldPerS": 329.5301148359493,
+          "vehiclePerS": 5272.481837375189,
+          "inferencesPerS": 2637.8396093599335,
+          "simRealRatio": 5.492168580599155,
+          "medianTickMs": 4.24989999999525,
+          "p95TickMs": 5.7678000000014435,
+          "before": {
+            "rss": 326873088,
+            "heapTotal": 197967872,
+            "heapUsed": 102089304,
+            "external": 28450658,
+            "arrayBuffers": 18959083
+          },
+          "after": {
+            "rss": 317673472,
+            "heapTotal": 200851456,
+            "heapUsed": 31473392,
+            "external": 18595298,
+            "arrayBuffers": 9103723
+          },
+          "cpu": {
+            "user": 4969000,
+            "system": 63000
+          }
+        },
+        {
+          "elapsedMs": 5003.001500000013,
+          "worldTicks": 1625,
+          "vehicleTicks": 26000,
+          "inferences": 13008,
+          "contactEvents": 393,
+          "resets": 18,
+          "worldPerS": 324.8050195467652,
+          "vehiclePerS": 5196.880312748243,
+          "inferencesPerS": 2600.039196470352,
+          "simRealRatio": 5.413416992446087,
+          "medianTickMs": 4.269499999994878,
+          "p95TickMs": 5.824400000012247,
+          "before": {
+            "rss": 319782912,
+            "heapTotal": 200851456,
+            "heapUsed": 58282160,
+            "external": 19689314,
+            "arrayBuffers": 10197739
+          },
+          "after": {
+            "rss": 336424960,
+            "heapTotal": 201637888,
+            "heapUsed": 100899944,
+            "external": 39392738,
+            "arrayBuffers": 29901163
+          },
+          "cpu": {
+            "user": 5016000,
+            "system": 78000
+          }
+        },
+        {
+          "elapsedMs": 5004.693700000003,
+          "worldTicks": 1507,
+          "vehicleTicks": 24112,
+          "inferences": 12064,
+          "contactEvents": 357,
+          "resets": 16,
+          "worldPerS": 301.11732911846315,
+          "vehiclePerS": 4817.87726589541,
+          "inferencesPerS": 2410.5371323723552,
+          "simRealRatio": 5.018622151974386,
+          "medianTickMs": 4.2554999999993015,
+          "p95TickMs": 7.354699999996228,
+          "before": {
+            "rss": 337518592,
+            "heapTotal": 201637888,
+            "heapUsed": 127666368,
+            "external": 40486754,
+            "arrayBuffers": 30995179
+          },
+          "after": {
+            "rss": 325730304,
+            "heapTotal": 198754304,
+            "heapUsed": 46638224,
+            "external": 27369698,
+            "arrayBuffers": 17854315
+          },
+          "cpu": {
+            "user": 4891000,
+            "system": 156000
+          }
+        }
+      ],
+      "minVehiclePerS": 4817.87726589541,
+      "medianVehiclePerS": 5196.880312748243,
+      "maxVehiclePerS": 5272.481837375189
+    }
+  ]
+}

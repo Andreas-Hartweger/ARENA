@@ -1,0 +1,41 @@
+{
+  "sha": "c6de8a1a701589d559f8e07da4a4882a47da23df",
+  "dirty": "",
+  "browser": "151.0.7922.34",
+  "proof": {
+    "session": "ae305f0c-75e5-4ef0-b310-2ab028f1c19a",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "rows": 2,
+    "finish": 59.66469548933648,
+    "ghost": {
+      "session": "ae305f0c-75e5-4ef0-b310-2ab028f1c19a",
+      "config": "136b7103032450ed4fbd96f88a38a6bca890377ecb13aef7408bee1f829c74f1",
+      "driver": "racer",
+      "context": "49dc94ec478cbdb98451bf5049d22cfe012965443ff6fb469bcca0b969406674",
+      "lap": 1,
+      "duration": 57.21126524483345,
+      "originSeconds": 2.453430244503032,
+      "length": 659.9114857512855,
+      "schema": "arena.race.ghost.v1",
+      "interpolation": "linear-shortest-arc.v1",
+      "clock": "seconds-from-certified-start",
+      "count": 1718,
+      "byteLength": 70438,
+      "sha256": "068ffa58a8605c42385c377ed3ca4b0182ecfa5af5c57731fe342f18829528d4"
+    },
+    "bestLap": 57.21126524483345,
+    "sectors": [
+      20.32574299751849,
+      18.19425478314661,
+      18.691267464168348
+    ],
+    "tieKept": "record:race:ae305f0c-75e5-4ef0-b310-2ab028f1c19a:racer:1",
+    "checkpoint": "checkpoint:0ee65bde-d595-48c5-a58c-4d1fd87dc03a",
+    "restoredGeneration": 0,
+    "rollback": true,
+    "quota": true,
+    "retry": true,
+    "conflict": true
+  },
+  "errors": []
+}

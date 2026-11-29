@@ -1,7 +1,13 @@
 import { LabClient } from '../../src/app/labClient';
 import { defaultDraft } from '../../src/runtime/runConfig';
 import type { RunState } from '../../src/runtime/controller';
-import type { RunIndex } from '../../src/storage/checkpoint';
+import {
+  restore,
+  type Checkpoint,
+  type RunIndex,
+} from '../../src/storage/checkpoint';
+import { TrainingDatabase } from '../../src/storage/database';
+import { decode } from '../../src/storage/objects';
 import type { ObjectMeta } from '../../src/storage/objects';
 
 function probe() {
@@ -48,10 +54,42 @@ function probe() {
         run.globalGeneration < 3
       )
         throw Error('Missing durable boundaries');
-      return {
-        run,
-        checkpoints: storage.meta.filter((x) => x.kind === 'checkpoint').length,
-      };
+      const db = await TrainingDatabase.open();
+      try {
+        const restored = [];
+        for (const id of [run.automatic.at(-2)!, run.latest]) {
+          const entry = await db.get(id);
+          if (!entry) throw Error('Missing persisted checkpoint');
+          const { cp, evolution } = await restore(
+            db,
+            id,
+            decode<Checkpoint>(entry).runtime,
+            navigator.hardwareConcurrency,
+          );
+          if (
+            cp.runId !== run.id ||
+            (id === run.latest) !== (cp.phase === 'terminal')
+          )
+            throw Error('Wrong durable boundary');
+          restored.push({
+            id,
+            sha256: entry.meta.checksum,
+            phase: cp.phase,
+            generation: cp.counters.globalGeneration,
+            evaluations: cp.counters.logicalEpisodes,
+            population: evolution.population.length,
+            champion: cp.champion?.genome,
+          });
+        }
+        return {
+          run,
+          restored,
+          checkpoints: storage.meta.filter((x) => x.kind === 'checkpoint')
+            .length,
+        };
+      } finally {
+        db.close();
+      }
     },
     close: () => client.close(),
   };

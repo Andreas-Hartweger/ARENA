@@ -1,0 +1,265 @@
+{
+  "schema": "arena.race.panel.v1",
+  "group": "training",
+  "root": 291590372,
+  "contracts": {
+    "track": "academy.v1",
+    "physics": "first-drive.v1",
+    "world": "arena.race.world.v1",
+    "sensorHz": 30,
+    "decisionHz": 30,
+    "physicsHz": 60,
+    "task": {
+      "laps": 1,
+      "maxTicks": 7200,
+      "graceTicks": 300,
+      "noProgressTicks": 900,
+      "progressM": 2
+    },
+    "precision": "float64",
+    "terminal": "certified-goal-before-timeout-before-no-progress",
+    "postFinish": "active-through-common-horizon"
+  },
+  "cases": [
+    {
+      "id": "T-FOLLOW",
+      "class": "follow",
+      "seed": 2044727472,
+      "purpose": "training",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 10,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560",
+      "evaluation": "7151546cd904a732155fc3de9c4701d19b0bfff4a6e8ce9ba8e8cd20b3eb6fcd"
+    },
+    {
+      "id": "T-PASS",
+      "class": "pass",
+      "seed": 1570820167,
+      "purpose": "training",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": 1.4,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15,
+          "lateralM": -1.4,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 8,
+          "delayTicks": 0,
+          "brakeTick": 0,
+          "brakeDuration": 0,
+          "laneM": 1.4
+        }
+      ],
+      "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e",
+      "evaluation": "02a6ae26ed42096c6a0bb7f4f710006e13f88b983a9cd26e3bf4efeb4564c285"
+    },
+    {
+      "id": "T-DUEL",
+      "class": "duel",
+      "seed": 3371523501,
+      "purpose": "training",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": -2,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13,
+          "lateralM": 2,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        }
+      ],
+      "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2",
+      "evaluation": "4fa6f84c69e7435fa3a14513d74cd67c1fa0d88205ddfc7132a71a133f5490a7"
+    },
+    {
+      "id": "T-FIELD",
+      "class": "field",
+      "seed": 1346423621,
+      "purpose": "training",
+      "focal": 2,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": -2,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -13,
+          "lateralM": 2,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -18,
+          "lateralM": -2,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -23,
+          "lateralM": 2,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+          "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662"
+        },
+        {
+          "kind": "neural-v1",
+          "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        }
+      ],
+      "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6",
+      "evaluation": "b0e4eb122c1c4a97cf6472ef8d57a3057e5b2618f15b7759827f35aacf5aeb45"
+    },
+    {
+      "id": "T-LEAD",
+      "class": "lead",
+      "seed": 718612657,
+      "purpose": "training",
+      "focal": 0,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 14,
+          "delayTicks": 20,
+          "brakeTick": 0,
+          "brakeDuration": 0
+        }
+      ],
+      "effective": "a11708fecdbfd8f57d93d5bfea25df13e20fed62074ea994981a98b0f971d0be",
+      "evaluation": "f60e92d82355b347c32b6ff73c1b3e17c4904b763ce97e4d77773ec13c198a77"
+    },
+    {
+      "id": "T-BRAKE",
+      "class": "brake",
+      "seed": 107249159,
+      "purpose": "training",
+      "focal": 1,
+      "starts": [
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -8,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        },
+        {
+          "version": 1,
+          "kind": "road",
+          "stationM": -15,
+          "lateralM": 0,
+          "headingRad": 0,
+          "speedMps": 0
+        }
+      ],
+      "opponents": [
+        {
+          "kind": "pace-v1",
+          "speedMps": 12,
+          "delayTicks": 0,
+          "brakeTick": 170,
+          "brakeDuration": 45
+        }
+      ],
+      "effective": "29b5db28f017a193c9f4ac44be7f8920a8b55ed7dee209f2b2cfbd78c542a0dd",
+      "evaluation": "67ebf6aad1ddbc2f9e9e6065eb8d018a8bcc63ee5e96cb1c871e36f05b0130c5"
+    }
+  ],
+  "hash": "cc44dafc6100f9e943f8f901c52a875992ae28d5b5107c612540d64d437b63a1"
+}

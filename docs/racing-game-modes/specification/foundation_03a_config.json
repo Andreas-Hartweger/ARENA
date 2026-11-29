@@ -1,0 +1,70 @@
+{
+  "schema": "arena.03a.plan.v1",
+  "status": "planned",
+  "counts": {
+    "decisions": 192,
+    "tasks": 24,
+    "checks": 226,
+    "nominal_runs": 11,
+    "nominal_focal_episodes": 22528
+  },
+  "research": {
+    "total_machine_hours": 12,
+    "regular_focal_scenario_episodes": 24000,
+    "all_vehicle_ticks": 300000000,
+    "validation_reserve_hours": 2.4,
+    "validation_reserve_ticks": 60000000,
+    "population": 64,
+    "scenarios_per_candidate": 2,
+    "episode_max_ticks": 7200,
+    "dev_cases": 24,
+    "final_cases": 24,
+    "max_frozen_candidates": 2,
+    "min_success_total": 18,
+    "min_success_per_field": 8,
+    "field_sizes": [
+      2,
+      4
+    ],
+    "severe_normal_mps": 10,
+    "min_contactfree_fraction_of_success": 0.8,
+    "optional_overtaking_cases": 12,
+    "min_overtake_success": 8
+  },
+  "race": {
+    "physics_hz": 60,
+    "standard_inference_hz": 30,
+    "max_field_target": 16,
+    "standard_field_target": 8,
+    "quick_laps": 5,
+    "custom_laps": [
+      1,
+      100
+    ],
+    "custom_timed_minutes": [
+      1,
+      60
+    ],
+    "academy_main_deadline_per_lap_s": 120,
+    "academy_main_extra_s": 120,
+    "finish_grace_s": 120,
+    "series_cap": 32,
+    "ghost_hz": 30,
+    "ghost_regular_samples_max": 120000,
+    "ghost_bytes_max": 8388608,
+    "visible_endurance_real_s": 1200,
+    "headless_endurance_real_s": 7200,
+    "reference_fps_median_min": 30,
+    "reference_p95_ms_max": 50
+  },
+  "snapshot": {
+    "main": "e6a95a92b6241a750ba7fff599ff2dac123c3149",
+    "pr8_head": "d80c3a414d91460e1535e73c8e63b08dbbcaae94",
+    "pr8_status": "open draft",
+    "02d_checks": {
+      "belegt": 127,
+      "teilbelegt": 26,
+      "offen": 5
+    }
+  }
+}

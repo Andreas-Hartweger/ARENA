@@ -1,0 +1,805 @@
+{
+  "schema": "arena.race.freeze.v1",
+  "source": "b90763e7d61088f438b8e9c4f2c60c64c7c5acc5",
+  "panels": {
+    "schema": "arena.race.commitments.v1",
+    "source": "ec5f456a3aef91b858c976adc97148f0245a0408",
+    "optionalPass": false,
+    "panels": {
+      "training": {
+        "count": 6,
+        "hash": "cc44dafc6100f9e943f8f901c52a875992ae28d5b5107c612540d64d437b63a1",
+        "sha256": "e4e30ded056843f10c6f39fbdc6318599889d965f7e5760fe60350ebbf80cf78"
+      },
+      "development": {
+        "count": 24,
+        "hash": "f1abe6f56985bac8b10998bdd08b561544ddd0aa468857864d0a0c34839dd019",
+        "sha256": "177510026a5dbfd03ff436d22e621170216a768f5af9d044fd28d5e868ed4247"
+      },
+      "final": {
+        "count": 24,
+        "hash": "034b1083a54db7c0f5232fa21a2c42e9c0f7a76b1c1e278bb1ba2a44cda137c2",
+        "sha256": "71a4a7e925a5798133e976f69bff825348cf958a16e31b23bdf596683344b99f"
+      }
+    }
+  },
+  "soloPanels": {
+    "holdout": {
+      "count": 60,
+      "contentHash": "0de9fdb11112ccf66308cee0cdd92b86d6eeabf851a71be80e1c529f78d7877e",
+      "sha256": "f9f14152ade8d48bac53aa6c3aa9725c3ec060412243d5800dca7236c50a0ec5"
+    },
+    "endurance": {
+      "count": 12,
+      "contentHash": "b40f1e4212ce4748e7ad6e5b87afaac16b259f9781190ef04da1d2d946d8b430",
+      "sha256": "9710531742a79b4e28f392ac36433f0bc9bf75596fa0261dade2e679a1074bef"
+    }
+  },
+  "ranked": [
+    {
+      "id": "S17-42",
+      "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+      "stats": {
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "complete": true,
+        "success": 12,
+        "groups": [
+          8,
+          4
+        ],
+        "minGroup": 4,
+        "severe": 1,
+        "clean": 10,
+        "cleanFraction": 0.8333333333333334,
+        "lap": {
+          "median": 65.48976543048275,
+          "mean": 66.21327833212023,
+          "fastest": 52.55283488664696,
+          "slowest": 91.038353598112
+        },
+        "wins": 0,
+        "overtakes": 1,
+        "raceQualified": false
+      }
+    },
+    {
+      "id": "R4-A-401",
+      "run": {
+        "id": "R4-A-401",
+        "arm": "R3",
+        "seed": 401,
+        "generations": 3
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:b5327699-ee04-4116-bfb8-028d62cd73c8",
+      "stats": {
+        "genome": "7d9017305b133b7cb012ee067e4e499834d23aee19494ec8d5ba078bee9ea0ae",
+        "complete": true,
+        "success": 11,
+        "groups": [
+          7,
+          4
+        ],
+        "minGroup": 4,
+        "severe": 2,
+        "clean": 5,
+        "cleanFraction": 0.45454545454545453,
+        "lap": {
+          "median": 71.94662683877331,
+          "mean": 74.20928587353993,
+          "fastest": 59.51999261649109,
+          "slowest": 100.13888290727267
+        },
+        "wins": 0,
+        "overtakes": 4,
+        "raceQualified": false
+      },
+      "path": "development-r4-a-401.json",
+      "sha256": "305bfa0c08a497d47615d87c8e876a040ebab07bdd8119c43187001292df7691",
+      "definition": "ed28ac3cbe98e72b6198321ea4e56017afa0e6e3915f785cf440ae2bdc2bcbf9",
+      "work": {
+        "evaluations": 384,
+        "attempts": 384,
+        "ticks": 5529600,
+        "generationMs": 148002.68800000008,
+        "peakCoordinatorRSS": 1537503232
+      },
+      "usage": {
+        "charged": {
+          "ms": 8435041,
+          "ticks": 207979200,
+          "episodes": 10368
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R2-302",
+      "run": {
+        "id": "R2-302",
+        "arm": "R2",
+        "seed": 302,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:9c87dae8-d8b9-47a6-aaab-d85f1f683a79",
+      "stats": {
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "complete": true,
+        "success": 11,
+        "groups": [
+          8,
+          3
+        ],
+        "minGroup": 3,
+        "severe": 2,
+        "clean": 8,
+        "cleanFraction": 0.7272727272727273,
+        "lap": {
+          "median": 83.79835866431598,
+          "mean": 82.3216640586063,
+          "fastest": 73.55929318756458,
+          "slowest": 89.42011219454822
+        },
+        "wins": 0,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r2-302.json",
+      "sha256": "4e0e2765b9707934c4e3cc91e7f619e3a19c021e82c52da456d9996f79440a1c",
+      "definition": "516ee71a95cb495745e6128a047c31c9336f32a35a0cf362ce13399735702aae",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 35942400,
+        "generationMs": 1652534.4591000015,
+        "peakCoordinatorRSS": 1495429120
+      },
+      "usage": {
+        "charged": {
+          "ms": 6685664,
+          "ticks": 151128000,
+          "episodes": 6656
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R3-302",
+      "run": {
+        "id": "R3-302",
+        "arm": "R3",
+        "seed": 302,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:c1a4c52a-9ac3-4b40-8fb3-49cf83d5836d",
+      "stats": {
+        "genome": "efe0c30d7a493ddbb92996edb36abbe096a02badd07fc9d1881b86635b47e90f",
+        "complete": true,
+        "success": 10,
+        "groups": [
+          6,
+          4
+        ],
+        "minGroup": 4,
+        "severe": 3,
+        "clean": 4,
+        "cleanFraction": 0.4,
+        "lap": {
+          "median": 72.27034949666978,
+          "mean": 73.6570102431849,
+          "fastest": 65.55961737969045,
+          "slowest": 84.58059789445294
+        },
+        "wins": 0,
+        "overtakes": 1,
+        "raceQualified": false
+      },
+      "path": "development-r3-302.json",
+      "sha256": "eb5854370fbad4c166423fab2c7780ebbb4ff6b01251d6c7b32a6972df19f790",
+      "definition": "64bac140d03009f8ad44c8542479477f4e2e000b4422d8c9c56e5eb97e7e84ab",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 24883200,
+        "generationMs": 805678.0895000007,
+        "peakCoordinatorRSS": 1502990336
+      },
+      "usage": {
+        "charged": {
+          "ms": 8253850,
+          "ticks": 201931200,
+          "episodes": 9984
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R3-301",
+      "run": {
+        "id": "R3-301",
+        "arm": "R3",
+        "seed": 301,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:f712b301-aa31-4a6b-b571-fe17d69bfd94",
+      "stats": {
+        "genome": "676ad76b725dc04ae5aa42a667a6b7737ec20a5d20f023e647f772511e9980ba",
+        "complete": true,
+        "success": 9,
+        "groups": [
+          7,
+          2
+        ],
+        "minGroup": 2,
+        "severe": 6,
+        "clean": 6,
+        "cleanFraction": 0.6666666666666666,
+        "lap": {
+          "median": 77.69269825494203,
+          "mean": 77.40059125822512,
+          "fastest": 70.34628536603778,
+          "slowest": 87.75912492109784
+        },
+        "wins": 1,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r3-301.json",
+      "sha256": "2adbea0dc272642548bc2ce2bf2da354ed3175d1f338db1e75e6cb9a56f46774",
+      "definition": "efa560c01506f1abbb814fefccef237b26a4f66c206118c42756e57728e1fe94",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 24883200,
+        "generationMs": 745263.074099998,
+        "peakCoordinatorRSS": 1547608064
+      },
+      "usage": {
+        "charged": {
+          "ms": 7469048,
+          "ticks": 176529600,
+          "episodes": 8320
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "S21-43",
+      "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+      "stats": {
+        "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662",
+        "complete": true,
+        "success": 8,
+        "groups": [
+          6,
+          2
+        ],
+        "minGroup": 2,
+        "severe": 8,
+        "clean": 4,
+        "cleanFraction": 0.5,
+        "lap": {
+          "median": 62.64754407858675,
+          "mean": 66.44525633448166,
+          "fastest": 59.141486052764776,
+          "slowest": 83.79000748997176
+        },
+        "wins": 0,
+        "overtakes": 5,
+        "raceQualified": false
+      }
+    },
+    {
+      "id": "R4-B-401",
+      "run": {
+        "id": "R4-B-401",
+        "arm": "R2",
+        "seed": 401,
+        "generations": 3
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:1454112d-6dbf-46af-8c43-512ecd3fdee8",
+      "stats": {
+        "genome": "e2f4f939f6c7f50ded3a0910633b29352fbf534a1aae3a01d441f84537ec5b84",
+        "complete": true,
+        "success": 6,
+        "groups": [
+          4,
+          2
+        ],
+        "minGroup": 2,
+        "severe": 8,
+        "clean": 2,
+        "cleanFraction": 0.3333333333333333,
+        "lap": {
+          "median": 68.62381169836505,
+          "mean": 69.07920978106667,
+          "fastest": 60.330671319563166,
+          "slowest": 78.45659835057293
+        },
+        "wins": 0,
+        "overtakes": 2,
+        "raceQualified": false
+      },
+      "path": "development-r4-b-401.json",
+      "sha256": "6a6689f15fc5ca749506ceab53f76eb5f317f47d4cedd9989e7af9a1888adb67",
+      "definition": "ed38d5aa3affd862a4351e7b95589e945331537dcfcfb1435bf106c024ab3288",
+      "work": {
+        "evaluations": 384,
+        "attempts": 384,
+        "ticks": 8294400,
+        "generationMs": 338594.10269999877,
+        "peakCoordinatorRSS": 1472847872
+      },
+      "usage": {
+        "charged": {
+          "ms": 8978164,
+          "ticks": 222840000,
+          "episodes": 11136
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R4-A-402",
+      "run": {
+        "id": "R4-A-402",
+        "arm": "R3",
+        "seed": 402,
+        "generations": 3
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:77bbad8b-4b7d-4b31-8683-1c99febf25d1",
+      "stats": {
+        "genome": "acedf86eb6e15d16c478fb6e72ff019b25931a48ed00f34f6dcb2dd6b9ef6c93",
+        "complete": true,
+        "success": 4,
+        "groups": [
+          3,
+          1
+        ],
+        "minGroup": 1,
+        "severe": 1,
+        "clean": 3,
+        "cleanFraction": 0.75,
+        "lap": {
+          "median": 85.26539096606831,
+          "mean": 85.19346129768849,
+          "fastest": 73.41256392197297,
+          "slowest": 96.83049933664434
+        },
+        "wins": 0,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r4-a-402.json",
+      "sha256": "a566891ea8731197643b4c0c650937ceb0c4b5b67ddb1f0f5aa5de5b3f3e3e6f",
+      "definition": "7596e020adb1e6d2e2df2eb782950a111b69de08bcefb2b3a2adb8fa4ff8e5cd",
+      "work": {
+        "evaluations": 384,
+        "attempts": 384,
+        "ticks": 5529600,
+        "generationMs": 146726.49599999934,
+        "peakCoordinatorRSS": 1547751424
+      },
+      "usage": {
+        "charged": {
+          "ms": 8615575,
+          "ticks": 214027200,
+          "episodes": 10752
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R4-B-402",
+      "run": {
+        "id": "R4-B-402",
+        "arm": "R2",
+        "seed": 402,
+        "generations": 3
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:9997cd29-c341-4b58-b3fd-71867fd4c0a8",
+      "stats": {
+        "genome": "b0a9bc26ed90e73ee1665daf3ad106506734db7344c1ca1183e0ea040153b44d",
+        "complete": true,
+        "success": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "minGroup": 1,
+        "severe": 10,
+        "clean": 1,
+        "cleanFraction": 0.5,
+        "lap": {
+          "median": 77.11444336755929,
+          "mean": 77.11444336755929,
+          "fastest": 74.68982037085276,
+          "slowest": 79.53906636426584
+        },
+        "wins": 0,
+        "overtakes": 1,
+        "raceQualified": false
+      },
+      "path": "development-r4-b-402.json",
+      "sha256": "326c692038c7ec8029e44368ec53a569bb0206af2d90a915ba0e91116e392756",
+      "definition": "e2f3a4c8da152250deda7e52b3217b5ac3757fc55b2bc4d05f05807f48bf00ba",
+      "work": {
+        "evaluations": 384,
+        "attempts": 384,
+        "ticks": 8294400,
+        "generationMs": 346356.86659999937,
+        "peakCoordinatorRSS": 1551638528
+      },
+      "usage": {
+        "charged": {
+          "ms": 9340211,
+          "ticks": 231652800,
+          "episodes": 11520
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "S23-42",
+      "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+      "stats": {
+        "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe",
+        "complete": true,
+        "success": 1,
+        "groups": [
+          1,
+          0
+        ],
+        "minGroup": 0,
+        "severe": 9,
+        "clean": 1,
+        "cleanFraction": 1,
+        "lap": {
+          "median": 50.73437173288453,
+          "mean": 50.73437173288453,
+          "fastest": 50.73437173288453,
+          "slowest": 50.73437173288453
+        },
+        "wins": 0,
+        "overtakes": 2,
+        "raceQualified": false
+      }
+    },
+    {
+      "id": "R1-301",
+      "run": {
+        "id": "R1-301",
+        "arm": "R1",
+        "seed": 301,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:04ad2d0d-ec1d-4c52-ae1e-0f8b65d649bd",
+      "stats": {
+        "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+        "complete": true,
+        "success": 1,
+        "groups": [
+          0,
+          1
+        ],
+        "minGroup": 0,
+        "severe": 15,
+        "clean": 0,
+        "cleanFraction": 0,
+        "lap": {
+          "median": 76.9973433886632,
+          "mean": 76.9973433886632,
+          "fastest": 76.9973433886632,
+          "slowest": 76.9973433886632
+        },
+        "wins": 0,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r1-301.json",
+      "sha256": "237ca860be6c154912ed66f364e77f6abd02acfa7a3e163a54c4021404043e5b",
+      "definition": "b7dcbb5cc82c39f25104e15ffa4ae9666db3bf7e0662a9926f9d69da15c31764",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 35942400,
+        "generationMs": 1012893.4184000002,
+        "peakCoordinatorRSS": 1497444352
+      },
+      "usage": {
+        "charged": {
+          "ms": 1729980,
+          "ticks": 42264000,
+          "episodes": 1664
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R2-301",
+      "run": {
+        "id": "R2-301",
+        "arm": "R2",
+        "seed": 301,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:26f959cf-138b-4a25-a5ec-cad43694d97d",
+      "stats": {
+        "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+        "complete": true,
+        "success": 1,
+        "groups": [
+          0,
+          1
+        ],
+        "minGroup": 0,
+        "severe": 15,
+        "clean": 0,
+        "cleanFraction": 0,
+        "lap": {
+          "median": 76.9973433886632,
+          "mean": 76.9973433886632,
+          "fastest": 76.9973433886632,
+          "slowest": 76.9973433886632
+        },
+        "wins": 0,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r2-301.json",
+      "sha256": "4e263e43e5e28d055587f878983c79844afe2691c15a8759f3d5db3041105573",
+      "definition": "6856c360509fa9bf9402ac8f6791fa4ff0fad7d6644d0fdcf66291f1ba281705",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 35942400,
+        "generationMs": 1673454.7593,
+        "peakCoordinatorRSS": 1479639040
+      },
+      "usage": {
+        "charged": {
+          "ms": 4994037,
+          "ticks": 114667200,
+          "episodes": 4992
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "id": "R1-302",
+      "run": {
+        "id": "R1-302",
+        "arm": "R1",
+        "seed": 302,
+        "generations": 13
+      },
+      "workers": 8,
+      "checkpoint": "checkpoint:d53b322e-c0bf-4d0f-8a3f-2f48a9380324",
+      "stats": {
+        "genome": "bbcf18e79c026b332315770579699bb38fd0a08455ed40b96194dfd2c41b1e5c",
+        "complete": true,
+        "success": 1,
+        "groups": [
+          1,
+          0
+        ],
+        "minGroup": 0,
+        "severe": 8,
+        "clean": 0,
+        "cleanFraction": 0,
+        "lap": {
+          "median": 86.17063616514405,
+          "mean": 86.17063616514405,
+          "fastest": 86.17063616514405,
+          "slowest": 86.17063616514405
+        },
+        "wins": 0,
+        "overtakes": 0,
+        "raceQualified": false
+      },
+      "path": "development-r1-302.json",
+      "sha256": "536c43b0acbe1e9e5b0c7940c96df712e6d165defccbef93b00388ef340d10ab",
+      "definition": "7ebade17ec6f0e915be3ffb65ba65fdba66c853739796c66e2d5a252e53d36ba",
+      "work": {
+        "evaluations": 1664,
+        "attempts": 1664,
+        "ticks": 35942400,
+        "generationMs": 1584319.208900001,
+        "peakCoordinatorRSS": 1477455872
+      },
+      "usage": {
+        "charged": {
+          "ms": 3302685,
+          "ticks": 78724800,
+          "episodes": 3328
+        },
+        "reserved": {
+          "ms": 120000,
+          "ticks": 0,
+          "episodes": 0
+        }
+      }
+    }
+  ],
+  "budgetStop": null,
+  "primary": {
+    "phase": "primary",
+    "arms": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "rate": 9454,
+    "workers": 8,
+    "benchmark": "5501e9e1d84308b604062efdf5059b96b830a613",
+    "runs": [
+      {
+        "id": "R1-301",
+        "arm": "R1",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R1-302",
+        "arm": "R1",
+        "seed": 302,
+        "generations": 13
+      },
+      {
+        "id": "R2-301",
+        "arm": "R2",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R2-302",
+        "arm": "R2",
+        "seed": 302,
+        "generations": 13
+      },
+      {
+        "id": "R3-301",
+        "arm": "R3",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R3-302",
+        "arm": "R3",
+        "seed": 302,
+        "generations": 13
+      }
+    ],
+    "regularTicks": 193536000,
+    "episodes": 9984,
+    "panelTicks": 3110400,
+    "available": {
+      "ms": 33734373,
+      "ticks": 234196800,
+      "episodes": 24000
+    },
+    "anticipatedMs": 20800339,
+    "reserveTicks": 5529600
+  },
+  "replication": {
+    "phase": "replication",
+    "arms": [
+      "R3",
+      "R2"
+    ],
+    "rate": 9454,
+    "workers": 8,
+    "benchmark": "5501e9e1d84308b604062efdf5059b96b830a613",
+    "runs": [
+      {
+        "id": "R4-A-401",
+        "arm": "R3",
+        "seed": 401,
+        "generations": 3
+      },
+      {
+        "id": "R4-A-402",
+        "arm": "R3",
+        "seed": 402,
+        "generations": 3
+      },
+      {
+        "id": "R4-B-401",
+        "arm": "R2",
+        "seed": 401,
+        "generations": 3
+      },
+      {
+        "id": "R4-B-402",
+        "arm": "R2",
+        "seed": 402,
+        "generations": 3
+      }
+    ],
+    "regularTicks": 27648000,
+    "episodes": 1536,
+    "panelTicks": 2073600,
+    "available": {
+      "ms": 26186150,
+      "ticks": 38068800,
+      "episodes": 14016
+    },
+    "anticipatedMs": 3143813,
+    "reserveTicks": 5529600
+  },
+  "optionalScratch": "deferred: single seed without matched comparison",
+  "candidates": [
+    {
+      "id": "S17-42",
+      "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+      "stats": {
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+        "complete": true,
+        "success": 12,
+        "groups": [
+          8,
+          4
+        ],
+        "minGroup": 4,
+        "severe": 1,
+        "clean": 10,
+        "cleanFraction": 0.8333333333333334,
+        "lap": {
+          "median": 65.48976543048275,
+          "mean": 66.21327833212023,
+          "fastest": 52.55283488664696,
+          "slowest": 91.038353598112
+        },
+        "wins": 0,
+        "overtakes": 1,
+        "raceQualified": false
+      },
+      "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "role": "regular"
+    }
+  ]
+}

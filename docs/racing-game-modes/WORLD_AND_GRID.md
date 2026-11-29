@@ -1,0 +1,14 @@
+# Gemeinsame Welt und Startaufstellung
+
+Der Rennadapter aktiviert die gekoppelte Kontaktauflösung sowie den Messkanal des bestehenden Weltkerns. Alle Fahrer beobachten denselben vorherigen Zustand. Im isolierten Modus trennt der Kern Fahrzeuge bei Kontakten und Wahrnehmung. Das Roster akzeptiert menschliche Fahrer, hashgebundene Modelle und benannte technische Fixtures. Replay-Ghosts haben keinen Controller und keinen Platz im Roster. Die tatsächliche Ghost-Wiedergabe gehört zu GM-003.
+
+Bei 100 und 250 km/h führte der konservative Rotationstest im schrägen Gegenverkehr bzw. an der dünnen Barriere nach einem bereits aufgelösten Kontakt zum Sicherheitsstopp. Der Rennpfad prüft zusätzlich die Projektionen der Polygone an beiden Enden des Teilschritts. Die obere Grenze der Abweichung einer rotierenden Ecke von ihrer Sehne beträgt `r · ω² · Δt² / 8`. Nur eine über das ganze Intervall nachgewiesene Trennung verwirft den Verdachtsfall. Der historische Solo-Evaluator behält die bisherige Bewegungsprüfung.
+
+- Der Vergleich gegen 512 diagnostische Teilschritte je 60-Hz-Tick umfasst 20, 100 und 250 km/h, gerade und um 0,18 rad verdrehte Fahrzeuge, eine 2-cm-Barriere und Gegenverkehr. Alle zwölf Fälle lösten einen Kontakt aus. Die Tests prüfen Energie, Restdurchdringung, Position, Geschwindigkeit und Drehrate. Bei Gegenverkehr kommt die Impulsbilanz hinzu.
+- Der statische Barrierenindex lieferte in 600 reproduzierbaren Stichproben dieselben Kandidaten in derselben Reihenfolge wie die vollständige Suche. Getrennte Prüfungen decken Kettenkontakt, Richtung des Reibimpulses, Spiegelsymmetrie und den letzten bestätigten Frame bei einem Fehler im zweiten Fahrzeug ab.
+- Academy-Startplätze für 1, 2, 4, 8 und 16 GT-01 wurden im realen Weltadapter angelegt. Alle vier Ecken lagen auf Asphalt und vor der Startlinie. Der Preflight prüft die OBB gegen Barrieren und andere Fahrzeuge. Der Solo-Mittelpunkt blieb bei (−8, 70) m. Die Leistungsmessung für die Auswahl der Feldgröße steht in QA-A01/A02 an.
+- Version und Genomhash werden vor der Erzeugung einer gemeinsamen Welt geprüft. Tests decken doppelte Instanz- und Slot-IDs, fehlende oder unpassende Modelle, Startnummer/Farbe, reproduzierbare Rotation und Zufallsverteilung sowie getrennte Fahrerzustände bei gleicher Modellversion ab.
+
+Der lokale Kurzlauf mit `vitest run tests/racing tests/collision tests/game tests/ai tests/training/worldFeed.test.ts` bestand 58 Tests in elf Dateien. [Kontaktfälle](../../tests/racing/collision.test.ts) · [Roster und Beobachtung](../../tests/racing/roster.test.ts) · [Historische atomare Fehlerfälle](../../tests/collision/contacts.test.ts)
+
+Der Gesamtcheck bestand mit 262 Tests, TypeScript, ESLint, Formatprüfung und Vite-Build. Vite meldete einen App-Chunk von 570,51 kB. Die Kalibrierung ergab 229 Ticks bis 100 km/h, 248,341174 km/h Spitze und 31,174882 m Bremsweg.

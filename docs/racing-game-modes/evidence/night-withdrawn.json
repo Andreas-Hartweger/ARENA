@@ -1,0 +1,18 @@
+[
+  {
+    "utc": "2026-11-29T11:58:43.513Z",
+    "state": "scheduled",
+    "id": "night-20261129",
+    "host": "Benjamins-Yoga",
+    "supervisor": 46048,
+    "source": "0cde81ad8b2271b7a7045bac38f870c250ea3b95",
+    "notBefore": "2026-11-29T16:00:00.000Z"
+  },
+  {
+    "state": "withdrawn-before-dispatch",
+    "utc": "2026-11-29T12:12:42.0802893Z",
+    "reason": "New product review finding in the time trial progress index; bind the replacement night run after verification.",
+    "source": "0cde81ad8b2271b7a7045bac38f870c250ea3b95",
+    "supervisor": 46048
+  }
+]

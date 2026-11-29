@@ -1,0 +1,1975 @@
+{
+  "source": "b90763e7d61088f438b8e9c4f2c60c64c7c5acc5",
+  "definition": "516ee71a95cb495745e6128a047c31c9336f32a35a0cf362ce13399735702aae",
+  "artifacts": {
+    "episodes.ndjson.gz": {
+      "size": 734561,
+      "sha256": "141f2c781ab5341eb58e9d9b9fadfce1dbf5259fd2716a9b1f9de6bbd21fc46e"
+    },
+    "generations.ndjson": {
+      "size": 36191,
+      "sha256": "de35fe2af6de58ff927125ea650cbf9438d579db60d2b7bd718e00401cb23475"
+    }
+  },
+  "work": {
+    "evaluations": 1664,
+    "attempts": 1664,
+    "ticks": 35942400,
+    "generationMs": 1652534.4591000015,
+    "peakCoordinatorRSS": 1495429120
+  },
+  "run": {
+    "id": "R2-302",
+    "arm": "R2",
+    "seed": 302,
+    "generations": 13
+  },
+  "workers": 8,
+  "checkpoint": "checkpoint:9c87dae8-d8b9-47a6-aaab-d85f1f683a79",
+  "measured": {
+    "expected": [
+      {
+        "id": "D-RACE-01",
+        "group": 2,
+        "effective": "30cb70fbfdc246a290616486d4e132f319a9af982cd871d04115ea6097cdeeba"
+      },
+      {
+        "id": "D-RACE-02",
+        "group": 2,
+        "effective": "d6d038692315988300f0ed2b6291530c7f2114ea1ef8ebd46110edfc89b6cadb"
+      },
+      {
+        "id": "D-RACE-03",
+        "group": 2,
+        "effective": "9b0945c0ee9508f37cac16320595cefac03bb0523b9a46d23108dd8d990efe21"
+      },
+      {
+        "id": "D-RACE-04",
+        "group": 2,
+        "effective": "4208f63f5462b91d85fab5883d59d8488c363d779b0f9f9177d52d21a727d87b"
+      },
+      {
+        "id": "D-RACE-05",
+        "group": 2,
+        "effective": "b6e3b522a67f0610c8ead09887ea30c7a6ad9e7e4cdb225f575ffefb9bc98c9f"
+      },
+      {
+        "id": "D-RACE-06",
+        "group": 2,
+        "effective": "c7ff2db1cc397d6def7bdb00ab205bc7bae6c8e8851969ed9284be4a33eecfdb"
+      },
+      {
+        "id": "D-RACE-07",
+        "group": 2,
+        "effective": "5a0257379def5690a1db45f9b33aca928394dd7b9cfb802dea4783b0821a69f0"
+      },
+      {
+        "id": "D-RACE-08",
+        "group": 2,
+        "effective": "e5d2ac52cd2c7851c9cdd760e0482bc13b9647defb38ad93edd9b56f89764804"
+      },
+      {
+        "id": "D-RACE-09",
+        "group": 2,
+        "effective": "72f85cdd27dc86f84373ee8ce43f90a0794b5e27c93672adbc887bda6d0f7869"
+      },
+      {
+        "id": "D-RACE-10",
+        "group": 2,
+        "effective": "19880c5432ea036141a4b6376b9798ad285100556144f1ce8d7567e56224eb95"
+      },
+      {
+        "id": "D-RACE-11",
+        "group": 2,
+        "effective": "4c0ad5406baf76f9f3c394a7b0b099f96683a17f767cc613a2f872d07565dd47"
+      },
+      {
+        "id": "D-RACE-12",
+        "group": 2,
+        "effective": "579a26352953d4df95ab5bfdb64d75550ee3d172ee41509c62cc38dcd22d911d"
+      },
+      {
+        "id": "D-RACE-13",
+        "group": 4,
+        "effective": "ff22b23766b493d1695e0cf15e3f51c2169ded5ee9de9af2b15cb96685688f8a"
+      },
+      {
+        "id": "D-RACE-14",
+        "group": 4,
+        "effective": "96e5e0cba6889fc889047e93f8a0745a2b3008ff17e3c3147a26fffb44a78071"
+      },
+      {
+        "id": "D-RACE-15",
+        "group": 4,
+        "effective": "17cb6f5c3c7884f058eda5a91021a8561665bb519ea0d36465034d32959e2d77"
+      },
+      {
+        "id": "D-RACE-16",
+        "group": 4,
+        "effective": "bdcf48a8f11056e45d8639881792c25e9e1f6e506faf178749b033428288611d"
+      },
+      {
+        "id": "D-RACE-17",
+        "group": 4,
+        "effective": "9804ce5823f4c9838491bd13f65a9b18ae2a5c08e81f54c3ade248b24a6c21ef"
+      },
+      {
+        "id": "D-RACE-18",
+        "group": 4,
+        "effective": "591aee3083e9a87922c2279365fcab5c14af47eeae885a70cf5503c1b00ed7d5"
+      },
+      {
+        "id": "D-RACE-19",
+        "group": 4,
+        "effective": "4f722d9de99fe1de1985dfed2a348631f47932314b7715224c20d797a48ec0b8"
+      },
+      {
+        "id": "D-RACE-20",
+        "group": 4,
+        "effective": "dea73eacadcbc16c9b692ad774ccbdd841edd49df7855969810a688a64758b5b"
+      },
+      {
+        "id": "D-RACE-21",
+        "group": 4,
+        "effective": "e4a83a04774724b68fb4a1129ed885db43131394e9a267126553e7a9f7e247b4"
+      },
+      {
+        "id": "D-RACE-22",
+        "group": 4,
+        "effective": "cfb96a525eb90ac90a71846925918583e8890b9ebf70614b6362e4241cca7da2"
+      },
+      {
+        "id": "D-RACE-23",
+        "group": 4,
+        "effective": "2615bdbaac80f9e217bd7f25deb79f3945cbb19e86bbfff6bee38fef62e1d189"
+      },
+      {
+        "id": "D-RACE-24",
+        "group": 4,
+        "effective": "e69d6a5a27025955b1dc0a49cf10ae38ea53ea14024eb748956d5e48f9a62f13"
+      }
+    ],
+    "actual": [
+      {
+        "id": "D-RACE-01",
+        "group": 2,
+        "effective": "30cb70fbfdc246a290616486d4e132f319a9af982cd871d04115ea6097cdeeba",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "e756db27e36f5001f8bbaccafe343d4b8f84810ffe83289acc4af190ea6cfa8b",
+        "seed": 3533782867,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 5087,
+          "duration": 84.78333333333333,
+          "stalled": true,
+          "fitness": {
+            "P": 0.7474049979314046,
+            "A": 0.9999301620198396,
+            "K": 0.7142857142857143,
+            "T": 0.7474049979314046,
+            "Q": 0.6976684288639994,
+            "R": 657.7456509770004,
+            "F": 657.7456509770004,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              85.86378276001746
+            ],
+            "vehicleClusters": 4,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 7.108430635208636,
+            "C": 0,
+            "effective": "30cb70fbfdc246a290616486d4e132f319a9af982cd871d04115ea6097cdeeba"
+          },
+          "errors": [
+            0.42880294707349287,
+            0,
+            0.9833333333332815,
+            0,
+            0,
+            0.2
+          ],
+          "raw": {
+            "contactSeconds": 1.2722101910071548,
+            "clusters": 4,
+            "impactSum": 0.4160808451634213,
+            "peakApproach": 7.108430635208636,
+            "grassSeconds": 0,
+            "idleSeconds": 9.833333333332815,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 2,
+            "steeringChange": 5.412337245047638e-15,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.711001479195204,
+            "speedIntegral": 519.3894427193605,
+            "tangentialIntegral": 512.940673723405,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 519.3527999067484,
+            "approach": 12.082569709944096,
+            "progress": 505.3037123527937,
+            "partial": 493.2211426428496,
+            "meanSpeed": 6.126079528830673,
+            "productiveMps": 5.959941565002481
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-02",
+        "group": 2,
+        "effective": "d6d038692315988300f0ed2b6291530c7f2114ea1ef8ebd46110edfc89b6cadb",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "0ff1d05ca3f68016b588f1e44d57eec4682c1444c6fe3342c9f8eed489cb87ca",
+        "seed": 393369275,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 4760,
+          "duration": 79.31829412360207,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.33901421563664935,
+            "Q": 0.6695071078183248,
+            "R": 875.2130330863744,
+            "F": 4175.213033086375,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 9.428118824295035,
+            "C": 0,
+            "effective": "d6d038692315988300f0ed2b6291530c7f2114ea1ef8ebd46110edfc89b6cadb"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 4,
+            "steeringChange": 1.0241058463628887,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.881193219651522,
+            "speedIntegral": 690.2749189622986,
+            "tangentialIntegral": 683.4524602034273,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.2749189623275,
+            "approach": 13.813824631739408,
+            "progress": 673.7253103830249,
+            "partial": 0,
+            "meanSpeed": 8.702594106305916,
+            "productiveMps": 8.493946041415812
+          },
+          "lapTimes": [
+            77.2668878804958
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-03",
+        "group": 2,
+        "effective": "9b0945c0ee9508f37cac16320595cefac03bb0523b9a46d23108dd8d990efe21",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "3e46ade09e20711e842e33fefa1390563e23dde19b29ed492062cbb3fb281c10",
+        "seed": 2790483116,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5293,
+          "duration": 88.21138360459487,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.2649051366283761,
+            "Q": 0.6324525683141882,
+            "R": 872.4339426235641,
+            "F": 4172.433942623564,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              56.19578911076567
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "9b0945c0ee9508f37cac16320595cefac03bb0523b9a46d23108dd8d990efe21"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.3576890032222226,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.594613998679856,
+            "speedIntegral": 690.2412280762989,
+            "tangentialIntegral": 684.0267989333859,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 690.2412280763314,
+            "approach": 13.278605889063329,
+            "progress": 673.1900916403488,
+            "partial": 0,
+            "meanSpeed": 7.8248543427261765,
+            "productiveMps": 7.631555748608423
+          },
+          "lapTimes": [
+            81.31725012861968
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-04",
+        "group": 2,
+        "effective": "4208f63f5462b91d85fab5883d59d8488c363d779b0f9f9177d52d21a727d87b",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "58eca69b2a5d8855f8945877ea258ef29c53577f1899a411150ff09dc5097734",
+        "seed": 3566158579,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5952,
+          "duration": 99.1991762188298,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.17334019817641833,
+            "Q": 0.5866700990882092,
+            "R": 869.0002574316156,
+            "F": 4169.000257431616,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              84.47178178816266
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "4208f63f5462b91d85fab5883d59d8488c363d779b0f9f9177d52d21a727d87b"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 11,
+            "steeringChange": 0.1344336284347618,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.2990319226994,
+            "speedIntegral": 688.35596490608,
+            "tangentialIntegral": 682.3665530691155,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 688.3559649061124,
+            "approach": 18.866460504941642,
+            "progress": 678.7779462562271,
+            "partial": 0,
+            "meanSpeed": 6.939129851114807,
+            "productiveMps": 6.84257644195419
+          },
+          "lapTimes": [
+            89.42011219454822
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-05",
+        "group": 2,
+        "effective": "b6e3b522a67f0610c8ead09887ea30c7a6ad9e7e4cdb225f575ffefb9bc98c9f",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "0fbae8c98faf556197de1683fe3a159cb08077ad84a812de8dd9ca409e53d15e",
+        "seed": 3940630534,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5282,
+          "duration": 88.02747897999069,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.2664376751667442,
+            "Q": 0.48498447816095697,
+            "R": 861.3738358620718,
+            "F": 4161.373835862072,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              89.10542187095086
+            ],
+            "vehicleClusters": 8,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 2.750009932209164,
+            "C": 0,
+            "effective": "b6e3b522a67f0610c8ead09887ea30c7a6ad9e7e4cdb225f575ffefb9bc98c9f"
+          },
+          "errors": [
+            0.5609374376896606,
+            0.09999999999999967,
+            0,
+            0,
+            0,
+            0.2
+          ],
+          "raw": {
+            "contactSeconds": 11.575747775060144,
+            "clusters": 8,
+            "impactSum": 0.4451799599390592,
+            "peakApproach": 2.750009932209164,
+            "grassSeconds": 1.9999999999999936,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 2,
+            "steeringChange": 0.01696206542037937,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.476012438796863,
+            "speedIntegral": 688.0483517430241,
+            "tangentialIntegral": 679.2367881123607,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 687.8009662220385,
+            "approach": 10.858265177346766,
+            "progress": 670.7697509286322,
+            "partial": 0,
+            "meanSpeed": 7.816290546039864,
+            "productiveMps": 7.620004102140688
+          },
+          "lapTimes": [
+            85.60079843628445
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-06",
+        "group": 2,
+        "effective": "c7ff2db1cc397d6def7bdb00ab205bc7bae6c8e8851969ed9284be4a33eecfdb",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "d7231b58d0851786399732211e47409aad1fcac23f08127df90c55f49f129308",
+        "seed": 2847817744,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5456,
+          "duration": 90.91767602329685,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.2423526998058596,
+            "Q": 0.6211763499029299,
+            "R": 871.5882262427198,
+            "F": 4171.588226242719,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              63.29611778944179
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "c7ff2db1cc397d6def7bdb00ab205bc7bae6c8e8851969ed9284be4a33eecfdb"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 2.1525413384531458,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.76704711437398,
+            "speedIntegral": 692.0157347138176,
+            "tangentialIntegral": 686.0605895366782,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 692.015734713846,
+            "approach": 16.76116123609245,
+            "progress": 676.6726469873779,
+            "partial": 0,
+            "meanSpeed": 7.61145428460462,
+            "productiveMps": 7.442696256490174
+          },
+          "lapTimes": [
+            87.51123951832865
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-07",
+        "group": 2,
+        "effective": "5a0257379def5690a1db45f9b33aca928394dd7b9cfb802dea4783b0821a69f0",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "7508eab3390c0f591138658c280f4257dfe05c01828c651a2a578253977c0c20",
+        "seed": 1099896738,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 3362,
+          "duration": 56.03333333333333,
+          "stalled": true,
+          "fitness": {
+            "P": 0.4135314387965328,
+            "A": 0.9973471597562308,
+            "K": 0.42857142857142855,
+            "T": 0.4135314387965328,
+            "Q": 0.5536058632653502,
+            "R": 364.3972012505338,
+            "F": 364.3972012505338,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              68.04992294123633
+            ],
+            "vehicleClusters": 3,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 12.138823742598673,
+            "C": 0,
+            "effective": "5a0257379def5690a1db45f9b33aca928394dd7b9cfb802dea4783b0821a69f0"
+          },
+          "errors": [
+            0.33263942453166456,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0.23679139043322506,
+            "clusters": 3,
+            "impactSum": 0.3302715106273323,
+            "peakApproach": 6.682203189033101,
+            "grassSeconds": 0,
+            "idleSeconds": 11.316666666666126,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 5.967448757360216e-16,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.928187128611732,
+            "speedIntegral": 292.7852555730375,
+            "tangentialIntegral": 288.76114817585216,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 292.6848514351336,
+            "approach": 8.986946127934175,
+            "progress": 281.8810923090209,
+            "partial": 272.89414618108674,
+            "meanSpeed": 5.225197898388534,
+            "productiveMps": 5.030596531392402
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-08",
+        "group": 2,
+        "effective": "e5d2ac52cd2c7851c9cdd760e0482bc13b9647defb38ad93edd9b56f89764804",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "e1c601ab16511456b0b60cb54cb9d935d6214d414d087063f43232f7fa77b8e3",
+        "seed": 1674260198,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 2980,
+          "duration": 49.666666666666664,
+          "stalled": true,
+          "fitness": {
+            "P": 0.375,
+            "A": 1,
+            "K": 0.2857142857142857,
+            "T": 0.375,
+            "Q": 0.6357666666666693,
+            "R": 332.16665178571435,
+            "F": 332.16665178571435,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              62.22021383531384
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 11.893915877972255,
+            "C": 0,
+            "effective": "e5d2ac52cd2c7851c9cdd760e0482bc13b9647defb38ad93edd9b56f89764804"
+          },
+          "errors": [
+            0,
+            0.08083333333332934,
+            0.6466666666666345,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 1.616666666666587,
+            "idleSeconds": 6.466666666666345,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 8.049116928532385e-15,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.545169164753258,
+            "speedIntegral": 284.3229181074196,
+            "tangentialIntegral": 280.52556598448155,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 284.32291810743,
+            "approach": 13.21236003888771,
+            "progress": 260.67916719561975,
+            "partial": 247.46680715673205,
+            "meanSpeed": 5.724622512229924,
+            "productiveMps": 5.248573836153418
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-09",
+        "group": 2,
+        "effective": "72f85cdd27dc86f84373ee8ce43f90a0794b5e27c93672adbc887bda6d0f7869",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "1bb1dc0e19edc9fa27d5fa43b70284688ad5ecf847e93dd548acb497d8afd467",
+        "seed": 2278133134,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 2939,
+          "duration": 48.983333333333334,
+          "stalled": true,
+          "fitness": {
+            "P": 0.4320357485671962,
+            "A": 1,
+            "K": 0.42857142857142855,
+            "T": 0.4320357485671962,
+            "Q": 0.5660178742835982,
+            "R": 380.39766698371795,
+            "F": 380.39766698371795,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              57.46305503460368
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "72f85cdd27dc86f84373ee8ce43f90a0794b5e27c93672adbc887bda6d0f7869"
+          },
+          "errors": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0.4
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 20.108333333332382,
+            "idleSeconds": 11.033333333332806,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 4,
+            "steeringChange": 0,
+            "reverseSeconds": 14.016666666666012,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 16.00545082959758,
+            "speedIntegral": 292.5606671296991,
+            "tangentialIntegral": 287.5704867321589,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 292.5606671297087,
+            "approach": 9.28373775491491,
+            "progress": 294.38909048956214,
+            "partial": 285.1053527346472,
+            "meanSpeed": 5.9726573759040305,
+            "productiveMps": 6.0099848347647935
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-10",
+        "group": 2,
+        "effective": "19880c5432ea036141a4b6376b9798ad285100556144f1ce8d7567e56224eb95",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "af898a4cfa4c0897825e962e904b4dc2f65a7369b4febce20c8f48091d232964",
+        "seed": 657875939,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 4587,
+          "duration": 76.43363868663121,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.36305301094473985,
+            "Q": 0.68152650547237,
+            "R": 876.1144879104278,
+            "F": 4176.114487910428,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              55.57100317282344
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "19880c5432ea036141a4b6376b9798ad285100556144f1ce8d7567e56224eb95"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.4
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 4,
+            "steeringChange": 1.3611215882525785,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.69937063567447,
+            "speedIntegral": 685.3720626527418,
+            "tangentialIntegral": 677.3011880689572,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 685.3720626527696,
+            "approach": 15.166546846739948,
+            "progress": 675.0780325980254,
+            "partial": 0,
+            "meanSpeed": 8.966890421934318,
+            "productiveMps": 8.83221110754343
+          },
+          "lapTimes": [
+            73.55929318756458
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-11",
+        "group": 2,
+        "effective": "4c0ad5406baf76f9f3c394a7b0b099f96683a17f767cc613a2f872d07565dd47",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "826866d89981d5002e1cea46e92df60bfb979d1e2061e2f85e3c6287b9d81a24",
+        "seed": 1038116281,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 4795,
+          "duration": 79.90834099118871,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 0.9999013996828839,
+            "K": 1,
+            "T": 0.3340971584067608,
+            "Q": 0.63144501596441,
+            "R": 872.3573901941595,
+            "F": 4172.35739019416,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              57.19762041801041
+            ],
+            "vehicleClusters": 2,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 3.693322069550908,
+            "C": 0,
+            "effective": "4c0ad5406baf76f9f3c394a7b0b099f96683a17f767cc613a2f872d07565dd47"
+          },
+          "errors": [
+            0.14241425295588142,
+            0,
+            0,
+            0,
+            0,
+            0.3
+          ],
+          "raw": {
+            "contactSeconds": 1.4155850716327654,
+            "clusters": 2,
+            "impactSum": 0.12825840223955376,
+            "peakApproach": 3.693322069550908,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 3,
+            "steeringChange": 1.684206524160297,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.27355745919964,
+            "speedIntegral": 681.663029516339,
+            "tangentialIntegral": 673.7437599351306,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 681.6551442413089,
+            "approach": 8.376520265909335,
+            "progress": 668.2880060171948,
+            "partial": 0,
+            "meanSpeed": 8.53056165427717,
+            "productiveMps": 8.363182087473012
+          },
+          "lapTimes": [
+            76.79222922320953
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-12",
+        "group": 2,
+        "effective": "579a26352953d4df95ab5bfdb64d75550ee3d172ee41509c62cc38dcd22d911d",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "f30d61eda03f162f4cae3651dccb5702307e2267a30ff46314244af2dac4d049",
+        "seed": 3933693480,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5300,
+          "duration": 88.32839415261343,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.26393004872822146,
+            "Q": 0.6319650243641108,
+            "R": 872.3973768273083,
+            "F": 4172.397376827308,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 14400,
+            "opponents": [
+              68.41096602041492
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "579a26352953d4df95ab5bfdb64d75550ee3d172ee41509c62cc38dcd22d911d"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.3
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 3,
+            "steeringChange": 0.5788588715203511,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.976373240170297,
+            "speedIntegral": 691.7268724412597,
+            "tangentialIntegral": 684.2741019251013,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 691.7268724412902,
+            "approach": 15.623779312707484,
+            "progress": 675.5352650639929,
+            "partial": 0,
+            "meanSpeed": 7.831308143631559,
+            "productiveMps": 7.6479966781328095
+          },
+          "lapTimes": [
+            80.03694370260318
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-13",
+        "group": 4,
+        "effective": "ff22b23766b493d1695e0cf15e3f51c2169ded5ee9de9af2b15cb96685688f8a",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "2587649ff27b053ddaee0739443f5b59e2929280b7b675ce8ba5e015ddf84ae9",
+        "seed": 2714783337,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 2512,
+          "duration": 41.86666666666667,
+          "stalled": true,
+          "fitness": {
+            "P": 0.17594730331944616,
+            "A": 1,
+            "K": 0.14285714285714285,
+            "T": 0.17594730331944616,
+            "Q": 0.28857566123098877,
+            "R": 156.70875800320547,
+            "F": 156.70875800320547,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              null,
+              55.998212054460616
+            ],
+            "vehicleClusters": 3,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 9.59623523359538,
+            "C": 0,
+            "effective": "ff22b23766b493d1695e0cf15e3f51c2169ded5ee9de9af2b15cb96685688f8a"
+          },
+          "errors": [
+            0.855658628381605,
+            1,
+            0.07833333333333013,
+            0,
+            0,
+            0.4
+          ],
+          "raw": {
+            "contactSeconds": 24.030421593805258,
+            "clusters": 4,
+            "impactSum": 0.6153544124435524,
+            "peakApproach": 9.59623523359538,
+            "grassSeconds": 33.08333333333191,
+            "idleSeconds": 0.7833333333333014,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 4,
+            "steeringChange": 0.00470508872547909,
+            "reverseSeconds": 19.816666666665796,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 16.74357885395533,
+            "speedIntegral": 144.23903345447374,
+            "tangentialIntegral": 134.36623531086119,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 143.9573672622577,
+            "approach": 10.655982157215476,
+            "progress": 126.76562850468326,
+            "partial": 116.10964634746779,
+            "meanSpeed": 3.445199843657812,
+            "productiveMps": 3.0278414451755555
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-14",
+        "group": 4,
+        "effective": "96e5e0cba6889fc889047e93f8a0745a2b3008ff17e3c3147a26fffb44a78071",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "a37bd4a7416c36f3da95e2d585299d5c056b7b30902569638ed0e9fed41b53c8",
+        "seed": 2949542606,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 2039,
+          "duration": 33.983333333333334,
+          "stalled": true,
+          "fitness": {
+            "P": 0.06198042807385254,
+            "A": 1,
+            "K": 0,
+            "T": 0.06198042807385254,
+            "Q": 0.3965013089173382,
+            "R": 61.42749152347249,
+            "F": 61.42749152347249,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              78.66828271205398,
+              91.55058624363745
+            ],
+            "vehicleClusters": 2,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 9.258610623742506,
+            "C": 0,
+            "effective": "96e5e0cba6889fc889047e93f8a0745a2b3008ff17e3c3147a26fffb44a78071"
+          },
+          "errors": [
+            0.25795562047835224,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 8.072486998039581,
+            "clusters": 2,
+            "impactSum": 0.17723075049795645,
+            "peakApproach": 5.935342892954205,
+            "grassSeconds": 0,
+            "idleSeconds": 11.24999999999954,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.0003416291636169355,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 8.584339587676999,
+            "speedIntegral": 58.16766495694265,
+            "tangentialIntegral": 57.767428200749485,
+            "fallbackTicks": 5,
+            "recoveries": 0,
+            "distance": 57.84806499675937,
+            "approach": 16.42699942458421,
+            "progress": 57.328595802300924,
+            "partial": 40.901596377716714,
+            "meanSpeed": 1.7116527206554972,
+            "productiveMps": 1.6869621128680998
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-15",
+        "group": 4,
+        "effective": "17cb6f5c3c7884f058eda5a91021a8561665bb519ea0d36465034d32959e2d77",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "068598d99f73dd467cea418119144763b62c130d212710f601ee3e6823335e5f",
+        "seed": 3259123362,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1200,
+          "duration": 20,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 0.1253542652141513,
+            "K": 0,
+            "T": 0,
+            "Q": 0.41584661041202203,
+            "R": 1.253542652141513,
+            "F": 1.253542652141513,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              null,
+              null
+            ],
+            "vehicleClusters": 1,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 1.7953957342665534,
+            "C": 0,
+            "effective": "17cb6f5c3c7884f058eda5a91021a8561665bb519ea0d36465034d32959e2d77"
+          },
+          "errors": [
+            0.056613558351911744,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0.016666666666666607,
+            "clusters": 1,
+            "impactSum": 0.056446891685245075,
+            "peakApproach": 1.7953957342665534,
+            "grassSeconds": 0,
+            "idleSeconds": 10.249999999999687,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.6237011735142914e-14,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 1.5809584882869574,
+            "speedIntegral": 2.7543106722120205,
+            "tangentialIntegral": 2.7329135789429224,
+            "fallbackTicks": 99,
+            "recoveries": 0,
+            "distance": 2.7520999138673883,
+            "approach": 2.731685307305497,
+            "progress": 2.731685307305497,
+            "partial": 0,
+            "meanSpeed": 0.13771553361060102,
+            "productiveMps": 0.13658426536527485
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-16",
+        "group": 4,
+        "effective": "bdcf48a8f11056e45d8639881792c25e9e1f6e506faf178749b033428288611d",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "24bba342dad7c92094f6d5f6bb43e688cb5ae020d32107690918cf2f451fe4f3",
+        "seed": 740508157,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5648,
+          "duration": 94.13239818388156,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.21556334846765368,
+            "Q": 0.6077816742338269,
+            "R": 870.5836255675371,
+            "F": 4170.583625567537,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              60.329884036202856,
+              61.40034026603671,
+              79.4951926705797
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "bdcf48a8f11056e45d8639881792c25e9e1f6e506faf178749b033428288611d"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 14,
+            "steeringChange": 0.008387630996756577,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 12.959645017829452,
+            "speedIntegral": 695.9764245187342,
+            "tangentialIntegral": 689.52978520347,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 695.9764245187682,
+            "approach": 26.274927468970418,
+            "progress": 686.1864132202559,
+            "partial": 0,
+            "meanSpeed": 7.393590707836735,
+            "productiveMps": 7.2895881381863346
+          },
+          "lapTimes": [
+            83.79835866431598
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-17",
+        "group": 4,
+        "effective": "9804ce5823f4c9838491bd13f65a9b18ae2a5c08e81f54c3ade248b24a6c21ef",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "d44ddc1e0b86faf71be5b5a17a7654dcb837b7bccfc3714963fd16eabe53586b",
+        "seed": 1731497211,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1200,
+          "duration": 20,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 1,
+            "K": 0,
+            "T": 0,
+            "Q": 0.28020731491944995,
+            "R": 10,
+            "F": 10,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              71.81322403556247,
+              null,
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 7.721441457383432,
+            "C": 0,
+            "effective": "9804ce5823f4c9838491bd13f65a9b18ae2a5c08e81f54c3ade248b24a6c21ef"
+          },
+          "errors": [
+            0.31930407365553765,
+            0.874583333333321,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 15.006275729593842,
+            "clusters": 1,
+            "impactSum": 0.16924131635959921,
+            "peakApproach": 7.721441457383432,
+            "grassSeconds": 17.49166666666642,
+            "idleSeconds": 11.416666666666336,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.9824897120993487,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 8.315357488714593,
+            "speedIntegral": 26.765465193471766,
+            "tangentialIntegral": 24.10852571817438,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 27.043538392506164,
+            "approach": 9.850042630452663,
+            "progress": 9.850042630452663,
+            "partial": 0,
+            "meanSpeed": 1.3382732596735882,
+            "productiveMps": 0.4925021315226331
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-18",
+        "group": 4,
+        "effective": "591aee3083e9a87922c2279365fcab5c14af47eeae885a70cf5503c1b00ed7d5",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "98abea920eae65d6878987592541b0287d52dd5e2d1795c28c0d611cfb7b102f",
+        "seed": 4227801628,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1329,
+          "duration": 22.15,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 0.5068247044150254,
+            "K": 0,
+            "T": 0,
+            "Q": 0.43,
+            "R": 5.068247044150254,
+            "F": 5.068247044150254,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              null,
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "591aee3083e9a87922c2279365fcab5c14af47eeae885a70cf5503c1b00ed7d5"
+          },
+          "errors": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 11.416666666666316,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 4.736405494478186,
+            "speedIntegral": 9.907346521163614,
+            "tangentialIntegral": 9.552363894906277,
+            "fallbackTicks": 387,
+            "recoveries": 0,
+            "distance": 9.907346521163632,
+            "approach": 9.55241366736152,
+            "progress": 9.55241366736152,
+            "partial": 0,
+            "meanSpeed": 0.4472842673211564,
+            "productiveMps": 0.43126021071609577
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-19",
+        "group": 4,
+        "effective": "4f722d9de99fe1de1985dfed2a348631f47932314b7715224c20d797a48ec0b8",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "c46f54e30609df81c09e546821329d69586170924fcf49f0aae4040629204596",
+        "seed": 2644814794,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1235,
+          "duration": 20.583333333333332,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 0.8913713351577783,
+            "K": 0,
+            "T": 0,
+            "Q": 0.2763320388766247,
+            "R": 8.913713351577783,
+            "F": 8.913713351577783,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              null,
+              61.78818343846198
+            ],
+            "vehicleClusters": 1,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 5.367257083629956,
+            "C": 0,
+            "effective": "4f722d9de99fe1de1985dfed2a348631f47932314b7715224c20d797a48ec0b8"
+          },
+          "errors": [
+            0.35467184449350553,
+            0.8124999999999863,
+            1,
+            0,
+            0,
+            0.3
+          ],
+          "raw": {
+            "contactSeconds": 17.343581645372883,
+            "clusters": 2,
+            "impactSum": 0.18123602803977668,
+            "peakApproach": 5.367257083629956,
+            "grassSeconds": 16.249999999999726,
+            "idleSeconds": 11.466666666666326,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 3,
+            "steeringChange": 1.9984014443252818e-15,
+            "reverseSeconds": 14.199999999999683,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 7.626352280162734,
+            "speedIntegral": 26.45441375250132,
+            "tangentialIntegral": 22.20785866440718,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 26.27068926272549,
+            "approach": 22.007445617768326,
+            "progress": 22.007445617768326,
+            "partial": 0,
+            "meanSpeed": 1.285234676234882,
+            "productiveMps": 1.0691876413490686
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-20",
+        "group": 4,
+        "effective": "dea73eacadcbc16c9b692ad774ccbdd841edd49df7855969810a688a64758b5b",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "470edd3b76186d8395d2f6719105f918484fa0777db9bb2d4e7a3f77a01d39af",
+        "seed": 2180029396,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 3145,
+          "duration": 52.416666666666664,
+          "stalled": true,
+          "fitness": {
+            "P": 0.18863787173096538,
+            "A": 1,
+            "K": 0.14285714285714285,
+            "T": 0.18863787173096538,
+            "Q": 0.5243189358654827,
+            "R": 170.47113514037264,
+            "F": 170.47113514037264,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              null,
+              null,
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "dea73eacadcbc16c9b692ad774ccbdd841edd49df7855969810a688a64758b5b"
+          },
+          "errors": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0.2
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 12.966666666666091,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 2,
+            "steeringChange": 0,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 14.522950539757385,
+            "speedIntegral": 151.3952164859715,
+            "tangentialIntegral": 149.7650531278495,
+            "fallbackTicks": 836,
+            "recoveries": 0,
+            "distance": 151.39521648597812,
+            "approach": 25.28848920483142,
+            "progress": 149.7727874077732,
+            "partial": 124.48429820294177,
+            "meanSpeed": 2.888303017220442,
+            "productiveMps": 2.857350475188042
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-21",
+        "group": 4,
+        "effective": "e4a83a04774724b68fb4a1129ed885db43131394e9a267126553e7a9f7e247b4",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "e8d68fb88aa1ed4435dcd63f51cd996d9340cd67b98571e00e6cd1397c9c10b9",
+        "seed": 1408626459,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 1200,
+          "duration": 20,
+          "stalled": true,
+          "fitness": {
+            "P": 0,
+            "A": 1,
+            "K": 0,
+            "T": 0,
+            "Q": 0.29695831331390476,
+            "R": 10,
+            "F": 10,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              59.47053612306777,
+              55.39915379711109,
+              60.96382647064005
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 4.382875016266649,
+            "C": 0,
+            "effective": "e4a83a04774724b68fb4a1129ed885db43131394e9a267126553e7a9f7e247b4"
+          },
+          "errors": [
+            0.2508334134110514,
+            0.8791666666666543,
+            1,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 16.241422659462266,
+            "clusters": 1,
+            "impactSum": 0.08841918681642877,
+            "peakApproach": 4.382875016266649,
+            "grassSeconds": 17.583333333333087,
+            "idleSeconds": 12.51666666666634,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 0.00039184533084736517,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 8.754726297546595,
+            "speedIntegral": 24.66007383305574,
+            "tangentialIntegral": 21.892341824438258,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 24.91260100065886,
+            "approach": 11.560132377780974,
+            "progress": 11.560132377780974,
+            "partial": 0,
+            "meanSpeed": 1.2330036916527871,
+            "productiveMps": 0.5780066188890487
+          },
+          "lapTimes": []
+        }
+      },
+      {
+        "id": "D-RACE-22",
+        "group": 4,
+        "effective": "cfb96a525eb90ac90a71846925918583e8890b9ebf70614b6362e4241cca7da2",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "4985b2fb55862acc8934dfe9605a373139dce5ab9f1bfbfd55992f5c355f347d",
+        "seed": 1463788300,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 6089,
+          "duration": 101.47770430186311,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 0.9998152619510525,
+            "K": 1,
+            "T": 0.15435246415114068,
+            "Q": 0.5380214635226693,
+            "R": 865.3497623837108,
+            "F": 4165.349762383711,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              63.566624956976746,
+              63.971810838200255,
+              null
+            ],
+            "vehicleClusters": 1,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 4.287254692693464,
+            "C": 0,
+            "effective": "cfb96a525eb90ac90a71846925918583e8890b9ebf70614b6362e4241cca7da2"
+          },
+          "errors": [
+            0.10201907421160539,
+            0,
+            0.19499999999999468,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 1.5257968611561115,
+            "clusters": 1,
+            "impactSum": 0.08676110560004427,
+            "peakApproach": 4.287254692693464,
+            "grassSeconds": 0,
+            "idleSeconds": 1.9499999999999469,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.4792832831167693,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.542639240818621,
+            "speedIntegral": 691.7294081986018,
+            "tangentialIntegral": 685.8016546244972,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 691.722989416499,
+            "approach": 16.291497606903818,
+            "progress": 676.2029833581893,
+            "partial": 0,
+            "meanSpeed": 6.816565401804245,
+            "productiveMps": 6.663562089921799
+          },
+          "lapTimes": [
+            84.61662373408365
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-23",
+        "group": 4,
+        "effective": "2615bdbaac80f9e217bd7f25deb79f3945cbb19e86bbfff6bee38fef62e1d189",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "43aaa7f6674161ca476f084f30b4d6d882b65a61b2d84f7c1afd10b9d24023d7",
+        "seed": 627850455,
+        "result": {
+          "ok": true,
+          "reason": "completed",
+          "tick": 5444,
+          "duration": 90.73196625081316,
+          "stalled": false,
+          "fitness": {
+            "P": 1,
+            "A": 1,
+            "K": 1,
+            "T": 0.24390028124322372,
+            "Q": 0.6219501406216119,
+            "R": 871.6462605466209,
+            "F": 4171.64626054662,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              55.71212031110929,
+              56.07320563559452,
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "2615bdbaac80f9e217bd7f25deb79f3945cbb19e86bbfff6bee38fef62e1d189"
+          },
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.7
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 7,
+            "steeringChange": 2.3974272949786597,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.487379891554989,
+            "speedIntegral": 695.5302518867269,
+            "tangentialIntegral": 689.4176134788822,
+            "fallbackTicks": 0,
+            "recoveries": 0,
+            "distance": 695.5302518867575,
+            "approach": 19.507816687691957,
+            "progress": 679.4193024389774,
+            "partial": 0,
+            "meanSpeed": 7.665768533705654,
+            "productiveMps": 7.488202124495327
+          },
+          "lapTimes": [
+            85.61856797461562
+          ]
+        }
+      },
+      {
+        "id": "D-RACE-24",
+        "group": 4,
+        "effective": "e69d6a5a27025955b1dc0a49cf10ae38ea53ea14024eb748956d5e48f9a62f13",
+        "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+        "contract": "0f13d2d85ca62694030553674967b626bba566d854946b9b67c886dbdec55931",
+        "seed": 1361330398,
+        "result": {
+          "ok": true,
+          "reason": "noProgress",
+          "tick": 2682,
+          "duration": 44.7,
+          "stalled": true,
+          "fitness": {
+            "P": 0.11476629840551333,
+            "A": 1,
+            "K": 0,
+            "T": 0.11476629840551333,
+            "Q": 0.55651648253609,
+            "R": 106.60323897708493,
+            "F": 106.60323897708493,
+            "C": 0
+          },
+          "race": {
+            "worldTicks": 7200,
+            "vehicleTicks": 28800,
+            "opponents": [
+              86.69448750145254,
+              93.63734591365575,
+              null
+            ],
+            "vehicleClusters": 0,
+            "overtakes": 0,
+            "lapsPassed": 0,
+            "lapsRegained": 0,
+            "peakApproach": 0,
+            "C": 0,
+            "effective": "e69d6a5a27025955b1dc0a49cf10ae38ea53ea14024eb748956d5e48f9a62f13"
+          },
+          "errors": [
+            0,
+            0.010833333333332907,
+            0,
+            0,
+            0,
+            0
+          ],
+          "raw": {
+            "contactSeconds": 0,
+            "clusters": 0,
+            "impactSum": 0,
+            "peakApproach": 0,
+            "grassSeconds": 0.21666666666665813,
+            "idleSeconds": 0,
+            "wrongWaySeconds": 0,
+            "unstableSeconds": 0,
+            "steeringWindows": 0,
+            "steeringChange": 1.4748656784299963,
+            "reverseSeconds": 0,
+            "unknownTangentSeconds": 0,
+            "maxSpeed": 13.503615841897954,
+            "speedIntegral": 263.99174764865813,
+            "tangentialIntegral": 262.20540996979753,
+            "fallbackTicks": 1,
+            "recoveries": 0,
+            "distance": 263.99176162822397,
+            "approach": 28.96797930262983,
+            "progress": 104.70357779758751,
+            "partial": 75.73559849495769,
+            "meanSpeed": 5.90585565209526,
+            "productiveMps": 2.3423619194091163
+          },
+          "lapTimes": []
+        }
+      }
+    ]
+  },
+  "stats": {
+    "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+    "complete": true,
+    "success": 11,
+    "groups": [
+      8,
+      3
+    ],
+    "minGroup": 3,
+    "severe": 2,
+    "clean": 8,
+    "cleanFraction": 0.7272727272727273,
+    "lap": {
+      "median": 83.79835866431598,
+      "mean": 82.3216640586063,
+      "fastest": 73.55929318756458,
+      "slowest": 89.42011219454822
+    },
+    "wins": 0,
+    "overtakes": 0,
+    "raceQualified": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "source": "0cde81ad8b2271b7a7045bac38f870c250ea3b95",
+  "driver": "151.0.7922.34",
+  "runner": 23032,
+  "started": "2026-11-29T11:54:29.206Z",
+  "ended": "2026-11-29T11:55:33.966Z",
+  "elapsedMs": 65133.1127,
+  "observedActiveMs": 64585.5793,
+  "controllerActiveMs": 63941.80000001192,
+  "requiredActiveMs": 60000,
+  "restored": [
+    {
+      "id": "checkpoint:d5092245-80d4-46cd-9ed4-a59a6906b869",
+      "sha256": "7672274d69e4a9f31b71154d3a5165175afcf76e88d001a7e3725be1766eeb45",
+      "phase": "readyToEvaluate",
+      "generation": 12,
+      "evaluations": 192,
+      "population": 16,
+      "champion": "genome:018c7f5b83bdc4572253a7aad0ef0cba2a595d8ddb7f1b1dea372cc0f17a8a29:a52ad214000996fc6268325a2577c0d2ce38b7c2b2dec6553f6e708e309bbf9b"
+    },
+    {
+      "id": "checkpoint:2750f866-8bcd-4d33-bd03-65596f405ec9",
+      "sha256": "357202d017cdb1fccf9afe4384d5bc3d706dfb81c66db762f8fa6574bf056d40",
+      "phase": "terminal",
+      "generation": 13,
+      "evaluations": 208,
+      "population": 0,
+      "champion": "genome:018c7f5b83bdc4572253a7aad0ef0cba2a595d8ddb7f1b1dea372cc0f17a8a29:a52ad214000996fc6268325a2577c0d2ce38b7c2b2dec6553f6e708e309bbf9b"
+    }
+  ],
+  "samples": 33,
+  "ticks": 313201,
+  "JSHeap": {
+    "first": 1453700,
+    "last": 1829848,
+    "min": 1019892,
+    "max": 2070260,
+    "median": 1587196
+  },
+  "records": {
+    "first": 18,
+    "last": 48,
+    "min": 18,
+    "max": 62,
+    "median": 56
+  },
+  "gaps": 0,
+  "blockedSecondWriter": true,
+  "errors": [],
+  "archive": "training-reload-pilot.zip",
+  "archiveSHA256": "5d1c5b546e34209d877793ba6d18bb93f7b7a991ecce213ed6cab0478e3c76f3"
+}

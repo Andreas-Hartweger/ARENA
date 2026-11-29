@@ -17,9 +17,9 @@ export type TravelFact =
       toS: number;
     }
   | { kind: 'invalidate'; time: number; uncreditedDistance?: number }
-  | { kind: 'start'; time: number; station: number }
+  | { kind: 'start'; time: number; station: number; point?: Vector2 }
   | { kind: 'gate'; time: number; gate: number }
-  | { kind: 'finish'; time: number; lapTime: number };
+  | { kind: 'finish'; time: number; lapTime: number; point?: Vector2 };
 export interface LapState {
   s: number;
   next: number;
@@ -46,6 +46,7 @@ export function recordTravel(
   prior: LapState,
   move: Travel,
   facts?: TravelFact[],
+  captureCrossing = false,
 ): LapState {
   if (
     !Number.isFinite(move.startTime) ||
@@ -137,13 +138,16 @@ export function recordTravel(
       continue;
     }
     if (h.index === 0) {
+      const pose = captureCrossing
+        ? { point: shift(move.from, delta, h.t) }
+        : {};
       if (result.valid && result.next === 0 && result.started !== null) {
         result.last = time - result.started;
         result.laps++;
-        facts?.push({ kind: 'finish', time, lapTime: result.last });
+        facts?.push({ kind: 'finish', time, lapTime: result.last, ...pose });
       }
       result = { ...result, next: 1, started: time, valid: true, certified: 0 };
-      facts?.push({ kind: 'start', time, station });
+      facts?.push({ kind: 'start', time, station, ...pose });
     } else if (result.valid && h.index === result.next) {
       result.certified = (h.index * track.length) / track.gates.length;
       facts?.push({ kind: 'gate', time, gate: h.index });

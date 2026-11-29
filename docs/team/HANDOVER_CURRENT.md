@@ -1,4 +1,10 @@
-# Aktuelle Übergabe · Batch 02D
+# Aktuelle Übergabe · Batch 03A
+
+## Aktueller Entwicklungsstand · 03A
+
+**03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.** Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md)
+
+## Übergabe · Batch 02D
 
 A bestätigte im Auftragschat den geprüften Stand von PR #7 und die Übernahme des administrativen SYS-03-Abschlusses. PR #7 wurde als `e6a95a92b6241a750ba7fff599ff2dac123c3149` gemergt. Die [CI auf main](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46073023305) sowie lokal `npm ci`, `npm run check` (233 Tests) und `npm run calibrate` bestanden. Die Kalibrierwerte stimmen mit der 02B-Referenz überein. [PRE-D01](../intelligence-validation/PRE-D01.md)
 

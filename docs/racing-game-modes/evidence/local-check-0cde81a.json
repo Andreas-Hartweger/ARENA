@@ -1,0 +1,73 @@
+{
+  "source": "0cde81ad8b2271b7a7045bac38f870c250ea3b95",
+  "utcRecorded": "2026-11-29T11:55:07.717330+00:00",
+  "node": "v24.22.3",
+  "files": 51,
+  "tests": 300,
+  "verifiedPlan": {
+    "tasks": 24,
+    "decisions": 192,
+    "checks": 226
+  },
+  "calibration": {
+    "straight": {
+      "accelerationTicks": 229,
+      "accelerationSeconds": 3.816666666666667,
+      "topSpeedKmh": 248.3411744176448,
+      "finalSecondSpreadKmh": 0,
+      "brakeDistanceM": 31.174882008147208,
+      "brakeTicks": 137,
+      "brakeSeconds": 2.283333333333333,
+      "reversePeakKmh": 29.675641478334406
+    },
+    "turn": {
+      "ticks": 120,
+      "maxEnergyGainJ": 0,
+      "maxUtilization": 1.0000000000000002,
+      "maxSteeringRad": 0.5019795168012625,
+      "maxYawRadPerSecond": 0.6297941838642575,
+      "combinedForceTicks": 120
+    },
+    "surface": {
+      "asphaltGripN": 7970.625,
+      "transition": [
+        {
+          "elapsedSeconds": 0.016666666666666666,
+          "gripN": 2869.425,
+          "rollingResistance": 0.025833333333333333
+        },
+        {
+          "elapsedSeconds": 0.03333333333333333,
+          "gripN": 2869.425,
+          "rollingResistance": 0.03666666666666667
+        },
+        {
+          "elapsedSeconds": 0.05,
+          "gripN": 2869.425,
+          "rollingResistance": 0.0475
+        },
+        {
+          "elapsedSeconds": 0.06666666666666667,
+          "gripN": 2869.425,
+          "rollingResistance": 0.05833333333333333
+        },
+        {
+          "elapsedSeconds": 0.08333333333333333,
+          "gripN": 2869.425,
+          "rollingResistance": 0.06916666666666667
+        },
+        {
+          "elapsedSeconds": 0.1,
+          "gripN": 2869.425,
+          "rollingResistance": 0.08
+        }
+      ]
+    }
+  },
+  "identicalTo": [
+    "docs/training-management/evidence/checks/calibrate.json",
+    "docs/first-evolution/evidence/calibration.json"
+  ],
+  "archiveSHA256": "3762e2367942fdcc4b34a69b53c7f54b068e0f71bdae300e2d1ae9437a7f5092",
+  "archive": "local-check-0cde81a.zip"
+}

@@ -1,5 +1,9 @@
 # Entwicklungswarteschlange
 
+## Aktiver Arbeitsschritt · 03A
+
+**03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.** Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md)
+
 ## Batch 02D · Abgenommen
 
 A hat die 14 Arbeitspakete und sämtliche 158 Prüfpunkte von 02D abgenommen. Der aktive Starter ist S17-42. Der Merge von PR #8 ist nach grüner CI gesondert freigegeben. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)

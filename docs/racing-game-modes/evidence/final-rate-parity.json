@@ -1,0 +1,544 @@
+{
+  "runtime": {
+    "sha": "0cde81ad8b2271b7a7045bac38f870c250ea3b95",
+    "sourceDiff": "",
+    "node": "v24.22.3",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCpus": 16,
+    "totalRam": 33820106752,
+    "power": "uncontrolled",
+    "backgroundLoad": "uncontrolled",
+    "renderer": null
+  },
+  "browser": "151.0.7922.34",
+  "proof": {
+    "preset": {
+      "checksum": "65847349bc1fab9f8844e78637fa92067188e4a1126c8ed90334f4324c217ff2",
+      "name": "Archivfahrer",
+      "laps": 4,
+      "missing": [
+        "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+        "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+        "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462"
+      ]
+    },
+    "focus": {
+      "controls": [
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 3,
+          "tick": 2,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.06666666666666667,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 4,
+          "tick": 3,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.13333333333333333,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 5,
+          "tick": 4,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.2,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 6,
+          "tick": 5,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.26666666666666666,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 7,
+          "tick": 6,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.3333333333333333,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 8,
+          "tick": 7,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.39999999999999997,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 9,
+          "tick": 8,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.4666666666666666,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 10,
+          "tick": 9,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.5333333333333333,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 11,
+          "tick": 10,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.6,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 12,
+          "tick": 11,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.6666666666666666,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 13,
+          "tick": 12,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.7333333333333333,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 14,
+          "tick": 13,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.7999999999999999,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 15,
+          "tick": 14,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.8666666666666666,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 16,
+          "tick": 15,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0.9333333333333332,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 17,
+          "tick": 16,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 1,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        },
+        {
+          "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+          "sequence": 20,
+          "tick": 17,
+          "fraction": 0,
+          "data": {
+            "kind": "control",
+            "driver": "player",
+            "input": {
+              "throttle": 0,
+              "brake": 0,
+              "steering": 0,
+              "direction": "forward"
+            }
+          }
+        }
+      ],
+      "resume": {
+        "session": "22bf9874-0bff-4689-b566-da43a5166a11",
+        "sequence": 19,
+        "tick": 17,
+        "fraction": 0,
+        "data": {
+          "kind": "resume"
+        }
+      }
+    },
+    "interrupted": "22bf9874-0bff-4689-b566-da43a5166a11",
+    "series": [
+      {
+        "session": "f61c1f66-b0f3-42e3-b175-f54942a5d729",
+        "config": "ff499197ca0f1e8790347c07bb321cecb0c13418c14a4959178eb6c8bad50f27",
+        "seed": 42,
+        "slots": [
+          0,
+          1
+        ],
+        "digest": "a04290460e9e874b4a6dd28369f7b7339505afb2627d8a4af6e85f872524b8c4",
+        "work": {
+          "worldTicks": 6980,
+          "vehicleTicks": 13960
+        }
+      },
+      {
+        "session": "5c78eede-8b69-4176-8733-e6d5508578b4",
+        "config": "4117a6c916556816cc4bc29b24fe1d2113a897b773e9d11b47dd039d6442c655",
+        "seed": 42,
+        "slots": [
+          1,
+          0
+        ],
+        "digest": "f8142907899992857ede5f8c52eba20a4829864fd1b4503fd59634a36a7d8257",
+        "work": {
+          "worldTicks": 6980,
+          "vehicleTicks": 13960
+        }
+      }
+    ],
+    "speed": {
+      "rates": [
+        "1",
+        "2",
+        "5",
+        "10",
+        "25",
+        "50",
+        "0"
+      ],
+      "step": [
+        24,
+        25
+      ],
+      "before": 25,
+      "after": 184,
+      "frame": [
+        {
+          "id": "ai-01",
+          "index": 24,
+          "input": {
+            "throttle": 0.2690278029487004,
+            "brake": 0,
+            "steering": 0.6680396124103382,
+            "direction": "forward"
+          }
+        },
+        {
+          "id": "ai-02",
+          "index": 24,
+          "input": {
+            "throttle": 0.3808224546060358,
+            "brake": 0,
+            "steering": 0.1435630401137759,
+            "direction": "forward"
+          }
+        },
+        {
+          "id": "ai-03",
+          "index": 24,
+          "input": {
+            "throttle": 0,
+            "brake": 0.6006726843698087,
+            "steering": 0.7226206698896673,
+            "direction": "forward"
+          }
+        },
+        {
+          "id": "ai-04",
+          "index": 24,
+          "input": {
+            "throttle": 0.3110586403419154,
+            "brake": 0,
+            "steering": -0.03130158847355831,
+            "direction": "forward"
+          }
+        }
+      ],
+      "completed": {
+        "config": "93a8a4ce82d65108b43f796bff7a3f18bca7ba54d1990fe0518fa06e3aadfa14",
+        "accelerated": "911adf93-9566-49be-a61d-68e9d8a640cb",
+        "headless": "c1a6a501-3d14-4a39-8ffa-76f25dee7d7f",
+        "work": {
+          "worldTicks": 10914,
+          "vehicleTicks": 43656
+        },
+        "standings": [
+          {
+            "id": "ai-02",
+            "status": "finished",
+            "rank": 1,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 61.89400071346397,
+            "correctedTime": 61.89400071346397,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": 58.785275443626894,
+            "validLap": true
+          },
+          {
+            "id": "ai-04",
+            "status": "finished",
+            "rank": 2,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 71.48905444436907,
+            "correctedTime": 71.48905444436907,
+            "gapSeconds": 8.56073566974191,
+            "lapsBehind": 0,
+            "bestLap": 64.51687714094055,
+            "validLap": true
+          },
+          {
+            "id": "ai-01",
+            "status": "finished",
+            "rank": 3,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 79.70476393434467,
+            "correctedTime": 79.70476393434467,
+            "gapSeconds": 16.527127054428334,
+            "lapsBehind": 0,
+            "bestLap": 76.82989804131553,
+            "validLap": true
+          },
+          {
+            "id": "ai-03",
+            "status": "dnf",
+            "rank": 4,
+            "laps": 0,
+            "progressM": 0,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 1,
+            "bestLap": null,
+            "validLap": false
+          }
+        ],
+        "elapsedSeconds": 181.9
+      },
+      "equalEventDigests": {
+        "headless": "75f42f06289e4952066aa99636daf49a853e23a71054145056ad7f094792ecab",
+        "accelerated": "75f42f06289e4952066aa99636daf49a853e23a71054145056ad7f094792ecab",
+        "session": "315894f9-5695-47ca-9a9a-5ab51afea206",
+        "work": {
+          "worldTicks": 10914,
+          "vehicleTicks": 43656
+        }
+      }
+    },
+    "practice": {
+      "session": "e958963d-8c5c-4ee8-8026-700dea88725d",
+      "driver": {
+        "kind": "neural",
+        "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+      },
+      "versionsBefore": [
+        {
+          "id": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "checksum": "5268d77956703e9a44809b7037568d8649a1e394d95fd781ccada6f9570f0108"
+        }
+      ],
+      "versionsAfter": [
+        {
+          "id": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+          "checksum": "5268d77956703e9a44809b7037568d8649a1e394d95fd781ccada6f9570f0108"
+        }
+      ],
+      "lap": 57.21126524483345,
+      "work": {
+        "worldTicks": 3580,
+        "vehicleTicks": 3580
+      }
+    },
+    "continuous": {
+      "cancelled": "5bc2e311-1ceb-4c4e-a82f-61f72d338c21",
+      "committed": "b6023321-6efa-4632-a68c-e850443b7f81",
+      "history": [
+        {
+          "lap": 1,
+          "seconds": 57.21126524483345,
+          "sectors": [
+            20.32574299751849,
+            18.19425478314661,
+            18.691267464168348
+          ]
+        }
+      ]
+    },
+    "historical": {
+      "historical": [
+        {
+          "version": "version:c010d7d8-4310-4832-92fc-f018d808b088",
+          "genome": "0b903d9a2cf49ba92970501b0869608c43f2e45a33feb5b538122393c6bc11d4",
+          "session": "e7abef04-44ce-4e4c-b8ea-7bf98dc52f38",
+          "lap": 94.67548944215838,
+          "historicalNodeLap": 94.67548946895151,
+          "browserMinusArchiveSeconds": -2.6793131269187143e-8,
+          "solo": {
+            "genome": "0b903d9a2cf49ba92970501b0869608c43f2e45a33feb5b538122393c6bc11d4",
+            "tick": 5888,
+            "lap": 94.67548944215838,
+            "finish": 98.13227984508009
+          }
+        },
+        {
+          "version": "version:0ea0ca2d-2897-4e29-992b-3482b5524be8",
+          "genome": "5ea750f9d24cb861b2a901f9e325dd0b79f0b4a8f45c94a2202829ae4eb21c95",
+          "session": "474cf9ac-1dac-4c7b-910a-8a88ea7f28fa",
+          "lap": 59.6637747297478,
+          "historicalNodeLap": 59.663774729747736,
+          "browserMinusArchiveSeconds": 6.394884621840902e-14,
+          "solo": {
+            "genome": "5ea750f9d24cb861b2a901f9e325dd0b79f0b4a8f45c94a2202829ae4eb21c95",
+            "tick": 3797,
+            "lap": 59.6637747297478,
+            "finish": 63.283093301334006
+          }
+        }
+      ],
+      "reference": {
+        "session": "e7abef04-44ce-4e4c-b8ea-7bf98dc52f38",
+        "sha256": "dce9afb33d37d84f552b5456e8b79d9c19cedd429383f61be1f7898986913b14",
+        "seconds": 94.67548944215838,
+        "comparison": "G31 · erster Erfolg (rekonstruiert)",
+        "own": null
+      }
+    },
+    "challenges": {
+      "duel": "missing certified opponent",
+      "time": "missing verified human lap",
+      "laps": "started and explicitly discarded"
+    }
+  },
+  "errors": []
+}

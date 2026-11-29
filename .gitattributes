@@ -2,3 +2,4 @@
 docs/training-management/specification/** -text
 docs/intelligence-validation/specification/** -text
 docs/training-management/evidence/checks/*.log -text -whitespace
+docs/racing-game-modes/specification/** -text -whitespace

@@ -1,0 +1,27 @@
+{
+  "source": "0164e17bf8e46571f358842b506ab39d79154cd8",
+  "toolSHA256": {
+    "replay-generation.mjs": "c6c2392f45153031a5b1a6e5ffe1354ddff8fe4c33178a3d5be9557320e6f441",
+    "inference.mjs": "5f87b5981760ea7215cf2e59fbc2e37620c58fb7d58f44628cfa0051c5922dd2",
+    "first-layer.cl": "bb77b06b55495d0789d28a51f3f4ff3fa205d76c176939ed8acb2ca60bd27ff2",
+    "opencl_worker.py": "5d4266b8e0468d84d3214bc58ef7fd8f53ae66591ac52c15cb12cd39f8a5b6c1",
+    "compare-policies.mjs": "1eb9d38c019997740e2e57809188b9fc0932035f6a6ca5d692cabd00cc7488a0"
+  },
+  "verifiedPredictions": 10800,
+  "verifiedScalars": 32400,
+  "samePriorPolicyOutputs": true,
+  "inferenceVehicleTicks": 0,
+  "verifiedLiveDecisions": 1024,
+  "priorShort": {
+    "replayVehicleTicks": 6144,
+    "controlVehicleTicks": 43200,
+    "totalVehicleTicks": 49344
+  },
+  "pinnedShort": {
+    "replayVehicleTicks": 6144,
+    "controlVehicleTicks": 0,
+    "totalVehicleTicks": 6144
+  },
+  "archive": "gpu-review-fixes.zip",
+  "archiveSHA256": "7e20edab9ed59e0be403f795bdf6c4ca2521d99b91e31caed57438c19b442e36"
+}

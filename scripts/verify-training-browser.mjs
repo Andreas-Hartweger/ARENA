@@ -18,10 +18,12 @@ import { environment } from './evolution-runtime.mjs';
 const [destination, mode = 'short'] = process.argv.slice(2);
 if (
   !destination ||
-  !['short', 'endurance'].includes(mode) ||
+  !['short', 'pilot', 'endurance'].includes(mode) ||
   existsSync(destination)
 )
-  throw Error('Use a new output directory and short or endurance');
+  throw Error('Use a new output directory and short, pilot or endurance');
+const requiredActiveMs =
+  mode === 'endurance' ? 7200000 : mode === 'pilot' ? 60000 : 0;
 const { chromium } = await import(
   process.env.ARENA_PLAYWRIGHT_MODULE
     ? pathToFileURL(process.env.ARENA_PLAYWRIGHT_MODULE).href
@@ -65,6 +67,9 @@ const browser = await chromium.launch({
   context = await browser.newContext();
 const page = await context.newPage(),
   errors = [];
+const system = await browser.newBrowserCDPSession();
+const metrics = await context.newCDPSession(page);
+await metrics.send('Performance.enable');
 page.on('pageerror', (e) => errors.push(String(e)));
 const url =
   'http://127.0.0.1:' + server.address().port + '/tests/runtime/browser.html';
@@ -76,7 +81,7 @@ try {
   const start = performance.now(),
     initial = await page.evaluate(
       (long) => window.testRun.start(long),
-      mode === 'endurance',
+      mode !== 'short',
     );
   // Verify that a different tab cannot acquire the same origin's writer.
   const second = await context.newPage();
@@ -95,6 +100,8 @@ try {
   record('start', {
     ...environment(),
     driver: browser.version(),
+    runnerPid: process.pid,
+    processes: (await system.send('SystemInfo.getProcessInfo')).processInfo,
     mode,
     initial,
     locked,
@@ -105,6 +112,7 @@ try {
   let observedActiveMs = 0,
     previousTime = performance.now(),
     previousTicks = 0,
+    lastProgress = performance.now(),
     gaps = 0;
   for (;;) {
     last = await page.evaluate(() => window.testRun.status());
@@ -113,7 +121,15 @@ try {
     const ticks = last.state.monitor?.ticks ?? 0;
     if (interval <= 30000 && ticks > previousTicks)
       observedActiveMs += interval;
+    if (ticks > previousTicks) lastProgress = currentTime;
+    if (currentTime - lastProgress > 360000)
+      throw Error('No training evaluation progress for six minutes');
     if (interval > 30000) gaps++;
+    const memory = (
+      await metrics.send('Performance.getMetrics')
+    ).metrics.filter((m) =>
+      ['JSHeapUsedSize', 'JSHeapTotalSize'].includes(m.name),
+    );
     previousTime = currentTime;
     previousTicks = ticks;
     appendFileSync(
@@ -121,6 +137,7 @@ try {
       JSON.stringify({
         ms: currentTime - start,
         observedActiveMs,
+        memory,
         gaps,
         ...last,
       }) + '\n',
@@ -128,27 +145,53 @@ try {
     if (last.state.phase === 'Completed') break;
     if (['Faulted', 'Recoverable', 'Cancelled'].includes(last.state.phase))
       throw Error(JSON.stringify(last.state));
-    if (mode === 'endurance' && !stopping && observedActiveMs >= 7200000) {
+    if (
+      requiredActiveMs &&
+      !stopping &&
+      observedActiveMs >= requiredActiveMs &&
+      last.state.sessionActiveMs >= requiredActiveMs &&
+      last.state.durableGeneration >= 3
+    ) {
       await page.evaluate(() => window.testRun.finish());
       stopping = true;
     }
     if (mode === 'short' && performance.now() - start > 120000)
       throw Error('Test exceeded time budget');
-    await wait(mode === 'short' ? 150 : 10000);
+    await wait(mode === 'short' ? 150 : mode === 'pilot' ? 2000 : 10000);
   }
-  const durable = await page.evaluate(() => window.testRun.verify());
-  if (errors.length || (mode === 'endurance' && observedActiveMs < 7200000))
+  await page.evaluate(() => window.testRun.close());
+  await page.reload();
+  const durable = await page.evaluate(async () => {
+    window.testRun = await window.probe();
+    return window.testRun.verify();
+  });
+  if (
+    errors.length ||
+    observedActiveMs < requiredActiveMs ||
+    last.state.sessionActiveMs < requiredActiveMs ||
+    durable.run.id !== last.state.runId ||
+    durable.run.globalGeneration !== last.state.durableGeneration
+  )
     throw Error('Incomplete browser evidence');
   record('end', {
     ended: new Date().toISOString(),
     elapsedMs: performance.now() - start,
     observedActiveMs,
+    requiredActiveMs,
+    processes: (await system.send('SystemInfo.getProcessInfo')).processInfo,
     gaps,
     last,
     durable,
     errors,
   });
   await page.evaluate(() => window.testRun.close());
+} catch (e) {
+  record('failure', {
+    utc: new Date().toISOString(),
+    error: String(e),
+    errors,
+  });
+  throw e;
 } finally {
   await browser.close();
   server.close();

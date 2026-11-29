@@ -110,7 +110,7 @@ export class ActiveTime {
     this.arm();
   }
   arm() {
-    this.id = 'time:' + randomUUID();
+    const id = 'time:' + randomUUID();
     const { charged, reserved } = this.ledger.usage(),
       local = this.ledger.machine;
     let available = local.total.ms - charged.ms - reserved.ms;
@@ -124,11 +124,12 @@ export class ActiveTime {
     this.limit = Math.min(this.sliceMs, available);
     if (this.limit < 5000)
       throw Error('Time budget exhausted before safe dispatch');
-    this.ledger.reserve(this.id, this.scope, this.context, {
+    this.ledger.reserve(id, this.scope, this.context, {
       ms: this.limit,
       ticks: 0,
       episodes: 0,
     });
+    this.id = id;
   }
   elapsed() {
     return Math.ceil(
@@ -166,7 +167,9 @@ export class ActiveTime {
         });
       }
       const usage = this.ledger.usage();
-      for (const hours of [12, 24, 48]) {
+      for (const hours of this.ledger.definition.contract === '03a'
+        ? [3, 6, 9.6, 12]
+        : [12, 24, 48]) {
         const id = 'report-hour-' + hours;
         if (
           usage.charged.ms >= hours * 3600000 &&

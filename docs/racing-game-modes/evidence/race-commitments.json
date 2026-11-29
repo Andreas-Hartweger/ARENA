@@ -1,0 +1,22 @@
+{
+  "schema": "arena.race.commitments.v1",
+  "source": "ec5f456a3aef91b858c976adc97148f0245a0408",
+  "optionalPass": false,
+  "panels": {
+    "training": {
+      "count": 6,
+      "hash": "cc44dafc6100f9e943f8f901c52a875992ae28d5b5107c612540d64d437b63a1",
+      "sha256": "e4e30ded056843f10c6f39fbdc6318599889d965f7e5760fe60350ebbf80cf78"
+    },
+    "development": {
+      "count": 24,
+      "hash": "f1abe6f56985bac8b10998bdd08b561544ddd0aa468857864d0a0c34839dd019",
+      "sha256": "177510026a5dbfd03ff436d22e621170216a768f5af9d044fd28d5e868ed4247"
+    },
+    "final": {
+      "count": 24,
+      "hash": "034b1083a54db7c0f5232fa21a2c42e9c0f7a76b1c1e278bb1ba2a44cda137c2",
+      "sha256": "71a4a7e925a5798133e976f69bff825348cf958a16e31b23bdf596683344b99f"
+    }
+  }
+}

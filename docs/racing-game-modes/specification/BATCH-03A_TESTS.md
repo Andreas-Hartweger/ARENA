@@ -1,0 +1,229 @@
+# Abnahmekatalog – geplante Prüfpunkte, nicht ausgeführt
+226 Prüfpunkte, keine behauptete Vitest-Testanzahl. Jeder Beleg nennt SHA, Befehl, Konfiguration, erwartetes/echtes Ergebnis und Rohdaten. Roadmap-Checks belegen nur Scope, nicht zukünftige Implementierung. Optionale Modelle/Fähigkeiten dürfen nur mit bestandenem Gate behauptet werden.
+
+- **AC-A001 / RA-004 / D15.1.1 – Race Session System:** Zwei Sessions mit identischem Setup besitzen getrennte IDs und Zustände.
+- **AC-A002 / RA-004 / D15.1.2 – Race State Machine:** Start/Pause/Resume/Finish/Cancel und verbotene Übergänge prüfen.
+- **AC-A003 / RA-004 / D15.1.3 – Deterministischer Start:** Countdown bei verschiedenen Renderfrequenzen; gleicher GO-Tick und Nullbewegung davor.
+- **AC-A004 / RA-004 / D15.1.4 – Race Objective System:** Runden- und Zeitrennen mit definierten Abschlussereignissen ausführen.
+- **AC-A005 / RA-004 / D15.1.5 – Race Finish System:** Leader fertig, überrundeter Fahrer folgt, Frist läuft ab; keine nachträgliche Positionsänderung fertiger Fahrer.
+- **AC-A006 / RA-004 / D15.1.6 – Lifecycle Management:** Pause lässt Zeit unverändert, Restart reset aller Controller und Ergebnisse, Cancel kein Rekord.
+- **AC-A007 / RA-004 / D15.1.7 – Participant Lifecycle:** Ausgeschiedener Fahrer bleibt in Ergebnis; keine falsche Zielankunft.
+- **AC-A008 / RA-004 / D15.1.8 – Race Contract:** Identisches Setup und Eingabefolge liefern gleiche autoritative Ereignisse.
+- **AC-A009 / RA-003 / D15.2.1 – Skalierbare Teilnehmer:** Grid 2/4/8/16 prüfen; ungültige Kapazität begründet ablehnen.
+- **AC-A010 / RA-003 / D15.2.2 – Participant System:** Gemischtes Roster mit genau erlaubter menschlicher Fahrerzahl validieren.
+- **AC-A011 / RA-003 / D15.2.3 – Getrennte Fahrerzustände:** Gleiche Gewichte, verschiedene Starts; Reset eines Fahrers ändert nicht den anderen.
+- **AC-A012 / RA-003 / D15.2.4 – Geometrisch validiertes Grid:** Überlappende oder außerhalb liegende Fahrzeuge abweisen; Solo-Start unverändert.
+- **AC-A013 / RA-003 / D15.2.5 – Grid Assignment:** Gleicher Seed identische Permutation; jeder Teilnehmer genau einmal.
+- **AC-A014 / RA-003 / D15.2.6 – Vehicle Assignment:** Inkompatibles Modell/Fahrzeug blockiert Start.
+- **AC-A015 / RA-003 / D15.2.7 – Participant Profile:** Doppelte Namen verwechseln keine Resultate; Farbwechsel ohne Sim-Digeständerung.
+- **AC-A016 / RA-003 / D15.2.8 – Atomare Preflight:** Ein fehlendes Modell verhindert gesamten Start ohne Teilwelt.
+- **AC-A017 / RA-003 / D15.2.9 – Festes Roster:** Verspäteter Join oder Modelltausch abgelehnt; Roster unverändert.
+- **AC-A018 / RA-005 / D15.3.1 – Race Classification:** Rückwärtsfahrt vermindert aktuellen Fortschritt ohne Fitness-Historie umzuschreiben.
+- **AC-A019 / RA-005 / D15.3.2 – Certified Lap:** Ausgelassenes Gate/Teleport zählt keine Runde; Standard-Solo exakt erhalten.
+- **AC-A020 / RA-005 / D15.3.3 – Lap Validity:** Ungültige Abkürzung, anschließend gültiger neuer Umlauf; keine Doppelzählung.
+- **AC-A021 / RA-005 / D15.3.4 – Race Timing:** Zwei Zieleinläufe im selben Tick mit verschiedenen Interpolationszeiten korrekt sortieren.
+- **AC-A022 / RA-005 / D15.3.5 – Sector Timing:** Sektorfolge und Summe stimmen, ungültige Runde erzeugt keinen Rekordsektor.
+- **AC-A023 / RA-005 / D15.3.6 – Race Gap:** Stillstand, Startanfahrt und überrundete Fahrer liefern keine falschen Sekundenwerte.
+- **AC-A024 / RA-005 / D15.3.7 – Lapping System:** Überrundeter schneller Fahrer bleibt sportlich hinter Führendem.
+- **AC-A025 / RA-005 / D15.3.8 – Final Classification:** Lapped, DNF, DSQ und simultane Zieleinläufe klassifizieren.
+- **AC-A026 / RA-005 / D15.3.9 – Race Telemetry Feed:** Snapshot-Rang entspricht autoritativem Ergebnis; keine verlorenen terminalen Ereignisse.
+- **AC-A027 / RA-005 / D15.3.10 – Route Timing Framework:** Streckenversionswechsel macht alte Timingreferenz ohne Kompatibilitätsnachweis inkompatibel.
+- **AC-A028 / RA-002 / D15.4.1 – Shared Race World:** Permutation der Iterationsreihenfolge darf keine Wahrnehmung zukünftiger Bewegung erzeugen.
+- **AC-A029 / RA-002 / D15.4.2 – Collision Dynamics:** Front/Seite/Winkel/Wandkontakt mit plausibler Energie- und Impulsbilanz.
+- **AC-A030 / RA-002 / D15.4.3 – High-Speed Verification:** Maximale unterstützte Geschwindigkeit, dünne Barriere und Gegenverkehr auf Tunneling prüfen.
+- **AC-A031 / RA-002 / D15.4.4 – Multi-Contact Solver:** Drei-Fahrzeug-Kette und symmetrischer Kontakt; keine NaN oder Energieexplosion.
+- **AC-A032 / RA-002 / D15.4.5 – Interaction Policy:** Ghost/isolierte Gegner und physisches Rennen getrennt auf Kontakt und Beobachtung prüfen.
+- **AC-A033 / RA-002 / D15.4.6 – Damage System:** Nach Kollision unveränderte Fahrzeugparameter, aber korrekte Bewegungsänderung.
+- **AC-A034 / RA-003 / D15.4.7 – Multiplayer Perception:** Mehrere Fahrzeuge, Verdeckung, Masken und Objektordnung nach bestehendem Vertrag.
+- **AC-A035 / RA-006 / D15.4.8 – Post-Finish Policy:** Finisher kann weiterfahren ohne Ergebnisänderung; Entfernen aktualisiert Physik und Sensorik gemeinsam.
+- **AC-A036 / RA-007 / D15.4.9 – Incident Evidence:** Gleichzeitige Kontakte nicht mehrfach als dieselbe Episode zählen; Rohdaten referenzierbar.
+- **AC-A037 / RA-005 / D15.4.10 – Movement Integrity:** Korrektur über Gate allein zählt null; echte zulässige Bewegung korrekt interpolieren.
+- **AC-A038 / QA-A01 / D15.4.11 – Collision Scaling:** Broadphase gegen vollständige Paarreferenz in dichten und schnellen Szenen vergleichen.
+- **AC-A039 / RA-002 / D15.4.12 – Physics Fault:** NaN/Fault mitten im Tick injizieren, letzter bestätigter Snapshot bleibt intakt.
+- **AC-A040 / AI-001 / D15.5.1 – Racing Intelligence:** Ein Solo-Modell ohne Rennnachweis wird nicht offiziell als Race AI angezeigt.
+- **AC-A041 / AI-001 / D15.5.2 – Race Perception:** Inputs bei unveränderter sichtbarer Welt trotz geänderter versteckter Gegnerdaten gleich.
+- **AC-A042 / AI-001 / D15.5.3 – Race Start Capability:** Vorder-, Mittel-, Hinterstart gegen langsam anfahrende Gegner prüfen.
+- **AC-A043 / AI-001 / D15.5.4 – Following Intelligence:** Schneller und langsamer Lead, abruptes Bremsen; Messwerte ohne automatische Bonusfahrt.
+- **AC-A044 / AI-001 / D15.5.5 – Overtaking Intelligence:** Überholen auf Gerade/Kurve, abgebrochener Versuch und DNF getrennt zählen.
+- **AC-A045 / AI-001 / D15.5.6 – Defensive Intelligence:** Blockieren durch Rammen darf keinen zertifizierten defensiven Erfolg erzeugen.
+- **AC-A046 / AI-001 / D15.5.7 – Traffic Intelligence:** Mehrere Gegner mit verdeckten Fahrzeugen; keine zusätzlichen Inputfelder.
+- **AC-A047 / AI-001 / D15.5.8 – Hazard Response:** Gültige Hindernissituation ohne Teleport; Recovery-Leistung nur selbstständig.
+- **AC-A048 / AI-001 / D15.5.9 – Racing Curriculum:** Szenariowechsel erfordert neuen Segmentvertrag und vollständige Vergleichsbewertung.
+- **AC-A049 / AI-002 / D15.5.10 – Race Fitness:** Gültige Ankunft dominiert Fehlversuch; kein Bonus für DNF oder wiederholtes Überholen.
+- **AC-A050 / AI-001 / D15.5.11 – Opponent Library:** Gegnerhash bleibt über gesamte Generation gleich.
+- **AC-A051 / AI-002 / D15.5.12 – Competitive Learning:** Kein Gewichtsupdate beim Gegner während einer Bewertung.
+- **AC-A052 / AI-003 / D15.5.13 – Competitive Benchmark:** Getauschte Gridplätze und gleiche Seeds; keine vier unabhängigen Samples aus einem Rennen behaupten.
+- **AC-A053 / AI-001 / D15.5.14 – Driving Style:** Speed-Profil ohne Verhaltensbeleg erzeugt kein Aggressiv-Label.
+- **AC-A054 / AI-004 / D15.5.15 – Race Capability Gate:** Grenzfälle 17/24, 7/12, 1 schwerer Kontakt und Kontaktquote unter Grenze jeweils abweisen.
+- **AC-A055 / AI-003 / D15.5.16 – Research Budget:** Budgetledger stoppt vor nächster Generation; Retry und alle aktiven Fahrzeuge zählen.
+- **AC-A056 / AI-001 / D15.5.17 – Super-KI Racing:** Roadmap vollständig; keine neuen Pflichtimplementierungen im 03A-Scope.
+- **AC-A057 / RA-006 / D15.6.1 – Race Ruleset:** Standard/Casual mit abweichender Hilfe getrennte Kontexte.
+- **AC-A058 / RA-006 / D15.6.2 – Track Limits:** Kurze Grasberührung vs. ausgelassenes Gate unterscheiden.
+- **AC-A059 / RA-006 / D15.6.3 – Incident Evaluation:** Kettenkontakt mit unbekannter Schuld nicht automatisch sanktionieren.
+- **AC-A060 / RA-006 / D15.6.4 – Penalty System:** Zeitstrafe im Testfixture ändert Wertungszeit nicht Rohzeit; keine automatische Kontaktschuld.
+- **AC-A061 / RA-006 / D15.6.5 – Race Signals:** Warnsignal ändert keine KI-Beobachtung ohne neuen Vertrag.
+- **AC-A062 / RA-006 / D15.6.6 – Start Integrity:** Vor GO gehaltenes Gas verursacht keinen Startvorsprung.
+- **AC-A063 / RA-006 / D15.6.7 – Wrong-Way/Inactivity:** Kurzes Rangieren ohne sofortige DSQ; anhaltender Stillstand Hinweis.
+- **AC-A064 / RA-006 / D15.6.8 – Recovery Permission:** Verbotene Recovery unverändert abweisen.
+- **AC-A065 / RA-006 / D15.6.9 – Safe Recovery:** Besetzter Resetpunkt und keine Alternative: atomarer Reject.
+- **AC-A066 / RA-006 / D15.6.10 – Retirement:** Withdraw entfernt Collider/Objekt gleichzeitig, nicht Resultat.
+- **AC-A067 / RA-006 / D15.6.11 – Deadlines:** Rennen ohne Zielerfolg endet begrenzt; Ziellinie am Fristtick eindeutig behandeln.
+- **AC-A068 / RA-006 / D15.6.12 – Steward Intelligence:** Kein behaupteter Steward-Verstoß ohne implementierte Regel.
+- **AC-A069 / RA-007 / D15.7.1 – Final Result:** Sortierung inkl. Gleichstand, DNF, DSQ und Zeitstrafe.
+- **AC-A070 / RA-007 / D15.7.2 – Results Dashboard:** Fehlende Werte null/—, nicht 0; headless identische Resultate.
+- **AC-A071 / RA-007 / D15.7.3 – Lap/Sector Performance:** Ungültiger schneller Sektor darf Bestsektor nicht ersetzen.
+- **AC-A072 / RA-007 / D15.7.4 – Record Compatibility:** Geänderte Physik/Startart anderer Kontext, nachweislich gleiche Versionen explizit kompatibel.
+- **AC-A073 / RA-007 / D15.7.5 – Statistics Registry:** Doppelte Überholungen und Rücküberrundung korrekt kategorisieren.
+- **AC-A074 / RA-007 / D15.7.6 – Player Performance:** Cancel/Practice zählen nicht als regulär verlorenes Rennen.
+- **AC-A075 / RA-007 / D15.7.7 – AI Performance Registry:** Zwei Versionen eines Modells werden nicht als identischer Leistungsnachweis zusammengelegt.
+- **AC-A076 / RA-007 / D15.7.8 – Record Eligibility:** DNF in abgeschlossener Session vs Cancel differenziert prüfen.
+- **AC-A077 / RA-007 / D15.7.9 – Result Storage:** Doppelte Commit/Quota-Fault/Restore ohne doppelte Statistik.
+- **AC-A078 / RA-007 / D15.7.10 – Evidence Export:** CSV-Name =FORMULA neutralisieren; manipuliertes JSON erzeugt keinen Rekord.
+- **AC-A079 / RA-007 / D15.7.11 – Competition Framework:** Einzelergebnisse enthalten notwendige Zuordnung ohne Karriereengine.
+- **AC-A080 / QA-A01 / D15.8.1 – Shared Simulation Architecture:** Ein-Fahrzeug-Racepfad gegen bestehende Physikreferenz vergleichen.
+- **AC-A081 / QA-A01 / D15.8.2 – Atomic Tick Pipeline:** Fehler in jedem Schritt lässt keinen Teilzustand sichtbar werden.
+- **AC-A082 / QA-A01 / D15.8.3 – Execution Modes:** Gleiche AI-Konfiguration bei verschiedenen Geschwindigkeiten ergibt gleichen Digest.
+- **AC-A083 / QA-A01 / D15.8.4 – Rendering Separation:** Renderer verlangsamen, Sim-Zeit nur ausgeführte Ticks.
+- **AC-A084 / QA-A01 / D15.8.5 – Session Ownership:** Start Rennen bei pausiertem ungesichertem Training blockiert ohne Datenverlust.
+- **AC-A085 / QA-A01 / D15.8.6 – Compute Strategy:** Optimierte und Referenzberechnung bei identischem Szenario vergleichen.
+- **AC-A086 / QA-A01 / D15.8.7 – Resource Capability:** Ungeeignetes Feld oder RAM-Überschreitung explizit zurückweisen.
+- **AC-A087 / QA-A01 / D15.8.8 – Benchmark Protocol:** Bericht enthält world/vehicle ticks, FPS, P95, RAM, Hardware und Parität.
+- **AC-A088 / QA-A01 / D15.8.9 – Reproducibility:** Knappes Finish, gleiche Eingaben, verschiedene UI-Raten.
+- **AC-A089 / QA-A01 / D15.8.10 – Long-Run Strategy:** Tatsächliche Dauern, Abschlüsse, Kontakte, Cleanup und Speicherwerte belegen.
+- **AC-A090 / AI-002 / D15.8.11 – Competitive Evaluation:** Parallel/seriell identische Generation; Gegnerdaten nicht zusätzliche reguläre Kandidaten.
+- **AC-A091 / RA-008 / D15.8.12 – Runtime Integration:** Veraltete Session-ID kann neue Session nicht steuern.
+- **AC-A092 / QA-A01 / D15.8.13 – Race Foundation Gate:** Fehlender Rennstarter blockiert First Release, nicht automatisch technische Abnahme.
+- **AC-A093 / GM-001 / D16.1.1 – Mode System:** Alle vorgesehenen Einstiege starten passende validierte Runtime oder erklären Blocker.
+- **AC-A094 / GM-001 / D16.1.2 – Mode Registry:** Ungültige Kombi Time Trial + physischer Replay-Ghost wird abgewiesen.
+- **AC-A095 / GM-001 / D16.1.3 – Navigation:** Wechsel in Library ohne Stop des aktiven Trainings.
+- **AC-A096 / GM-001 / D16.1.4 – Presets and Setup:** Quick Start umgeht Preflight nicht.
+- **AC-A097 / GM-001 / D16.1.5 – Shared Capabilities:** Spectator kann kein Human-Fahrzeug steuern; Recovery nur erlaubt.
+- **AC-A098 / GM-001 / D16.1.6 – Mode Eligibility:** Recovery-Session nicht in reguläre Rekorde einordnen.
+- **AC-A099 / GM-001 / D16.1.7 – AI Lifecycle:** Klontraining verändert Original nicht; Auswahl nutzt konkrete Version.
+- **AC-A100 / GM-001 / D16.1.8 – Availability:** Kein zufälliger Ersatz; klare Fehlermeldung.
+- **AC-A101 / GM-001 / D16.1.9 – Session Transition:** Restart verdoppelt keine Statistik; aktiver Lauf geschützt.
+- **AC-A102 / GM-001 / D16.1.10 – Expansion Framework:** Scopeprüfung bestätigt Roadmap ohne unautorisierte Features.
+- **AC-A103 / GM-002 / D16.2.1 – Driving/Practice:** Gleicher Zustand/Inputs gleiche Bewegung in beiden Modi.
+- **AC-A104 / GM-002 / D16.2.2 – Driving Setup:** Ungültiger Start vor Session abgewiesen.
+- **AC-A105 / GM-002 / D16.2.3 – Flexible Objectives:** Länger als 120s und Stillstand ohne Trainingsabbruch.
+- **AC-A106 / GM-002 / D16.2.4 – Human Input:** Alt-Tab/Fokusverlust kein hängendes Gas.
+- **AC-A107 / GM-002 / D16.2.5 – Driving Cameras:** Kamerawechsel ändert autoritativen Digest nicht.
+- **AC-A108 / GM-002 / D16.2.6 – Practice Scenarios:** Start mit Geschwindigkeit konsistent; künstlicher Start kein regulärer Rekord.
+- **AC-A109 / GM-002 / D16.2.7 – Practice Reset:** Wiederholung reproduziert Start; Recovery erzeugt keinen Gategewinn.
+- **AC-A110 / GM-002 / D16.2.8 – Driving Telemetry:** UI-Readouts gegen Snapshot; nicht simulierte Drehzahl nicht anzeigen.
+- **AC-A111 / GM-002 / D16.2.9 – Vehicle Test Lab:** Kalibrierwerte unverändert; Testmodus als Diagnose gekennzeichnet.
+- **AC-A112 / GM-002 / D16.2.10 – AI Practice:** Modellhash vor/nach Test gleich.
+- **AC-A113 / GM-002 / D16.2.11 – Interactive Scenarios:** Stehender Gegner gültig platziert; keine unphysische Materialisierung im Fahrzeug.
+- **AC-A114 / GM-002 / D16.2.12 – Driving Results:** Free Drive Ergebnis zählt keine Rennniederlage; Export konsistent.
+- **AC-A115 / GM-003 / D16.3.1 – Time Trial Objectives:** Einzelrunde endet bei Erfolg/Limit, Continuous bleibt aktiv bis Finish.
+- **AC-A116 / GM-003 / D16.3.2 – Start Contract:** Startanfahrt nicht in Rundenzeit; rollender Vorteil nicht in falsche Kategorie.
+- **AC-A117 / GM-003 / D16.3.3 – Validity Gate:** Gate-Skip/Reset/ungültige Fahrt keine PB.
+- **AC-A118 / GM-003 / D16.3.4 – Finalization:** Continuous Finish vs Cancel nach gültiger Runde unterscheiden.
+- **AC-A119 / GM-003 / D16.3.5 – Personal Best:** Doppelte Speicherung und exakt gleiche Zeit erhalten ursprünglichen Rekord.
+- **AC-A120 / GM-003 / D16.3.6 – Ghost System:** Ghost an/aus gleiche Fahrphysik und Beobachtungen.
+- **AC-A121 / GM-003 / D16.3.7 – Ghost Recording:** Beschädigte/zu große Aufnahme abweisen, gültiger Rekord bleibt.
+- **AC-A122 / GM-003 / D16.3.8 – Delta Timing:** Negativ/positiv, Rückwärtsfahrt/ungültig/fehlend liefert korrekten Status.
+- **AC-A123 / GM-003 / D16.3.9 – Sector Potential:** Summe der drei Bestsektoren korrekt und nicht als gefahrene Runde speichern.
+- **AC-A124 / GM-003 / D16.3.10 – Leaderboard:** Unterschiedliche Physik/Hilfe/Startart nicht vermischt.
+- **AC-A125 / GM-003 / D16.3.11 – Human vs AI Benchmark:** Rekonstruierte Modelle als solche gekennzeichnet, Ghost nur mit geprüfter Fahrt.
+- **AC-A126 / GM-003 / D16.3.12 – Future Challenges:** Roadmap vermerkt, kein Netzwerk/World Generator Pflichtumfang.
+- **AC-A127 / GM-004 / D16.4.1 – Quick Race:** Quick Race Start mit gültigem Roster; fehlt Race AI, nachvollziehbar blockiert.
+- **AC-A128 / GM-004 / D16.4.2 – Opponent Selection:** Ein verfügbares Modell mehrfach mit getrennten Zuständen.
+- **AC-A129 / GM-004 / D16.4.3 – Custom Intelligence:** Importierte Research AI nicht als offiziell gelabelt.
+- **AC-A130 / GM-004 / D16.4.4 – Difficulty Selection:** Fehlende Leistungsstufe nicht erfunden.
+- **AC-A131 / GM-004 / D16.4.5 – Fairness:** Führungswechsel ändert keine Motorparameter oder Gewichte.
+- **AC-A132 / GM-004 / D16.4.6 – Assistance:** Unerlaubte externe Assistenz blockiert regulären Rekord.
+- **AC-A133 / GM-004 / D16.4.7 – Awareness HUD:** Fehlender Gap als unavailable, nicht erfunden.
+- **AC-A134 / GM-004 / D16.4.8 – Player Error:** Spieler dreht sich, Gegner warten nicht künstlich.
+- **AC-A135 / GM-004 / D16.4.9 – Player Outcome:** Schlechter Rang mit neuer gültiger PB korrekt gespeichert.
+- **AC-A136 / GM-004 / D16.4.10 – Rematch:** Gleicher Setup-Digest, neue ID; neue Grid-Variante eigene Konfiguration.
+- **AC-A137 / GM-004 / D16.4.11 – Driver Handover:** Versuch Human→AI im Standard wird abgewiesen.
+- **AC-A138 / GM-004 / D16.4.12 – Future Human AI:** Roadmap, keine angeblich fertige adaptive Super-KI.
+- **AC-A139 / GM-005 / D16.5.1 – AI Competition:** 2er/4er/8er und gültige Zeitrennen vollständig ausführen.
+- **AC-A140 / GM-005 / D16.5.2 – Competition Roster:** Historischer Fahrer inkompatibel → klare Meldung, kein Ersatz.
+- **AC-A141 / GM-005 / D16.5.3 – Paired Protocol:** Jedes Modell einmal je Startplatz, gleicher Szenariovertrag.
+- **AC-A142 / GM-005 / D16.5.4 – Series:** Fehler in Session3 erhält gespeicherte Session1/2, keine Doppelzählung bei Resume.
+- **AC-A143 / GM-005 / D16.5.5 – Speed Control:** Wechsel 1→10→1 ergibt gleiche Welt und Timing.
+- **AC-A144 / GM-005 / D16.5.6 – Render Independent:** Wechsel erhält Session-ID und Zustand oder wird eindeutig abgelehnt.
+- **AC-A145 / GM-005 / D16.5.7 – Spectator Cameras:** Fahrerwechsel nur Darstellung, kein Steuerungswechsel.
+- **AC-A146 / GM-005 / D16.5.8 – Competitive Inspector:** Auswahl anderer Fahrer zeigt dessen richtige Modelloutputs; keine gemeinsame mutable Aktivierung.
+- **AC-A147 / GM-005 / D16.5.9 – Debug Step:** Ein Schritt aktualisiert alle Fahrer und genau einen Tick.
+- **AC-A148 / GM-005 / D16.5.10 – Competitive Dashboard:** Fiktive/fehlende Werte nicht als real ausgeben; Serienaggregation korrekt.
+- **AC-A149 / GM-005 / D16.5.11 – Competition Lifecycle:** Race und Benchmark unveränderte Genome, kein Zertifikat aus freiem Spiel.
+- **AC-A150 / GM-005 / D16.5.12 – Intelligence League:** Roadmap erfasst und Scope bleibt begrenzt.
+- **AC-A151 / GM-006 / D16.6.1 – Advanced Configuration:** Beide Ansichten liefern bei gleichen Werten denselben Setup-Digest.
+- **AC-A152 / GM-006 / D16.6.2 – Race Objectives:** Grenzwerte 1/100, 1/60min gültig, außerhalb Reject.
+- **AC-A153 / GM-006 / D16.6.3 – Roster Builder:** Duplizierte Modellinstanz ok, doppelte Instanz-ID nicht.
+- **AC-A154 / GM-006 / D16.6.4 – Content Assignment:** Fehlende Version verhindert Start.
+- **AC-A155 / GM-006 / D16.6.5 – Custom Grid:** Manuelles doppeltes Slot oder ungültiger Platz blockiert.
+- **AC-A156 / GM-006 / D16.6.6 – Ruleset Editor:** Custom kann keine Gate-Skips zu regulären Rekorden machen.
+- **AC-A157 / GM-006 / D16.6.7 – Interaction Setup:** Kontaktfreie Konfiguration eigener Vergleichskontext und korrekte Sensorpolicy.
+- **AC-A158 / GM-006 / D16.6.8 – Seed System:** UI-Zufall oder Kameraänderung verschiebt Grid-RNG nicht.
+- **AC-A159 / GM-006 / D16.6.9 – Execution Setup:** Menschlicher Headless/Accelerated Rekordstart abweisen.
+- **AC-A160 / GM-006 / D16.6.10 – Preset Registry:** Fehlende Abhängigkeit/Script/inkompatible Version abweisen.
+- **AC-A161 / GM-006 / D16.6.11 – Preflight:** Configänderung nach Start abgewiesen, Kameraoption erlaubt.
+- **AC-A162 / GM-006 / D16.6.12 – World Sandbox:** Roadmap und Nicht-Scope überprüft.
+- **AC-A163 / GM-007 / D16.7.1 – Difficulty Classification:** Unzuverlässig langsam ≠ automatisch geeigneter Beginner.
+- **AC-A164 / GM-007 / D16.7.2 – Difficulty Registry:** Nicht belegte Stufe nicht auswählbar.
+- **AC-A165 / GM-007 / D16.7.3 – Calibration:** Stufenreihenfolge mit Vergleichsbelegen; bei widersprüchlicher Evidenz offen.
+- **AC-A166 / GM-007 / D16.7.4 – Capabilities/Style/Objectives:** Speed-Profil allein beweist weder Aggressivität noch Schwierigkeit.
+- **AC-A167 / GM-007 / D16.7.5 – Opponent Composition:** Automatische Mischung nachvollziehbar und reproduzierbar.
+- **AC-A168 / GM-007 / D16.7.6 – Adaptive Challenge:** Spielergebnis kann Empfehlung ändern, nicht laufenden Gegner.
+- **AC-A169 / GM-007 / D16.7.7 – Asymmetric Competition:** Ungleiche Bedingungen nicht in Standardrekord aufnehmen.
+- **AC-A170 / GM-007 / D16.7.8 – Challenge Objectives:** Pass/Fail/Invalid bei definiertem Ziel korrekt.
+- **AC-A171 / GM-007 / D16.7.9 – Achievements:** Ungültige schnelle Fahrt keine Auszeichnung.
+- **AC-A172 / GM-007 / D16.7.10 – Content Access:** Karrierefortschritt kann Modellzertifizierung nicht ersetzen.
+- **AC-A173 / GM-007 / D16.7.11 – Accessible Racing:** Einsteigerhilfe verändert Physik nicht heimlich.
+- **AC-A174 / GM-007 / D16.7.12 – Universal Challenge:** Roadmap enthält alle Ziele und unabhängige Teststrategie.
+- **AC-A175 / PRE-A01 / D16.8.1 – Batch Preflight:** Offener Pflichtnachweis blockiert Merge; fehlender Starter allein getrennt behandeln.
+- **AC-A176 / RA-001 / D16.8.2 – Implementation Plan:** Task DAG azyklisch, alle Entscheidungen mit Owner/Tests verknüpft.
+- **AC-A177 / AI-002 / D16.8.3 – Race Fitness Contract:** R zwischen 0–1000; DNF/Reset/tie/Crash-Farming kein unzulässiger Bonus.
+- **AC-A178 / AI-001 / D16.8.4 – Scenario/Curriculum:** Zeit-/Laphierarchie und Gegnerfreeze; keine gemischten Scores.
+- **AC-A179 / AI-003 / D16.8.5 – Research Matrix:** Nominal 22528 fokale Episoden, ganze Generationen zu128, Reserve geschützt.
+- **AC-A180 / AI-004 / D16.8.6 – Candidate Freeze:** Holdoutzugriff vor Freeze blockiert, kein Austausch nach Fail.
+- **AC-A181 / AI-004 / D16.8.7 – Promotion Gate:** Grenzwerte und Modellhashwechsel testen; kein falsches Zertifikat.
+- **AC-A182 / AI-004 / D16.8.8 – Overtaking/Difficulty:** Reset/DNF/Abkürzung/unstabile Ordnung nicht als Erfolg.
+- **AC-A183 / QA-A01 / D16.8.9 – Physics Regression:** Kalibrierung und historische Referenz, neue Kontaktsuite ohne Regression.
+- **AC-A184 / QA-A01 / D16.8.10 – Execution Parity:** Renderer-/Workerwechsel und Fault-Injektion prüfen.
+- **AC-A185 / QA-A02 / D16.8.11 – Game Mode Matrix:** Jeder Modus erhält echten End-to-End-Nachweis oder dokumentierten Blocker.
+- **AC-A186 / GM-003 / D16.8.12 – Ghost/Record Integrity:** Grenze überschreiten ohne PB-Verlust; manipulierte Samples abweisen.
+- **AC-A187 / RA-008 / D16.8.13 – Data Integrity:** Abbruch mitten im Save, Retry, Quota und falscher Import ohne Datenverlust.
+- **AC-A188 / QA-A01 / D16.8.14 – Performance Capacity:** Normaler 8er-Referenzfall mit Messprotokoll; 16 nur verfügbar wenn geprüft.
+- **AC-A189 / QA-A03 / D16.8.15 – Long-Run Evidence:** Wallclock, wiederholte Sessions, Kontakte, Cleanup, RAM; kein administratives PASS.
+- **AC-A190 / AI-003 / D16.8.16 – Compute Scheduling:** Vor Dispatch Reservierung, sichere Pause/Resume, kein unautorisiertes Budget.
+- **AC-A191 / REL-A01 / D16.8.17 – Two Gates and Handover:** Offenes Model Gate ehrlich dokumentieren; kein 03B-Code vor autorisiertem Merge/CI.
+- **AC-A192 / REL-A01 / D16.8.18 – Continuity Package:** IDs und Referenzen vollständig, keine historische Datei/Modelle überschreiben.
+- **AC-A193 / PRE-A01 / D16.8.1 – Pin SHA and main CI:** Actual PR #8 required evidence/review/merge and main-CI links; final source diff. 02C exception not a full pass.
+- **AC-A194 / RA-001 / D16.8.2 – Contract compatibility:** Old D08/D09/D10/D11/D12/D13/D14 fixtures and schemas can still be loaded with explicit versions; no incompatible silent migration.
+- **AC-A195 / RA-002 / D15.4.2 – Energy and contact invariants:** Passive two-body contact: total kinetic energy may not spuriously grow beyond numerical tolerance; no external drive during test. Check angular sign, friction and normal impulse.
+- **AC-A196 / RA-002 / D15.4.3 – High speed sweep:** Sweep across 20/100/250 km/h and opposed vehicles, thin barriers and angled contacts; compare finer diagnostic reference; no silent tunneling in supported domain.
+- **AC-A197 / RA-003 / D15.2.4 – Grid geometry:** Validate all rectangles, barriers and legal road at all supported slots; no overlap, no pre-crossed gate; old solo reference exact.
+- **AC-A198 / RA-004 / D15.1.3 – Start fairness:** All human/AI before GO held at initial state, no accumulated gas ramp; exact same first eligible tick.
+- **AC-A199 / RA-005 / D15.3.8 – Same tick finish and deadline:** Interpolate both within tick; compare true unrounded values, process exact-boundary eligible finish before timeout; tie explicit.
+- **AC-A200 / RA-005 / D15.3.6 – Gap unavailable:** No common gate crossing or opposing invalid segment yields unavailable, no divide by near-zero speed.
+- **AC-A201 / RA-006 / D15.6.9 – Recovery transactional:** No safe position => no changes to world/clock/ledger; successful reset invalidates lap without adding traveled distance.
+- **AC-A202 / RA-007 / D15.7.5 – Overtake adversarial:** Pass on track and hold one second; invalid progress, DNF, teleport, back-and-forth and lapping each have distinct records; no repeat bonus.
+- **AC-A203 / RA-008 / D15.7.9 – Atomic publish:** Fault during IDB/store commit, re-open DB and retry same session; conflicting bytes same ID reject, protected training CP remains.
+- **AC-A204 / AI-001 / D16.8.4 – Scenario split:** Freeze manifest and effective state fingerprints before candidate selection; train/dev/final disjoint even if seeds differ but geometry same; prove fixtures feasible.
+- **AC-A205 / AI-002 / D16.8.3 – Fitness numeric boundaries:** All P,A,K,Q,C in [0,1], C=0 when fail/contact; N=1 incomplete max<=1000, complete minimum 4125 (3300+825); completion hierarchy preserved. D10 minimum 4225 unchanged.
+- **AC-A206 / AI-002 / D16.8.3 – Competition bonus ordering:** Strictly later certified finisher only; tie, DNF, DNS, DSQ, invalid finish no credit; denominator all assigned opponents; freeze own Q at terminal; no bonus until common horizon.
+- **AC-A207 / AI-002 / D15.8.11 – Parallel replay:** Same model, seeds, scenario order and opponents, compare scored episodes/genomes serial vs parallel, after resume and failed job retry.
+- **AC-A208 / AI-003 / D16.8.5 – Matrix arithmetic:** 11 nominal runs, 22528 focal scenario episodes, 128 evaluations/gen incl elites; optional run excluded if budget. Re-eval/resume accounted; no partial gen commit.
+- **AC-A209 / AI-003 / D15.5.16 – Multi-machine ledger:** Aggregate static quotas; worst-case pre-reservation, actual vehicle ticks incl retries/diagnosis; no double billing, protect 2.4h/60M.
+- **AC-A210 / AI-004 / D16.8.7 – Exact boundary cases:** 18/24 with 8/12 and 10/12, 15/18 contact-free passes if all else valid; 14/18 fails; 1 severe contact fails even failed scenario; solo qualification independent.
+- **AC-A211 / AI-004 / D16.8.8 – Optional certification:** 8/12 overtakes pass only if legitimate and adequate clearance; 7/12 fail; no difficulty label derived from same holdout.
+- **AC-A212 / GM-001 / D15.8.5 – Resource ownership:** Pause training in RAM then attempt race; reject unless durable authorized suspend, no state loss; read-only navigation OK.
+- **AC-A213 / GM-002 / D16.2.4 – Focus/keys:** Focus loss clears pressed input; after resume no stuck controls. Record actual tick input sequence.
+- **AC-A214 / GM-003 / D16.8.12 – Ghost exact boundaries:** Record interpolated start/end even off sample grid, shortest-arc orientation interpolation; max120000+bounded endpoints and 8MiB, no out-of-range time.
+- **AC-A215 / GM-003 / D16.3.8 – Delta repeated progress:** Reference first certified passage, current backward/unprojectable invalid => unavailable; no fabricated improvement.
+- **AC-A216 / GM-004 / D16.4.5 – No hidden boosts:** Compare vehicle spec and controller pipeline at different player ranks; no rubber banding or hidden AI data.
+- **AC-A217 / GM-005 / D16.5.4 – Series cursor:** Fail session 3, retry only according to plan; 1/2 not double written, no 33rd entry.
+- **AC-A218 / GM-006 / D16.6.10 – Preset integrity:** Unknown schemas/oversize/path/script/duplicate ID; no code execution or silent dependency substitution.
+- **AC-A219 / GM-007 / D16.7.3 – Calibration provenance:** Different seed/start rotation, measured opponent set; no final holdout labels used for tuning.
+- **AC-A220 / QA-A01 / D16.8.14 – Core benchmark:** 3 measured replicates >=5s per supported field 1/2/4/8/16, warmup; normal/dense/contact; actual throughput, p95 and parity; >15% regression investigate.
+- **AC-A221 / QA-A02 / D16.8.14 – Visible reference:** Normal eight-car case median FPS >=30 and p95 frame time <=50ms, verified near-real-time 60Hz sim; hardware/viewport/settings recorded; otherwise blocker not reduced physics.
+- **AC-A222 / QA-A03 / D16.8.15 – Visible long-run:** >=1200 real seconds, repeated completed sessions and contacts, RSS/heap/persistence/cleanup samples, no errors; tested SHA recorded.
+- **AC-A223 / QA-A03 / D16.8.15 – Headless long-run:** >=7200 real seconds of active headless multi-car path; repeated sessions/results/contacts, bounded memory and queues, actual timestamps; do not aggregate interrupted short runs as full test.
+- **AC-A224 / QA-A03 / D16.8.15 – Legacy 02C coverage:** Record historical administrative closure; if new run genuinely exercises old training runtime for required 2h, link separate coverage, otherwise additional 2h training-path test required; no false pass.
+- **AC-A225 / QA-A03 / D15.8.10 – Reuse impact:** Diff final SHA vs tested SHA; map dependencies and justify reuse. Relevant changes invalidate affected evidence; non-relevant UI label does not.
+- **AC-A226 / REL-A01 / D16.8.17 – Gate report:** Technical and Model gate explicit; independent reviewer, check and PR CI, evidence hashes, no 03A merge under this prompt.

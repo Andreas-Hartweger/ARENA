@@ -1,0 +1,18 @@
+{
+  "sha": "9f19216213ebe8ed3d13121fd3322d38375adcba",
+  "dirty": "",
+  "browser": "151.0.7922.34",
+  "proof": {
+    "session": "8e7fcc23-2871-4480-ade3-b52b4f4cd828",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "rows": 2,
+    "finish": 59.66469548933648,
+    "checkpoint": "checkpoint:15af02f4-5fe2-446a-b46c-d1c5401a6c6a",
+    "restoredGeneration": 0,
+    "rollback": true,
+    "quota": true,
+    "retry": true,
+    "conflict": true
+  },
+  "errors": []
+}

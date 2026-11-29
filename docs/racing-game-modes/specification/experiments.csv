@@ -1,0 +1,12 @@
+﻿Run,Phase,Seed,Population,Scenarios/candidate,Nominal generations,Focal scenario episodes,Fitness,Curriculum,Source,Status
+R1-301,R1,301,64,2,16,2048,D10,fixed,02D frozen clone,planned
+R1-302,R1,302,64,2,16,2048,D10,fixed,02D frozen clone,planned
+R2-301,R2,301,64,2,16,2048,Race-v1,fixed,02D frozen clone,planned
+R2-302,R2,302,64,2,16,2048,Race-v1,fixed,02D frozen clone,planned
+R3-301,R3,301,64,2,16,2048,Race-v1,curriculum,02D frozen clone,planned
+R3-302,R3,302,64,2,16,2048,Race-v1,curriculum,02D frozen clone,planned
+R4-A-401,R4-A,401,64,2,16,2048,selected frozen arm,selected,02D frozen clone,conditional
+R4-A-402,R4-A,402,64,2,16,2048,selected frozen arm,selected,02D frozen clone,conditional
+R4-B-401,R4-B,401,64,2,16,2048,selected frozen arm,selected,02D frozen clone,conditional
+R4-B-402,R4-B,402,64,2,16,2048,selected frozen arm,selected,02D frozen clone,conditional
+R5-501,R5,501,64,2,16,2048,selected contract,fixed,from scratch,optional

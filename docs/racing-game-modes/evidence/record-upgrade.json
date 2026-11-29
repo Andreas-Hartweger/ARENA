@@ -1,0 +1,126 @@
+{
+  "sha": "6e4dc6f1a8804d23ab22d315bd8d357343b24db7",
+  "dirty": "",
+  "browser": "151.0.7922.34",
+  "proof": {
+    "keyboard": {
+      "rankPolicy": {
+        "ticks": 420,
+        "differentRanks": 224
+      },
+      "source": "Fixed Academy keyboard recording played through the tick-stamped human controller in an isolated QA database",
+      "single": {
+        "id": "f82d86d0-7742-4214-b4f9-6ffd3ee3e707",
+        "lap": 65.93488830758079,
+        "record": "record:race:f82d86d0-7742-4214-b4f9-6ffd3ee3e707:player:1",
+        "ghost": "trace:race-ghost:f82d86d0-7742-4214-b4f9-6ffd3ee3e707:player:1",
+        "work": {
+          "worldTicks": 4052,
+          "vehicleTicks": 4052
+        }
+      },
+      "time": {
+        "id": "d178d277-9a2e-4fdb-91e3-e441077a4145",
+        "lap": 65.93488830758079,
+        "award": "f48d41ff27880df2c29b906688e9da9566062bf3e23e70e47bbca230e67c2d57"
+      },
+      "laps": {
+        "id": "eab25144-56e1-4f8a-b819-1594859adc27",
+        "history": [
+          {
+            "lap": 1,
+            "seconds": 65.93488830758079,
+            "sectors": [
+              22.268687420038063,
+              21.933691705307336,
+              21.732509182235397
+            ]
+          },
+          {
+            "lap": 2,
+            "seconds": 66.09802097404102,
+            "sectors": [
+              22.392875647773096,
+              22.021853810026357,
+              21.683291516241567
+            ]
+          }
+        ],
+        "award": "53dd9ec6f8157713514546983624b707b5e017d9ee596cc59cc0a1e560a3188d"
+      },
+      "field": {
+        "id": "66ee7d5d-2d6b-426d-ad00-0edb4e379440",
+        "delayTicks": 600,
+        "standings": [
+          {
+            "id": "opponent",
+            "status": "finished",
+            "rank": 1,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 59.93847673677482,
+            "correctedTime": 59.93847673677482,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": 57.08242871374191,
+            "validLap": true
+          },
+          {
+            "id": "player",
+            "status": "finished",
+            "rank": 2,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 77.51769951346483,
+            "correctedTime": 77.51769951346483,
+            "gapSeconds": 16.715757812447833,
+            "lapsBehind": 0,
+            "bestLap": 65.93488830758079,
+            "validLap": true
+          }
+        ],
+        "work": {
+          "worldTicks": 4652,
+          "vehicleTicks": 9304
+        },
+        "record": "record:race:66ee7d5d-2d6b-426d-ad00-0edb4e379440:player:1",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+      }
+    },
+    "existingGhostAfterUpgrade": "trace:race-ghost:3c75bb38-1a42-41ca-8da1-9befaf8071ec:racer:1",
+    "session": "3c75bb38-1a42-41ca-8da1-9befaf8071ec",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "rows": 2,
+    "finish": 59.66469548933648,
+    "ghost": {
+      "session": "3c75bb38-1a42-41ca-8da1-9befaf8071ec",
+      "config": "136b7103032450ed4fbd96f88a38a6bca890377ecb13aef7408bee1f829c74f1",
+      "driver": "racer",
+      "context": "49dc94ec478cbdb98451bf5049d22cfe012965443ff6fb469bcca0b969406674",
+      "lap": 1,
+      "duration": 57.21126524483345,
+      "originSeconds": 2.453430244503032,
+      "length": 659.9114857512855,
+      "schema": "arena.race.ghost.v1",
+      "interpolation": "linear-shortest-arc.v1",
+      "clock": "seconds-from-certified-start",
+      "count": 1718,
+      "byteLength": 70438,
+      "sha256": "068ffa58a8605c42385c377ed3ca4b0182ecfa5af5c57731fe342f18829528d4"
+    },
+    "bestLap": 57.21126524483345,
+    "sectors": [
+      20.32574299751849,
+      18.19425478314661,
+      18.691267464168348
+    ],
+    "tieKept": "record:race:3c75bb38-1a42-41ca-8da1-9befaf8071ec:racer:1",
+    "checkpoint": "checkpoint:532cee3a-1705-440b-823e-b9b6e69df9f1",
+    "restoredGeneration": 0,
+    "rollback": true,
+    "quota": true,
+    "retry": true,
+    "conflict": true
+  },
+  "errors": []
+}

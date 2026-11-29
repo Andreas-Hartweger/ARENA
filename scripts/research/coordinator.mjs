@@ -8,6 +8,7 @@ import { nodeComputePort } from '../node-compute-port.mjs';
 import { NodeStore } from './store.mjs';
 import { hashJSON, sha } from './manifest.mjs';
 const { TrainingController } = await import('../../src/runtime/controller.ts');
+const { readVersion } = await import('../../src/storage/library.ts');
 const { decode } = await import('../../src/storage/objects.ts');
 
 const units = (ticks = 0, episodes = 0) => ({ ms: 0, ticks, episodes });
@@ -28,6 +29,7 @@ export async function runExperiment(
     hardware,
     regular = true,
     portFactory = nodeComputePort,
+    signalTimeoutMs = 60000,
     onState,
     control,
   } = {},
@@ -75,6 +77,7 @@ export async function runExperiment(
         'src/game',
         'src/physics',
         'src/training',
+        ...(ledger.definition.contract === '03a' ? ['src/racing'] : []),
         'src/runtime/controller.ts',
         'src/runtime/workerPool.ts',
         'src/runtime/simulationWorker.ts',
@@ -102,6 +105,7 @@ export async function runExperiment(
       index: decode(index),
     };
   }
+  const racing = ledger.definition.contract === '03a';
   const reservations = new Map(),
     attempts = new Map(),
     pending = new Map();
@@ -109,9 +113,28 @@ export async function runExperiment(
     [key.sessionId, key.segmentId, key.generation].join(':');
   let generationStart = performance.now(),
     generationCPU = process.cpuUsage();
+  const portWatches = new Set();
   const port = () => {
     const worker = portFactory();
-    let active;
+    let active,
+      lastSignal = performance.now(),
+      handshake = true,
+      paused = false,
+      signalFault;
+    const checkSignal = () => {
+      if (
+        (handshake || (active && !paused)) &&
+        performance.now() - lastSignal >= signalTimeoutMs
+      ) {
+        signalFault(
+          Error(
+            handshake
+              ? 'Research worker handshake timed out'
+              : 'Research worker heartbeat timed out',
+          ),
+        );
+      }
+    };
     function closeAttempt(ticks, state) {
       if (!active) return;
       const { key, limit } = active,
@@ -150,7 +173,11 @@ export async function runExperiment(
           );
         });
       if (state === 'lost' && key.attempt === 0) return;
-      ledger.settle(item.id, units(item.spent), state);
+      ledger.settle(
+        item.id,
+        units(item.spent, racing && regular ? item.receipts.length : 0),
+        state,
+      );
       attempts.delete(idOf(key));
       pending.get(generationId(key)).push(...item.receipts);
     }
@@ -174,18 +201,35 @@ export async function runExperiment(
           };
           if (!reservations.has(gid)) {
             const id = 'generation:' + gid;
+            const activeDraft = controller.draft;
+            const episodeCount =
+              activeDraft.options.n * activeDraft.scenarios.length;
+            const vehicleTicks = racing
+              ? activeDraft.options.n *
+                activeDraft.scenarios.reduce(
+                  (sum, scenario) =>
+                    sum +
+                    (scenario.race?.starts.length ?? 1) *
+                      (scenario.task?.maxTicks ?? 7200),
+                  0,
+                )
+              : 0;
             ledger.reserve(
               id,
               scope,
               context,
-              units(0, regular ? draft.options.n * draft.scenarios.length : 0),
+              units(
+                2 * vehicleTicks,
+                regular ? episodeCount * (racing ? 2 : 1) : 0,
+              ),
             );
             reservations.set(gid, id);
             pending.set(gid, []);
             generationStart = performance.now();
             generationCPU = process.cpuUsage();
           }
-          const limit = job.scenario.task?.maxTicks ?? 7200;
+          const field = job.scenario.race?.starts.length ?? 1;
+          const limit = (job.scenario.task?.maxTicks ?? 7200) * field;
           if (k.attempt === 0) {
             const id = 'job:' + jid;
             ledger.reserve(
@@ -202,7 +246,8 @@ export async function runExperiment(
                 attempt: 0,
                 lease: k.workerLease,
               },
-              units(2 * limit),
+              units(2 * limit, racing && regular ? 2 : 0),
+              racing ? reservations.get(gid) : undefined,
             );
             attempts.set(jid, { id, spent: 0, receipts: [] });
           } else if (
@@ -210,18 +255,28 @@ export async function runExperiment(
             attempts.get(jid).receipts.length !== 1
           )
             throw Error('Retry without durable reservation');
-          active = { key: k, limit, start: performance.now() };
+          lastSignal = performance.now();
+          active = { key: k, limit, field, start: lastSignal };
+        }
+        if (message.type === 'resume') {
+          paused = false;
+          lastSignal = performance.now();
         }
         worker.send(message, transfers);
       },
       listen(event, fault) {
+        signalFault = fault;
+        portWatches.add(checkSignal);
         worker.listen((msg) => {
           try {
+            if (msg.type === 'ready') handshake = false;
             if (
               active &&
               msg.key?.sessionId === active.key.sessionId &&
               msg.key.workerLease === active.key.workerLease
             ) {
+              lastSignal = performance.now();
+              if (msg.type === 'paused') paused = true;
               if (
                 msg.type === 'fault' ||
                 (msg.type === 'result' && !msg.result.ok)
@@ -252,9 +307,12 @@ export async function runExperiment(
               }
               if (msg.type === 'result') {
                 const transient = !msg.result.ok && msg.result.transient;
-                closeAttempt(msg.result.tick, transient ? 'lost' : 'result');
+                const ticks =
+                  msg.result.race?.vehicleTicks ??
+                  msg.result.tick * active.field;
+                closeAttempt(ticks, transient ? 'lost' : 'result');
               } else if (msg.type === 'cancelled')
-                closeAttempt(msg.tick, 'cancelled');
+                closeAttempt(msg.tick * active.field, 'cancelled');
               else if (msg.type === 'fault')
                 closeAttempt(
                   active.limit,
@@ -268,6 +326,7 @@ export async function runExperiment(
         }, fault);
       },
       close() {
+        portWatches.delete(checkSignal);
         try {
           if (active) closeAttempt(active.limit, 'lost');
         } finally {
@@ -290,22 +349,24 @@ export async function runExperiment(
         return { ...o, meta: { ...o.meta, protected: true, root: true } };
       });
   store.onCommit = (objects) => {
-    const cpObject = objects.find((o) => o.meta.kind === 'checkpoint');
+    const boundaries = objects
+      .filter((o) => o.meta.kind === 'checkpoint')
+      .map((o) => decode(o));
     for (const obj of objects.filter((o) => o.meta.kind === 'history')) {
-      if (!cpObject) throw Error('Generation without checkpoint');
-      const cp = decode(cpObject),
+      const cp = boundaries.find((c) => c.history.at(-1) === obj.meta.id);
+      if (!cp) throw Error('Generation without matching checkpoint');
+      const s = decode(obj),
         generation = cp.counters.globalGeneration - 1;
       const pair = [...reservations].find(([gid]) =>
-        gid.endsWith(':' + cp.counters.segment + ':' + generation),
+        gid.endsWith(':' + cp.counters.segment + ':' + s.generation),
       );
       if (!pair) throw Error('Generation without budget reservation');
       const [gid, rid] = pair,
-        s = decode(obj),
         { records, ...stats } = s,
         receipts = pending.get(gid);
       const count = records.reduce((n, r) => n + r.episodes.length, 0);
       if (
-        count !== draft.options.n * draft.scenarios.length ||
+        count !== cp.draft.options.n * cp.draft.scenarios.length ||
         receipts.filter((r) => r.state === 'result').length !== count
       )
         throw Error('Partial generation');
@@ -349,7 +410,7 @@ export async function runExperiment(
       ledger.closeReservation(
         ledger.token,
         rid,
-        units(0, regular ? count : 0),
+        units(0, regular && !racing ? count : 0),
         'generation-committed',
       );
       // Clear only after COMMIT succeeds, so a storage fault can retry the same boundary.
@@ -366,7 +427,7 @@ export async function runExperiment(
     finish = resolve;
   });
   controller.changed = (state) => {
-    onState?.(state);
+    onState?.(state, controller);
     if (
       ['Completed', 'Cancelled', 'Faulted', 'Recoverable'].includes(state.phase)
     )
@@ -375,6 +436,7 @@ export async function runExperiment(
   const watch = setInterval(() => {
     try {
       clock.pulse();
+      for (const check of [...portWatches]) check();
     } catch (error) {
       finish({ phase: 'Faulted', error: String(error) });
     }
@@ -384,7 +446,15 @@ export async function runExperiment(
       const cp = decode(index);
       await controller.recover(cp.latest);
       await controller.resume();
-    } else await controller.start(draft, undefined, undefined, runId);
+    } else
+      await controller.start(
+        draft,
+        draft.sourceVersion
+          ? (await readVersion(store, draft.sourceVersion)).genome
+          : undefined,
+        undefined,
+        runId,
+      );
     await control?.(controller);
     const state = await done;
     if (
@@ -398,7 +468,11 @@ export async function runExperiment(
   } finally {
     clearInterval(watch);
     for (const item of attempts.values())
-      ledger.settle(item.id, units(item.spent), 'discarded-attempt');
+      ledger.settle(
+        item.id,
+        units(item.spent, racing && regular ? item.receipts.length : 0),
+        'discarded-attempt',
+      );
     for (const rid of reservations.values())
       ledger.settle(rid, units(), 'discarded-generation');
   }

@@ -1,0 +1,24 @@
+{
+  "file": "research-review.zip",
+  "bytes": 9327334,
+  "sha256": "dbb7e040e745ad5a481407c172a6dd6fac6c4352eb07319515dd0612bb752fbd",
+  "files": 72,
+  "freeze": "8f4744ae27e7e36c3b6cf3b5835dc4054b6bc784337c4d76e2af7e23d8de48a1",
+  "runs": 10,
+  "partial": [],
+  "charged": [
+    {
+      "scope": "research",
+      "ms": 9366462,
+      "ticks": 231652800,
+      "episodes": 11520
+    },
+    {
+      "scope": "validation",
+      "ms": 20213,
+      "ticks": 518400,
+      "episodes": 0
+    }
+  ],
+  "milestones": []
+}

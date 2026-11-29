@@ -1,3 +1,4 @@
+import { academyRecording } from './academyRecording';
 import { expect, it } from 'vitest';
 import { DriveWorld, type DriverCommand } from '../../src/game/world';
 import { FixedStepClock } from '../../src/core/fixedStepClock';
@@ -108,45 +109,15 @@ it('locates a vehicle spawned on the opposite straight without a start-line proj
   expect(w.frame.cars[0].lap.s).toBeCloseTo(track.length * 0.48);
 });
 
-// Fixed keyboard pulses from the starting grid. The replay never reads the vehicle pose to steer.
-function digitalAxis(rise: number, fall: number) {
-  let value = 0,
-    error = 0;
-  return (target: number) => {
-    const high = Math.min(1, value + rise),
-      low = Math.max(0, value - fall);
-    const pressed =
-      target > 0 && (target === 1 || error + (high + low) / 2 < target);
-    value = pressed ? high : low;
-    error = target === 0 || target === 1 ? 0 : error + value - target;
-    return pressed;
-  };
-}
 it('drives two timed Academy laps from rest with a fixed keyboard recording', () => {
   const w = new DriveWorld(track, [player]);
-  const gas = digitalAxis(1 / 15, 1 / 7.2),
-    right = digitalAxis(1 / 15, 1 / 12);
   let impacts = 0;
-  function block(ticks: number, throttle: number, steering: number) {
-    for (let i = 0; i < ticks; i++) {
-      const buttons = {
-        forward: gas(throttle),
-        right: right(steering),
-        left: false,
-        reverse: false,
-      };
-      impacts += w.step(
-        new Map([
-          ['player', { command: { kind: 'keyboard', sample: { buttons } } }],
-        ]),
-      ).events.length;
-    }
-  }
-  block(88, 1, 0);
-  block(458, 0.02423, 0);
-  for (let corner = 0; corner < 8; corner++) {
-    block(330, 0.040404, 0.242779);
-    block(corner % 2 === 0 ? 420 : 900, 0.02423, 0);
+  for (const buttons of academyRecording()) {
+    impacts += w.step(
+      new Map([
+        ['player', { command: { kind: 'keyboard', sample: { buttons } } }],
+      ]),
+    ).events.length;
   }
   const lap = w.frame.cars[0].lap;
   expect(impacts).toBe(0);

@@ -1,0 +1,334 @@
+{
+  "schema": "arena.race.restore-proof.v1",
+  "runtime": {
+    "sha": "3f0bfdde46a871df3467ffda40e2fc6788b956f1",
+    "sourceDiff": "",
+    "node": "v24.22.3",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCpus": 16,
+    "totalRam": 33820106752,
+    "power": "uncontrolled",
+    "backgroundLoad": "uncontrolled",
+    "renderer": null
+  },
+  "backup": "SQLite online backup",
+  "namespace": "worker-benchmark-5501e9e1d843-8-0",
+  "checkpoints": [
+    {
+      "id": "checkpoint:54d0abb6-f883-43b9-9cee-cb61834342f7",
+      "sha256": "73957e37bfcd0cfb1cea4601ea9f81568db610235702915f4ccfeb60bcf22513",
+      "phase": "readyToEvaluate",
+      "complete": 0,
+      "regularLogical": 0,
+      "population": 8,
+      "champion": null
+    },
+    {
+      "id": "checkpoint:e3be4807-71a7-47ef-9ada-2bfe1aac025a",
+      "sha256": "a0a622de918499a2eb34b6331450cbaab3711628cb53100b05bf5dd91fccdb14",
+      "phase": "terminal",
+      "complete": 1,
+      "regularLogical": 16,
+      "population": 0,
+      "champion": "genome:edad29c427df674127fbaebb4776e8a17677e4134e7ae6ff6175a1725152f39f:457d8d95829e2a75267a241a5b60290e1b8358d6f1b9a83fdf49906bb38095f0"
+    }
+  ],
+  "chunk": "5f7c9bd0a9213d4dc7e8c0e4cd59f8bbdc6386c7d57573f97c1022e18db7263b",
+  "plan": {
+    "phase": "primary",
+    "arms": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "rate": 9454,
+    "workers": 8,
+    "benchmark": "5501e9e1d84308b604062efdf5059b96b830a613",
+    "runs": [
+      {
+        "id": "R1-301",
+        "arm": "R1",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R1-302",
+        "arm": "R1",
+        "seed": 302,
+        "generations": 13
+      },
+      {
+        "id": "R2-301",
+        "arm": "R2",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R2-302",
+        "arm": "R2",
+        "seed": 302,
+        "generations": 13
+      },
+      {
+        "id": "R3-301",
+        "arm": "R3",
+        "seed": 301,
+        "generations": 13
+      },
+      {
+        "id": "R3-302",
+        "arm": "R3",
+        "seed": 302,
+        "generations": 13
+      }
+    ],
+    "regularTicks": 193536000,
+    "episodes": 9984,
+    "panelTicks": 3110400,
+    "available": {
+      "ms": 33854967,
+      "ticks": 234196800,
+      "episodes": 24000
+    },
+    "anticipatedMs": 20800339,
+    "reserveTicks": 5529600
+  },
+  "setups": [
+    {
+      "id": "R1-301",
+      "config": "88a0a24ae6d6e84f2e3a457acfaeba9f2eba1129be134088859fc8602203cb51",
+      "definition": "b7dcbb5cc82c39f25104e15ffa4ae9666db3bf7e0662a9926f9d69da15c31764",
+      "scoring": "d10",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 698071948,
+            "key": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 714849567,
+            "key": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "R1-302",
+      "config": "94ba1c0e9629d7eada214698c5f1d7f8694ef24eb579abd04cd5d1dbaa2b412f",
+      "definition": "7ebade17ec6f0e915be3ffb65ba65fdba66c853739796c66e2d5a252e53d36ba",
+      "scoring": "d10",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 3394222679,
+            "key": "b3060baeb8c147d0e9915695ac0084ac1b106927e61f2cee8d4c9adacc2a1c70",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 3377445060,
+            "key": "0967fe0feacb36f5a8c1eba227ec831d89ec60a0d3cc6babba8a05910dbcfb5a",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "R2-301",
+      "config": "20ee297cd31bdc7bfaa103cd77c13fc99f45ba30c06edcd6e8a13beaa740e58c",
+      "definition": "6856c360509fa9bf9402ac8f6791fa4ff0fad7d6644d0fdcf66291f1ba281705",
+      "scoring": "race-v1",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 698071948,
+            "key": "1f28557c6ca134c1f29f0ef54fd682a496d2f899381f48bcf98758b7b2b56f5f",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 714849567,
+            "key": "371db82d40b127db10df708c76ec70698dc2149a544e6eac85fa0a6edd4a99c6",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "R2-302",
+      "config": "825929c114eab3ae687d7471c09e69a2c91bee9369f9b33ecd8e8f722061bb7b",
+      "definition": "516ee71a95cb495745e6128a047c31c9336f32a35a0cf362ce13399735702aae",
+      "scoring": "race-v1",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 3394222679,
+            "key": "334eda1d1c560ee15cb304f2a263347e88ea161da18b80d279c106233c7aba9e",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 3377445060,
+            "key": "980c2002b1b457c77f7be8c4e268e8ded999d94af3ee89705f26f4d2daccd183",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "R3-301",
+      "config": "59e96e7322c311342e0177b0aaa4571a6d056665325a866e63fae45c0cd64f5f",
+      "definition": "efa560c01506f1abbb814fefccef237b26a4f66c206118c42756e57728e1fe94",
+      "scoring": "race-v1",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-FOLLOW",
+            "seed": 698071948,
+            "key": "93725a2cd63215a6a3619ebd6663f839eee78f954b74f8686d84042c45ecd771",
+            "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+          },
+          {
+            "id": "T-LEAD",
+            "seed": 714849567,
+            "key": "b67dc1356baf9be7d305bd049cb2cea68974cdb2b742476cdc44693be4bff562",
+            "effective": "a11708fecdbfd8f57d93d5bfea25df13e20fed62074ea994981a98b0f971d0be"
+          }
+        ],
+        [
+          {
+            "id": "T-FOLLOW",
+            "seed": 2821923255,
+            "key": "101a63539e23b0926206bcf68c3852a57850456125c867dfb09c4a789a4e0a4e",
+            "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+          },
+          {
+            "id": "T-PASS",
+            "seed": 2805145636,
+            "key": "1ee2ced0aef6dcabd04cd42adb1625997bc4b97e9f85770764f43bd4a8ca5578",
+            "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+          }
+        ],
+        [
+          {
+            "id": "T-PASS",
+            "seed": 381085434,
+            "key": "cd8102611398f64cae2fbbbaf13238e0fa27007bbbde63ac9c197471d732e41c",
+            "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+          },
+          {
+            "id": "T-DUEL",
+            "seed": 397863053,
+            "key": "f2a26eebc5436521ff77bfb0131a2312b002a40bfd5c375e8ba879309df26e40",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          }
+        ],
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 2235214909,
+            "key": "0903219a45f3e8c7c9171b08ef175692da2dbb18c95e842737535b2245edf599",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 2218437290,
+            "key": "e27714ae2db174ab5266b4c4552752681c1958f720be14adb46d8b4f9969fe50",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "R3-302",
+      "config": "9caaae70f2f01fc26e3ee7599abfdb673b775225449053672ae0ae93ccad61bb",
+      "definition": "64bac140d03009f8ad44c8542479477f4e2e000b4422d8c9c56e5eb97e7e84ab",
+      "scoring": "race-v1",
+      "source": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "stages": [
+        [
+          {
+            "id": "T-FOLLOW",
+            "seed": 3394222679,
+            "key": "91e9b95310e93cc3dbd11290b56cdf4991d7d59e35e06af83d8238476fc83064",
+            "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+          },
+          {
+            "id": "T-LEAD",
+            "seed": 3377445060,
+            "key": "e1b0a1f0c46fb7f1fcce67de617cc7300e6bd39fc858a579db648ba530c50e12",
+            "effective": "a11708fecdbfd8f57d93d5bfea25df13e20fed62074ea994981a98b0f971d0be"
+          }
+        ],
+        [
+          {
+            "id": "T-FOLLOW",
+            "seed": 1270371372,
+            "key": "bdab449f46652b2b8c214581d4b034573c5c9981f510a058a7574d34fdfec040",
+            "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+          },
+          {
+            "id": "T-PASS",
+            "seed": 1287148991,
+            "key": "1ef240ec4aabb63ab5fed80cfbfe31b1535a8219e568a7d877291ccf84c9efa9",
+            "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+          }
+        ],
+        [
+          {
+            "id": "T-PASS",
+            "seed": 701555805,
+            "key": "46363735bbf08287be870fc6b5d58e110d30242458d5b50fbbb80de6263a0868",
+            "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+          },
+          {
+            "id": "T-DUEL",
+            "seed": 684778186,
+            "key": "a4737cef04cd5c377032853d5b6a6a137ccad96da667760313a36640f45b4306",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          }
+        ],
+        [
+          {
+            "id": "T-DUEL",
+            "seed": 994961562,
+            "key": "8135b805dd187ae13c9719897d1be998431690bce337a76776914717525b9327",
+            "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+          },
+          {
+            "id": "T-FIELD",
+            "seed": 1011739181,
+            "key": "0a9c82ade00a0be9204688a490f88131a273bf7945cd49742c336633b83a1d6c",
+            "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+          }
+        ]
+      ]
+    }
+  ],
+  "sourceUsage": {
+    "charged": {
+      "ms": 705033,
+      "ticks": 5803200,
+      "episodes": 0
+    },
+    "reserved": {
+      "ms": 0,
+      "ticks": 0,
+      "episodes": 0
+    }
+  },
+  "planFingerprint": "9854580b6d3beb7e9cb848d57d1b593e1658a704ba25751562dd3b1b3e0c66d4"
+}

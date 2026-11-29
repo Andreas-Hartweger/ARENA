@@ -397,7 +397,10 @@ export class WorkerPool {
           result: msg.result,
         });
         w.receipts.set(key.workerLease, msg);
-        this.#monitor.ticks += msg.result.tick;
+        this.#monitor.ticks +=
+          msg.result.ok && msg.result.race
+            ? msg.result.race.vehicleTicks
+            : msg.result.tick;
         this.#monitor.evaluated++;
         this.#monitor.computeMs += msg.elapsedMs;
         this.#monitor.yieldWaitMs += msg.yieldWaitMs;

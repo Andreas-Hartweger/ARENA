@@ -1,0 +1,37 @@
+{
+  "runtime": {
+    "sha": "80e0491136c2b5d5802f603ed160eccb03bb2b2c",
+    "sourceDiff": "",
+    "node": "v24.22.3",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCpus": 16,
+    "totalRam": 33820106752,
+    "power": "uncontrolled",
+    "backgroundLoad": "uncontrolled",
+    "renderer": null
+  },
+  "historicalSource": "44c100c22854793b200a104dbc358e49ea9190fa",
+  "measured": [
+    {
+      "version": "version:c010d7d8-4310-4832-92fc-f018d808b088",
+      "genome": "0b903d9a2cf49ba92970501b0869608c43f2e45a33feb5b538122393c6bc11d4",
+      "packageSHA256": "ff9e59fc2172ddb3a3821be920ba0b0576fca421fce2274c3d1827372d4353e9",
+      "archived": 94.67548946895151,
+      "duration": 98.13227987187322,
+      "lap": 94.67548946895151,
+      "ticks": 5888,
+      "deltaFromArchiveSeconds": 0
+    },
+    {
+      "version": "version:0ea0ca2d-2897-4e29-992b-3482b5524be8",
+      "genome": "5ea750f9d24cb861b2a901f9e325dd0b79f0b4a8f45c94a2202829ae4eb21c95",
+      "packageSHA256": "9b683bafff417a24e4eeef8899041a7d05b96bfef7898c58002974a36ad0a8df",
+      "archived": 59.663774729747736,
+      "duration": 63.28309330133394,
+      "lap": 59.663774729747736,
+      "ticks": 3797,
+      "deltaFromArchiveSeconds": 0
+    }
+  ]
+}

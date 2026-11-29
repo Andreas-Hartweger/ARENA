@@ -1,0 +1,29 @@
+{
+  "reviewedAt": "b38f3a557c68e63fefd62bc0b4ca33479eea6417",
+  "inheritedFrom": "91c01475a712f67db020f18e18bc99baf0600117",
+  "inheritedObjects": {
+    "docs/first-evolution/evidence": "a49bcf70eebb8d031e89c8b118baffe1873cecf6",
+    "docs/training-management/evidence": "fd149a48939d3e9d7dba14680004ff4ab47ef3e3",
+    "docs/intelligence-validation/evidence": "2fa920187c69f2dda11cd71a1f43ee2bf00b8156",
+    "docs/racing-game-modes/specification": "7af927dd788fa16c57b2b53d74b73162dabf026e",
+    "src/storage/releases": "f997ca4a55084bf2cadbe2a16f38cd49918d3685"
+  },
+  "frozenRuntime": "ff04c44c83f24b95bb4f1cf08b585ee9eff41d76",
+  "runtimeObjects": {
+    "src": "5ee0e7348a0062a2fd2812b6872515fef2797ee1",
+    "scripts": "112109131c04b633a180d6846905196202771d7e",
+    "tests": "a1705af08a680de79ae2098c466b26877ed0f456",
+    "package.json": "ef2c858d531847b4a86dd9858daeca63d51284d9",
+    "package-lock.json": "f3df4587715935b6635b7038fe433cb7a470056f",
+    "vite.config.ts": "82d6bbc98a21e72cf3b84a828090ff3b90095072",
+    "tsconfig.json": "5f814aee49ae58e9eeac4a96f26acbce5bda125a",
+    "tsconfig.headless.json": "444d0cff19d785d0bf1722e38383d5e3bc57db23"
+  },
+  "additionalTechnicalToolFiles": [
+    "tools/racing/gpu/compare-policies.mjs",
+    "tools/racing/gpu/first-layer.cl",
+    "tools/racing/gpu/inference.mjs",
+    "tools/racing/gpu/opencl_worker.py",
+    "tools/racing/gpu/replay-generation.mjs"
+  ]
+}

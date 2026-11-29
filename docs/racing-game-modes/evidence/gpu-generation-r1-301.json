@@ -1,0 +1,108 @@
+{
+  "run": "R1-301",
+  "generation": 12,
+  "population": 64,
+  "checkpoint": "checkpoint:bc52f1d3-27b1-4ad1-b77f-dba867420b08",
+  "chunkSHA256": "61ff7d20aaed1d27e40eae99da3c7a146f961958907485a059a42f8a61fd6f3c",
+  "source": "ef1c181212cd7a074b261c65f7a59dc95cbd31db",
+  "reports": [
+    {
+      "scenario": "T-DUEL",
+      "contract": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
+      "batch": 64,
+      "tickCount": 7200,
+      "worldTicks": 460800,
+      "vehicleTicks": 921600,
+      "calls": 230400,
+      "dispatches": 3600,
+      "kernelMs": 611.5956909999996,
+      "openclMs": 90687.74470000004,
+      "transitMs": 97058.79910000457,
+      "wallMs": 1618897.4853,
+      "replayVehicleTicks": 921600,
+      "controlVehicleTicks": 14400,
+      "totalVehicleTicks": 936000
+    },
+    {
+      "scenario": "T-FIELD",
+      "contract": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
+      "batch": 64,
+      "tickCount": 7200,
+      "worldTicks": 460800,
+      "vehicleTicks": 1843200,
+      "calls": 230400,
+      "dispatches": 3600,
+      "kernelMs": 776.9978610000005,
+      "openclMs": 65755.96829999995,
+      "transitMs": 69551.0389000033,
+      "wallMs": 2096945.0881999999,
+      "replayVehicleTicks": 1843200,
+      "controlVehicleTicks": 28800,
+      "totalVehicleTicks": 1872000
+    }
+  ],
+  "verifiedEpisodes": 128,
+  "archive": "gpu-generation-r1-301.zip",
+  "archiveSHA256": "478d35a1f0dca8105a1ace3fe040c41bea61b4c368984144516d66871d38329a",
+  "archiveBytes": 4995039,
+  "snapshotSHA256": "fddfa803bb248e16b51d03dd8ef83a15183485c60d794fc7e8f5f150a7547d66",
+  "replayVehicleTicks": 2764800,
+  "controlVehicleTicks": 43200,
+  "totalVehicleTicks": 2808000,
+  "earlierAttempts": {
+    "shortReplayVehicleTicks": 24576,
+    "failedDuelVehicleTicksFromLoopBoundary": 921474,
+    "standaloneReceiptCheckVehicleTicks": 43200,
+    "failedDuelVerifiedEpisodes": 0
+  },
+  "decisions": 460800,
+  "kernelMs": 1388.5935520000003,
+  "snapshotReadback": {
+    "source": "5fe65e62d1eacc38dcda63a15174fd564a63e09f",
+    "runnerSHA256": {
+      "replay-generation.mjs": "c6c2392f45153031a5b1a6e5ffe1354ddff8fe4c33178a3d5be9557320e6f441",
+      "inference.mjs": "5f87b5981760ea7215cf2e59fbc2e37620c58fb7d58f44628cfa0051c5922dd2",
+      "first-layer.cl": "bb77b06b55495d0789d28a51f3f4ff3fa205d76c176939ed8acb2ca60bd27ff2",
+      "opencl_worker.py": "5d4266b8e0468d84d3214bc58ef7fd8f53ae66591ac52c15cb12cd39f8a5b6c1"
+    },
+    "reports": [
+      {
+        "id": "T-DUEL",
+        "contract": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
+        "verifiedEpisodes": 0,
+        "ticks": 2,
+        "worldTicks": 128,
+        "vehicleTicks": 256,
+        "controlWorldTicks": 0,
+        "controlVehicleTicks": 0,
+        "totalWorldTicks": 128,
+        "totalVehicleTicks": 256,
+        "decisions": 64,
+        "dispatches": 1,
+        "elapsedMs": 792.5974999999999,
+        "inferenceMs": 7.753299999999854,
+        "openclMs": 5.4747,
+        "kernelMs": 0.318645
+      },
+      {
+        "id": "T-FIELD",
+        "contract": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
+        "verifiedEpisodes": 0,
+        "ticks": 2,
+        "worldTicks": 128,
+        "vehicleTicks": 512,
+        "controlWorldTicks": 0,
+        "controlVehicleTicks": 0,
+        "totalWorldTicks": 128,
+        "totalVehicleTicks": 512,
+        "decisions": 64,
+        "dispatches": 1,
+        "elapsedMs": 649.1355999999996,
+        "inferenceMs": 2.6692000000002736,
+        "openclMs": 1.5951,
+        "kernelMs": 0.157187
+      }
+    ],
+    "totalVehicleTicks": 768
+  }
+}

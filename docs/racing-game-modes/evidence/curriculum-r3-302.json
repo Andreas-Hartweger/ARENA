@@ -1,0 +1,202 @@
+{
+  "run": "R3-302",
+  "definition": "64bac140d03009f8ad44c8542479477f4e2e000b4422d8c9c56e5eb97e7e84ab",
+  "source": "b90763e7d61088f438b8e9c4f2c60c64c7c5acc5",
+  "stages": [
+    [
+      {
+        "scenario": "T-FOLLOW",
+        "key": "91e9b95310e93cc3dbd11290b56cdf4991d7d59e35e06af83d8238476fc83064",
+        "assignmentSeed": 3394222679,
+        "layoutSeed": 2044727472,
+        "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+      },
+      {
+        "scenario": "T-LEAD",
+        "key": "e1b0a1f0c46fb7f1fcce67de617cc7300e6bd39fc858a579db648ba530c50e12",
+        "assignmentSeed": 3377445060,
+        "layoutSeed": 718612657,
+        "effective": "a11708fecdbfd8f57d93d5bfea25df13e20fed62074ea994981a98b0f971d0be"
+      }
+    ],
+    [
+      {
+        "scenario": "T-FOLLOW",
+        "key": "bdab449f46652b2b8c214581d4b034573c5c9981f510a058a7574d34fdfec040",
+        "assignmentSeed": 1270371372,
+        "layoutSeed": 2044727472,
+        "effective": "7afe2a926b927faff3bb3d45888f001a894864cf1ca3ccfddb7cc9f2c32f2560"
+      },
+      {
+        "scenario": "T-PASS",
+        "key": "1ef240ec4aabb63ab5fed80cfbfe31b1535a8219e568a7d877291ccf84c9efa9",
+        "assignmentSeed": 1287148991,
+        "layoutSeed": 1570820167,
+        "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+      }
+    ],
+    [
+      {
+        "scenario": "T-PASS",
+        "key": "46363735bbf08287be870fc6b5d58e110d30242458d5b50fbbb80de6263a0868",
+        "assignmentSeed": 701555805,
+        "layoutSeed": 1570820167,
+        "effective": "9ff4f853ad96da964800435c9208c67bb7935a02f5d09a4801056f66be74344e"
+      },
+      {
+        "scenario": "T-DUEL",
+        "key": "a4737cef04cd5c377032853d5b6a6a137ccad96da667760313a36640f45b4306",
+        "assignmentSeed": 684778186,
+        "layoutSeed": 3371523501,
+        "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+      }
+    ],
+    [
+      {
+        "scenario": "T-DUEL",
+        "key": "8135b805dd187ae13c9719897d1be998431690bce337a76776914717525b9327",
+        "assignmentSeed": 994961562,
+        "layoutSeed": 3371523501,
+        "effective": "e7d04d8a040f91c6919298aa9be3421f2573ad11795b8893b4626585e5a117e2"
+      },
+      {
+        "scenario": "T-FIELD",
+        "key": "0a9c82ade00a0be9204688a490f88131a273bf7945cd49742c336633b83a1d6c",
+        "assignmentSeed": 1011739181,
+        "layoutSeed": 1346423621,
+        "effective": "d02c9c8705e411a272dbab5849c1cbb7724a11cd62917d757fac2adfb035fef6"
+      }
+    ]
+  ],
+  "transitions": [
+    {
+      "at": 4,
+      "from": "checkpoint:ff988d90-67a0-4475-9c8d-3755267307cc",
+      "to": "checkpoint:2508e693-e6c6-4042-8ead-8ea774ddc04f",
+      "fromSHA256": "193c31e4151e7880456d161a9bb45fed6b1e4a73cc6ad36821fefdd81f690dcc",
+      "toSHA256": "076fadc97e0ce81101001258b377a117aa62d6f3ba342e675f2ef4d7e81ba9e3",
+      "freshlyEvaluatedSlots": 64,
+      "freshEpisodeScores": 128,
+      "priorHistoryEntries": 0,
+      "carriedChampion": null,
+      "newKeys": [
+        "bdab449f46652b2b8c214581d4b034573c5c9981f510a058a7574d34fdfec040",
+        "1ef240ec4aabb63ab5fed80cfbfe31b1535a8219e568a7d877291ccf84c9efa9"
+      ]
+    },
+    {
+      "at": 8,
+      "from": "checkpoint:2ad68d36-29e2-4907-83d4-e11047703a17",
+      "to": "checkpoint:1d75e1d8-b132-4fa3-9b26-3c0ce4c0b36c",
+      "fromSHA256": "af0f088bb7343e2f333b3c8093ada37590e64768f02ab1311d99f9f784a18ac2",
+      "toSHA256": "6245d2b6ae1b37e7b125e0d28aa28dd6da1f629910a7a67586f35b595d707b13",
+      "freshlyEvaluatedSlots": 64,
+      "freshEpisodeScores": 128,
+      "priorHistoryEntries": 0,
+      "carriedChampion": null,
+      "newKeys": [
+        "46363735bbf08287be870fc6b5d58e110d30242458d5b50fbbb80de6263a0868",
+        "a4737cef04cd5c377032853d5b6a6a137ccad96da667760313a36640f45b4306"
+      ]
+    },
+    {
+      "at": 12,
+      "from": "checkpoint:a224b21b-c01b-4fc7-99f2-9eddd39b147b",
+      "to": "checkpoint:fbeb68cc-88e6-4899-b248-de0f496afefd",
+      "fromSHA256": "57145711d3d49639350f7a405e9766f906a04643d631e60a21edfb47db899fac",
+      "toSHA256": "440287bc0235fff2bf97e47a3099f2cc595613903e54280847bfaa002c9404f4",
+      "freshlyEvaluatedSlots": 64,
+      "freshEpisodeScores": 128,
+      "priorHistoryEntries": 0,
+      "carriedChampion": null,
+      "newKeys": [
+        "8135b805dd187ae13c9719897d1be998431690bce337a76776914717525b9327",
+        "0a9c82ade00a0be9204688a490f88131a273bf7945cd49742c336633b83a1d6c"
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "generation": 0,
+      "segment": 0,
+      "chunkSHA256": "38d66cf2a0f345f7a5a95dc321e4b5baf786e8810de65be0abf2142a17872463",
+      "evaluations": 128
+    },
+    {
+      "generation": 1,
+      "segment": 0,
+      "chunkSHA256": "1510d1c60e9b6586dc596b2ef2a2813a7c924adf091589a019ea443841d35be3",
+      "evaluations": 128
+    },
+    {
+      "generation": 2,
+      "segment": 0,
+      "chunkSHA256": "5454aa9bafc7e6b93ac5bd8bff79a84dc1356c660ffdf218401b420c3b38c74e",
+      "evaluations": 128
+    },
+    {
+      "generation": 3,
+      "segment": 0,
+      "chunkSHA256": "0c8c9f8c5e482c3b84dc25b607d9f5a0abfab8e3ac19f0ef67ec7177bc60a7a1",
+      "evaluations": 128
+    },
+    {
+      "generation": 4,
+      "segment": 1,
+      "chunkSHA256": "50c961186311ceb8a2d423e482e9a8cefa0f9c4675a9b7a522af8a1467396900",
+      "evaluations": 128
+    },
+    {
+      "generation": 5,
+      "segment": 1,
+      "chunkSHA256": "e466226cabdef7fe998a7d5501d79420a236106b9312ca0bb1b439d984f337f8",
+      "evaluations": 128
+    },
+    {
+      "generation": 6,
+      "segment": 1,
+      "chunkSHA256": "9dc5401b595c1a45e533ac725352417150d92bd6b7fa47b68aad4e25445bd213",
+      "evaluations": 128
+    },
+    {
+      "generation": 7,
+      "segment": 1,
+      "chunkSHA256": "ce6f3b5c2932be0278b1f8267cf664b246cb814abddae4f15acc4f8d778fd4e8",
+      "evaluations": 128
+    },
+    {
+      "generation": 8,
+      "segment": 2,
+      "chunkSHA256": "cb4d526c6bb7eccebbfae311b1279bd73f29fa0c68bb33e6af73071096174985",
+      "evaluations": 128
+    },
+    {
+      "generation": 9,
+      "segment": 2,
+      "chunkSHA256": "c1ec0e05cd549fbd828689a18109976f3cb33aec606c1a028d6a7041b3499780",
+      "evaluations": 128
+    },
+    {
+      "generation": 10,
+      "segment": 2,
+      "chunkSHA256": "c2ba90d92fed21f08e99107df96065b408859a5db74a45d6d72bf10c977c0236",
+      "evaluations": 128
+    },
+    {
+      "generation": 11,
+      "segment": 2,
+      "chunkSHA256": "5f7d91cb5ddae167e4ec799453ac7b3a63a72169dff2ca95ce9796312dcec050",
+      "evaluations": 128
+    },
+    {
+      "generation": 12,
+      "segment": 3,
+      "chunkSHA256": "56a047250f3c02bdbe6b3102042026604cc228be7daefe311c2087272d8541a7",
+      "evaluations": 128
+    }
+  ],
+  "verifiedEpisodeContracts": 1664,
+  "verifiedMeanScores": 832,
+  "archive": "curriculum-r3-302.zip",
+  "archiveSHA256": "6d2204c0cff98d912a0e8af3720bc3f5598d94d1a3909b9761ccd88dd84c8d64"
+}

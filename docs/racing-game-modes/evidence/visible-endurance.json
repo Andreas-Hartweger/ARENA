@@ -1,0 +1,52 @@
+{
+  "source": "b7bc9c00eb8ec91e526dcd2bba03f09fb11bd74c",
+  "runner": 19476,
+  "browser": "158.0.8127.89",
+  "started": "2026-11-29T10:51:55.744Z",
+  "ended": "2026-11-29T11:13:33.555Z",
+  "activeMs": 1274569.8999999997,
+  "wallMs": 1297809,
+  "required": 1200000,
+  "count": 7,
+  "contacts": 14,
+  "digest": "75f42f06289e4952066aa99636daf49a853e23a71054145056ad7f094792ecab",
+  "errors": [],
+  "pass": true,
+  "worldTicks": 76398,
+  "vehicleTicks": 305592,
+  "finished": 21,
+  "dnf": 7,
+  "sampleCount": 85,
+  "RSS": {
+    "first": 652181504,
+    "last": 440258560,
+    "min": 421343232,
+    "max": 764846080,
+    "median": 507109376
+  },
+  "JSHeap": {
+    "first": 15258732,
+    "last": 21049160,
+    "min": 12833728,
+    "max": 42357844,
+    "median": 28771764
+  },
+  "pending": 0,
+  "cleanupObjects": {
+    "first": 14,
+    "last": 14,
+    "min": 14,
+    "max": 14,
+    "median": 14
+  },
+  "retainedBytes": {
+    "first": 207764,
+    "last": 207764,
+    "min": 207764,
+    "max": 207764,
+    "median": 207764
+  },
+  "removed": 24,
+  "sourceArchive": "visible-endurance.zip",
+  "archiveSHA256": "e89b8c15ed1c2e1ac1ce0a167776a059c5bd9bcbac5c2f8d64795d4a35f8d81b"
+}

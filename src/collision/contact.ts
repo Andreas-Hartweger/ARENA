@@ -96,6 +96,7 @@ export function mayCross(
   b: Body | null,
   target: readonly Vector2[],
   dt: number,
+  refineSweep = false,
 ) {
   const pa = corners(a),
     velocity = difference(a.velocity, b?.velocity ?? { x: 0, y: 0 });
@@ -121,6 +122,40 @@ export function mayCross(
     enter = Math.max(enter, Math.min(t1, t2));
     exit = Math.min(exit, Math.max(t1, t2));
     if (enter > exit) return false;
+  }
+  if (refineSweep && pad > 0) {
+    // A separating projection at both endpoints can certify the complete sweep.
+    // Each rotating vertex deviates from its chord by at most max|p''|*dt²/8.
+    const endCorners = (body: Body) =>
+      corners({
+        ...body,
+        position: shift(body.position, body.velocity, dt),
+        heading: body.heading + body.yaw * dt,
+      });
+    const endA = endCorners(a),
+      endB = b ? endCorners(b) : target;
+    const error =
+      ((a.yaw ** 2 * Math.hypot(a.widthM, a.lengthM) +
+        (b ? b.yaw ** 2 * Math.hypot(b.widthM, b.lengthM) : 0)) *
+        dt ** 2) /
+        16 +
+      1e-9;
+    for (const n of [
+      ...axes(pa),
+      ...axes(target),
+      ...axes(endA),
+      ...axes(endB),
+    ]) {
+      const a0 = interval(pa, n),
+        b0 = interval(target, n),
+        a1 = interval(endA, n),
+        b1 = interval(endB, n);
+      if (
+        (b0.min - a0.max > error && b1.min - a1.max > error) ||
+        (a0.min - b0.max > error && a1.min - b1.max > error)
+      )
+        return false;
+    }
   }
   return true;
 }
