@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**QA-A01 gemessen, Forschungszuteilung vor R1 festgelegt.** Der Vergleich auf 5501e9e lieferte identische Resultate mit 1/4/8 Workern, Median 4566/13364/15626 Fahrzeug-Ticks/s. Verbraucht sind 705.033 ms, 5.803.200 Ticks und null reguläre Episoden. R0 bleibt bei maximal 12/24 Entwicklungsfällen. Der Abendrunner wird vorbereitet. Das unabhängige Review meldete sieben Befunde zu lokalen Bestzeiten, Vorlagen, Eingabe, Rennsetup, Unterbrechung und Tempo. Nachweise und offene Prüfungen unter docs/racing-game-modes/.
+**Sichtbarer Dauertest abgeschlossen. AI-003 für den Abend vorbereitet.** Sieben Vierer-Zeitrennen liefen 1274,570 s aktiv, mit 21 Zielankünften und sieben DNF. Die Wiederherstellung auf einer Ledgerkopie bestand. Weitere 594 ms entfielen auf die D14-Panelvorbereitung. Im Forschungskonto stehen 705.627 ms, 5.803.200 Fahrzeugticks und null reguläre Trainingsepisoden. Die unabhängigen Renn- und Solofinalfälle sind versiegelt. Die Browserprüfung der Moduswechsel und die getrennten zweistündigen Headless-Nachweise werden fortgeführt.
 
 ## Batch 02D · Abgenommen
 

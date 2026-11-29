@@ -18,10 +18,12 @@ import { environment } from './evolution-runtime.mjs';
 const [destination, mode = 'short'] = process.argv.slice(2);
 if (
   !destination ||
-  !['short', 'endurance'].includes(mode) ||
+  !['short', 'pilot', 'endurance'].includes(mode) ||
   existsSync(destination)
 )
-  throw Error('Use a new output directory and short or endurance');
+  throw Error('Use a new output directory and short, pilot or endurance');
+const requiredActiveMs =
+  mode === 'endurance' ? 7200000 : mode === 'pilot' ? 60000 : 0;
 const { chromium } = await import(
   process.env.ARENA_PLAYWRIGHT_MODULE
     ? pathToFileURL(process.env.ARENA_PLAYWRIGHT_MODULE).href
@@ -76,7 +78,7 @@ try {
   const start = performance.now(),
     initial = await page.evaluate(
       (long) => window.testRun.start(long),
-      mode === 'endurance',
+      mode !== 'short',
     );
   // Verify that a different tab cannot acquire the same origin's writer.
   const second = await context.newPage();
@@ -128,21 +130,27 @@ try {
     if (last.state.phase === 'Completed') break;
     if (['Faulted', 'Recoverable', 'Cancelled'].includes(last.state.phase))
       throw Error(JSON.stringify(last.state));
-    if (mode === 'endurance' && !stopping && observedActiveMs >= 7200000) {
+    if (
+      requiredActiveMs &&
+      !stopping &&
+      observedActiveMs >= requiredActiveMs &&
+      last.state.durableGeneration >= 3
+    ) {
       await page.evaluate(() => window.testRun.finish());
       stopping = true;
     }
     if (mode === 'short' && performance.now() - start > 120000)
       throw Error('Test exceeded time budget');
-    await wait(mode === 'short' ? 150 : 10000);
+    await wait(mode === 'short' ? 150 : mode === 'pilot' ? 2000 : 10000);
   }
   const durable = await page.evaluate(() => window.testRun.verify());
-  if (errors.length || (mode === 'endurance' && observedActiveMs < 7200000))
+  if (errors.length || observedActiveMs < requiredActiveMs)
     throw Error('Incomplete browser evidence');
   record('end', {
     ended: new Date().toISOString(),
     elapsedMs: performance.now() - start,
     observedActiveMs,
+    requiredActiveMs,
     gaps,
     last,
     durable,
