@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { RaceRecords } from '../../src/app/RaceResults';
 import { defaultSetup, modeConfig } from '../../src/racing/modes';
 import {
   makePreset,
@@ -152,6 +155,47 @@ it('runs paired grids and keeps the prior durable series boundary after a third-
     expect(done.results).toHaveLength(4);
     expect(advanceSeries(done, results[0])).toEqual(done);
     expect(seriesStatistics(done, results)).toEqual([]);
+    // Reuse the stored field outcomes to compare two version identities with identical weights.
+    const versions = ['version:original', 'version:clone'];
+    const paired = results.map((r) => ({
+      ...r,
+      config: {
+        ...r.config,
+        roster: r.config.roster.map((p, i) => ({
+          ...p,
+          driver: {
+            kind: 'neural' as const,
+            version: versions[i],
+            genome: m.genome,
+          },
+        })),
+      },
+    }));
+    const cloneSeries = paired.reduce(
+      advanceSeries,
+      createSeries(paired[0].config, paired.length),
+    );
+    const comparisons = seriesStatistics(cloneSeries, paired);
+    expect(comparisons).toHaveLength(2);
+    for (const [i, row] of comparisons.entries()) {
+      expect(row.model).toBe(versions[i] + '|' + m.genome);
+      expect(row.opponents).toEqual([versions[1 - i] + '|' + m.genome]);
+    }
+    const html = renderToStaticMarkup(
+      createElement(RaceRecords, {
+        results: paired,
+        bests: [],
+        series: [cloneSeries],
+      }),
+    );
+    for (const v of versions) {
+      expect(html).toContain(
+        'Modell ' + v + ' (Genom ' + m.genome.slice(0, 12) + ')',
+      );
+      expect(html).toContain(
+        'Gegner ' + v + ' (Genom ' + m.genome.slice(0, 12) + ')',
+      );
+    }
   } finally {
     ledger.release();
     ledger.close();

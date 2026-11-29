@@ -2,7 +2,7 @@ import { canonical } from '../ai/schema';
 import { fingerprint } from '../runtime/fingerprint';
 import { decode, jsonObject, type StorePort } from '../storage/objects';
 import { prepareRaceConfig } from './config';
-import type { RaceConfig, RaceResult } from './contracts';
+import type { RaceConfig, RaceDriver, RaceResult } from './contracts';
 import { summarizeLaps } from './results';
 export interface RaceSeries {
   schema: 'arena.race.series.v1';
@@ -96,6 +96,9 @@ export function advanceSeries(s: RaceSeries, result: RaceResult) {
     throw Error('Rennen passt nicht zum nächsten Serienplatz.');
   return { ...s, results: [...s.results, id] };
 }
+function modelKey(driver: Extract<RaceDriver, { kind: 'neural' }>) {
+  return driver.version + '|' + driver.genome;
+}
 export function seriesStatistics(
   s: RaceSeries,
   records: readonly RaceResult[],
@@ -120,7 +123,7 @@ export function seriesStatistics(
     if (!r) throw Error('Serienauswertung unvollständig.');
     for (const p of r.config.roster) {
       if (p.driver.kind !== 'neural') continue;
-      const key = p.driver.version + '|' + p.driver.genome,
+      const key = modelKey(p.driver),
         row = rows.get(key) ?? {
           starts: 0,
           completions: 0,
@@ -144,7 +147,7 @@ export function seriesStatistics(
       row.times.push(...d.history.map((l) => l.seconds));
       for (const o of r.config.roster)
         if (o.id !== p.id && o.driver.kind === 'neural')
-          row.opponents.add(o.driver.genome);
+          row.opponents.add(modelKey(o.driver));
       rows.set(key, row);
     }
   }

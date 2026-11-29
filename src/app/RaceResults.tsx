@@ -101,6 +101,10 @@ export function RaceResultTable({ result }: { result: RaceResult }) {
     </section>
   );
 }
+function seriesModelLabel(key: string) {
+  const [version, genome] = key.split('|');
+  return version + ' (Genom ' + genome.slice(0, 12) + ')';
+}
 export function RaceRecords({
   results,
   bests,
@@ -157,16 +161,15 @@ export function RaceRecords({
                 {races.every((r) => r !== undefined) &&
                   seriesStatistics(s, results).map((r) => (
                     <p key={r.model}>
-                      Modell {r.model.split('|')[1].slice(0, 12)} · {r.starts}{' '}
-                      Starts · {r.completions} Ziele · {r.wins} Siege
-                      einschließlich Gleichständen ·{' '}
-                      {r.contactsPerStart.toFixed(2)} Fahrzeugkontakte je Start
-                      · {r.overtakes} Überholungen · Medianrunde{' '}
-                      {raceTime(r.laps.median)} · Spannweite{' '}
+                      Modell {seriesModelLabel(r.model)} · {r.starts} Starts ·{' '}
+                      {r.completions} Ziele · {r.wins} Siege einschließlich
+                      Gleichständen · {r.contactsPerStart.toFixed(2)}{' '}
+                      Fahrzeugkontakte je Start · {r.overtakes} Überholungen ·
+                      Medianrunde {raceTime(r.laps.median)} · Spannweite{' '}
                       {raceTime(r.laps.spread)} · Startplätze{' '}
                       {r.slots.map((x) => x + 1).join(', ')} · Ränge{' '}
-                      {r.ranks.join(', ') || '—'} · Gegnergenome{' '}
-                      {r.opponents.map((h) => h.slice(0, 12)).join(', ') || '—'}
+                      {r.ranks.join(', ') || '—'} · Gegner{' '}
+                      {r.opponents.map(seriesModelLabel).join(', ') || '—'}
                     </p>
                   ))}
               </details>
