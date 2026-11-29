@@ -40,7 +40,9 @@ it('interpolates a wrapped heading at exact sub-tick boundaries and indexes firs
   expect(play.at(meta.duration)!.t).toBe(meta.duration);
   expect(play.delta(0.04, 2, true, true)).toBeCloseTo(-0.01);
   expect(play.delta(0.07, 2, true, true)).toBeCloseTo(0.02);
-  expect(play.delta(1, 5, true, true)).toBeNull();
+  // The discontinuous 4->6 skips 5; the later legal 3->9 supplies its first passage.
+  expect(play.delta(1, 5, true, true)).toBeCloseTo(1 - 19 / 90, 12);
+  expect(play.delta(1, 4, true, true)).toBeCloseTo(1 - 4 / 30, 12);
   expect(play.delta(1, 2, true, false)).toBeNull();
   expect(play.delta(1, 2, false, true)).toBeNull();
   expect(() => new GhostPlayback(data, 'c'.repeat(64))).toThrow();
@@ -65,6 +67,20 @@ it('interpolates a wrapped heading at exact sub-tick boundaries and indexes firs
         meta.context,
       ),
   ).toThrow();
+});
+it('leaves untraversed progress gaps open and uses the earliest certified forward segment', () => {
+  const w = new GhostWriter();
+  w.append(s(0, 0), true);
+  [2, 8, 10, 7, 9, 9, 11].forEach((p, i) =>
+    w.append(s((i + 1) / 30, p, 0, i !== 1)),
+  );
+  w.append(s(meta.duration, 12), true);
+  const play = new GhostPlayback(w.finish(meta)!, meta.context);
+  expect(play.delta(1, 4, true, true)).toBeNull();
+  expect(play.delta(1, 7.5, true, true)).toBeCloseTo(1 - 4.25 / 30, 12);
+  expect(play.delta(1, 9, true, true)).toBeCloseTo(1 - 2.5 / 30, 12);
+  expect(play.delta(1, 0, true, true)).toBe(1);
+  expect(play.delta(1, 12, true, true)).toBeCloseTo(1 - meta.duration, 12);
 });
 it('reserves managed capture memory before growth and retains timing after trace exhaustion', () => {
   const w = new GhostWriter(80 * 1024);

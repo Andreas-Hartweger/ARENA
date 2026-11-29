@@ -127,7 +127,7 @@ export class GhostWriter {
 }
 export class GhostPlayback {
   readonly #view: DataView;
-  readonly #crossings: Uint32Array;
+  readonly #forwardRuns: Uint32Array;
   readonly #size: number;
   readonly data: GhostData;
   constructor(data: GhostData, context: string) {
@@ -161,9 +161,8 @@ export class GhostPlayback {
     )
       throw Error('Incompatible or damaged ghost');
     this.#view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    this.#crossings = new Uint32Array(m.count);
+    this.#forwardRuns = new Uint32Array(m.count);
     let prev: GhostSample | undefined,
-      high = 0,
       n = 0;
     for (let i = 0; i < m.count; i++) {
       const s = sample(this.#view, i);
@@ -189,9 +188,14 @@ export class GhostPlayback {
         (i === m.count - 1 && (s.t !== m.duration || s.progress !== m.length))
       )
         throw Error('Invalid ghost sample bounds');
-      if (prev && s.progress > high) {
-        this.#crossings[n++] = i;
-        high = s.progress;
+      if (prev && s.continuous && s.progress > prev.progress) {
+        // Separate forward runs have disjoint sample pairs, even around jumps and reversals.
+        if (n > 0 && this.#forwardRuns[n - 1] === i - 1)
+          this.#forwardRuns[n - 1] = i;
+        else {
+          this.#forwardRuns[n++] = i - 1;
+          this.#forwardRuns[n++] = i;
+        }
       }
       prev = s;
     }
@@ -235,20 +239,28 @@ export class GhostPlayback {
     )
       return null;
     if (progress === 0) return elapsed;
-    const j = this.#lower(
-      this.#size,
-      (k) => sample(this.#view, this.#crossings[k]).progress >= progress,
-    );
-    if (j === this.#size) return null;
-    const i = this.#crossings[j],
-      a = sample(this.#view, i - 1),
-      b = sample(this.#view, i);
-    if (!b.continuous || progress < a.progress) return null;
-    return (
-      elapsed -
-      (a.t +
-        ((b.t - a.t) * (progress - a.progress)) / (b.progress - a.progress))
-    );
+    for (let run = 0; run < this.#size; run += 2) {
+      const first = this.#forwardRuns[run],
+        last = this.#forwardRuns[run + 1];
+      if (progress < this.#progress(first) || progress > this.#progress(last))
+        continue;
+      const offset = this.#lower(
+        last - first,
+        (k) => this.#progress(first + k + 1) >= progress,
+      );
+      const i = first + offset + 1,
+        a = sample(this.#view, i - 1),
+        b = sample(this.#view, i);
+      return (
+        elapsed -
+        (a.t +
+          ((b.t - a.t) * (progress - a.progress)) / (b.progress - a.progress))
+      );
+    }
+    return null;
+  }
+  #progress(i: number) {
+    return this.#view.getFloat64(i * stride + 32, true);
   }
   #lower(n: number, match: (i: number) => boolean) {
     let lo = 0,
