@@ -430,6 +430,15 @@ try {
       evaluatePanel(ledger, clock, standardPanel(), candidate, 1),
       /frozen/i,
     );
+    // A silent living worker gets fenced by the time guard and leaves no held job reservation.
+    const silent=globalThis.structuredClone(panel);
+    silent.cases[0].id=silent.cases[0].scenario.id='qa-silent-port';
+    let pulses=0,closed=false;
+    await assert.rejects(evaluatePanel(ledger,{pulse(){if(++pulses===3) throw Error('Budget boundary: technical check');}},silent,candidate,1,{
+      portFactory(){return {listen(){},send(){},close(){closed=true;}};}
+    }),/Budget boundary/);
+    assert(closed && pulses===3);
+    assert.equal(ledger.usage().reserved.ticks,0);
     // Minimal typed fixtures for the backup preconditions, never part of campaign results.
     for (const id of [
       'historical-reference',
@@ -448,7 +457,7 @@ try {
       evaluatePanel(ledger, clock, afterFreeze, candidate, 1),
       /freeze/,
     );
-    assert.equal(ledger.usage().charged.ticks - before.ticks, 260);
+    assert.equal(ledger.usage().charged.ticks - before.ticks, 325);
   } finally {
     clock.finish();
     ledger.release();

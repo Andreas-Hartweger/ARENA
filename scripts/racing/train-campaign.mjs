@@ -1,4 +1,6 @@
 import process from 'node:process';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -20,6 +22,34 @@ const { racePerformance, rankRaceDevelopment } =
 const { preflight } = await import('../../src/runtime/runConfig.ts');
 const { readGenome } = await import('../../src/storage/checkpoint.ts');
 const { decode } = await import('../../src/storage/objects.ts');
+const { validatePromotionReview } =
+  await import('../../src/storage/capabilities.ts');
+const { releaseCatalog } = await import('../../src/storage/releaseCatalog.ts');
+function soloEvidence(genome) {
+  const entry = releaseCatalog.Starter;
+  if (
+    !entry ||
+    genome.hash !== entry.freeze.genome ||
+    genome.model.key !== entry.freeze.modelKey
+  )
+    return { status: 'fresh-independent-D14-required', genome: genome.hash };
+  const bytes = readFileSync(fileURLToPath(entry.evidenceUrl));
+  if (sha(bytes) !== entry.evidenceSHA256)
+    throw Error('Historical D14 evidence changed');
+  const validationHash = validatePromotionReview(
+    'Starter',
+    entry.freeze,
+    JSON.parse(bytes),
+    entry.review,
+  );
+  return {
+    status: 'passed',
+    version: entry.freeze.version,
+    genome: genome.hash,
+    validationHash,
+    source: entry.review.implementationSHA,
+  };
+}
 const runtime = environment(),
   hardware = availableParallelism();
 if (runtime.sourceDiff)
@@ -61,6 +91,13 @@ function panel(name, models) {
     })),
   };
 }
+function ordinaryClock() {
+  return {pulse(){
+    clock.pulse();
+    if (ledger.machine.training.ms-ledger.usage('research').charged.ms-clock.elapsed()<120000)
+      throw Error('Budget boundary: two minutes reserved for closing the campaign');
+  }};
+}
 async function candidateFrom(run, workers) {
   const { entry, store, onState } = await raceExperiment(ledger, {
     ...run,
@@ -73,9 +110,37 @@ async function candidateFrom(run, workers) {
       generations: run.generations,
       usage: ledger.usage('research'),
     });
-    const state = await runExperiment(ledger, entry, clock, {
+    let checked = -1;
+    const plan = ledger.readManifest(
+      'race-plan:' + (run.id.startsWith('R4-') ? 'replication' : 'primary'),
+    );
+    const state = await runExperiment(ledger, entry, ordinaryClock(), {
       hardware,
-      onState,
+      onState(s, controller) {
+        if (
+          s.phase === 'Running' &&
+          checked !== s.generation &&
+          s.generation === s.durableGeneration
+        ) {
+          checked = s.generation;
+          const { charged, reserved } = ledger.usage('research'),
+            caps = ledger.machine.training;
+          const ticks =
+            64 * 7200 * (run.arm === 'R3' && s.generation < 12 ? 4 : 6);
+          if (
+            caps.ticks - charged.ticks - reserved.ticks < 2 * ticks + 518400 ||
+            caps.episodes - charged.episodes - reserved.episodes < 256 ||
+            caps.ms - charged.ms - clock.elapsed() <
+              120000 + (1000 * (ticks + 518400)) / plan.rate
+          ) {
+            controller.detach(
+              'Budget boundary: insufficient headroom for a full generation, retry and development panel',
+            );
+            return;
+          }
+        }
+        onState(s, controller);
+      },
     });
     if (state.phase !== 'Completed')
       throw Error(run.id + ' ' + state.phase + ' ' + (state.error ?? ''));
@@ -119,16 +184,72 @@ async function runPhase(plan, devPanel) {
     const key = 'race-development:' + run.id;
     let row = ledger.readManifest(key);
     if (!row) {
-      const c = await candidateFrom(run, plan.workers);
-      const measured = await evaluatePanel(
-        ledger,
-        clock,
-        devPanel,
-        c,
-        plan.workers,
-      );
+      if (ledger.readManifest('race-budget-stop')) break;
+      let c, measured;
+      try {
+        c = await candidateFrom(run, plan.workers);
+        measured = await evaluatePanel(
+          ledger,
+          ordinaryClock(),
+          devPanel,
+          c,
+          plan.workers,
+        );
+      } catch (error) {
+        if (
+          !/Budget boundary:|Budget exhausted: research|Time budget exhausted before safe dispatch/i.test(
+            String(error),
+          )
+        )
+          throw error;
+        const chunks = ledger.db
+          .prepare(
+            'SELECT segment,generation,checksum,checkpoint,summary FROM chunks WHERE experiment=? ORDER BY generation',
+          )
+          .all(run.id)
+          .map(({ summary, ...r }) => ({
+            ...r,
+            evaluations: JSON.parse(summary).regularEpisodes,
+          }));
+        const stop = keep('race-budget-stop', {
+          phase: plan.phase,
+          id: run.id,
+          error: String(error),
+          chunks,
+          usage: ledger.usage('research'),
+          deferred: plan.runs
+            .slice(plan.runs.indexOf(run) + 1)
+            .map((r) => r.id),
+        });
+        log({ event: 'budget-stop', ...stop });
+        break;
+      }
       const stats = racePerformance(measured, c.genome.hash);
+      const audit = JSON.parse(
+        readFileSync(join(data, 'experiments', run.id, 'experiment.json')),
+      );
+      const generations = readFileSync(
+        join(data, 'experiments', run.id, 'generations.ndjson'),
+        'utf8',
+      )
+        .trim()
+        .split('\n')
+        .map((s) => JSON.parse(s));
+      const work = {
+        evaluations: generations.reduce((n, g) => n + g.evaluations, 0),
+        attempts: generations.reduce((n, g) => n + g.attempts, 0),
+        ticks: generations.reduce(
+          (n, g) => n + g.actualOrConservativelyChargedTicks,
+          0,
+        ),
+        generationMs: generations.reduce((n, g) => n + g.durationMs, 0),
+        peakCoordinatorRSS: Math.max(...generations.map((g) => g.memory.rss)),
+      };
       const out = {
+        source: audit.runtime.sha,
+        definition: audit.entry.hash,
+        artifacts: audit.artifacts,
+        work,
         run,
         workers: plan.workers,
         checkpoint: c.checkpoint,
@@ -145,6 +266,8 @@ async function runPhase(plan, devPanel) {
         stats,
         path,
         sha256: sha(readFileSync(join(publicEvidence, path))),
+        definition: audit.entry.hash,
+        work,
         usage: ledger.usage('research'),
       });
       log({ event: 'development', ...row });
@@ -165,9 +288,11 @@ function rankedArms(rows) {
       .map((r) => r.stats)
       .sort((a, b) => compare(b, a)),
   }));
-  if (pairs.some((p) => p.pair.length !== 2 || p.pair.some((s) => !s.complete)))
-    throw Error('Incomplete paired screen');
-  return pairs
+  const eligible = pairs.filter(
+    (p) => p.pair.length === 2 && p.pair.every((s) => s.complete),
+  );
+  if (eligible.length < 2) return [];
+  return eligible
     .sort(
       (a, b) =>
         compare(a.pair[0], b.pair[0]) ||
@@ -188,8 +313,21 @@ try {
   const originalRuntime = ledger.readManifest('race-campaign-runtime');
   if (!originalRuntime) keep('race-campaign-runtime', runtime);
   else if (
-    originalRuntime.sha !== runtime.sha ||
-    originalRuntime.node !== runtime.node
+    originalRuntime.node !== runtime.node ||
+    execFileSync(
+      'git',
+      [
+        'diff',
+        '--name-only',
+        originalRuntime.sha,
+        runtime.sha,
+        '--',
+        'src',
+        'scripts',
+        'package-lock.json',
+      ],
+      { encoding: 'utf8' },
+    ).trim()
   )
     throw Error('Resume from the frozen runner SHA and Node runtime');
   spaceCheck(data, 1024 ** 3);
@@ -202,10 +340,15 @@ try {
         primary = declarePlan(ledger, 'primary', primaryArms);
       log({ event: 'primary-plan', primary });
       const screen = await runPhase(primary, dev);
-      const arms = screen.length ? rankedArms(screen) : [];
+      const arms = ledger.readManifest('race-budget-stop')
+        ? []
+        : rankedArms(screen);
       const replication = arms.length
         ? declarePlan(ledger, 'replication', arms)
-        : { runs: [] };
+        : {
+            runs: [],
+            reason: 'Insufficient complete paired approaches or binding budget',
+          };
       log({ event: 'replication-plan', replication });
       const repeats = await runPhase(replication, dev);
       const r0 = ledger
@@ -223,6 +366,7 @@ try {
         source: runtime.sha,
         panels: ledger.readManifest('race-panels'),
         ranked,
+        budgetStop: ledger.readManifest('race-budget-stop') ?? null,
         primary,
         replication,
         optionalScratch: 'deferred: single seed without matched comparison',
@@ -260,8 +404,16 @@ try {
       frozen.primary.workers,
     );
     const stats = racePerformance(measured, c.genome.hash);
+    const solo = soloEvidence(c.genome);
     const report = {
       schema: 'arena.race.final.v1',
+      gates: {
+        solo,
+        race: stats.raceQualified ? 'passed' : 'failed',
+        eligibleForIndependentReview:
+          stats.raceQualified && solo.status === 'passed',
+        issued: false,
+      },
       selection: hashJSON(frozen),
       id: choice.id,
       source: runtime.sha,
@@ -274,13 +426,16 @@ try {
   }
 } finally {
   try {
-    clock?.finish();
-    log({
-      event: 'accounting',
-      research: ledger.usage('research'),
-      validation: ledger.usage('validation'),
-    });
-    ledger.release();
+    try {
+      clock?.finish();
+    } finally {
+      log({
+        event: 'accounting',
+        research: ledger.usage('research'),
+        validation: ledger.usage('validation'),
+      });
+      ledger.release();
+    }
   } finally {
     ledger.close();
   }

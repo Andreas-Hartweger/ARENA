@@ -4,6 +4,8 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import process from 'node:process';
+import { setInterval, clearInterval } from 'node:timers';
+import { performance } from 'node:perf_hooks';
 import { sha, hashJSON, matrixHash } from './manifest.mjs';
 import { digest } from '../evolution-runtime.mjs';
 import { nodeComputePort } from '../node-compute-port.mjs';
@@ -224,9 +226,33 @@ export async function evaluatePanel(
     }
   }
   let next = 0,
-    stopped = false;
+    stopped = false, clockError;
   async function lane() {
     let worker, current, reply, fail, ready;
+    // A live but silent port must still account real time and release its reservation.
+    async function waitForPort(response, timeoutMs) {
+      const start = performance.now();
+      let timer;
+      try {
+        const watchdog = new Promise((_, reject) => {
+          timer = setInterval(() => {
+            try {
+              if (clockError) throw clockError;
+              try { clock.pulse(); } catch (e) { stopped=true; clockError=e; throw e; }
+              if (performance.now() - start >= timeoutMs)
+                throw Object.assign(Error('Panel worker response timed out'), {
+                  transient: true,
+                });
+            } catch (e) {
+              reject(e);
+            }
+          }, 1000);
+        });
+        return await Promise.race([response, watchdog]);
+      } finally {
+        clearInterval(timer);
+      }
+    }
     function connect() {
       const port = portFactory();
       worker = port;
@@ -310,7 +336,7 @@ export async function evaluatePanel(
             if (!worker) {
               current = undefined;
               connect();
-              await ready;
+              await waitForPort(ready, 60000);
             }
             current = assignment;
             const result = new Promise((ok, bad) => {
@@ -332,7 +358,10 @@ export async function evaluatePanel(
               },
               [parameters.buffer],
             );
-            last = await result;
+            last = await waitForPort(
+              result,
+              Math.max(60000, (1000 * max) / 200),
+            );
             if (
               !Number.isSafeInteger(last.tick) ||
               last.tick < 0 ||
@@ -411,7 +440,7 @@ export async function evaluatePanel(
             { ms: 0, ticks, episodes: 0 },
             last.ok ? 'evaluated' : 'measurement-failed',
           );
-          ledger.manifest(cache, value);
+          if (!clockError) ledger.manifest(cache, value);
         });
         rows[slot] = value;
       }
@@ -426,6 +455,7 @@ export async function evaluatePanel(
     Array.from({ length: Math.min(workers, pending.length) }, () => lane()),
   );
   const failed = lanes.find((r) => r.status === 'rejected');
+  if (clockError) throw clockError;
   if (failed) throw failed.reason;
   return {
     expected: panel.cases.map(({ id, group, effective }) => ({

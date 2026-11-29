@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hashJSON } from '../research/manifest.mjs';
-import { publicEvidence, research } from './campaign.mjs';
+import { publicEvidence } from './campaign.mjs';
 
 export const primaryArms = ['R1', 'R2', 'R3'];
 export const panelTicks = 24 * 3 * 7200;
@@ -13,11 +13,9 @@ function cost(arm, generations) {
 }
 function plan(ledger, arms, seeds, nominal, prefix, rate) {
   const { charged, reserved } = ledger.usage('research');
+  const limits = ledger.machine.training;
   const available = Object.fromEntries(
-    Object.keys(research).map((k) => [
-      k,
-      research[k] - charged[k] - reserved[k],
-    ]),
+    Object.keys(limits).map((k) => [k, limits[k] - charged[k] - reserved[k]]),
   );
   const runs = arms.flatMap((arm, n) =>
     seeds.map((seed) => ({
