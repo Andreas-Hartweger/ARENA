@@ -70,9 +70,22 @@ it('requires stable cleared passes, distinguishes lapping and reset and avoids d
   a.valid = b.valid = true;
   b.progressM = 50;
   const log: RaceEventData[] = [];
-  const incidents = new RaceIncidents(drivers.values());
+  const incidents = new RaceIncidents(drivers.values(), track);
   function sample(index: number) {
-    incidents.accept({ ...frame, index }, drivers, (e) => log.push(e));
+    const cars = frame.cars.map((c) => {
+      const d = drivers.get(c.id)!,
+        pose = track.sample(d.progressM);
+      return {
+        ...c,
+        lap: { ...c.lap, s: d.progressM },
+        state: {
+          ...c.state,
+          positionM: pose.position,
+          headingRad: pose.heading,
+        },
+      };
+    });
+    incidents.accept({ ...frame, index, cars }, drivers, (e) => log.push(e));
   }
   sample(1);
   a.progressM = 55;
@@ -111,7 +124,7 @@ it('clusters simultaneous contacts, gives neutral warnings, preserves physics an
       opts.map((v) => [v.id, new DriverTiming(v.id, -8, 600, 8)]),
     );
   const log: RaceEventData[] = [],
-    incidents = new RaceIncidents(drivers.values());
+    incidents = new RaceIncidents(drivers.values(), track);
   for (let i = 1; i <= 901; i++) {
     const contact = {
       start: (i - 1) / 60,

@@ -1,3 +1,5 @@
+import { dot, headingAxes } from '../core/math';
+import { difference, type Track } from '../tracks/track';
 import type { WorldFrame } from '../game/world';
 import type { RaceEventData } from './contracts';
 import type { DriverTiming } from './timing';
@@ -31,7 +33,9 @@ interface Encounter {
 export class RaceIncidents {
   readonly #monitors = new Map<string, DriverMonitor>();
   readonly #pairs = new Map<string, Encounter>();
-  constructor(starts: Iterable<DriverTiming>) {
+  readonly #track: Track;
+  constructor(starts: Iterable<DriverTiming>, track: Track) {
+    this.#track = track;
     for (const d of starts)
       this.#monitors.set(d.id, {
         metrics: {
@@ -123,14 +127,15 @@ export class RaceIncidents {
     }
     for (let i = 0; i < active.length; i++)
       for (let j = i + 1; j < active.length; j++)
-        this.#compare(active[i], active[j], frame.index, emit);
+        this.#compare(active[i], active[j], frame, emit);
   }
   #compare(
     a: DriverTiming,
     b: DriverTiming,
-    tick: number,
+    frame: WorldFrame,
     emit: (event: RaceEventData) => void,
   ) {
+    const tick = frame.index;
     const key = a.id + '|' + b.id,
       delta = (a.laps - b.laps) * a.length + a.progressM - b.progressM;
     const order = Math.sign(delta),
@@ -181,6 +186,27 @@ export class RaceIncidents {
     }
     if (tick - p.since < 60 || Math.abs(delta) < GT_01.lengthM + 1) return;
     const driver = order > 0 ? a.id : b.id;
+    const leader = frame.cars.find((c) => c.id === driver)!;
+    const follower = frame.cars.find(
+      (c) => c.id === (order > 0 ? b.id : a.id),
+    )!;
+    const tangent = this.#track.sample(follower.lap.s).tangent;
+    const halfExtent = (angle: number) => {
+      const axes = headingAxes(angle);
+      return (
+        (GT_01.lengthM * Math.abs(dot(axes.forward, tangent)) +
+          GT_01.widthM * Math.abs(dot(axes.left, tangent))) /
+        2
+      );
+    };
+    const clearance =
+      dot(
+        difference(leader.state.positionM, follower.state.positionM),
+        tangent,
+      ) -
+      halfExtent(leader.state.headingRad) -
+      halfExtent(follower.state.headingRad);
+    if (clearance < 1) return;
     this.#monitors.get(driver)!.metrics.overtakes++;
     emit({
       kind: 'pass',

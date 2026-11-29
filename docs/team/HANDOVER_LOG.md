@@ -77,3 +77,7 @@ Der Mehrfahrzeug-Evaluator und sein Wiederanlauf sind geprüft. Zwei reale Vergl
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 A delegierte DR-03A-001. B bestätigte die ausgeschriebene Formel und die Untergrenze bei voller Anfahrt. AC-A205 ist durch die Grenztests belegt. Der Gesamtcheck auf `97e8662` bestand mit 280 Tests. Die physische Machbarkeit der Szenarien und die disjunkten Panels sind der nächste Arbeitsstand. Forschungsausgaben null. [Entscheidung](DECISION_REQUESTS.md) **AI-001 · Szenarien und Commitments**
+
+## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
+
+Sechs eingefrorene Trainingsfälle sind mit tatsächlicher Physik und Originalgegnern lösbar. Die Forschungsdiagnostik erfasst Überholungen mit geometrischem Nachweis, der Gesamtcheck bestand mit 281 Tests. Der bisherige Forschungsaufwand beträgt 7,785 s und 100.800 Fahrzeugticks, null reguläre Episoden. Offene Prüfpunkte und die unabhängige Wiedervorlage bleiben erhalten. [Szenarien und Messdaten](../racing-game-modes/SCENARIO_PANELS.md) **QA-A01 · Messung am gemeinsamen Kern**

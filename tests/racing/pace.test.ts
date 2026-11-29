@@ -3,6 +3,7 @@ import { DriveWorld } from '../../src/game/world';
 import { createTrack } from '../../src/tracks/track';
 import { startState } from '../../src/training/scenarioStart';
 import { paceCommand, type OpponentScript } from '../../src/racing/scenario';
+import { EvaluationMetrics } from '../../src/racing/evaluationMetrics';
 import { ProgressLedger } from '../../src/training/fitness';
 
 it('drives a certified two-lane pass, responds to a slow start and brakes without relocation', () => {
@@ -41,6 +42,8 @@ it('drives a certified two-lane pass, responds to a slow start and brakes withou
   const ledgers = world.frame.cars.map(
     (c) => new ProgressLedger(track.length, track.gates.length, 1, c.lap.s),
   );
+  const sports = new EvaluationMetrics(world.frame, track),
+    stopped = new Map<string, number | null>();
   const speeds = new Map<number, number>();
   let passed = false,
     contacts = 0;
@@ -53,6 +56,7 @@ it('drives a certified two-lane pass, responds to a slow start and brakes withou
         ]),
       ),
     );
+    sports.accept(frame, stopped);
     for (const [i, facts] of frame.evaluation!.entries()) {
       ledgers[i].accept(facts.travel);
       contacts += facts.contacts.length;
@@ -71,6 +75,8 @@ it('drives a certified two-lane pass, responds to a slow start and brakes withou
   expect(speeds.get(225)!).toBeLessThan(speeds.get(181)!);
   expect(contacts).toBe(0);
   expect(passed).toBe(true);
+  expect(sports.read('1').overtakes).toBe(1);
+  expect(sports.read('0').overtakes).toBe(0);
   expect(ledgers.map((l) => l.completed)).toEqual([1, 1]);
   expect(ledgers[1].finishedAt!).toBeLessThan(ledgers[0].finishedAt!);
 });

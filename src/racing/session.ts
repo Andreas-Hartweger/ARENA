@@ -49,7 +49,7 @@ export class RaceSession {
       track.length,
       track.gates.length,
     );
-    this.#incidents = new RaceIncidents(this.#director.drivers.values());
+    this.#incidents = new RaceIncidents(this.#director.drivers.values(), track);
     this.#published = this.#snapshot(world.frame);
   }
   #snapshot(frame: WorldFrame): RaceSnapshot {

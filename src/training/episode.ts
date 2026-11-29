@@ -1,4 +1,5 @@
 import { compileRaceScenario, type RaceScenarioSpec } from '../racing/scenario';
+import { EvaluationMetrics } from '../racing/evaluationMetrics';
 import { raceFitness } from '../racing/fitness';
 import { startState, type ScenarioStart } from './scenarioStart';
 import { RecoveryProof } from './recovery';
@@ -310,9 +311,9 @@ export function* stepEpisode(
         done: false,
       });
     }
-    let focalClusters = 0,
-      vehicleEnd = -Infinity,
-      severeApproach = 0;
+    const sports = race ? new EvaluationMetrics(world.frame, s.track) : null;
+    const terminalOpponents = new Map<string, number | null>();
+    let severeApproach = 0;
     const ledger = new ProgressLedger(
         s.track.length,
         s.track.gates.length,
@@ -348,15 +349,9 @@ export function* stepEpisode(
       ledger.accept(facts.travel);
       if (race) {
         observeOpponents(frame);
+        sports!.accept(frame, terminalOpponents);
         for (const c of facts.contacts) {
           severeApproach = Math.max(severeApproach, c.approach);
-          if (
-            c.start < (ledger.finishedAt ?? Infinity) &&
-            c.partners.some((id) => opponentFinishes.has(id))
-          ) {
-            if (c.start >= vehicleEnd + 0.25) focalClusters++;
-            vehicleEnd = Math.max(vehicleEnd, c.end);
-          }
         }
       }
       const end = ledger.finishedAt ?? tick / 60;
@@ -450,6 +445,8 @@ export function* stepEpisode(
           s.weights,
         );
         const terminalTick = tick;
+        const racingMetrics = sports?.read(s.vehicle.id),
+          focalClusters = racingMetrics?.vehicleClusters ?? 0;
         if (race) {
           // Keep every physical driver active until the common horizon. The focal
           // ledger, penalties, Q and trace above have already reached their terminal.
@@ -505,6 +502,9 @@ export function* stepEpisode(
                   vehicleTicks: tick * world.frame.cars.length,
                   opponents,
                   vehicleClusters: focalClusters,
+                  overtakes: racingMetrics!.overtakes,
+                  lapsPassed: racingMetrics!.lapsPassed,
+                  lapsRegained: racingMetrics!.lapsRegained,
                   peakApproach: severeApproach,
                   C: competition.C,
                   effective: race.effective,
@@ -546,6 +546,7 @@ export function* stepEpisode(
         if (verdict.reason) {
           op.done = true;
           opponentFinishes.set(car.id, finish);
+          terminalOpponents.set(car.id, finish);
         }
       }
     }
