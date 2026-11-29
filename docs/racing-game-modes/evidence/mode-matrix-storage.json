@@ -1,0 +1,163 @@
+{
+  "sha": "d8bd56b783ec63871102682a9e9e4103835f10ab",
+  "dirty": "",
+  "browser": "151.0.7922.34",
+  "proof": {
+    "keyboard": {
+      "rankPolicy": {
+        "ticks": 420,
+        "differentRanks": 224
+      },
+      "playerError": {
+        "turn": {
+          "tick": 243,
+          "headingChangeRad": 1.5786133659206767,
+          "opponentDistanceM": 9.953601932960964
+        },
+        "opponent": {
+          "id": "opponent",
+          "status": "finished",
+          "rank": 1,
+          "laps": 1,
+          "progressM": 0,
+          "rawTime": 62.5622869221279,
+          "correctedTime": 62.5622869221279,
+          "gapSeconds": 0,
+          "lapsBehind": 0,
+          "bestLap": 59.90479330424742,
+          "validLap": true
+        },
+        "player": {
+          "id": "player",
+          "status": "dnf",
+          "rank": 2,
+          "laps": 0,
+          "progressM": 40.701507937189035,
+          "rawTime": null,
+          "correctedTime": null,
+          "gapSeconds": null,
+          "lapsBehind": 1,
+          "bestLap": null,
+          "validLap": true
+        },
+        "work": {
+          "worldTicks": 10954,
+          "vehicleTicks": 21908
+        }
+      },
+      "source": "Fixed Academy keyboard recording played through the tick-stamped human controller in an isolated QA database",
+      "single": {
+        "id": "7038dcbc-b02f-478d-aa91-306d56d8efcf",
+        "lap": 65.93488830758079,
+        "record": "record:race:7038dcbc-b02f-478d-aa91-306d56d8efcf:player:1",
+        "ghost": "trace:race-ghost:7038dcbc-b02f-478d-aa91-306d56d8efcf:player:1",
+        "work": {
+          "worldTicks": 4052,
+          "vehicleTicks": 4052
+        }
+      },
+      "time": {
+        "id": "dfe2a891-4f3f-472b-82d5-eed8ac3fa15e",
+        "lap": 65.93488830758079,
+        "award": "d9677b3b9ae4a728d4f269d6822783dc8f1032db2bd05a493630f0d4e802b315"
+      },
+      "laps": {
+        "id": "f9fb2747-35d1-4778-9a5d-2996d87b9202",
+        "history": [
+          {
+            "lap": 1,
+            "seconds": 65.93488830758079,
+            "sectors": [
+              22.268687420038063,
+              21.933691705307336,
+              21.732509182235397
+            ]
+          },
+          {
+            "lap": 2,
+            "seconds": 66.09802097404102,
+            "sectors": [
+              22.392875647773096,
+              22.021853810026357,
+              21.683291516241567
+            ]
+          }
+        ],
+        "award": "77707192e776eff2c19d8f1ccb9e60f5f94685630188d4b6e4279b8837f8ecd8"
+      },
+      "field": {
+        "id": "411fdc3e-cb5d-4d6f-b034-2c64a88ca69b",
+        "delayTicks": 600,
+        "standings": [
+          {
+            "id": "opponent",
+            "status": "finished",
+            "rank": 1,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 59.93847673677482,
+            "correctedTime": 59.93847673677482,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": 57.08242871374191,
+            "validLap": true
+          },
+          {
+            "id": "player",
+            "status": "finished",
+            "rank": 2,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 77.51769951346483,
+            "correctedTime": 77.51769951346483,
+            "gapSeconds": 16.715757812447833,
+            "lapsBehind": 0,
+            "bestLap": 65.93488830758079,
+            "validLap": true
+          }
+        ],
+        "work": {
+          "worldTicks": 4652,
+          "vehicleTicks": 9304
+        },
+        "record": "record:race:411fdc3e-cb5d-4d6f-b034-2c64a88ca69b:player:1",
+        "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+      }
+    },
+    "existingGhostAfterUpgrade": "trace:race-ghost:9533e35d-f48f-4669-b97b-9f727091460b:racer:1",
+    "session": "9533e35d-f48f-4669-b97b-9f727091460b",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "rows": 2,
+    "finish": 59.66469548933648,
+    "ghost": {
+      "session": "9533e35d-f48f-4669-b97b-9f727091460b",
+      "config": "136b7103032450ed4fbd96f88a38a6bca890377ecb13aef7408bee1f829c74f1",
+      "driver": "racer",
+      "context": "49dc94ec478cbdb98451bf5049d22cfe012965443ff6fb469bcca0b969406674",
+      "lap": 1,
+      "duration": 57.21126524483345,
+      "originSeconds": 2.453430244503032,
+      "length": 659.9114857512855,
+      "schema": "arena.race.ghost.v1",
+      "interpolation": "linear-shortest-arc.v1",
+      "clock": "seconds-from-certified-start",
+      "count": 1718,
+      "byteLength": 70438,
+      "sha256": "068ffa58a8605c42385c377ed3ca4b0182ecfa5af5c57731fe342f18829528d4"
+    },
+    "bestLap": 57.21126524483345,
+    "sectors": [
+      20.32574299751849,
+      18.19425478314661,
+      18.691267464168348
+    ],
+    "tieKept": "record:race:9533e35d-f48f-4669-b97b-9f727091460b:racer:1",
+    "checkpoint": "checkpoint:263f57c9-67a7-4c29-8a7b-15bf5de9f22f",
+    "restoredGeneration": 0,
+    "rollback": true,
+    "quota": true,
+    "retry": true,
+    "conflict": true
+  },
+  "errors": []
+}

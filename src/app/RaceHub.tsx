@@ -9,6 +9,7 @@ import {
 } from '../racing/modes';
 import { RaceRoster, Presets } from './RaceSetupTools';
 import { prepareRaceConfig } from '../racing/config';
+import { comparisonContext } from '../racing/results';
 import { assignGrid } from '../racing/roster';
 import { canonical } from '../ai/schema';
 import type { RaceSeries } from '../racing/series';
@@ -33,7 +34,8 @@ import '../styles/racing.css';
 export default function RaceHub({ route }: { route: string }) {
   const [setup, setSetup] = useState(() => defaultSetup('free')),
     [choices, setChoices] = useState<RaceChoice[]>([]),
-    [selected, setSelected] = useState<string[]>([]);
+    [selected, setSelected] = useState<string[]>([]),
+    [comparisonId, setComparisonId] = useState('');
   const [session, setSession] = useState(raceClient.session),
     [results, setResults] = useState<RaceResult[]>([]),
     [series, setSeries] = useState<RaceSeries[]>([]),
@@ -67,7 +69,10 @@ export default function RaceHub({ route }: { route: string }) {
         }
       } else {
         const c = await raceChoices();
-        if (route === 'challenges') {
+        if (
+          route === 'challenges' ||
+          (!session && ['singleTrial', 'continuousTrial'].includes(setup.mode))
+        ) {
           const b = await localBestLaps();
           if (active) setBests(b);
         }
@@ -85,7 +90,7 @@ export default function RaceHub({ route }: { route: string }) {
     return () => {
       active = false;
     };
-  }, [route, session]);
+  }, [route, session, setup.mode]);
   function change<K extends keyof ModeSetup>(key: K, value: ModeSetup[K]) {
     setSetup((s) => ({ ...s, [key]: value }));
     setError('');
@@ -105,6 +110,18 @@ export default function RaceHub({ route }: { route: string }) {
   } catch (e) {
     reason = e instanceof Error ? e.message : String(e);
   }
+  const ghostChoices =
+    config &&
+    setup.human &&
+    ['singleTrial', 'continuousTrial'].includes(setup.mode)
+      ? choices.filter((model) =>
+          [1, 2].some((lap) => {
+            const key = comparisonContext(config!, model, lap);
+            return bests.some((pb) => pb.context === key && pb.ghost);
+          }),
+        )
+      : [];
+  const comparison = ghostChoices.find((c) => c.version === comparisonId);
   async function start(
     c: RaceConfig,
     seriesRequest?: number | string,
@@ -115,7 +132,17 @@ export default function RaceHub({ route }: { route: string }) {
     setError('');
     try {
       setSession(
-        await raceClient.start(c, seriesRequest, challenge, localModelsOnly),
+        await raceClient.start(
+          c,
+          seriesRequest,
+          challenge,
+          localModelsOnly,
+          c.roster[0]?.driver.kind === 'human' &&
+            ['singleTrial', 'continuousTrial'].includes(c.mode) &&
+            !challenge
+            ? comparison
+            : undefined,
+        ),
       );
       if (route === 'challenges') location.hash = '/racing';
     } catch (e) {
@@ -279,6 +306,22 @@ export default function RaceHub({ route }: { route: string }) {
                   </select>
                 </label>
               )}
+              {ghostChoices.length > 0 && (
+                <label>
+                  Vergleichsrunde{' '}
+                  <select
+                    value={comparison?.version ?? ''}
+                    onChange={(e) => setComparisonId(e.target.value)}
+                  >
+                    <option value="">Eigene Bestzeit</option>
+                    {ghostChoices.map((c) => (
+                      <option key={c.version} value={c.version}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {setup.mode === 'practice' && (
                 <label>
                   Übungsszenario{' '}
@@ -319,22 +362,44 @@ export default function RaceHub({ route }: { route: string }) {
                   Number(setup.practiceStart === 'parked') && (
                 <fieldset>
                   <legend>Modellversionen im Startfeld</legend>
-                  {choices.map((c) => (
-                    <label key={c.version}>
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(c.version)}
+                  {setup.field -
+                    Number(setup.human) -
+                    Number(setup.practiceStart === 'parked') ===
+                  1 ? (
+                    <label>
+                      Modellversion{' '}
+                      <select
+                        value={models[0]?.version ?? ''}
                         onChange={(e) =>
-                          setSelected((ids) =>
-                            e.target.checked
-                              ? [...ids, c.version]
-                              : ids.filter((id) => id !== c.version),
-                          )
+                          setSelected(e.target.value ? [e.target.value] : [])
                         }
-                      />
-                      {c.name} · {c.genome.slice(0, 12)}
+                      >
+                        <option value="">Modellversion wählen</option>
+                        {choices.map((c) => (
+                          <option value={c.version} key={c.version}>
+                            {c.name} · {c.genome.slice(0, 12)}
+                          </option>
+                        ))}
+                      </select>
                     </label>
-                  ))}
+                  ) : (
+                    choices.map((c) => (
+                      <label key={c.version}>
+                        <input
+                          type="checkbox"
+                          checked={selected.includes(c.version)}
+                          onChange={(e) =>
+                            setSelected((ids) =>
+                              e.target.checked
+                                ? [...ids, c.version]
+                                : ids.filter((id) => id !== c.version),
+                            )
+                          }
+                        />
+                        {c.name} · {c.genome.slice(0, 12)}
+                      </label>
+                    ))
+                  )}
                   {setup.mode !== 'playerRace' && (
                     <p>
                       Forschungsfeld · Modellversionen ohne Rennzertifikat sind

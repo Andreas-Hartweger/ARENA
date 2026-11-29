@@ -33,6 +33,24 @@ export function recordContext(
     }),
   );
 }
+// For a visual comparison only. Records still use the actual human or model identity.
+export function comparisonContext(
+  config: RaceConfig,
+  model: { version: string; genome: string },
+  lap: number,
+) {
+  if (
+    !['singleTrial', 'continuousTrial'].includes(config.mode) ||
+    config.roster.length !== 1 ||
+    config.roster[0].driver.kind !== 'human'
+  )
+    throw Error('Vergleichsrunde erfordert ein menschliches Solo-Zeitfahren.');
+  const other: Participant = {
+    ...config.roster[0],
+    driver: { kind: 'neural', version: model.version, genome: model.genome },
+  };
+  return recordContext({ ...config, roster: [other] }, other, lap);
+}
 export function eligibleLaps(result: RaceResult) {
   const config = result.config;
   if (

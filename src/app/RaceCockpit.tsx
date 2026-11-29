@@ -378,11 +378,17 @@ export function RaceCockpit({
         <section aria-label="Zeitmessung">
           <p>
             Laufende Runde {raceTime(lapElapsed)} · Bestzeit im Startkontext{' '}
-            {raceTime(reference?.pb.seconds ?? null)} · Delta{' '}
+            {raceTime(reference?.pb?.seconds ?? null)} · Delta{' '}
             {delta == null
               ? '—'
               : (delta >= 0 ? '+' : '') + delta.toFixed(3) + ' s'}
           </p>
+          {reference?.comparison && (
+            <p>
+              Vergleich · {reference.comparison} ·{' '}
+              {raceTime(reference.ghost?.data.info.duration ?? null)}
+            </p>
+          )}
           {session.config.rules === 'standard' &&
             snap.phase !== 'fault' &&
             snap.phase !== 'cancelled' &&

@@ -279,6 +279,62 @@ try {
     history: trial.drivers[0].history,
   };
   await b('Zur Moduswahl').click();
+  await s('Modus', 'singleTrial');
+  assert.equal(
+    await page
+      .getByRole('combobox', { name: 'Vergleichsrunde', exact: true })
+      .count(),
+    0,
+  );
+  await s('Fahrzeugsteuerung', 'ai');
+  await s('Ausführung', 'headless');
+  const historical = [];
+  for (const [version, expected] of [
+    ['version:c010d7d8-4310-4832-92fc-f018d808b088', 94.67548946895151],
+    ['version:0ea0ca2d-2897-4e29-992b-3482b5524be8', 59.663774729747736],
+  ]) {
+    const selector = page.getByRole('combobox', {
+      name: 'Modellversion',
+      exact: true,
+    });
+    assert(
+      (await selector.locator('option').allTextContents()).some((v) =>
+        v.includes('rekonstruiert'),
+      ),
+    );
+    await selector.selectOption(version);
+    await b('Fahrt starten').click();
+    await saved();
+    const r = await result();
+    const driver = r.config.roster[0].driver;
+    assert.equal(driver.version, version);
+    assert.equal(r.standings[0].status, 'finished');
+    assert(Math.abs(r.standings[0].bestLap - expected) < 1e-9);
+    historical.push({
+      version,
+      genome: driver.genome,
+      session: r.session,
+      lap: r.standings[0].bestLap,
+      expected,
+    });
+    await b('Zur Moduswahl').click();
+  }
+  await s('Fahrzeugsteuerung', 'human');
+  await s('Vergleichsrunde', historical[0].version);
+  await b('Fahrt starten').click();
+  await wait(() => window.raceProbe.status().tick > 0);
+  await page.keyboard.down('w');
+  await wait(() => !!window.raceProbe.trialReference());
+  await page.keyboard.up('w');
+  const reference = await page.evaluate(() =>
+    window.raceProbe.trialReference(),
+  );
+  assert.equal(reference.session, historical[0].session);
+  assert.equal(reference.seconds, historical[0].lap);
+  assert.equal(reference.own, null);
+  assert.match(reference.comparison, /rekonstruiert/);
+  await b('Fahrt verwerfen').click();
+  proof.historical = { historical, reference };
   await nav('Herausforderungen');
   assert(
     (await b('Duell fahren').isDisabled()) &&

@@ -14,7 +14,11 @@ import {
   seriesObject,
   type RaceSeries,
 } from '../racing/series';
-import { recordContext } from '../racing/results';
+import { comparisonContext, recordContext } from '../racing/results';
+import {
+  historicalBenchmarks,
+  loadHistoricalBenchmark,
+} from '../racing/historicalModels';
 import {
   allBestLaps,
   readBestLap,
@@ -48,6 +52,13 @@ export async function raceChoices(): Promise<RaceChoice[]> {
         version: starter.freeze.version,
         genome: starter.freeze.genome,
         installed: !!(await db.get(starter.freeze.version)),
+      });
+    for (const { name, version, genome } of historicalBenchmarks)
+      rows.push({
+        name,
+        version,
+        genome,
+        installed: !!(await db.get(version)),
       });
     for (const p of await profiles(db))
       if (!p.trashedAt && !p.archived) {
@@ -129,7 +140,7 @@ class RaceClient {
   challenge: Challenge | undefined;
   readonly references = new Map<
     string,
-    { pb: BestLap; ghost: GhostPlayback | null }
+    { pb: BestLap | null; ghost: GhostPlayback | null; comparison?: string }
   >();
   referenceError = '';
   session: RaceSession | null = null;
@@ -143,6 +154,7 @@ class RaceClient {
     seriesRequest?: number | string,
     challenge?: Challenge,
     localModelsOnly = false,
+    comparison?: RaceChoice,
   ) {
     if (this.#starting || this.#saving || this.#store)
       throw Error('Die aktuelle Sitzung zuerst abschließen oder verwerfen.');
@@ -188,6 +200,8 @@ class RaceClient {
           !(await installedOfficial(db, 'Starter'))
         )
           await installReleasedModel(db, 'Starter', starter);
+        if (!localModelsOnly)
+          await loadHistoricalBenchmark(db, p.driver.version);
         const ref = await readVersion(db, p.driver.version);
         models.set(p.driver.version, ref.genome);
       }
@@ -198,10 +212,13 @@ class RaceClient {
         for (const lap of [1, 2]) {
           const context = recordContext(config, config.roster[0], lap),
             pb = await readBestLap(db, context);
-          if (!pb) continue;
+          const target = comparison
+            ? await readBestLap(db, comparisonContext(config, comparison, lap))
+            : pb;
+          if (!target && !pb) continue;
           let ghost: GhostPlayback | null = null;
           try {
-            ghost = await readGhost(db, pb);
+            ghost = target ? await readGhost(db, target) : null;
             const bytes = ghost
               ? ghost.data.bytes.length + ghost.data.info.count * 4
               : 0;
@@ -215,8 +232,17 @@ class RaceClient {
             ghost = null;
             this.referenceError = String(e);
           }
-          this.references.set(context, { pb, ghost });
+          this.references.set(context, {
+            pb,
+            ghost,
+            comparison: comparison?.name,
+          });
         }
+      if (comparison && ![...this.references.values()].some((r) => r.ghost))
+        throw Error(
+          this.referenceError ||
+            'Für diese Vergleichsfahrt fehlt ein geprüfter Ghost.',
+        );
       await db.commit([
         ...(series && typeof seriesRequest === 'number'
           ? [seriesObject(series)]

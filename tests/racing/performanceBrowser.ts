@@ -68,6 +68,21 @@ const status = () => {
 };
 const tools = {
   status,
+  trialReference() {
+    const session = raceClient.session,
+      trial = session?.trial;
+    if (!session || !trial || trial.origin === null) return null;
+    const ref = raceClient.references.get(trial.context);
+    if (!ref?.ghost) return null;
+    const info = ref.ghost.data.info;
+    return {
+      session: info.session,
+      sha256: info.sha256,
+      seconds: info.duration,
+      comparison: ref.comparison,
+      own: ref.pb?.seconds ?? null,
+    };
+  },
   events() {
     const session = raceClient.session;
     return session
