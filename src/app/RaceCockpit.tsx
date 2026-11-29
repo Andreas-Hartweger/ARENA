@@ -156,7 +156,6 @@ export function RaceCockpit({
                 ?.ghost?.at((s.tick - 1 + alpha) / 60 - session.trial.origin)
             : null,
         );
-        if (canvas.current) canvas.current.dataset.worldTick = String(s.tick);
         frames++;
         last = ms;
         const ended = ['completed', 'cancelled', 'fault'].includes(s.phase);
@@ -194,7 +193,8 @@ export function RaceCockpit({
     };
     const el = canvas.current;
     el?.addEventListener('webglcontextlost', lost);
-    frame(performance.now());
+    if (headless) frame(performance.now());
+    else request = requestAnimationFrame(frame);
     return () => {
       closed = true;
       cancelAnimationFrame(request);
