@@ -163,3 +163,7 @@ R2-301 fuhr 13 vollständige Generationen, 1664 Bewertungen und 35.942.400 Fahrz
 ## 29.11.2026 · Prüfstand 03A
 
 Seit 15:03:44 MEZ läuft der Vierer-Dauertest auf zwei zugeteilten logischen CPUs. Die erste vollständige Sitzung ergibt 50,386 s aktive Zeit. Der unabhängige Prüfer hat alle 128 GPU-gesteuerten Rennergebnisse bestätigt. Auf 280bca9 sind alle 301 Tests, der Build, die Kalibrierung und die Planprüfung bestanden. Der aktuelle Forschungsstand bleibt R2-301 mit demselben Entwicklungsgenom wie R1-301. [Laufplanung](../racing-game-modes/NIGHT_RUN.md) · [Forschung](../racing-game-modes/RESEARCH_RESULTS.md) · [Gesamtprüfung](../racing-game-modes/SCOPE_AND_REGRESSIONS.md) **R2-302, D12 und der Headless-Rennpfad laufen.**
+
+## 29.11.2026 · Prüfstand 03A
+
+Bei Seed 302 erreichte die Rennfitness 11/24 Erfolge (8 im Duell, 3 im Viererfeld), acht kontaktfreie Erfolge und zwei schwere Kontaktfälle. D10 erreichte mit demselben Startseed 1/24 und acht schwere Fälle. Gegenüber S17-42 mit 12/24 gelangen dem neuen Champion zwei zusätzliche Bedingungen, bei drei verlorenen. Auf den neun gemeinsam geschafften Fällen lag seine gepaarte Medianrunde 17,690 s höher. R2-302 verbrauchte 35.942.400 Trainingsticks. Am Abschluss waren gewöhnlich 88.872.000 Ticks frei. D12- und Headless-Dauertest laufen. [Verbrauch und Paarvergleich](../racing-game-modes/RESEARCH_RESULTS.md) · [Dauertests](../racing-game-modes/NIGHT_RUN.md) **R1 und R2 sind vollständig. Das Curriculum R3-301 läuft seit 15:17 MEZ.**
