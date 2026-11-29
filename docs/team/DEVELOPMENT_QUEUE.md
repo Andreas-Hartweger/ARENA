@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**D12-Dauertest nach 7218,305 beobachteten aktiven Sekunden bestanden. Der Headless-Renndauertest läuft weiter.** Der Trainingspfad erreichte 237 vollständige Generationen und 3792 Bewertungen. Nach echtem Seitenneuladen wurden der fahrbereite G236- und der terminale G237-Checkpoint verifiziert. Die Forschungsvalidierung ist beendet. R6 verfehlte mit 13/24 und vier schweren Kontaktfällen die Rennfreigabe. Das unabhängige Forschungsabschlussreview läuft. [D12-Nachweis](../racing-game-modes/NIGHT_RUN.md) · [Modellgate](../racing-game-modes/RESEARCH_OUTCOME.md)
+**Unabhängiges Forschungsreview abgeschlossen. Der technische Headless-Dauertest läuft.** Der Prüfer bestätigte alle 90 Generationsblöcke, 11.520 reservierten Trainingsaufträge, 17 exportierten Modelldateien, 13 Entwicklungsrangplätze und die einmalige R6-Auswertung. Die Entscheidung zur Rennreife bleibt negativ. D12 hat seine zweistündige aktive Laufzeit und den echten Wiederanlauf belegt. [Unabhängiges Forschungsreview](../racing-game-modes/RESEARCH_OUTCOME.md) · [Dauerprüfungen](../racing-game-modes/NIGHT_RUN.md)
 
 ## Batch 02D · Abgenommen
 
