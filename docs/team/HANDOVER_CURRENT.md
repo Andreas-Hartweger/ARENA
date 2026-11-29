@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**AI-001 · Szenariobelege und Commitments** Der Mehrfahrzeug-Evaluator und sein Wiederanlauf sind geprüft. Zwei reale Vergleichsläufe im technischen Testledger ergeben mit einem verlorenen Worker-Auftrag 6370 Fahrzeugticks in 49 fokalen Ausführungen. Im Rennmodus fährt der Finisher nach seiner Wertung weiter. Die Numerikfrage DR-03A-001 betrifft AC-A205. Szenarien, Moduseinstiege und technische Nachweise bleiben in Arbeit. Forschungsausgaben null. [Prüffälle](../racing-game-modes/COMPETITIVE_EVALUATION.md)
+**AI-001 · Szenarien und Commitments** A delegierte DR-03A-001. B bestätigte die ausgeschriebene Formel und die Untergrenze bei voller Anfahrt. AC-A205 ist durch die Grenztests belegt. Der Gesamtcheck auf `97e8662` bestand mit 280 Tests. Die physische Machbarkeit der Szenarien und die disjunkten Panels sind der nächste Arbeitsstand. Forschungsausgaben null. [Entscheidung](DECISION_REQUESTS.md)
 
 ## Übergabe · Batch 02D
 
