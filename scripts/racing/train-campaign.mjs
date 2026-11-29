@@ -326,12 +326,16 @@ try {
       const arms = ledger.readManifest('race-budget-stop')
         ? []
         : rankedArms(screen);
-      const replication = arms.length
-        ? declarePlan(ledger, 'replication', arms)
-        : {
-            runs: [],
-            reason: 'Insufficient complete paired approaches or binding budget',
-          };
+      // A budget stop in R4 still leaves all previously published R4 panels eligible.
+      const replication =
+        ledger.readManifest('race-plan:replication') ??
+        (arms.length
+          ? declarePlan(ledger, 'replication', arms)
+          : {
+              runs: [],
+              reason:
+                'Insufficient complete paired approaches or binding budget',
+            });
       log({ event: 'replication-plan', replication });
       const repeats = await runPhase(replication, dev);
       const r0 = ledger
@@ -393,14 +397,18 @@ try {
       schema: 'arena.race.final.v1',
       gates: {
         solo,
-        race: stats.raceQualified ? 'passed' : 'failed',
+        race: !stats.complete
+          ? 'pending'
+          : stats.raceQualified
+            ? 'passed'
+            : 'failed',
         eligibleForIndependentReview:
           stats.raceQualified && solo.status === 'passed',
         issued: false,
       },
       selection: hashJSON(frozen),
       id: choice.id,
-      source: runtime.sha,
+      source: frozen.source,
       stats,
       measured,
     };
