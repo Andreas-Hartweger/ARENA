@@ -16,6 +16,7 @@ import {
   caps,
   trainingCaps,
   matrixHash,
+  sha,
   experiment,
   hashJSON,
 } from './manifest.mjs';
@@ -25,6 +26,7 @@ import { exportExperiment } from './evidence.mjs';
 import { inspectDevelopment } from './inspect-development.mjs';
 import { auditExperiment } from './audit-data.mjs';
 import {
+  campaignStatus,
   combinedStatus,
   requireSelectionPredecessors,
   interactionReserve,
@@ -45,6 +47,54 @@ import {
 const base = mkdtempSync(join(tmpdir(), 'arena-technical-evidence-')),
   src = join(base, 'source'),
   out = join(base, 'copy');
+function checkBudgetStopRegister(directory, ledger) {
+  const id = 'S01-42';
+  const before = ledger.usage();
+  ledger.manifest(
+    'experiment:' + id,
+    experiment(id, ledger.definition.id, 1, 8),
+  );
+  const request = {
+    ms: 0,
+    ticks: 0,
+    episodes: ledger.machine.training.episodes + 1,
+  };
+  const message = 'Budget exhausted: research';
+  assert.throws(
+    () =>
+      ledger.reserve('over-quota', 'research', { experimentId: id }, request),
+    { message },
+  );
+  assert.deepEqual(ledger.usage(), before);
+  const progress = {
+    phase: 'screen',
+    source: ledger.definition.sha,
+    completed: [],
+    stopped: { id, error: message },
+    deferred: [{ id: 'S01-43', reason: 'remaining paired phase allocation' }],
+  };
+  publishJSON(
+    join(directory, 'progress-screen-2026-01-01T00-00-00.000Z.json'),
+    {
+      ...progress,
+      digest: sha(JSON.stringify(progress)),
+      usage: ledger.usage().charged,
+    },
+  );
+  const status = campaignStatus(directory);
+  const expected = new Map([
+    [id, 'stopped-budget'],
+    ['S01-43', 'deferred'],
+    ['S02-42', 'not-started'],
+  ]);
+  for (const [slot, state] of expected) {
+    const row = status.slots.find((r) => r.id === slot);
+    assert.equal(row.state, state);
+    assert.equal(row.outcome, 'not-evaluated');
+    assert.equal(row.generations, 0);
+    assert.equal(row.episodes, null);
+  }
+}
 async function checkMachineQuotas() {
   const machines = [42, 43].map((seed) => ({
     id: 'technical-' + seed,
@@ -189,6 +239,7 @@ try {
   ledger.claim();
   const clock = new ActiveTime(ledger, { experimentId: 'qa' });
   try {
+    checkBudgetStopRegister(src, ledger);
     for (const phase of ['confirmation', 'long', 'freeze'])
       assert.throws(
         () => requireSelectionPredecessors(src, phase, ledger),

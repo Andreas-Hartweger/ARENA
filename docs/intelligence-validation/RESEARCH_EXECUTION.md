@@ -124,6 +124,7 @@ In allen 15 Paarvergleichen der Bestätigung stimmten die geordneten G0-Genome u
 | ------- | -------- | -----------: | -------: | ----------------------------: | --------------------: | -------------: | -------------------: | ------------: |
 | L01-201 | S17      |          400 |   51.200 |                           G22 |                 3.600 |         38,163 |               33,064 |    96.282.932 |
 | L01-202 | S17      |          400 |   51.200 |                           G49 |                 3.190 |         55,166 |               35,288 |   100.784.351 |
+| L02-201 | S23      |          400 |   51.200 |                           G16 |                 7.149 |         45,494 |               31,349 |   114.108.844 |
 
 Für beide S17-Läufe enthält der Generationsindex genau G0 bis G399. Beide D13-Abschlusscheckpoints melden 400 abgeschlossene Generationen und 51.200 logische Episoden, referenzieren 400 Historieneinträge und tragen den Abschlussgrund `budget`. Ihre gespeicherten SHA-256-Werte stimmen mit den Objektbytes überein. Für L01-201 lautet der Wert `a20a38bced04f5c4db3fca94be12fb7c6c6d28a1a5d35ab5a784ab0c541fdbf0`, für L01-202 `9eaa8df6ddfa5d7f63b7603aaf25342e49fb54cd0fe30facdabc7adb9fd47f40`.
 
