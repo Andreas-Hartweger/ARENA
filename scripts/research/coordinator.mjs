@@ -318,17 +318,19 @@ export async function runExperiment(
         return { ...o, meta: { ...o.meta, protected: true, root: true } };
       });
   store.onCommit = (objects) => {
-    const cpObject = objects.find((o) => o.meta.kind === 'checkpoint');
+    const boundaries = objects
+      .filter((o) => o.meta.kind === 'checkpoint')
+      .map((o) => decode(o));
     for (const obj of objects.filter((o) => o.meta.kind === 'history')) {
-      if (!cpObject) throw Error('Generation without checkpoint');
-      const cp = decode(cpObject),
+      const cp = boundaries.find((c) => c.history.at(-1) === obj.meta.id);
+      if (!cp) throw Error('Generation without matching checkpoint');
+      const s = decode(obj),
         generation = cp.counters.globalGeneration - 1;
       const pair = [...reservations].find(([gid]) =>
-        gid.endsWith(':' + cp.counters.segment + ':' + generation),
+        gid.endsWith(':' + cp.counters.segment + ':' + s.generation),
       );
       if (!pair) throw Error('Generation without budget reservation');
       const [gid, rid] = pair,
-        s = decode(obj),
         { records, ...stats } = s,
         receipts = pending.get(gid);
       const count = records.reduce((n, r) => n + r.episodes.length, 0);
@@ -394,7 +396,7 @@ export async function runExperiment(
     finish = resolve;
   });
   controller.changed = (state) => {
-    onState?.(state);
+    onState?.(state, controller);
     if (
       ['Completed', 'Cancelled', 'Faulted', 'Recoverable'].includes(state.phase)
     )

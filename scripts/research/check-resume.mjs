@@ -63,7 +63,8 @@ if (race) {
 }
 def.configHash = hashJSON(def.draft);
 const entry = { definition: def, hash: hashJSON(def) };
-let injected = false;
+let injected = false,
+  revisionQueued = false;
 const factory = () => {
   const port = nodeComputePort();
   let lose = false;
@@ -90,9 +91,21 @@ try {
   const state = await runExperiment(db, entry, clock, {
     hardware: 8,
     portFactory: factory,
-    onState: (s) => {
+    onState: (s, controller) => {
       if (mode === 'crash' && s.generation === 1 && s.durableGeneration === 1)
         process.exit(73);
+      if (
+        race &&
+        s.phase === 'Running' &&
+        s.generation === 1 &&
+        s.segment === 0 &&
+        !revisionQueued
+      ) {
+        revisionQueued = true;
+        const next = globalThis.structuredClone(def.draft.scenarios);
+        next[0].race.opponents[0].speedMps = 10;
+        controller.revise(undefined, next);
+      }
     },
   });
   assert.equal(state.phase, 'Completed', state.error);
@@ -119,6 +132,16 @@ try {
     assert.equal(db.usage().charged.episodes, race ? 49 : 48);
     assert.equal(db.usage().charged.ticks, 49 * 65 * (race ? 2 : 1));
     assert(injected);
+    if (race)
+      assert.deepEqual(
+        db.db
+          .prepare(
+            'SELECT segment FROM chunks WHERE experiment=? ORDER BY generation',
+          )
+          .all('resume')
+          .map((r) => r.segment),
+        [0, 0, 1],
+      );
   }
   clock.finish();
   db.release();
