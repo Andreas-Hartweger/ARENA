@@ -1,0 +1,35 @@
+{
+  "schema": "arena.batch-acceptance.v1",
+  "batch": "02D",
+  "date": "2026-11-29",
+  "reviewedCommit": "2ecd4dc702633bfe39139e0316b4990fbbf4cec2",
+  "implementer": "Implementierungsagent B",
+  "acceptedBy": "Auftraggeber A",
+  "channel": "Auftragschat",
+  "decisionText": "ja, passt alles. Ist von uns freigegeben",
+  "technicalGate": "accepted",
+  "acceptancePoint": "D-058A",
+  "validation": "2184dcc15077f79b58f1c9f1e4574ba4ac4e4087baccfa9e811663aa2b348038",
+  "rawAudit": "ee3a63700e0028bb332642c718ded93f98c02293d6dcda9ac3de7cdf52d01734",
+  "caseReviewPackageSHA256": "dcb0b99ee16740b56f64b7442abf0d96f42d47f44d26b79259f22b7978216b61",
+  "researchReportSHA256": "9c0ca8bdabfe539fa11d98c95c7ab31bb4a2cc54ec05105e68bd94a42eddb115",
+  "releaseManifest": "src/storage/releases/Starter-db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc.json",
+  "releaseManifestSHA256": "8436722a4576628f5cb05d3cb4ad83070d64e10e11c970da5a39bb71dc75f772",
+  "activeStarter": {
+    "experiment": "S17-42",
+    "role": "Starter",
+    "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "validationHash": "9be8ba6fdfd4c8be00c41082be05660907085ff7a1d2a6a3bd96811cba33df03"
+  },
+  "otherQualifiedStarters": [
+    {
+      "experiment": "S21-43",
+      "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662",
+      "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751"
+    }
+  ],
+  "modelReadiness": "ready",
+  "firstReleaseModelRequirement": "met",
+  "separateMergeDecision": "Ja, nach grüner CI mergen"
+}

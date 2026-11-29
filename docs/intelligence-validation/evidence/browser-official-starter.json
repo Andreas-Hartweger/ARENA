@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "runtime": {
+    "sha": "2ecd4dc702633bfe39139e0316b4990fbbf4cec2",
+    "sourceDiff": "M scripts/verify-research-library.mjs\n M src/storage/releaseCatalog.ts\n?? src/storage/releases/",
+    "node": "v24.22.3",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCpus": 16,
+    "totalRam": 33820106752,
+    "power": "uncontrolled",
+    "backgroundLoad": "uncontrolled",
+    "renderer": null
+  },
+  "browser": "151.0.7922.34",
+  "headless": true,
+  "bundle": {
+    "/assets/TrainingLab-C9jwczN3.js": "112c66b5b347462761e90ba33da242a2fae3a964c6197438d12b35e37361d50e",
+    "/assets/TrainingLab-D0oNrPbb.css": "2c99d68fc7906d20acf3781c1fe7caefee56d09dda4f60f98aa9bca9b2e96587",
+    "/assets/camera-TvcVCLes.js": "4e29ac75215f0f8e0068b21e594b7209540d90078875407fad9ed8658b5e4366",
+    "/assets/fingerprint-COg-4IZO.js": "feb29d141e6a21967cb75123f1f75bd8d39731a3aa9b45ebaf17b2a911c07ce4",
+    "/assets/index-JCmdNjkm.css": "d1cd8d3eb90dfd703b0c8dd5a8f0a065f00db3593045e6adf4563b9096e816bc",
+    "/assets/index-m9QY0DR-.js": "cb689cc46934afd72e9f23668c0508b5cd5e40fa98581e61f55938afc1be8acb",
+    "/assets/lab.worker-9SyvqTqp.js": "64f0f25d2114ac5120d7b957dbb7ba3a271328168d71e2acb2fc75a52949d155"
+  },
+  "artifact": "9b683bafff417a24e4eeef8899041a7d05b96bfef7898c58002974a36ad0a8df",
+  "fingerprint": "5ea750f9d24cb861b2a901f9e325dd0b79f0b4a8f45c94a2202829ae4eb21c95",
+  "version": "version:0ea0ca2d-2897-4e29-992b-3482b5524be8",
+  "imported": true,
+  "cloneSurvivedReload": true,
+  "officialStarterAvailable": true,
+  "officialStarterCloneSurvivedReload": true,
+  "official": {
+    "role": "Starter",
+    "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+    "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "validationHash": "9be8ba6fdfd4c8be00c41082be05660907085ff7a1d2a6a3bd96811cba33df03"
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "arena.audit.finalPanelDispatchOrder.v1",
+  "source": "verified SQLite archive; ordered generation commits and actual measurement attempts",
+  "archiveIndexFileSha256": "21318e666a2fc500fa66a7eafb333d5a284acfec64d1ad38399b0fc2a3cce221",
+  "archivedDatabaseSha256": "75a4aa8a294c304d78c285ca352eb33202ac77f174d7c64889081f3d10166ce9",
+  "candidateManifestHash": "36ad2372a384c4e1a8ea0859d7c8b35d1cd382a036c26f461b3239c5e134124e",
+  "genomes": [
+    "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+    "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662",
+    "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe"
+  ],
+  "uniqueEffectiveDevelopment": 40,
+  "uniqueEffectiveHoldout": 60,
+  "sharedEffectiveDevelopmentHoldout": 0,
+  "lastResearchEventInQuery": 3066514,
+  "firstValidationAttempt": 3066521,
+  "events": [
+    {
+      "state": "generation-committed",
+      "scope": "research",
+      "panel": null,
+      "attempts": 13952,
+      "uniqueCases": 0,
+      "firstSequence": 276,
+      "lastSequence": 3066031,
+      "uncertainAttempts": 0
+    },
+    {
+      "state": "measurement-attempt",
+      "scope": "research",
+      "panel": "development",
+      "attempts": 4723,
+      "uniqueCases": 40,
+      "firstSequence": 150909,
+      "lastSequence": 3066514,
+      "uncertainAttempts": 0
+    },
+    {
+      "state": "measurement-attempt",
+      "scope": "validation",
+      "panel": "endurance",
+      "attempts": 36,
+      "uniqueCases": 12,
+      "firstSequence": 3066715,
+      "lastSequence": 3067196,
+      "uncertainAttempts": 0
+    },
+    {
+      "state": "measurement-attempt",
+      "scope": "validation",
+      "panel": "holdout",
+      "attempts": 188,
+      "uniqueCases": 60,
+      "firstSequence": 3066537,
+      "lastSequence": 3067208,
+      "uncertainAttempts": 0
+    },
+    {
+      "state": "measurement-attempt",
+      "scope": "validation",
+      "panel": "standard",
+      "attempts": 3,
+      "uniqueCases": 1,
+      "firstSequence": 3066521,
+      "lastSequence": 3066980,
+      "uncertainAttempts": 0
+    },
+    {
+      "state": "measurement-attempt",
+      "scope": "validation",
+      "panel": "standard-endurance",
+      "attempts": 3,
+      "uniqueCases": 1,
+      "firstSequence": 3066740,
+      "lastSequence": 3067199,
+      "uncertainAttempts": 0
+    }
+  ]
+}

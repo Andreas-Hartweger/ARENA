@@ -1,0 +1,25 @@
+{
+  "schema": "arena.software-acceptance.v1",
+  "testedSource": "e8c46f7fb281910a8997a53751caf93a01717f97",
+  "checkedFinalReportSHA256": "9c0ca8bdabfe539fa11d98c95c7ab31bb4a2cc54ec05105e68bd94a42eddb115",
+  "finished": "2026-11-29T05:17:25.5943290+01:00",
+  "passedCommands": [
+    "npm ci",
+    "npm run check",
+    "npm run calibrate"
+  ],
+  "testFiles": 39,
+  "tests": 247,
+  "buildWarnings": [
+    "minified-chunk-over-500-kB"
+  ],
+  "calibrationReferences": {
+    "docs/first-evolution/evidence/calibration.json": "bec60c699259f69f4b7de98828377a8d98a6d8b3ce3a59c970bd39e0f16ef288",
+    "docs/training-management/evidence/checks/calibrate.json": "bec60c699259f69f4b7de98828377a8d98a6d8b3ce3a59c970bd39e0f16ef288"
+  },
+  "logSHA256": {
+    "ci": "876414d8d248140fefc76d176ba1a8262819f503ef9cf3c2b9357549a8e79752",
+    "check": "5b707eb5459755467a9abf1544dc5bb81ae2cb2f8f280a3e75deb7b45d144108",
+    "calibrate": "1ac8f7030e45cc6bd66b4dd41378618f35660a264afda67d4f5cbd5c644c850a"
+  }
+}

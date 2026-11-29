@@ -1,4 +1,12 @@
-# Aktuelle Übergabe · Batch 02C
+# Aktuelle Übergabe · Batch 02D
+
+A bestätigte im Auftragschat den geprüften Stand von PR #7 und die Übernahme des administrativen SYS-03-Abschlusses. PR #7 wurde als `e6a95a92b6241a750ba7fff599ff2dac123c3149` gemergt. Die [CI auf main](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46073023305) sowie lokal `npm ci`, `npm run check` (233 Tests) und `npm run calibrate` bestanden. Die Kalibrierwerte stimmen mit der 02B-Referenz überein. [PRE-D01](../intelligence-validation/PRE-D01.md)
+
+Die 121 neu gefahrenen Versuche und die historische Referenz ergeben 1.512.448 ausgewertete Episoden. A hat den Bericht, die vorgelegten Fahrspuren und die Rollenergebnisse abgenommen. Alle 158 Prüfpunkte sind belegt. S17-42 ist der offizielle Starter (58/60), S21-43 eine qualifizierte Alternative (56/60). Die Modellvoraussetzung für First Release ist erfüllt. Der Merge nach grüner CI ist gesondert freigegeben. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+
+Die erste Stundenprüfung erreichte 644.736 neu gebuchte Trainingsepisoden und 1.293.958.291 Fahrzeugticks. 70 Screeningläufe waren abgeschlossen. Die Validierungsreserve war vollständig verfügbar. [Budget und Stand der einzelnen Läufe nach zwölf Stunden](../intelligence-validation/evidence/budget-12h.json) Der zweite Stundenbericht enthält 1.154.304 neue Episoden und 2.365.952.120 Ticks. [Budget und Generationsgrenzen nach 24 Stunden](../intelligence-validation/evidence/budget-24h.json)
+
+## Abschlussübergabe Batch 02C
 
 Am 27.11.2026 erteilte A die bedingte Merge-Freigabe und delegierte die verbleibenden Review- und Abnahmeschritte. Codex prüfte den Stand von B `6818084` gegen `61cd54a`, insbesondere physische Kontaktkorrekturen, interpolierte Ziellinie, Fehlerisolation und deterministische Reproduktion. Der Datenabgleich aus der Übergabe umfasst 12.800 Ergebnisse und 594 Elite-Neubewertungen. [PR #6](https://github.com/Andreas-Hartweger/ARENA/pull/6) wurde als `c74ab27daf3159329d9049076ab3c30c5a4759ea` gemergt. Die [CI auf main](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46009031010) bestand.
 
