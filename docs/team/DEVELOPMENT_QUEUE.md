@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**Die drei tatsächlichen Curriculumwechsel von R3-301 sind belegt. R3-302 läuft seit 15:30 MEZ.** R3-301 schaffte 9/24 Entwicklungsaufgaben mit einem kontaktfreien Duellsieg und sechs schweren Kontaktfällen. Bei G4, G8 und G12 wurden je 64 Genomhashes und alle 128 frischen Episoden am neuen Vertrag geprüft. Die vollständige Nachrechnung bindet 1664 Episoden an die vier Stufen. Nach diesem Lauf waren gewöhnlich 63.470.400 Ticks verfügbar. [Curriculum und Abnahme](../racing-game-modes/SCENARIO_PANELS.md) · [Ergebnisse und Verbrauch](../racing-game-modes/RESEARCH_RESULTS.md)
+**Alle sechs Primärläufe sind abgeschlossen. R4 repliziert R3 und R2 auf den neuen Seeds 401 und 402.** Der zweite Curriculumfahrer erreichte 10/24 Erfolge und einen gezählten Überholvorgang. Im betreffenden Viererfeld kam es zugleich zu einem schweren Kontakt. Die sechs Primärläufe umfassen 78 vollständige Generationen, 9984 fokale Auswertungen und 193.536.000 Trainingsticks. Das Ledger ließ vier Replikationen mit je drei ganzen Generationen zu. R4-A-401 begann um 15:43:52 MEZ. [Forschung](../racing-game-modes/RESEARCH_RESULTS.md) · [Gebundener R4-Plan](../racing-game-modes/RESEARCH_ALLOCATION.md)
 
 ## Batch 02D · Abgenommen
 
