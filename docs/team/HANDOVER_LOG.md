@@ -81,3 +81,7 @@ A delegierte DR-03A-001. B bestätigte die ausgeschriebene Formel und die Unterg
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 Sechs eingefrorene Trainingsfälle sind mit tatsächlicher Physik und Originalgegnern lösbar. Die Forschungsdiagnostik erfasst Überholungen mit geometrischem Nachweis, der Gesamtcheck bestand mit 281 Tests. Der bisherige Forschungsaufwand beträgt 7,785 s und 100.800 Fahrzeugticks, null reguläre Episoden. Offene Prüfpunkte und die unabhängige Wiedervorlage bleiben erhalten. [Szenarien und Messdaten](../racing-game-modes/SCENARIO_PANELS.md) **QA-A01 · Messung am gemeinsamen Kern**
+
+## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
+
+72 Entwicklungsfälle mit 12/24, 8/24 und 1/24 gültigen Zielen. Kein Rennfahrer qualifiziert. 1.656.000 Fahrzeugticks kumuliert, 0 Trainingsepisoden, Abschlussfeld versiegelt. [Vergleich und Ledger](../racing-game-modes/R0.md) **R0 abgeschlossen · GM-001/GM-002 in Umsetzung.**
