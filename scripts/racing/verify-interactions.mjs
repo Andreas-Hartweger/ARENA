@@ -144,6 +144,21 @@ try {
     work: r.work,
   }));
   await b('Zur Moduswahl').click();
+  await nav('Ergebnisse');
+  const summary = page.locator('summary').filter({ hasText: /^2\/2 Rennen/ });
+  await summary.click();
+  const details = summary.locator('..');
+  const seriesText = await details.innerText();
+  const model = one.config.roster[0].driver;
+  const identity = model.version + ' (Genom ' + model.genome.slice(0, 12) + ')';
+  assert(seriesText.includes('Modell ' + identity));
+  assert(seriesText.includes('Gegner ' + identity));
+  proof.seriesLabels = {
+    model: model.version,
+    genome: model.genome,
+    text: seriesText,
+  };
+  await nav('Spielmodi');
   await s('Modus', 'custom');
   await page.getByLabel('Setup importieren').setInputFiles(path);
   await b('Vorlage übernehmen').click();
