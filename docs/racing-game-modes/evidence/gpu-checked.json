@@ -1,0 +1,94 @@
+{
+  "referenceGenome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+  "inputBankSHA256": "18bdf53d58222798826f997fa5760f1ce73391b637979733140c7ccc708deb05",
+  "cpuValidation": [
+    "64 complete FP64 predictions match",
+    "nonfinite input rejected by both",
+    "finite input with overflowing first dot product rejected by both",
+    "subsequent finite request recovered"
+  ],
+  "measuredMedians": [
+    {
+      "rows": 1,
+      "cpuMs": 0.04809999999997672,
+      "hybridMs": 1.8976999999995314,
+      "openclMs": 1.3985,
+      "kernelMs": 0.045729
+    },
+    {
+      "rows": 4,
+      "cpuMs": 0.12930000000051223,
+      "hybridMs": 0.600800000000163,
+      "openclMs": 0.2094,
+      "kernelMs": 0.045208
+    },
+    {
+      "rows": 16,
+      "cpuMs": 0.45420000000012806,
+      "hybridMs": 3.111699999999473,
+      "openclMs": 2.2992,
+      "kernelMs": 0.048333
+    },
+    {
+      "rows": 64,
+      "cpuMs": 1.8374000000003434,
+      "hybridMs": 2.0450000000000728,
+      "openclMs": 0.912,
+      "kernelMs": 0.063125
+    },
+    {
+      "rows": 256,
+      "cpuMs": 7.306300000000192,
+      "hybridMs": 8.569799999999304,
+      "openclMs": 4.2343,
+      "kernelMs": 0.090312
+    },
+    {
+      "rows": 3600,
+      "cpuMs": 143.7488000000012,
+      "hybridMs": 46.622699999999895,
+      "openclMs": 13.641,
+      "kernelMs": 1.068333
+    }
+  ],
+  "policies": [
+    {
+      "id": "S17-42",
+      "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "checkpoint": null,
+      "outputSHA256": "530fc94de8fe922cdd97301a4445f237299d2a04162792e44c7878621ef59999",
+      "meanThrottle": 0.1280880110977568,
+      "meanBrake": 0.08762793267110101,
+      "meanAbsoluteSteeringDifferenceFromS17": 0,
+      "pedalSignChangesFromS17": 0
+    },
+    {
+      "id": "R1-301",
+      "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+      "checkpoint": "checkpoint:04ad2d0d-ec1d-4c52-ae1e-0f8b65d649bd",
+      "outputSHA256": "b26a6c943cc35e4cd61306ebf68b124725c4ae3ce3daa1827a5e88d545236b7b",
+      "meanThrottle": 0.15422363048698062,
+      "meanBrake": 0.06982986465167118,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.22586079145126306,
+      "pedalSignChangesFromS17": 615
+    },
+    {
+      "id": "R1-302",
+      "genome": "bbcf18e79c026b332315770579699bb38fd0a08455ed40b96194dfd2c41b1e5c",
+      "checkpoint": "checkpoint:d53b322e-c0bf-4d0f-8a3f-2f48a9380324",
+      "outputSHA256": "96794be99dc5995070093578f8c33ca2e817c035ea26046575868336fdf67e46",
+      "meanThrottle": 0.16556645427186234,
+      "meanBrake": 0.07056302601850786,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.31391540703535253,
+      "pedalSignChangesFromS17": 408
+    }
+  ],
+  "gpuPredictions": 10800,
+  "matchedPredictions": 10800,
+  "kernelMs": 3.8011450000000004,
+  "hybridMs": 61.24170000000049,
+  "wallIncludingDriverAndValidationMs": 2954.0259,
+  "otherSeedShortDecisions": 1024,
+  "archive": "gpu-checked.zip",
+  "archiveSHA256": "b63d35bd634052d7d477ecc598ac3213a7dcaea68702bc7c2df1ed0c5b982af6"
+}
