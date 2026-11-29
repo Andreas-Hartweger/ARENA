@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**Das R1-Seedpaar ist abgeschlossen. R2-301 läuft.** Beide D10-Champions erreichten auf den 24 Entwicklungsfällen je einen Erfolg und null saubere Erfolge. Seed 301 hatte 15 schwere Fälle, Seed 302 acht. S17-42 bleibt auf denselben Fällen bei zwölf Erfolgen, zehn sauberen Erfolgen und einem schweren Fall. Beide Läufe publizierten 13 Generationen, zusammen 3328 reguläre Auswertungen und 71.884.800 Trainingsticks. Nach dem zweiten Panel sind gewöhnlich 161.275.200 Ticks und 20.672 Auswertungen frei. Letzter Terminalcheckpoint `checkpoint:d53b322e-c0bf-4d0f-8a3f-2f48a9380324`. R2-301 verwendet race-v1 auf derselben Szenariopaarung. [Zeit, Kosten und Prüfsummen](../racing-game-modes/RESEARCH_RESULTS.md) · [Dauertests](../racing-game-modes/NIGHT_RUN.md)
+**AC-A222 ist für den aktuellen Rennpfad belegt. R2-301 läuft.** Die sichtbare Endprüfung endete um 14:24:06 MEZ mit 1274,460 aktiven Sekunden, sieben vollständigen Viererrennen, 305.592 Fahrzeugticks und null Browserfehlern. Die gespeicherten Bestände blieben nach jeder Bereinigung bei 14 Objekten und 207.764 Bytes. Das D10-Seedpaar ist mit je 1/24 Entwicklungserfolgen abgeschlossen. Der unabhängige Prüfer bestätigte die gemessenen FP64-Ausgaben und die Herkunft des separaten Populationsbelegs ist im Register präzisiert. [Sichtbarer Endlauf](../racing-game-modes/VISIBLE_QA.md) · [Rennforschung](../racing-game-modes/RESEARCH_RESULTS.md) · [GPU-Prüfung](../racing-game-modes/CORE_PERFORMANCE.md)
 
 ## Batch 02D · Abgenommen
 
