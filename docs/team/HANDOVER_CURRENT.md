@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**AC-A222 ist für den aktuellen Rennpfad belegt. R2-301 läuft.** Die sichtbare Endprüfung endete um 14:24:06 MEZ mit 1274,460 aktiven Sekunden, sieben vollständigen Viererrennen, 305.592 Fahrzeugticks und null Browserfehlern. Die gespeicherten Bestände blieben nach jeder Bereinigung bei 14 Objekten und 207.764 Bytes. Das D10-Seedpaar ist mit je 1/24 Entwicklungserfolgen abgeschlossen. Der unabhängige Prüfer bestätigte die gemessenen FP64-Ausgaben und die Herkunft des separaten Populationsbelegs ist im Register präzisiert. [Sichtbarer Endlauf](../racing-game-modes/VISIBLE_QA.md) · [Rennforschung](../racing-game-modes/RESEARCH_RESULTS.md) · [GPU-Prüfung](../racing-game-modes/CORE_PERFORMANCE.md)
+**R2-301 ist auswertbar. R2-302 läuft seit 14:49 MEZ.** R2-301 fuhr 13 vollständige Generationen, 1664 Bewertungen und 35.942.400 Fahrzeugticks in 27,89 Minuten Generationszeit. Die Anfangspopulation war identisch mit R1-301. Bei 47 von 64 Slots wich die erste Trainingsbewertung ab. In der letzten Generation stimmten vier Slotgenome überein, darunter der ausgewählte Champion. Sein belegter Entwicklungsstand beträgt 1/24 Erfolge und 15 schwere Kontaktfälle gegenüber 12/24 und einem schweren Fall bei S17-42. Der unabhängige Prüfer hat die Korrekturen zur GPU-Verbrauchsbuchung und Quellherkunft auf a9d13c2 bestätigt. [Entwicklungsergebnisse](../racing-game-modes/RESEARCH_RESULTS.md) · [Technischer GPU-Vergleich](../racing-game-modes/CORE_PERFORMANCE.md)
 
 ## Übergabe · Batch 02D
 
