@@ -1,0 +1,126 @@
+{
+  "device": {
+    "name": "Intel(R) Arc(TM) 140T GPU (16GB)",
+    "driver": "32.0.101.8860",
+    "version": "OpenCL 3.0 NEO ",
+    "computeUnits": 128,
+    "fp64Configuration": 63,
+    "extensions": [
+      "cl_khr_fp64"
+    ]
+  },
+  "source": "43c103315a3de66d737c34e8254174c2d5be9d7e",
+  "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+  "checkpoint": "checkpoint:04ad2d0d-ec1d-4c52-ae1e-0f8b65d649bd",
+  "observations": 3600,
+  "batchMedians": [
+    {
+      "rows": 1,
+      "cpuMs": 0.09920000000056461,
+      "hybridWallMs": 1.3330000000005384,
+      "openclMs": 0.2115,
+      "kernelMs": 0.056354
+    },
+    {
+      "rows": 4,
+      "cpuMs": 0.32440000000133296,
+      "hybridWallMs": 0.9439000000002125,
+      "openclMs": 0.198,
+      "kernelMs": 0.056562
+    },
+    {
+      "rows": 16,
+      "cpuMs": 1.2820000000010623,
+      "hybridWallMs": 2.127599999999802,
+      "openclMs": 0.2594,
+      "kernelMs": 0.057187
+    },
+    {
+      "rows": 64,
+      "cpuMs": 6.554899999999179,
+      "hybridWallMs": 4.085100000000239,
+      "openclMs": 1.0196,
+      "kernelMs": 0.138125
+    },
+    {
+      "rows": 256,
+      "cpuMs": 26.407099999998536,
+      "hybridWallMs": 8.007499999999709,
+      "openclMs": 1.1298,
+      "kernelMs": 0.08427
+    },
+    {
+      "rows": 3600,
+      "cpuMs": 185.98309999999765,
+      "hybridWallMs": 47.024499999999534,
+      "openclMs": 3.1663,
+      "kernelMs": 0.87927
+    }
+  ],
+  "liveSteering": [
+    {
+      "id": "T-DUEL",
+      "worldTicks": 600,
+      "vehicleTicks": 1200,
+      "decisions": 300,
+      "kernelMs": 16.427586999999992,
+      "bridgeMs": 325.4113999999681,
+      "cpuWallMs": 542.2438999999977,
+      "hybridWallMs": 844.4995000000017,
+      "episodeSHA256": "7356ee237857bed4bffec3377fc16ed03874914839c221f4d3db520b6a52bd5f"
+    },
+    {
+      "id": "T-FIELD",
+      "worldTicks": 600,
+      "vehicleTicks": 2400,
+      "decisions": 300,
+      "kernelMs": 16.224359999999987,
+      "bridgeMs": 274.0220999999947,
+      "cpuWallMs": 822.9084999999977,
+      "hybridWallMs": 915.2518000000018,
+      "episodeSHA256": "62817845517094a3e69054ce7dc0e50dc836ae779f4207a4557140e927e689c6"
+    }
+  ],
+  "populationSmoke": [
+    {
+      "scenario": "T-DUEL",
+      "contract": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
+      "batch": 64,
+      "tickCount": 64,
+      "worldTicks": 4096,
+      "vehicleTicks": 8192,
+      "calls": 2048,
+      "dispatches": 32,
+      "kernelMs": 7.234361000000002,
+      "openclMs": 38.64600000000001,
+      "transitMs": 60.1582999999946,
+      "wallMs": 3142.1731000000004,
+      "archivedEpisodeHashes": []
+    },
+    {
+      "scenario": "T-FIELD",
+      "contract": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
+      "batch": 64,
+      "tickCount": 64,
+      "worldTicks": 4096,
+      "vehicleTicks": 16384,
+      "calls": 2048,
+      "dispatches": 32,
+      "kernelMs": 6.878946000000002,
+      "openclMs": 39.320499999999996,
+      "transitMs": 59.83129999999892,
+      "wallMs": 4624.4121000000005,
+      "archivedEpisodeHashes": []
+    }
+  ],
+  "computeEngineSamples": [
+    21,
+    8,
+    7,
+    31,
+    99,
+    21
+  ],
+  "archive": "gpu-qualification.zip",
+  "archiveSHA256": "02bb5eb1f1920167a2a62a3047c4b85421b1b2544cb6996fe9eca06a3907cc81"
+}

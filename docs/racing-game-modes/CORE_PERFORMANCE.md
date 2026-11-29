@@ -31,3 +31,20 @@ Am 29.11. von 12:58 bis 13:05 MEZ liefen der Originalkern aus 76dfb948 und der a
 |        16 |      5383 / 5356 |     6596 / 6675 |       5286 / 5218 |
 
 Die Werte sind Median-Fahrzeugticks je Sekunde. Die native Acht-Wagen-Prüfung erfüllte 30 Bilder/s, p95 ≤ 50 ms und ≥ 0,99 simulierte Sekunden je Echtzeitsekunde in allen drei Fenstern. Entscheidung für die Abnahme ist die belegte reguläre Feldgröße acht. Die 16er-Kernprobe allein begründet keine Erweiterung der Spielmodi. Für Forschungsprognosen gelten die Messungen des Mehrworker-Trainings mit D12 und anschließend die tatsächlichen Durchsätze je Experiment. [Native Referenz](evidence/visible-final-reference.json) · [Forschungszuteilung](RESEARCH_ALLOCATION.md)
+
+## Echte GPU-Inferenz auf der Intel Arc 140T
+
+Der installierte Intel-OpenCL-Treiber 32.0.101.8860 meldet 128 Compute Units und FP64. Die GPU berechnet für jede Entscheidung 32 geordnete Skalarprodukte mit jeweils 248 Eingabekanälen und Bias. Die Gewichte liegen transponiert im Gerätespeicher. Multiplikation und Addition bleiben getrennt. V8 führt die vorhandene tanh-Funktion und die restlichen beiden Schichten aus. Die erste Schicht entspricht 7936 von 8496 Gewichtsprodukten je Entscheidung. Als Quelle diente ausschließlich der veröffentlichte R1-301-Checkpoint mit Genom `2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9`. [OpenCL-FP64-Vertrag](https://registry.khronos.org/OpenCL/specs/unified/refpages/man/html/cl_khr_fp64.html) · [Quelltexte, Einzelmessungen und Genomreferenz](evidence/gpu-qualification.zip)
+
+| Gleichzeitige Beobachtungen | CPU in ms | GPU mit Übergabe und CPU-Rest in ms | CPU-Zeit / Hybridzeit |
+| --------------------------: | --------: | ----------------------------------: | --------------------: |
+|                           1 |     0,099 |                               1,333 |                  0,07 |
+|                           4 |     0,324 |                               0,944 |                  0,34 |
+|                          16 |     1,282 |                               2,128 |                  0,60 |
+|                          64 |     6,555 |                               4,085 |                  1,60 |
+|                         256 |    26,407 |                               8,007 |                  3,30 |
+|                        3600 |   185,983 |                              47,024 |                  3,96 |
+
+Je Zeile wurden nach dem Aufwärmen fünf abwechselnd angeordnete Messpaare an realen T-FIELD-Beobachtungen ausgewertet. Alle drei Ausgabewerte wurden mit `Object.is` geprüft. Die Tabelle gibt die Mediane unter der tatsächlich gleichzeitig laufenden 03A-Last an. Bei zwei direkt gesteuerten 600-Tick-Episoden stimmten die vollständigen CPU- und GPU-Ergebnisobjekte überein. Im Duell waren die gemessenen 542 ms CPU bzw. 844 ms hybrid, im Viererfeld 823 ms bzw. 915 ms. Die GPU steuerte alle 300 fokalen Entscheidungen je Fahrt. Die reguläre Forschung verwendet weiterhin die eingefrorene Acht-Worker-Zuteilung. [Rohmessungen](evidence/gpu-qualification.zip)
+
+Eine zweite Fahrprüfung verwendete die 64 unterschiedlichen Slots der gespeicherten Population. Je Entscheidungstakt berechnete ein gemeinsamer GPU-Auftrag 64 Netzantworten mit den jeweiligen individuellen Gewichten. Der 64-Tick-Kurztest über T-DUEL und T-FIELD belegte die bitgenau gleichen Ausgaben bei 4096 Entscheidungen und fuhr 24.576 Fahrzeugticks. Sechs Windows-Stichproben für den zugehörigen OpenCL-Prozess der anschließenden Vollprüfung ergaben 21, 8, 7, 31, 99 und 21 Prozent auf der Compute-Engine. Die tatsächliche Kernelzeit gehört zu jedem Einzelprotokoll. [Windows-Proben und Kurztest](evidence/gpu-qualification.zip) · [Zuteilung des vollständigen Vergleichs](NIGHT_RUN.md)
