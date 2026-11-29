@@ -11,7 +11,6 @@
   },
   "source": "43c103315a3de66d737c34e8254174c2d5be9d7e",
   "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
-  "checkpoint": "checkpoint:04ad2d0d-ec1d-4c52-ae1e-0f8b65d649bd",
   "observations": 3600,
   "batchMedians": [
     {
@@ -81,38 +80,45 @@
       "episodeSHA256": "62817845517094a3e69054ce7dc0e50dc836ae779f4207a4557140e927e689c6"
     }
   ],
-  "populationSmoke": [
-    {
-      "scenario": "T-DUEL",
-      "contract": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
-      "batch": 64,
-      "tickCount": 64,
-      "worldTicks": 4096,
-      "vehicleTicks": 8192,
-      "calls": 2048,
-      "dispatches": 32,
-      "kernelMs": 7.234361000000002,
-      "openclMs": 38.64600000000001,
-      "transitMs": 60.1582999999946,
-      "wallMs": 3142.1731000000004,
-      "archivedEpisodeHashes": []
-    },
-    {
-      "scenario": "T-FIELD",
-      "contract": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
-      "batch": 64,
-      "tickCount": 64,
-      "worldTicks": 4096,
-      "vehicleTicks": 16384,
-      "calls": 2048,
-      "dispatches": 32,
-      "kernelMs": 6.878946000000002,
-      "openclMs": 39.320499999999996,
-      "transitMs": 59.83129999999892,
-      "wallMs": 4624.4121000000005,
-      "archivedEpisodeHashes": []
-    }
-  ],
+  "populationSmoke": {
+    "run": "R1-301",
+    "generation": 12,
+    "checkpoint": "checkpoint:bc52f1d3-27b1-4ad1-b77f-dba867420b08",
+    "populationFirstLayerSHA256": "f6450588564f780fcf701a7a21b51f03157b97978c824cf63bb6b2963a46f996",
+    "archivedGenerationSHA256": "61ff7d20aaed1d27e40eae99da3c7a146f961958907485a059a42f8a61fd6f3c",
+    "reports": [
+      {
+        "scenario": "T-DUEL",
+        "contract": "a21800fc44cfad29fbdca54899e69cd03c054669ea1bda5b52c7a6a19145cf67",
+        "batch": 64,
+        "tickCount": 64,
+        "worldTicks": 4096,
+        "vehicleTicks": 8192,
+        "calls": 2048,
+        "dispatches": 32,
+        "kernelMs": 7.234361000000002,
+        "openclMs": 38.64600000000001,
+        "transitMs": 60.1582999999946,
+        "wallMs": 3142.1731000000004,
+        "archivedEpisodeHashes": []
+      },
+      {
+        "scenario": "T-FIELD",
+        "contract": "f86c7f8786527d31be2485c62740b28516393dccc145fd2b441a58758d9c56f6",
+        "batch": 64,
+        "tickCount": 64,
+        "worldTicks": 4096,
+        "vehicleTicks": 16384,
+        "calls": 2048,
+        "dispatches": 32,
+        "kernelMs": 6.878946000000002,
+        "openclMs": 39.320499999999996,
+        "transitMs": 59.83129999999892,
+        "wallMs": 4624.4121000000005,
+        "archivedEpisodeHashes": []
+      }
+    ]
+  },
   "computeEngineSamples": [
     21,
     8,
@@ -122,5 +128,6 @@
     21
   ],
   "archive": "gpu-qualification.zip",
-  "archiveSHA256": "02bb5eb1f1920167a2a62a3047c4b85421b1b2544cb6996fe9eca06a3907cc81"
+  "archiveSHA256": "02bb5eb1f1920167a2a62a3047c4b85421b1b2544cb6996fe9eca06a3907cc81",
+  "pilotCheckpoint": "checkpoint:04ad2d0d-ec1d-4c52-ae1e-0f8b65d649bd"
 }
