@@ -69,8 +69,10 @@ const status = () => {
 const tools = {
   status,
   events() {
-    const session = raceClient.session!;
-    return session.eventsSince(Math.max(0, session.snapshot.lastEvent - 512));
+    const session = raceClient.session;
+    return session
+      ? session.eventsSince(Math.max(0, session.snapshot.lastEvent - 512))
+      : [];
   },
   frame() {
     return raceClient.session!.snapshot.frame.cars.map((c) => ({

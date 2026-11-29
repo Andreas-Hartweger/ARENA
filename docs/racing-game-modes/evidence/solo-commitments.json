@@ -1,0 +1,12 @@
+{
+  "holdout": {
+    "count": 60,
+    "contentHash": "0de9fdb11112ccf66308cee0cdd92b86d6eeabf851a71be80e1c529f78d7877e",
+    "sha256": "f9f14152ade8d48bac53aa6c3aa9725c3ec060412243d5800dca7236c50a0ec5"
+  },
+  "endurance": {
+    "count": 12,
+    "contentHash": "b40f1e4212ce4748e7ad6e5b87afaac16b259f9781190ef04da1d2d946d8b430",
+    "sha256": "9710531742a79b4e28f392ac36433f0bc9bf75596fa0261dade2e679a1074bef"
+  }
+}
