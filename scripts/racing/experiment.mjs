@@ -41,7 +41,10 @@ export async function raceExperiment(
     pair.map((id) => {
       const row = cases.find((c) => c.id === id);
       if (!row) throw Error('Frozen case missing');
-      return expandCase(row, source, scoring);
+      const s = expandCase(row, source, scoring);
+      // Geometry and opponents are explicit. D11 supplies the assignment seed for this segment and slot.
+      delete s.seed;
+      return s;
     }),
   );
   const draft = globalThis.structuredClone(original.manifest.draft);
@@ -70,10 +73,23 @@ export async function raceExperiment(
   delete draft.options.runId;
   delete draft.options.segment;
   const hardware = availableParallelism();
-  const keys = contracts.map((s) =>
-    preflight({ ...draft, scenarios: s }, digest, hardware).scenarios.map(
-      (v) => v.key,
-    ),
+  const keys = contracts.map((specs, segment) =>
+    preflight(
+      { ...draft, options: { ...draft.options, segment }, scenarios: specs },
+      digest,
+      hardware,
+    ).scenarios.map((v) => {
+      const row = cases.find((c) => c.id === v.id);
+      if (v.race.effective !== row.effective)
+        throw Error('Effective training world differs from approved panel');
+      return {
+        scenario: v.id,
+        key: v.key,
+        assignmentSeed: v.seed,
+        layoutSeed: row.seed,
+        effective: row.effective,
+      };
+    }),
   );
   const definition = {
     version: 1,
