@@ -435,33 +435,51 @@ try {
     silent.cases[0].id = silent.cases[0].scenario.id = 'qa-silent-port';
     let pulses = 0,
       closed = false;
-    await assert.rejects(
-      evaluatePanel(
-        ledger,
-        {
-          pulse() {
-            if (++pulses === 3) throw Error('Budget boundary: technical check');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      pulses = 0;
+      closed = false;
+      await assert.rejects(
+        evaluatePanel(
+          ledger,
+          {
+            pulse() {
+              if (++pulses === 3)
+                throw Error('Budget boundary: technical check');
+            },
           },
-        },
-        silent,
-        candidate,
-        1,
-        {
-          portFactory() {
-            return {
-              listen() {},
-              send() {},
-              close() {
-                closed = true;
-              },
-            };
+          silent,
+          candidate,
+          1,
+          {
+            portFactory() {
+              return {
+                listen() {},
+                send() {},
+                close() {
+                  closed = true;
+                },
+              };
+            },
           },
-        },
-      ),
-      /Budget boundary/,
+        ),
+        /Budget boundary/,
+      );
+      assert(closed && pulses === 3);
+      assert.equal(ledger.usage().reserved.ticks, 0);
+    }
+    const exhausted = await evaluatePanel(ledger, clock, silent, candidate, 1, {
+      portFactory() {
+        assert.fail(
+          'A recovered case requested an unauthorized third observation',
+        );
+      },
+    });
+    assert.equal(exhausted.actual[0].result.reason, 'infrastructureFault');
+    assert.equal(exhausted.actual[0].result.ticksUnknown, true);
+    assert.deepEqual(
+      await evaluatePanel(ledger, clock, silent, candidate, 1),
+      exhausted,
     );
-    assert(closed && pulses === 3);
-    assert.equal(ledger.usage().reserved.ticks, 0);
     // Minimal typed fixtures for the backup preconditions, never part of campaign results.
     for (const id of [
       'historical-reference',
@@ -480,7 +498,7 @@ try {
       evaluatePanel(ledger, clock, afterFreeze, candidate, 1),
       /freeze/,
     );
-    assert.equal(ledger.usage().charged.ticks - before.ticks, 325);
+    assert.equal(ledger.usage().charged.ticks - before.ticks, 390);
   } finally {
     clock.finish();
     ledger.release();

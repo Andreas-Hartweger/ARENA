@@ -29,6 +29,7 @@ export async function runExperiment(
     hardware,
     regular = true,
     portFactory = nodeComputePort,
+    signalTimeoutMs = 60000,
     onState,
     control,
   } = {},
@@ -112,9 +113,28 @@ export async function runExperiment(
     [key.sessionId, key.segmentId, key.generation].join(':');
   let generationStart = performance.now(),
     generationCPU = process.cpuUsage();
+  const portWatches = new Set();
   const port = () => {
     const worker = portFactory();
-    let active;
+    let active,
+      lastSignal = performance.now(),
+      handshake = true,
+      paused = false,
+      signalFault;
+    const checkSignal = () => {
+      if (
+        (handshake || (active && !paused)) &&
+        performance.now() - lastSignal >= signalTimeoutMs
+      ) {
+        signalFault(
+          Error(
+            handshake
+              ? 'Research worker handshake timed out'
+              : 'Research worker heartbeat timed out',
+          ),
+        );
+      }
+    };
     function closeAttempt(ticks, state) {
       if (!active) return;
       const { key, limit } = active,
@@ -235,18 +255,28 @@ export async function runExperiment(
             attempts.get(jid).receipts.length !== 1
           )
             throw Error('Retry without durable reservation');
-          active = { key: k, limit, field, start: performance.now() };
+          lastSignal = performance.now();
+          active = { key: k, limit, field, start: lastSignal };
+        }
+        if (message.type === 'resume') {
+          paused = false;
+          lastSignal = performance.now();
         }
         worker.send(message, transfers);
       },
       listen(event, fault) {
+        signalFault = fault;
+        portWatches.add(checkSignal);
         worker.listen((msg) => {
           try {
+            if (msg.type === 'ready') handshake = false;
             if (
               active &&
               msg.key?.sessionId === active.key.sessionId &&
               msg.key.workerLease === active.key.workerLease
             ) {
+              lastSignal = performance.now();
+              if (msg.type === 'paused') paused = true;
               if (
                 msg.type === 'fault' ||
                 (msg.type === 'result' && !msg.result.ok)
@@ -296,6 +326,7 @@ export async function runExperiment(
         }, fault);
       },
       close() {
+        portWatches.delete(checkSignal);
         try {
           if (active) closeAttempt(active.limit, 'lost');
         } finally {
@@ -405,6 +436,7 @@ export async function runExperiment(
   const watch = setInterval(() => {
     try {
       clock.pulse();
+      for (const check of [...portWatches]) check();
     } catch (error) {
       finish({ phase: 'Faulted', error: String(error) });
     }

@@ -146,7 +146,9 @@ export class ResearchLedger {
           this.closeReservation(
             owner.token,
             r.id,
-            this.definition.contract === '03a' && r.id.startsWith('generation:')
+            (this.definition.contract === '03a' &&
+              r.id.startsWith('generation:')) ||
+              r.id.startsWith('panel-hold:')
               ? zero
               : {
                   ms: r.ms,

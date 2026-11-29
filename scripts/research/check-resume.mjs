@@ -80,7 +80,9 @@ const factory = () => {
       port.listen((msg) => {
         if (lose && msg.type === 'result') {
           lose = false;
-          fault(Error('test: lost response after real physics'));
+          // Leave the 03A port alive after losing a measured result. The coordinator
+          // must fence it, charge the work and let the existing pool retry the job.
+          if (!race) fault(Error('test: lost response after real physics'));
         } else event(msg);
       }, fault);
     },
@@ -91,6 +93,7 @@ try {
   const state = await runExperiment(db, entry, clock, {
     hardware: 8,
     portFactory: factory,
+    signalTimeoutMs: race && mode === 'resume' ? 2000 : 60000,
     onState: (s, controller) => {
       if (mode === 'crash' && s.generation === 1 && s.durableGeneration === 1)
         process.exit(73);

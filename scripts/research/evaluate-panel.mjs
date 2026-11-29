@@ -313,143 +313,187 @@ export async function evaluatePanel(
           jobId,
           attempt: 0,
         };
-        ledger.reserve(jobId, scope, context, {
-          ms: 0,
-          ticks: 2 * max,
-          episodes: 0,
-        });
-        let ticks = 0,
-          last;
-        for (let attempt = 0; attempt <= 1; attempt++) {
-          const assignment = {
-            protocolVersion: 1,
-            runId,
-            sessionId,
-            segmentId: 0,
-            generation: 0,
-            slot,
-            scenarioIndex: slot,
-            jobId,
-            attempt,
-            workerLease: randomUUID(),
-            contractId: s.key,
-            modelKey: m.key,
-            genomeHash: genome.hash,
-            scenarioSeed: s.seed,
-          };
-          let spent,
-            uncertain = false;
-          try {
-            if (!worker) {
-              current = undefined;
-              connect();
-              await waitForPort(ready, 60000);
-            }
-            current = assignment;
-            const result = new Promise((ok, bad) => {
-              reply = ok;
-              fail = bad;
-            });
-            const parameters = genome.parameters();
-            worker.send(
-              {
-                type: 'assign',
-                rate: 'max',
-                job: {
-                  key: current,
-                  model: spec,
-                  scenario: { ...options, seed: s.seed },
-                  parameters,
-                  trace,
-                },
-              },
-              [parameters.buffer],
-            );
-            last = await waitForPort(
-              result,
-              Math.max(60000, (1000 * max) / 200),
-            );
-            if (
-              !Number.isSafeInteger(last.tick) ||
-              last.tick < 0 ||
-              last.tick > s.task.maxTicks
-            )
-              throw Error('Invalid measured ticks');
-            spent =
-              last.ok && s.race ? last.race?.vehicleTicks : last.tick * field;
-            if (
-              !Number.isSafeInteger(spent) ||
-              spent < 0 ||
-              spent > max ||
-              (s.race &&
-                last.ok &&
-                (spent !== max || last.race?.effective !== c.effective))
-            )
-              throw Error('Invalid measured vehicle work');
-          } catch (error) {
-            worker?.close();
-            worker = undefined;
-            uncertain = true;
-            spent = max;
-            last = {
-              ok: false,
-              reason: 'infrastructureFault',
-              tick: 0,
-              ticksUnknown: true,
-              transient: error.transient === true,
-              contract: s.key,
-              seed: s.seed,
-              modelSignature: m.signature,
-              message: String(error),
-            };
-          }
-          ticks += spent;
-          ledger.event(
-            ledger.token,
-            'measurement-attempt',
-            scope,
-            {
-              ...context,
-              attempt,
-              workerLease: assignment.workerLease,
-              result: last.reason,
-              ticks: uncertain ? null : last.tick,
-              chargedTicks: spent,
-              uncertain,
-              ...(!last.ok ? { failure: last.message } : {}),
-            },
-            { ms: 0, ticks: 0, episodes: 0 },
-            { ms: 0, ticks: 0, episodes: 0 },
-          );
-          current = undefined;
-          if (
-            last.ok ||
-            last.reason !== 'infrastructureFault' ||
-            !last.transient
-          )
-            break;
-        }
-        current = undefined;
-        const value = {
+        const hold = 'panel-hold:' + jobId;
+        const attemptId = (n) => 'panel-attempt:' + cache + ':' + n;
+        let first = 0;
+        while (
+          first < 2 &&
+          ledger.readManifest('reservation:' + attemptId(first))
+        )
+          first++;
+        const makeRow = (result) => ({
           id: c.id,
           group: c.group,
           effective: c.effective,
           genome: genome.hash,
           contract: s.key,
           seed: s.seed,
-          result: last,
-        };
-        ledger.transaction(() => {
-          ledger.assertLease();
-          ledger.closeReservation(
-            ledger.token,
-            jobId,
-            { ms: 0, ticks, episodes: 0 },
-            last.ok ? 'evaluated' : 'measurement-failed',
-          );
-          if (!clockError) ledger.manifest(cache, value);
+          result,
         });
-        rows[slot] = value;
+        if (first === 2) {
+          // Both grants are durable. Lost receipts cannot authorize a third observation.
+          const row = makeRow({
+            ok: false,
+            reason: 'infrastructureFault',
+            tick: 0,
+            ticksUnknown: true,
+            transient: false,
+            contract: s.key,
+            seed: s.seed,
+            modelSignature: m.signature,
+            message: 'Panel receipts lost after both authorized attempts',
+          });
+          ledger.transaction(() => {
+            ledger.assertLease();
+            ledger.manifest(cache, row);
+          });
+          rows[slot] = row;
+          continue;
+        }
+        ledger.reserve(hold, scope, context, {
+          ms: 0,
+          ticks: (2 - first) * max,
+          episodes: 0,
+        });
+        try {
+          for (let attempt = first; attempt <= 1; attempt++) {
+            const id = attemptId(attempt);
+            ledger.reserve(
+              id,
+              scope,
+              { ...context, attempt, cache },
+              { ms: 0, ticks: max, episodes: 0 },
+              hold,
+            );
+            const assignment = {
+              protocolVersion: 1,
+              runId,
+              sessionId,
+              segmentId: 0,
+              generation: 0,
+              slot,
+              scenarioIndex: slot,
+              jobId,
+              attempt,
+              workerLease: randomUUID(),
+              contractId: s.key,
+              modelKey: m.key,
+              genomeHash: genome.hash,
+              scenarioSeed: s.seed,
+            };
+            let spent,
+              last,
+              uncertain = false;
+            try {
+              if (!worker) {
+                current = undefined;
+                connect();
+                await waitForPort(ready, 60000);
+              }
+              current = assignment;
+              const result = new Promise((ok, bad) => {
+                reply = ok;
+                fail = bad;
+              });
+              const parameters = genome.parameters();
+              worker.send(
+                {
+                  type: 'assign',
+                  rate: 'max',
+                  job: {
+                    key: current,
+                    model: spec,
+                    scenario: { ...options, seed: s.seed },
+                    parameters,
+                    trace,
+                  },
+                },
+                [parameters.buffer],
+              );
+              last = await waitForPort(
+                result,
+                Math.max(60000, (1000 * max) / 200),
+              );
+              if (
+                !Number.isSafeInteger(last.tick) ||
+                last.tick < 0 ||
+                last.tick > s.task.maxTicks
+              )
+                throw Error('Invalid measured ticks');
+              spent =
+                last.ok && s.race ? last.race?.vehicleTicks : last.tick * field;
+              if (
+                !Number.isSafeInteger(spent) ||
+                spent < 0 ||
+                spent > max ||
+                (s.race &&
+                  last.ok &&
+                  (spent !== max || last.race?.effective !== c.effective))
+              )
+                throw Error('Invalid measured vehicle work');
+            } catch (error) {
+              worker?.close();
+              worker = undefined;
+              uncertain = true;
+              spent = max;
+              last = {
+                ok: false,
+                reason: 'infrastructureFault',
+                tick: 0,
+                ticksUnknown: true,
+                transient: error.transient === true,
+                contract: s.key,
+                seed: s.seed,
+                modelSignature: m.signature,
+                message: String(error),
+              };
+            }
+            const complete =
+              last.ok ||
+              !last.transient ||
+              last.reason !== 'infrastructureFault' ||
+              attempt === 1;
+            const value = makeRow(last);
+            ledger.transaction(() => {
+              ledger.assertLease();
+              ledger.closeReservation(
+                ledger.token,
+                id,
+                { ms: 0, ticks: spent, episodes: 0 },
+                last.ok ? 'evaluated' : 'measurement-failed',
+              );
+              ledger.event(
+                ledger.token,
+                'measurement-attempt',
+                scope,
+                {
+                  ...context,
+                  attempt,
+                  workerLease: assignment.workerLease,
+                  result: last.reason,
+                  ticks: uncertain ? null : last.tick,
+                  chargedTicks: spent,
+                  uncertain,
+                  ...(!last.ok ? { failure: last.message } : {}),
+                },
+                { ms: 0, ticks: 0, episodes: 0 },
+                { ms: 0, ticks: 0, episodes: 0 },
+              );
+              if (complete && !clockError) ledger.manifest(cache, value);
+            });
+            current = undefined;
+            if (complete || clockError) {
+              rows[slot] = value;
+              break;
+            }
+          }
+        } finally {
+          ledger.settle(
+            hold,
+            { ms: 0, ticks: 0, episodes: 0 },
+            'panel-hold-released',
+          );
+        }
       }
     } catch (error) {
       stopped = true;
