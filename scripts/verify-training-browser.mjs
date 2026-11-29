@@ -67,6 +67,9 @@ const browser = await chromium.launch({
   context = await browser.newContext();
 const page = await context.newPage(),
   errors = [];
+const system = await browser.newBrowserCDPSession();
+const metrics = await context.newCDPSession(page);
+await metrics.send('Performance.enable');
 page.on('pageerror', (e) => errors.push(String(e)));
 const url =
   'http://127.0.0.1:' + server.address().port + '/tests/runtime/browser.html';
@@ -97,6 +100,8 @@ try {
   record('start', {
     ...environment(),
     driver: browser.version(),
+    runnerPid: process.pid,
+    processes: (await system.send('SystemInfo.getProcessInfo')).processInfo,
     mode,
     initial,
     locked,
@@ -107,6 +112,7 @@ try {
   let observedActiveMs = 0,
     previousTime = performance.now(),
     previousTicks = 0,
+    lastProgress = performance.now(),
     gaps = 0;
   for (;;) {
     last = await page.evaluate(() => window.testRun.status());
@@ -115,7 +121,15 @@ try {
     const ticks = last.state.monitor?.ticks ?? 0;
     if (interval <= 30000 && ticks > previousTicks)
       observedActiveMs += interval;
+    if (ticks > previousTicks) lastProgress = currentTime;
+    if (currentTime - lastProgress > 360000)
+      throw Error('No training evaluation progress for six minutes');
     if (interval > 30000) gaps++;
+    const memory = (
+      await metrics.send('Performance.getMetrics')
+    ).metrics.filter((m) =>
+      ['JSHeapUsedSize', 'JSHeapTotalSize'].includes(m.name),
+    );
     previousTime = currentTime;
     previousTicks = ticks;
     appendFileSync(
@@ -123,6 +137,7 @@ try {
       JSON.stringify({
         ms: currentTime - start,
         observedActiveMs,
+        memory,
         gaps,
         ...last,
       }) + '\n',
@@ -163,12 +178,20 @@ try {
     elapsedMs: performance.now() - start,
     observedActiveMs,
     requiredActiveMs,
+    processes: (await system.send('SystemInfo.getProcessInfo')).processInfo,
     gaps,
     last,
     durable,
     errors,
   });
   await page.evaluate(() => window.testRun.close());
+} catch (e) {
+  record('failure', {
+    utc: new Date().toISOString(),
+    error: String(e),
+    errors,
+  });
+  throw e;
 } finally {
   await browser.close();
   server.close();
