@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**Beide Curriculumreplikationen sind abgeschlossen. R4-B-401 misst jetzt die feste Rennfitness.** Der zweite frische Seed erreichte nach drei Generationen der ersten Stufe 4/24 Entwicklungserfolge, drei kontaktfreie Erfolge und einen schweren Kontaktfall. Der erste Seed derselben Stufe erreichte 11/24 bei zwei schweren Fällen. Das gewöhnliche Konto enthielt nach acht vollständigen Läufen noch 25.972.800 Fahrzeugticks. [R4-Ergebnisse und Ressourcen](../racing-game-modes/RESEARCH_RESULTS.md)
+**R4-B-402 läuft als letzte reguläre Replikation.** R4-B-401 bewältigte 6/24 Entwicklungsfälle mit zwei kontaktfreien Erfolgen, acht schweren Kontaktfällen und zwei gezählten Überholvorgängen. 384 fokale Bewertungen kosteten 8.294.400 Trainingsticks. Gewöhnlich waren anschließend 17.160.000 Fahrzeugticks verfügbar. Nach dem letzten Entwicklungspanel ist genau ein fester Kandidat für R6 vorgesehen. [Ergebnisse und vollständige Kontostände](../racing-game-modes/RESEARCH_RESULTS.md)
 
 ## Übergabe · Batch 02D
 
