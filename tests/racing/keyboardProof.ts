@@ -41,6 +41,50 @@ function replay(config: RaceConfig, models: RaceModels = new Map(), delay = 0) {
   return race;
 }
 
+function rankPolicyProof(config: RaceConfig, models: RaceModels) {
+  // Isolate perception to change only the human's position and sporting rank seen by the director.
+  const races = [false, true].map(
+    () => new RaceSession({ ...config, interaction: 'isolated' }, models),
+  );
+  for (const race of races) {
+    race.command({ session: race.id, sequence: 1, action: { kind: 'start' } });
+    for (let i = 0; i < 180; i++) race.tick();
+  }
+  const ticks = 420;
+  let differentRanks = 0;
+  for (let i = 1; i <= ticks; i++) {
+    races[1].command({
+      session: races[1].id,
+      sequence: i + 1,
+      action: {
+        kind: 'keyboard',
+        driver: 'player',
+        tick: i,
+        sample: {
+          buttons: { forward: true, reverse: false, left: false, right: false },
+        },
+      },
+    });
+    const [a, b] = races.map((r) => r.tick());
+    const cars = [a, b].map((s) =>
+      s.frame.cars.find((c) => c.id === 'opponent')!,
+    );
+    if (
+      JSON.stringify(cars[0].state) !== JSON.stringify(cars[1].state) ||
+      JSON.stringify(cars[0].ai?.output) !==
+        JSON.stringify(cars[1].ai?.output) ||
+      JSON.stringify(cars[0].input) !== JSON.stringify(cars[1].input)
+    )
+      throw Error('Rank changed opponent dynamics');
+    const ranks = [a, b].map(
+      (s) => s.standings.find((row) => row.id === 'opponent')!.rank,
+    );
+    if (ranks[0] !== ranks[1]) differentRanks++;
+  }
+  if (!differentRanks) throw Error('No rank difference exercised');
+  return { ticks, differentRanks };
+}
+
 // Browser QA database only. Fixed keyboard samples exercise the human controller and sporting gates.
 export async function keyboardProof(db: StorePort, models: RaceModels) {
   const single = modeConfig(defaultSetup('singleTrial'), [], new Set(), 8);
@@ -111,6 +155,7 @@ export async function keyboardProof(db: StorePort, models: RaceModels) {
         JSON.stringify(trailing.result!.standings),
     );
   return {
+    rankPolicy: rankPolicyProof(field, models),
     source:
       'Fixed Academy keyboard recording played through the tick-stamped human controller in an isolated QA database',
     single: {
