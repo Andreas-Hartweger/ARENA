@@ -8,7 +8,7 @@ import { performance } from 'node:perf_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
-import { GpuInference } from './inference.mjs';
+import { GpuInference, gpuSourceHashes } from './inference.mjs';
 import { digest, environment } from '../../../scripts/evolution-runtime.mjs';
 import {
   data,
@@ -40,6 +40,7 @@ if (
     'Expected --output NEW-ID [--verify-all] R1-301 [next published run]',
   );
 const runtime = environment();
+const runnerSHA256 = gpuSourceHashes(import.meta.url);
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const rawManifest = readFileSync(join(publicEvidence, 'gpu-observations.json'));
 const bank = JSON.parse(rawManifest);
@@ -196,6 +197,7 @@ const result = {
   started,
   ended: new Date().toISOString(),
   runtime,
+  runnerSHA256,
   scenario: bank.scenario,
   observations: bank.rows,
   bankSHA256: bank.sha256,

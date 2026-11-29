@@ -1,7 +1,8 @@
 import { Buffer } from 'node:buffer';
 import { execFileSync, spawn } from 'node:child_process';
-import { closeSync, openSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { closeSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { basename, join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import process from 'node:process';
 import { setTimeout, clearTimeout } from 'node:timers';
@@ -15,6 +16,20 @@ const channels = 248,
 const firstEnd = (channels + 1) * firstWidth;
 const secondEnd = firstEnd + (firstWidth + 1) * secondWidth;
 const maxRows = 4096;
+
+export function gpuSourceHashes(entryURL) {
+  const entry = basename(fileURLToPath(entryURL));
+  return Object.fromEntries(
+    [entry, 'inference.mjs', 'first-layer.cl', 'opencl_worker.py'].map(
+      (name) => [
+        name,
+        createHash('sha256')
+          .update(readFileSync(new URL(name, entryURL)))
+          .digest('hex'),
+      ],
+    ),
+  );
+}
 
 async function receive(iterator, length) {
   const result = Buffer.allocUnsafe(length);
@@ -129,12 +144,16 @@ export class GpuInference {
 
   // With shared observations the output order is observation, then model, then action.
   async evaluate(values, { sharedObservations = false } = {}) {
+    if (
+      !(values instanceof Float64Array) ||
+      typeof sharedObservations !== 'boolean'
+    )
+      throw Error('Invalid GPU observation bank');
     const inputRows = values.length / channels;
     const count = sharedObservations
       ? inputRows * this.#weights.length
       : inputRows;
     if (
-      !(values instanceof Float64Array) ||
       !Number.isInteger(inputRows) ||
       count < 1 ||
       count > maxRows ||

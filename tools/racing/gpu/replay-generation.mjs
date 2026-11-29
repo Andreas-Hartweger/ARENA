@@ -1,19 +1,13 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { log } from 'node:console';
-import {
-  appendFileSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
-import { URL } from 'node:url';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
-import { GpuInference } from './inference.mjs';
+import { GpuInference, gpuSourceHashes } from './inference.mjs';
 import { digest, environment } from '../../../scripts/evolution-runtime.mjs';
 import { data } from '../../../scripts/racing/campaign.mjs';
 
@@ -189,20 +183,26 @@ async function runScenario(gpu, scenario, index) {
     );
   }
   // Resolve and check the actual worker envelope before starting a long replay.
-  const control = evaluate(scenario, brains[0]);
-  const controlHash = checkReceipt(
-    control,
-    archive[0].episodes[index],
-    scenario,
-    index,
-  );
-  save('cpu-control-' + index, {
-    contract: scenario.key,
-    seed: scenario.seed,
-    slot: 0,
-    episodeSHA256: controlHash,
-    vehicleTicks: control.race.vehicleTicks,
-  });
+  let controlWorldTicks = 0,
+    controlVehicleTicks = 0;
+  if (ticks === scenario.task.maxTicks) {
+    const control = evaluate(scenario, brains[0]);
+    const controlHash = checkReceipt(
+      control,
+      archive[0].episodes[index],
+      scenario,
+      index,
+    );
+    controlWorldTicks = control.race.worldTicks;
+    controlVehicleTicks = control.race.vehicleTicks;
+    save('cpu-control-' + index, {
+      contract: scenario.key,
+      seed: scenario.seed,
+      slot: 0,
+      episodeSHA256: controlHash,
+      vehicleTicks: control.race.vehicleTicks,
+    });
+  }
   const cars = new Map(
     scenario.race.vehicles.map((options) => {
       const v = createVehicle(options);
@@ -332,6 +332,11 @@ async function runScenario(gpu, scenario, index) {
     ticks,
     worldTicks: count * ticks,
     vehicleTicks: count * ticks * initial.cars.length,
+    controlWorldTicks,
+    controlVehicleTicks,
+    totalWorldTicks: count * ticks + controlWorldTicks,
+    totalVehicleTicks:
+      count * ticks * initial.cars.length + controlVehicleTicks,
     decisions,
     dispatches,
     elapsedMs,
@@ -344,14 +349,7 @@ const started = new Date().toISOString();
 save('start', {
   started,
   runtime,
-  runnerSHA256: Object.fromEntries(
-    [
-      'replay-generation.mjs',
-      'inference.mjs',
-      'first-layer.cl',
-      'opencl_worker.py',
-    ].map((name) => [name, sha(readFileSync(new URL(name, import.meta.url)))]),
-  ),
+  runnerSHA256: gpuSourceHashes(import.meta.url),
   run: options.run,
   generation,
   checkpoint,
@@ -369,7 +367,19 @@ try {
     save('report-' + i, report);
     reports.push(report);
   }
-  save('end', { ended: new Date().toISOString(), reports });
+  save('end', {
+    ended: new Date().toISOString(),
+    replayVehicleTicks: reports.reduce((sum, row) => sum + row.vehicleTicks, 0),
+    controlVehicleTicks: reports.reduce(
+      (sum, row) => sum + row.controlVehicleTicks,
+      0,
+    ),
+    totalVehicleTicks: reports.reduce(
+      (sum, row) => sum + row.totalVehicleTicks,
+      0,
+    ),
+    reports,
+  });
   log(JSON.stringify(reports));
 } catch (error) {
   save('failure', { utc: new Date().toISOString(), error: String(error) });
