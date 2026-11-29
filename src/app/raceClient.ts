@@ -1,3 +1,6 @@
+import { recordContext } from '../racing/results';
+import { readBestLap, readGhost, type BestLap } from '../racing/bestLaps';
+import { ghostLimits, type GhostPlayback } from '../racing/ghost';
 import { TrainingDatabase } from '../storage/database';
 import {
   installedOfficial,
@@ -53,7 +56,29 @@ export async function localResults() {
     db.close();
   }
 }
+export async function localBestLaps() {
+  const db = await TrainingDatabase.open();
+  try {
+    const rows = (await db.list('settings')).filter(
+      (r) => !r.imported && r.id.startsWith('settings:race-pb:'),
+    );
+    return (
+      await Promise.all(
+        rows.map((r) =>
+          readBestLap(db, r.id.slice('settings:race-pb:'.length)),
+        ),
+      )
+    ).filter((r): r is BestLap => !!r);
+  } finally {
+    db.close();
+  }
+}
 class RaceClient {
+  readonly references = new Map<
+    string,
+    { pb: BestLap; ghost: GhostPlayback | null }
+  >();
+  referenceError = '';
   session: RaceSession | null = null;
   #store: TrainingDatabase | null = null;
   #starting = false;
@@ -95,6 +120,31 @@ class RaceClient {
         models.set(p.driver.version, ref.genome);
       }
       const session = new RaceSession(config, models);
+      this.references.clear();
+      this.referenceError = '';
+      if (session.trial)
+        for (const lap of [1, 2]) {
+          const context = recordContext(config, config.roster[0], lap),
+            pb = await readBestLap(db, context);
+          if (!pb) continue;
+          let ghost: GhostPlayback | null = null;
+          try {
+            ghost = await readGhost(db, pb);
+            const bytes = ghost
+              ? ghost.data.bytes.length + ghost.data.info.count * 4
+              : 0;
+            if (
+              bytes + session.trial.referenceBytes >
+              ghostLimits.bytes - 65536
+            )
+              throw Error('Ghost-Speichergrenze erreicht.');
+            session.trial.referenceBytes += bytes;
+          } catch (e) {
+            ghost = null;
+            this.referenceError = String(e);
+          }
+          this.references.set(context, { pb, ghost });
+        }
       this.#sequence = 0;
       this.committed = null;
       this.session = session;

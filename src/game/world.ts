@@ -67,6 +67,7 @@ export class DriveWorld {
   readonly #shared: boolean;
   readonly #measure: boolean;
   readonly #raceSweep: boolean;
+  readonly #captureCrossing: boolean;
   #frame: WorldFrame;
   #failed = false;
   #busy = false;
@@ -77,12 +78,14 @@ export class DriveWorld {
     ai: ReadonlyMap<string, DriverOptions> = new Map(),
     measure = false,
     raceSweep = false,
+    captureCrossing = false,
   ) {
     this.#track = track;
     this.#walls = compileWalls(track.barriers);
     this.#shared = shared;
     this.#measure = measure;
     this.#raceSweep = raceSweep;
+    this.#captureCrossing = captureCrossing;
     this.#vehicles = options
       .map(createVehicle)
       .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -207,7 +210,13 @@ export class DriveWorld {
           others = this.#shared ? bodies.filter((b) => b !== body) : [];
         let lap = car.lap;
         for (const path of paths[i])
-          lap = recordTravel(this.#track, lap, path, evaluation?.[i].travel);
+          lap = recordTravel(
+            this.#track,
+            lap,
+            path,
+            evaluation?.[i].travel,
+            this.#captureCrossing,
+          );
         lap = { ...lap, s: this.#track.project(body.position, lap.s).s };
         car.state = {
           ...car.state,

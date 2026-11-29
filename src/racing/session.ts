@@ -1,3 +1,4 @@
+import { TrialCapture } from './trialCapture';
 import { canonical } from '../ai/schema';
 import { TICKS_PER_SECOND } from '../core/ticks';
 import type { DriverCommand, WorldFrame } from '../game/world';
@@ -27,6 +28,7 @@ export class RaceSession {
   readonly #runtime;
   readonly #director;
   readonly #incidents;
+  readonly trial: TrialCapture | null;
   readonly id = crypto.randomUUID();
   #phase: RacePhase = 'ready';
   #paused = false;
@@ -43,6 +45,14 @@ export class RaceSession {
     this.#models = new Map(models);
     this.#source = this.#runtime.config;
     const { world, track } = this.#runtime;
+    this.trial = ['singleTrial', 'continuousTrial'].includes(this.#source.mode)
+      ? new TrialCapture(
+          this.id,
+          this.#runtime.digest,
+          this.#source,
+          track.length,
+        )
+      : null;
     this.#director = new RaceDirector(
       this.#source,
       world.frame,
@@ -120,7 +130,7 @@ export class RaceSession {
         id: d.id,
         distanceM: d.distanceM,
         metrics: this.#incidents.metrics(d.id),
-        history: [...d.history],
+        history: d.retainedLaps(),
         bestSectors: d.bestSectors ? [...d.bestSectors] : null,
       })),
     });
@@ -290,6 +300,13 @@ export class RaceSession {
         }
       }
       this.#director.advance(frame, at);
+      if (this.trial)
+        this.trial.update(
+          this.#published.frame,
+          frame,
+          this.#director.drivers.get(this.#source.roster[0].id)!,
+          this.#published.standings[0].laps,
+        );
       this.#incidents.accept(frame, this.#director.drivers, (event) =>
         at(world.timeSeconds, event),
       );

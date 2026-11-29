@@ -1,7 +1,8 @@
 import type { RaceResult } from '../racing/contracts';
 import { exportStandings } from '../racing/results';
 import { exportResult } from '../racing/persistence';
-import { personalRaceStatistics } from '../racing/modes';
+import type { BestLap } from '../racing/bestLaps';
+import { modeRegistry, personalRaceStatistics } from '../racing/modes';
 import { download } from './labData';
 export function raceTime(seconds: number | null) {
   if (seconds === null) return '—';
@@ -93,7 +94,13 @@ export function RaceResultTable({ result }: { result: RaceResult }) {
     </section>
   );
 }
-export function RaceRecords({ results }: { results: RaceResult[] }) {
+export function RaceRecords({
+  results,
+  bests,
+}: {
+  results: RaceResult[];
+  bests: BestLap[];
+}) {
   const stats = personalRaceStatistics(results);
   return (
     <section>
@@ -105,10 +112,60 @@ export function RaceRecords({ results }: { results: RaceResult[] }) {
       {!results.length && (
         <p>Noch keine lokal abgeschlossene Fahrt gespeichert.</p>
       )}
+      {bests.length > 0 && (
+        <section>
+          <h2>Bestzeiten nach Fahrbedingungen</h2>
+          {bests.map((pb) => {
+            const r = results.find((v) =>
+              pb.record.startsWith('record:race:' + v.session + ':'),
+            );
+            const match = r?.drivers
+              .flatMap((d) => d.history.map((l) => ({ d, l })))
+              .find(
+                ({ d, l }) =>
+                  pb.record ===
+                  'record:race:' + r!.session + ':' + d.id + ':' + l.lap,
+              );
+            if (!r || !match) return null;
+            const { d, l } = match,
+              p = r.config.roster.find((p) => p.id === d.id)!;
+            const potential = pb.sectors.every((s) => s !== null)
+              ? pb.sectors.reduce((t, s) => t + s!.seconds, 0)
+              : null;
+            return (
+              <details key={pb.context}>
+                <summary>
+                  {modeRegistry[r.config.mode].title} · {p.name} ·{' '}
+                  {l.start === 'flying' || l.lap > 1
+                    ? 'Fliegende Runde'
+                    : 'Erste Runde nach Start'}{' '}
+                  · {raceTime(pb.seconds)}
+                </summary>
+                <p>
+                  Runde {l.lap} · {r.config.rules} · {r.config.interaction} ·
+                  Kontext {pb.context.slice(0, 12)}
+                </p>
+                <p>
+                  Bestsektoren{' '}
+                  {pb.sectors
+                    .map((s) => raceTime(s?.seconds ?? null))
+                    .join(' / ')}{' '}
+                  · Theoretische Summe {raceTime(potential)}
+                </p>
+                <p>
+                  {pb.ghost
+                    ? 'Referenz-Ghost gespeichert'
+                    : 'Referenz-Ghost nicht verfügbar'}
+                </p>
+              </details>
+            );
+          })}
+        </section>
+      )}
       {results.map((r) => (
         <details key={r.session}>
           <summary>
-            {r.config.mode} · {raceTime(r.elapsedSeconds)} ·{' '}
+            {modeRegistry[r.config.mode].title} · {raceTime(r.elapsedSeconds)} ·{' '}
             {r.session.slice(0, 8)}
           </summary>
           <RaceResultTable result={r} />

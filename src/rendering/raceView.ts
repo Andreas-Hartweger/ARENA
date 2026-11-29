@@ -1,3 +1,4 @@
+import type { GhostSample } from '../racing/ghost';
 import * as THREE from 'three';
 import { circuitMesh, trackGuides } from './circuitMesh';
 import { carMesh } from './carMesh';
@@ -27,6 +28,21 @@ export function raceView(canvas: HTMLCanvasElement, config: RaceConfig) {
       return [p.id, mesh];
     }),
   );
+  const ghost = ['singleTrial', 'continuousTrial'].includes(config.mode)
+    ? carMesh(GT_01, { color: '#6ce4e0', startNumber: 0 }).group
+    : null;
+  if (ghost) {
+    ghost.traverse((obj) => {
+      if (obj instanceof THREE.Mesh)
+        for (const m of [obj.material].flat()) {
+          m.transparent = true;
+          m.opacity = 0.36;
+          m.depthWrite = false;
+        }
+    });
+    ghost.visible = false;
+    scene.add(ghost);
+  }
   const boundary = track.barriers.map((w) => w.outerA);
   const extent = {
     width:
@@ -96,7 +112,15 @@ export function raceView(canvas: HTMLCanvasElement, config: RaceConfig) {
       alpha: number,
       id: string,
       dt: number,
+      reference?: GhostSample | null,
     ) {
+      if (ghost) {
+        ghost.visible = !!reference;
+        if (reference) {
+          ghost.position.set(reference.x, 0, -reference.y);
+          ghost.rotation.y = reference.heading;
+        }
+      }
       for (const [id, mesh] of cars) {
         const current = now.cars.find((c) => c.id === id);
         mesh.group.visible = !!current;

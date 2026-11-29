@@ -50,6 +50,11 @@ export function validateResult(result: RaceResult) {
     bounded(d.distanceM, 0, Number.MAX_SAFE_INTEGER, 'distance');
     let prior = 0;
     for (const lap of d.history) {
+      if (
+        lap.start !== undefined &&
+        !['first-after-grid', 'flying'].includes(lap.start)
+      )
+        throw Error('Invalid lap start context');
       bounded(lap.lap, prior + 1, Number.MAX_SAFE_INTEGER, 'lap number', true);
       bounded(
         lap.seconds,

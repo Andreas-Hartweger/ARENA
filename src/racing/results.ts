@@ -6,6 +6,7 @@ export function recordContext(
   config: RaceConfig,
   driver: Participant,
   lap: number,
+  start?: 'first-after-grid' | 'flying',
 ) {
   const { contracts, objective, interaction, rules, mode } = config;
   return fingerprint(
@@ -16,7 +17,7 @@ export function recordContext(
       rules,
       mode,
       control: driver.driver,
-      start: lap === 1 ? 'first-after-grid' : 'flying',
+      start: start ?? (lap === 1 ? 'first-after-grid' : 'flying'),
       field: config.roster
         .map((p) => ({ slot: p.slot, controller: p.driver }))
         .sort((a, b) => a.slot - b.slot),
@@ -48,7 +49,7 @@ export function eligibleLaps(result: RaceResult) {
       lap: lap.lap,
       seconds: lap.seconds,
       sectors: lap.sectors,
-      context: recordContext(config, driver, lap.lap),
+      context: recordContext(config, driver, lap.lap, lap.start),
     }));
   });
 }

@@ -9,7 +9,13 @@ import {
 } from '../racing/modes';
 import { RaceCockpit } from './RaceCockpit';
 import { RaceRecords } from './RaceResults';
-import { raceClient, raceChoices, localResults } from './raceClient';
+import type { BestLap } from '../racing/bestLaps';
+import {
+  raceClient,
+  raceChoices,
+  localResults,
+  localBestLaps,
+} from './raceClient';
 import { certifiedRaceModels, gameFieldLimit } from '../racing/releases';
 import '../styles/training.css';
 import '../styles/racing.css';
@@ -20,6 +26,7 @@ export default function RaceHub({ route }: { route: string }) {
     [selected, setSelected] = useState<string[]>([]);
   const [session, setSession] = useState(raceClient.session),
     [results, setResults] = useState<RaceResult[]>([]),
+    [bests, setBests] = useState<BestLap[]>([]),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [extra, setExtra] = useState(false),
@@ -28,8 +35,11 @@ export default function RaceHub({ route }: { route: string }) {
     let active = true;
     const update = async () => {
       if (route === 'records') {
-        const r = await localResults();
-        if (active) setResults(r);
+        const [r, b] = await Promise.all([localResults(), localBestLaps()]);
+        if (active) {
+          setResults(r);
+          setBests(b);
+        }
       } else {
         const c = await raceChoices();
         if (active) {
@@ -134,7 +144,7 @@ export default function RaceHub({ route }: { route: string }) {
       <div className="lab-page">
         {error && <p role="alert">{error}</p>}
         {route === 'records' ? (
-          <RaceRecords results={results} />
+          <RaceRecords results={results} bests={bests} />
         ) : session ? (
           <RaceCockpit
             key={session.id}

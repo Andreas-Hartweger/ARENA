@@ -96,6 +96,7 @@ export function createRaceWorld(
     drivers,
     true,
     true,
+    config.mode === 'singleTrial' || config.mode === 'continuousTrial',
   );
   return { config, digest, track, world };
 }

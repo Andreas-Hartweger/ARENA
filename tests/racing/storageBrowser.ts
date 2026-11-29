@@ -15,7 +15,8 @@ import {
   readRace,
   saveRace,
 } from '../../src/racing/persistence';
-import { exportStandings } from '../../src/racing/results';
+import { readBestLap, readGhost } from '../../src/racing/bestLaps';
+import { recordContext, exportStandings } from '../../src/racing/results';
 function check(value: unknown, message: string): asserts value {
   if (!value) throw Error(message);
 }
@@ -139,6 +140,34 @@ async function verify() {
     await saveRace(next, s);
     check((await next.status()).total === used, 'Duplicate storage');
     await rejects(() => next!.commit([collision]), /conflict/i);
+    const context = recordContext(s.config, s.config.roster[0], 1);
+    const pb = await readBestLap(next, context);
+    check(
+      pb && pb.ghost && pb.seconds === s.result.standings[0].bestLap,
+      'Missing certified PB/ghost',
+    );
+    const playback = await readGhost(next, pb);
+    check(
+      playback &&
+        playback.at(0)?.t === 0 &&
+        playback.at(pb.seconds)?.progress === playback.data.info.length,
+      'Ghost boundaries missing',
+    );
+    const duplicate = new RaceSession(
+      s.config,
+      new Map([[version.version.id, version.genome]]),
+    );
+    duplicate.command({
+      session: duplicate.id,
+      sequence: 1,
+      action: { kind: 'start' },
+    });
+    for (let i = 0; i < 7380 && !duplicate.result; i++) duplicate.tick();
+    await saveRace(next, duplicate);
+    check(
+      (await readBestLap(next, context))?.record === pb.record,
+      'Equal lap replaced prior evidence',
+    );
     const saved = await readRace(next, id);
     const rows = (await next.list()).filter((r) => r.id.startsWith(id));
     check(rows.length === 2, 'Expected one result and one lap');
@@ -159,6 +188,10 @@ async function verify() {
       genome: release.freeze.genome,
       rows: rows.length,
       finish: saved.standings[0].rawTime,
+      ghost: playback.data.info,
+      bestLap: pb.seconds,
+      sectors: pb.sectors.map((s) => s?.seconds ?? null),
+      tieKept: pb.record,
       checkpoint: cp.checkpoint.id,
       restoredGeneration: restored.evolution.nextGeneration,
       rollback: true,

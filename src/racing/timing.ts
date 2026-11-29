@@ -4,6 +4,7 @@ import type { DriverStatus, RaceStanding } from './contracts';
 export interface LapTime {
   readonly lap: number;
   readonly seconds: number;
+  readonly start?: 'first-after-grid' | 'flying';
   readonly sectors: readonly number[] | null;
 }
 export class DriverTiming {
@@ -19,6 +20,8 @@ export class DriverTiming {
   forward = true;
   lastInvalidation: string | null = null;
   readonly history: LapTime[] = [];
+  #witnesses = new Map<string, LapTime>();
+  startType: 'first-after-grid' | 'flying' = 'first-after-grid';
   bestLap: number | null = null;
   bestSectors: number[] | null = null;
   readonly passages = new Map<number, number>();
@@ -53,6 +56,7 @@ export class DriverTiming {
         this.invalidate('uncertified-travel');
         break;
       case 'start':
+        this.startType = this.#approach ? 'first-after-grid' : 'flying';
         this.valid = true;
         this.#approach = false;
         this.#nextGate = 1;
@@ -112,7 +116,22 @@ export class DriverTiming {
             : null;
         this.laps++;
         this.progressM = 0;
-        this.history.push({ lap: this.laps, seconds: f.lapTime, sectors });
+        const lap = {
+          lap: this.laps,
+          seconds: f.lapTime,
+          sectors,
+          ...(this.laps === 1 && this.startType === 'flying'
+            ? { start: this.startType }
+            : {}),
+        };
+        const times = [lap.seconds, ...(sectors ?? [])];
+        for (const [i, t] of times.entries()) {
+          const key = this.startType + '-' + i,
+            prior = this.#witnesses.get(key);
+          if (!prior || t < (i === 0 ? prior.seconds : prior.sectors![i - 1]))
+            this.#witnesses.set(key, lap);
+        }
+        this.history.push(lap);
         if (this.history.length > 1000) this.history.shift();
         this.bestLap = Math.min(this.bestLap ?? Infinity, f.lapTime);
         if (sectors)
@@ -122,6 +141,12 @@ export class DriverTiming {
         break;
       }
     }
+  }
+  retainedLaps() {
+    const records = new Set(this.#witnesses.values());
+    for (let i = this.history.length - 1; i >= 0 && records.size < 1000; i--)
+      records.add(this.history[i]);
+    return [...records].sort((a, b) => a.lap - b.lap);
   }
   finish(seconds: number) {
     this.status = 'finished';

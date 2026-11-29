@@ -1,3 +1,4 @@
+import { prepareBestLaps } from './bestLaps';
 import { canonical } from '../ai/schema';
 import { fingerprint } from '../runtime/fingerprint';
 import { jsonObject, decode, type StorePort } from '../storage/objects';
@@ -15,7 +16,9 @@ export async function saveRace(db: StorePort, session: RaceSession) {
   const modelVersions = result.config.roster.flatMap((p) =>
     p.driver.kind === 'neural' ? [p.driver.version] : [],
   );
-  const laps = eligibleLaps(result).map((lap) =>
+  const eligible = eligibleLaps(result);
+  const best = await prepareBestLaps(db, eligible, session.trial);
+  const laps = eligible.map((lap) =>
     jsonObject(
       'record',
       id + ':' + lap.driver + ':' + lap.lap,
@@ -26,7 +29,7 @@ export async function saveRace(db: StorePort, session: RaceSession) {
   );
   const summary = jsonObject('record', id, result, modelVersions, true);
   // The existing D13 writer fences the whole transaction and verifies immutable IDs byte-for-byte.
-  await db.commit([summary, ...laps]);
+  await db.commit([summary, ...laps, ...best.values], best.options);
   return id;
 }
 export async function readRace(db: StorePort, id: string) {

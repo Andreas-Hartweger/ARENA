@@ -32,10 +32,11 @@ export function RaceCockpit({
     [store, setStore] = useState(raceClient.committed ? 'Gespeichert' : ''),
     [error, setError] = useState('');
   const terminal = ['completed', 'cancelled', 'fault'].includes(snap.phase);
-  const live = useRef({ camera, selected, rate });
+  const [showGhost, setShowGhost] = useState(true);
+  const live = useRef({ camera, selected, rate, showGhost });
   useEffect(() => {
-    live.current = { camera, selected, rate };
-  }, [camera, selected, rate]);
+    live.current = { camera, selected, rate, showGhost };
+  }, [camera, selected, rate, showGhost]);
   const human = session.config.roster.find(
     (d) => d.driver.kind === 'human',
   )?.id;
@@ -128,6 +129,11 @@ export function RaceCockpit({
           alpha,
           focus,
           last ? Math.min(0.25, (ms - last) / 1000) : 0,
+          live.current.showGhost && session.trial?.origin != null
+            ? raceClient.references
+                .get(session.trial.context)
+                ?.ghost?.at((s.tick - 1 + alpha) / 60 - session.trial.origin)
+            : null,
         );
         frames++;
         last = ms;
@@ -215,6 +221,19 @@ export function RaceCockpit({
       setError(String(e));
     }
   };
+  const trial = session.trial,
+    reference = trial ? raceClient.references.get(trial.context) : null;
+  const lapElapsed =
+    trial?.origin != null ? snap.tick / 60 - trial.origin : null;
+  const delta =
+    lapElapsed !== null && trial
+      ? reference?.ghost?.delta(
+          lapElapsed,
+          snap.standings[0].progressM,
+          snap.standings[0].validLap,
+          trial.forward,
+        )
+      : null;
   const leave = async () => {
     try {
       await raceClient.discard();
@@ -333,6 +352,26 @@ export function RaceCockpit({
             ' km/h'
           : ''}
       </p>
+      {trial && (
+        <section aria-label="Zeitmessung">
+          <p>
+            Laufende Runde {raceTime(lapElapsed)} · Bestzeit im Startkontext{' '}
+            {raceTime(reference?.pb.seconds ?? null)} · Delta{' '}
+            {delta == null
+              ? '—'
+              : (delta >= 0 ? '+' : '') + delta.toFixed(3) + ' s'}
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              checked={showGhost}
+              onChange={(e) => setShowGhost(e.target.checked)}
+            />{' '}
+            Referenz-Ghost anzeigen
+          </label>
+          {raceClient.referenceError && <p>{raceClient.referenceError}</p>}
+        </section>
+      )}
       {human && !terminal && (
         <p>
           W/S oder ↑/↓ zum Fahren und Bremsen · A/D oder ←/→ zum Lenken · Esc
