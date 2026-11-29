@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**R1-301 abgeschlossen. R1-302, GPU-Abgleich und D12 laufen.** R1-301 veröffentlichte 13 Generationen, 1664 Bewertungen und 35.942.400 Trainingsticks mit 35.485 Fahrzeugticks/s. Auf den gebundenen Entwicklungsfällen erzielte sein Champion einen Erfolg von 24 und 15 schwere Kontaktfälle. S17-42 hatte zwölf Erfolge und einen schweren Fall. Die neue D12-Prüfung startete um 13:50:19 MEZ. Die GPU-Nachrechnung vergleicht die 64 Kandidaten der letzten abgeschlossenen R1-301-Generation mit den Originaldaten. Der sichtbare Lauf belegt das zweite Bildschirmfenster ab 14:02. [Fahrvergleich, Budget und Checkpoint](../racing-game-modes/RESEARCH_RESULTS.md) · [GPU und CPU](../racing-game-modes/CORE_PERFORMANCE.md) · [Sichtbare Prüfung](../racing-game-modes/VISIBLE_QA.md)
+**Das R1-Seedpaar ist abgeschlossen. R2-301 läuft.** Beide D10-Champions erreichten auf den 24 Entwicklungsfällen je einen Erfolg und null saubere Erfolge. Seed 301 hatte 15 schwere Fälle, Seed 302 acht. S17-42 bleibt auf denselben Fällen bei zwölf Erfolgen, zehn sauberen Erfolgen und einem schweren Fall. Beide Läufe publizierten 13 Generationen, zusammen 3328 reguläre Auswertungen und 71.884.800 Trainingsticks. Nach dem zweiten Panel sind gewöhnlich 161.275.200 Ticks und 20.672 Auswertungen frei. Letzter Terminalcheckpoint `checkpoint:d53b322e-c0bf-4d0f-8a3f-2f48a9380324`. R2-301 verwendet race-v1 auf derselben Szenariopaarung. [Zeit, Kosten und Prüfsummen](../racing-game-modes/RESEARCH_RESULTS.md) · [Dauertests](../racing-game-modes/NIGHT_RUN.md)
 
 ## Übergabe · Batch 02D
 
