@@ -1,4 +1,8 @@
-# Aktuelle Übergabe · Batch 02D
+# Aktuelle Übergabe · Batch 03A
+
+Der 03A-Hauptchat übernimmt RA-001 auf `feature/batch-03a-racing-game-modes`. Der Worktree liegt auf dem Entwicklungsrechner unter `C:\Users\finde\Documents\GitHub\ARENA-03A`. Die Baseline ist der grüne 02D-Merge `80f96c2`. Lokaler Check, Kalibrierung, Integrität des v0.12-Pakets und 02D-Nachweise sind geprüft. Aktuell gibt es keinen 03A-Trainingslauf oder Trainingscheckpoint. Beim ersten Dispatch Lauf-ID, Budget und dauerhaften Ablageort ergänzen. [PRE-A01 mit Prüfarchiv](../racing-game-modes/PRE-A01.md) · [Warteschlange](DEVELOPMENT_QUEUE.md) · [Compute- und Nachtlaufplanung](DEVELOPMENT_CONTINUITY_CONTRACT.md)
+
+## Übergabe · Batch 02D
 
 A bestätigte im Auftragschat den geprüften Stand von PR #7 und die Übernahme des administrativen SYS-03-Abschlusses. PR #7 wurde als `e6a95a92b6241a750ba7fff599ff2dac123c3149` gemergt. Die [CI auf main](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46073023305) sowie lokal `npm ci`, `npm run check` (233 Tests) und `npm run calibrate` bestanden. Die Kalibrierwerte stimmen mit der 02B-Referenz überein. [PRE-D01](../intelligence-validation/PRE-D01.md)
 

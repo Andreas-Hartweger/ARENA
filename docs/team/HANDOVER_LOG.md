@@ -53,3 +53,7 @@ B übergibt den geprüften Softwarestand sowie das portable Reviewpaket. Zwei St
 ## 29.11.2026 · Freigabe des Technical Gate und des Starters
 
 A bestätigte die Übergabe zu Commit `2ecd4dc` im Auftragschat und erteilte gesondert die Mergefreigabe nach grüner CI. B übernahm den vor dem Holdout erstplatzierten S17-42 aus dem geprüften Archiv in die Modellbibliothek. Die Browserprüfung bestätigte den Starterklon und den gespeicherten Modellnachweis nach dem Neuladen. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+
+## 29.11.2026 · Von 02D zu 03A
+
+PR #8 wurde als `80f96c2` integriert. 03A erhält einen eigenen Worktree, die geprüfte Baseline und eine getrennte Warteschlange. Der übernehmende Hauptchat beginnt mit RA-001. Die Nachtlaufplanung wird vor dem ersten Forschungsdispatch mit QA-A01 aktualisiert. [Übergabe](HANDOVER_CURRENT.md) · [Prüfarchiv und Laufplanung](../racing-game-modes/PRE-A01.md)

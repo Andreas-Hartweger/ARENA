@@ -37,3 +37,7 @@ Nach dem Merge von PR #6 und erfolgreicher CI gibt A PRE-C01 und die 17 Folgeauf
 ## Development Batch 02D
 
 A erteilt mit Prompt und Paket v0.11 die bedingte Mergefreigabe ausschließlich für den Vorgänger-PR #7. PRE-D01 prüft alle Pflichtnachweise und das unabhängige A/B-Review. Nach dem Merge, erfolgreicher CI auf dem tatsächlichen Mergecommit und lokaler Baseline bearbeitet B die 14 Arbeitspakete gemäß [Arbeitsplan](docs/intelligence-validation/specification/BATCH-02D_TASKS.md). Geprüfte eigene Commits und Pushes sind auf `feature/batch-02d-integration-training-validation` begrenzt. Für diesen Branch sind ein PR nach `main` und die Prüfung seiner CI freigegeben. Über den Merge von 02D entscheidet A gesondert. TR-01 bis TR-08 und die [Forschungsbudgets](docs/intelligence-validation/specification/BUDGET_COMPUTE_SPEC.md) gelten.
+
+## Batch 03A und Rechenplanung
+
+Der aktive Auftrag ist 03A gemäß v0.12 auf `feature/batch-03a-racing-game-modes`. Teamfortschritt, dauerhafte Checkpoints und Übergaben im Repository führen. Die [Regeln zur Compute- und Nachtlaufplanung](docs/team/DEVELOPMENT_CONTINUITY_CONTRACT.md) ergänzen TR-01 bis TR-08. Die [Warteschlange](docs/team/DEVELOPMENT_QUEUE.md) nennt den aktuellen Arbeitsschritt. Für den Beginn von 03B sind die technische Abnahme und die bedingte Merge-Freigabe von 03A Voraussetzung.

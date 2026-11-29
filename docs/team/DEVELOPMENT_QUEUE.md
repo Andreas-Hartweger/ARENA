@@ -1,5 +1,9 @@
 # Entwicklungswarteschlange
 
+## Batch 03A · Racing System & Game Modes
+
+PRE-A01 ist geprüft. Der nächste Arbeitsschritt ist **RA-001 · Architektur und Schnittstellen**. Danach folgen RA-002–008, AI-001/002 und QA-A01. Erst deren Messungen geben die Grundlage für AI-003. Während eines geeigneten autonomen Forschungslaufs können unabhängige GM-Pakete gemäß ihren Abhängigkeiten und mit eigenem Worktree übernommen werden. Ein Nebenauftrag wird bei Zuteilung hier vermerkt. 03B wartet auf die technische Abnahme und bedingte Merge-Freigabe von 03A. [Vorgänger und Laufplanung](../racing-game-modes/PRE-A01.md) · [Alle 24 Pakete und ihre Abhängigkeiten](../racing-game-modes/specification/tasks.csv)
+
 ## Batch 02D · Abgenommen
 
 A hat die 14 Arbeitspakete und sämtliche 158 Prüfpunkte von 02D abgenommen. Der aktive Starter ist S17-42. Der Merge von PR #8 ist nach grüner CI gesondert freigegeben. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)

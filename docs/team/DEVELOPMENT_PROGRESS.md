@@ -71,3 +71,7 @@ Am 29.11.2026 waren alle vier Langzeitläufe, der Freeze und die 222 finalen Ein
 ## 02D · Fachliche Abnahme und aktiver Starter
 
 A bestätigte die Übergabe zu Commit `2ecd4dc` im Auftragschat und erteilte gesondert die Mergefreigabe nach grüner CI. B übernahm den vor dem Holdout erstplatzierten S17-42 aus dem geprüften Archiv in die Modellbibliothek. Die Browserprüfung bestätigte den Starterklon und den gespeicherten Modellnachweis nach dem Neuladen. [Abnahmeentscheidung](../intelligence-validation/evidence/acceptance-decision.json) · [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+
+## 29.11.2026 · 03A · PRE-A01
+
+Auf dem tatsächlichen 02D-Merge wurden die 158 Pflichtbelege zugeordnet und die von A getrennt dokumentierten technischen und Modellentscheidungen überprüft. Lokale Baseline mit 247 bestandenen Tests, erfolgreichem Build und identischer Kalibrierung. 03A-Paket archiviert und mit Manifest, separatem Prompt und Masterplan verglichen. Die 02C-Dauerprüfung ist für QA-A03 vorgemerkt. Nächste Aufgabe ist RA-001. [Messwerte, Git-Stände und lokale Prüfprotokolle](../racing-game-modes/PRE-A01.md)
