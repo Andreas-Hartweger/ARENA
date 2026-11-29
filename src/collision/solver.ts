@@ -1,16 +1,16 @@
 import { normalizeAngle, type Vector2 } from '../core/math';
 import { TICK_SECONDS } from '../core/ticks';
 import { corners } from '../tracks/grid';
-import { shift, type Barrier } from '../tracks/track';
+import { shift } from '../tracks/track';
+import { wallCandidates, type Walls } from './broadphase';
+export { compileWalls } from './broadphase';
 import type { Travel } from '../tracks/progress';
 import {
-  bounds,
   mayCross,
   overlaps,
   respond,
   sat,
   sweptBounds,
-  wallShape,
   type Body,
 } from './contact';
 export interface CollisionEvent {
@@ -28,18 +28,13 @@ export interface ContactInterval {
   approach: number;
   partners: string[];
 }
-export function compileWalls(barriers: readonly Barrier[]) {
-  return barriers.map((w) => {
-    const shape = wallShape(w);
-    return { id: w.id, shape, box: bounds(shape) };
-  });
-}
 export function solveContacts(
   bodies: Body[],
-  walls: ReturnType<typeof compileWalls>,
+  walls: Walls,
   tick: number,
   shared = true,
   measure = false,
+  refineSweep = false,
 ): {
   events: CollisionEvent[];
   paths: Travel[][];
@@ -48,7 +43,7 @@ export function solveContacts(
 } {
   if (!shared && bodies.length > 1) {
     const results = bodies.map((body) =>
-      solveContacts([body], walls, tick, true, measure),
+      solveContacts([body], walls, tick, true, measure, refineSweep),
     );
     return {
       events: results.flatMap((r) => r.events),
@@ -68,11 +63,10 @@ export function solveContacts(
   for (let step = 0; elapsed < TICK_SECONDS - 1e-12; step++) {
     const remaining = TICK_SECONDS - elapsed;
     const envelopes = bodies.map((b) => sweptBounds(b, remaining));
-    const candidates = bodies.flatMap((a, i) => {
+    const candidates = bodies.flatMap((_, i) => {
       const pairs: { i: number; j: number; wall: number }[] = [];
-      walls.forEach((w, k) => {
-        if (overlaps(envelopes[i], w.box)) pairs.push({ i, j: -1, wall: k });
-      });
+      for (const wall of wallCandidates(walls, envelopes[i]))
+        pairs.push({ i, j: -1, wall });
       if (shared)
         for (let j = i + 1; j < bodies.length; j++)
           if (overlaps(envelopes[i], envelopes[j]))
@@ -134,7 +128,7 @@ export function solveContacts(
             const oldTarget = b ? corners(before[j]) : target;
             if (
               !sat(corners(before[i]), oldTarget) &&
-              mayCross(before[i], before[j] ?? null, oldTarget, dt)
+              mayCross(before[i], before[j] ?? null, oldTarget, dt, refineSweep)
             )
               ambiguous = true;
           }

@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**RA-002 · Gemeinsame Welt und Kontakte** ist der nächste Arbeitsschritt. RA-001 ist lokal geprüft. Der Planabgleich ergab 24 Pakete, 192 Entscheidungen und 226 Prüfpunkte. 11 Tests zu Referenzvertrag, Modellfreigabe und Speicherung bestanden. [Integrationsplan](../racing-game-modes/INTEGRATION.md) · [Compute-Plan](../racing-game-modes/PRE-A01.md)
+**RA-004 · Rennsitzung und Ziele** ist der aktuelle Arbeitsschritt. RA-002/003 sind lokal geprüft. 58 Kurztests bestanden, einschließlich des Vergleichs zum fein aufgelösten Kontaktverlauf. Die Grid-Geometrie ist für 1/2/4/8/16 geprüft. Rechenleistung und Modellreife sind offen. Forschungsbudget vollständig verfügbar. [Nachweise](../racing-game-modes/WORLD_AND_GRID.md)
 
 ## Übergabe · Batch 02D
 

@@ -66,6 +66,7 @@ export class DriveWorld {
   readonly #track: Track;
   readonly #shared: boolean;
   readonly #measure: boolean;
+  readonly #raceSweep: boolean;
   #frame: WorldFrame;
   #failed = false;
   #busy = false;
@@ -75,11 +76,13 @@ export class DriveWorld {
     shared = true,
     ai: ReadonlyMap<string, DriverOptions> = new Map(),
     measure = false,
+    raceSweep = false,
   ) {
     this.#track = track;
     this.#walls = compileWalls(track.barriers);
     this.#shared = shared;
     this.#measure = measure;
+    this.#raceSweep = raceSweep;
     this.#vehicles = options
       .map(createVehicle)
       .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -193,6 +196,7 @@ export class DriveWorld {
         index,
         this.#shared,
         this.#measure,
+        this.#raceSweep,
       );
       const evaluation = contacts?.map((intervals) => ({
         travel: [] as TravelFact[],
