@@ -271,7 +271,8 @@ export async function evaluatePanel(
         (event) => {
           if (worker !== port) return;
           if (event.type === 'ready' && !current) {
-            reply();
+            if (event.protocolVersion === 1) reply();
+            else fail(Error('Incompatible panel worker protocol'));
             return;
           }
           if (!current || !event.key || !sameAssignment(current, event.key))
@@ -290,6 +291,21 @@ export async function evaluatePanel(
           if (worker === port) fail(Object.assign(error, { transient: true }));
         },
       );
+    }
+    async function ensureReady() {
+      if (worker) return;
+      current = undefined;
+      for (let connection = 0; connection < 2; connection++) {
+        try {
+          connect();
+          await waitForPort(ready, 60000);
+          return;
+        } catch (error) {
+          worker?.close();
+          worker = undefined;
+          if (clockError || !error.transient || connection === 1) throw error;
+        }
+      }
     }
     try {
       while (!stopped && next < pending.length) {
@@ -358,13 +374,7 @@ export async function evaluatePanel(
         try {
           for (let attempt = first; attempt <= 1; attempt++) {
             const id = attemptId(attempt);
-            ledger.reserve(
-              id,
-              scope,
-              { ...context, attempt, cache },
-              { ms: 0, ticks: max, episodes: 0 },
-              hold,
-            );
+            await ensureReady();
             const assignment = {
               protocolVersion: 1,
               runId,
@@ -384,18 +394,20 @@ export async function evaluatePanel(
             let spent,
               last,
               uncertain = false;
+            const parameters = genome.parameters();
+            ledger.reserve(
+              id,
+              scope,
+              { ...context, attempt, cache },
+              { ms: 0, ticks: max, episodes: 0 },
+              hold,
+            );
             try {
-              if (!worker) {
-                current = undefined;
-                connect();
-                await waitForPort(ready, 60000);
-              }
               current = assignment;
               const result = new Promise((ok, bad) => {
                 reply = ok;
                 fail = bad;
               });
-              const parameters = genome.parameters();
               worker.send(
                 {
                   type: 'assign',
