@@ -383,6 +383,22 @@ export function RaceCockpit({
               ? '—'
               : (delta >= 0 ? '+' : '') + delta.toFixed(3) + ' s'}
           </p>
+          {session.config.rules === 'standard' &&
+            snap.phase !== 'fault' &&
+            snap.phase !== 'cancelled' &&
+            [...trial.best].map(([context, lap]) => {
+              const old = raceClient.references.get(context)?.pb;
+              return (
+                (!old || lap.seconds < old.seconds) && (
+                  <p key={context}>
+                    {raceClient.committed
+                      ? 'Gespeicherte Bestzeit'
+                      : 'Vorläufige Bestzeit'}{' '}
+                    · Runde {lap.lap} · {raceTime(lap.seconds)}
+                  </p>
+                )
+              );
+            })}
           <label>
             <input
               type="checkbox"

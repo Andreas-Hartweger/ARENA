@@ -92,11 +92,20 @@ function panel(name, models) {
   };
 }
 function ordinaryClock() {
-  return {pulse(){
-    clock.pulse();
-    if (ledger.machine.training.ms-ledger.usage('research').charged.ms-clock.elapsed()<120000)
-      throw Error('Budget boundary: two minutes reserved for closing the campaign');
-  }};
+  return {
+    pulse() {
+      clock.pulse();
+      if (
+        ledger.machine.training.ms -
+          ledger.usage('research').charged.ms -
+          clock.elapsed() <
+        120000
+      )
+        throw Error(
+          'Budget boundary: two minutes reserved for closing the campaign',
+        );
+    },
+  };
 }
 async function candidateFrom(run, workers) {
   const { entry, store, onState } = await raceExperiment(ledger, {

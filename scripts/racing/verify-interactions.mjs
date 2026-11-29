@@ -158,6 +158,7 @@ try {
   );
   await s('Modus', 'aiRace');
   await s('Ausführung', 'accelerated');
+  await page.getByLabel('Runden', { exact: true }).fill('1');
   await page.getByLabel('Feldgröße', { exact: true }).fill('4');
   await b('Fahrt starten').click();
   await wait(() => window.raceProbe.status().tick > 0);
@@ -167,7 +168,12 @@ try {
   assert.equal((await state()).tick, t + 1);
   const frame = await page.evaluate(() => window.raceProbe.frame());
   assert.equal(frame.length, 4);
+  await s('Fahrer', frame[1].id);
+  await s('Kamera', 'Übersicht');
   await b('Fahrerinspektor').click();
+  await page
+    .getByText(new RegExp(frame[1].id + ' · Beobachtungstick'))
+    .waitFor();
   const compare = page
     .getByRole('group', { name: 'Vergleichsfahrer (bis zu zwei)' })
     .getByRole('checkbox');
@@ -176,10 +182,24 @@ try {
   assert(await compare.nth(2).isDisabled());
   const rates = ['1', '2', '5', '10', '25', '50', '0'];
   for (const r of rates) await s('Tempo', r);
+  await s('Tempo', '1');
   const before = (await state()).tick;
   await b('Fortsetzen').click();
-  await wait(() => window.raceProbe.status().tick > 600);
+  await page.waitForFunction(
+    (t) => window.raceProbe.status().tick >= t + 6,
+    before,
+  );
+  await s('Tempo', '10');
+  await page.waitForFunction(
+    (t) => window.raceProbe.status().tick >= t + 120,
+    before,
+  );
   await s('Tempo', '1');
+  const slowed = (await state()).tick;
+  await page.waitForFunction(
+    (t) => window.raceProbe.status().tick >= t + 6,
+    slowed,
+  );
   proof.speed = {
     rates,
     step: [t, t + 1],
@@ -187,7 +207,26 @@ try {
     after: (await state()).tick,
     frame,
   };
-  await b('Fahrt verwerfen').click();
+  await s('Tempo', '0');
+  await saved();
+  const accelerated = await result();
+  await b('Zur Moduswahl').click();
+  await s('Ausführung', 'headless');
+  await b('Fahrt starten').click();
+  await saved();
+  const headless = await result();
+  assert.equal(headless.configDigest, accelerated.configDigest);
+  for (const field of ['standings', 'drivers', 'work', 'elapsedSeconds'])
+    assert.deepEqual(headless[field], accelerated[field]);
+  proof.speed.completed = {
+    config: accelerated.configDigest,
+    accelerated: accelerated.session,
+    headless: headless.session,
+    work: headless.work,
+    standings: headless.standings,
+    elapsedSeconds: headless.elapsedSeconds,
+  };
+  await b('Zur Moduswahl').click();
   await s('Modus', 'continuousTrial');
   await s('Fahrzeugsteuerung', 'ai');
   await s('Ausführung', 'headless');

@@ -111,6 +111,7 @@ export function RaceRecords({
   series: RaceSeries[];
 }) {
   const stats = personalRaceStatistics(results);
+  const byId = new Map(results.map((r) => ['record:race:' + r.session, r]));
   return (
     <section>
       <h1>Ergebnisse</h1>
@@ -124,33 +125,53 @@ export function RaceRecords({
       {series.length > 0 && (
         <section>
           <h2>Serienvergleich</h2>
-          {series.map((s) => (
-            <details key={s.id}>
-              <summary>
-                {s.results.length}/{s.plan.length} Rennen · {s.id.slice(-8)}
-              </summary>
-              <p>
-                Rotierende Startplätze · {s.plan[0].roster.length} Fahrzeuge ·
-                erster Seed {s.plan[0].seed}
-              </p>
-              {s.results.every((id) =>
-                results.some((r) => id === 'record:race:' + r.session),
-              ) &&
-                seriesStatistics(s, results).map((r) => (
-                  <p key={r.model}>
-                    Modell {r.model.split('|')[1].slice(0, 12)} · {r.starts}{' '}
-                    Starts · {r.completions} Ziele · {r.wins} Siege
-                    einschließlich Gleichständen ·{' '}
-                    {r.contactsPerStart.toFixed(2)} Fahrzeugkontakte je Start ·{' '}
-                    {r.overtakes} Überholungen · Medianrunde{' '}
-                    {raceTime(r.laps.median)} · Spannweite{' '}
-                    {raceTime(r.laps.spread)} · Startplätze{' '}
-                    {r.slots.map((x) => x + 1).join(', ')} · Ränge{' '}
-                    {r.ranks.join(', ') || '—'}
+          {series.map((s) => {
+            const races = s.results.map((id) => byId.get(id));
+            const work = races.map((r) => r?.work);
+            const total =
+              work.length && work.every((w) => w !== undefined)
+                ? work.reduce(
+                    (sum, w) => ({
+                      worldTicks: sum.worldTicks + w.worldTicks,
+                      vehicleTicks: sum.vehicleTicks + w.vehicleTicks,
+                    }),
+                    { worldTicks: 0, vehicleTicks: 0 },
+                  )
+                : undefined;
+            return (
+              <details key={s.id}>
+                <summary>
+                  {s.results.length}/{s.plan.length} Rennen · {s.id.slice(-8)}
+                </summary>
+                <p>
+                  Rotierende Startplätze · {s.plan[0].roster.length} Fahrzeuge ·
+                  erster Seed {s.plan[0].seed}
+                </p>
+                {s.results.length > 0 && (
+                  <p>
+                    {total
+                      ? `${total.worldTicks} Weltticks · ${total.vehicleTicks} Fahrzeugticks`
+                      : 'Rechenaufwand unbekannt'}
                   </p>
-                ))}
-            </details>
-          ))}
+                )}
+                {races.every((r) => r !== undefined) &&
+                  seriesStatistics(s, results).map((r) => (
+                    <p key={r.model}>
+                      Modell {r.model.split('|')[1].slice(0, 12)} · {r.starts}{' '}
+                      Starts · {r.completions} Ziele · {r.wins} Siege
+                      einschließlich Gleichständen ·{' '}
+                      {r.contactsPerStart.toFixed(2)} Fahrzeugkontakte je Start
+                      · {r.overtakes} Überholungen · Medianrunde{' '}
+                      {raceTime(r.laps.median)} · Spannweite{' '}
+                      {raceTime(r.laps.spread)} · Startplätze{' '}
+                      {r.slots.map((x) => x + 1).join(', ')} · Ränge{' '}
+                      {r.ranks.join(', ') || '—'} · Gegnergenome{' '}
+                      {r.opponents.map((h) => h.slice(0, 12)).join(', ') || '—'}
+                    </p>
+                  ))}
+              </details>
+            );
+          })}
         </section>
       )}
       {bests.length > 0 && (

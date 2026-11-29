@@ -226,7 +226,8 @@ export async function evaluatePanel(
     }
   }
   let next = 0,
-    stopped = false, clockError;
+    stopped = false,
+    clockError;
   async function lane() {
     let worker, current, reply, fail, ready;
     // A live but silent port must still account real time and release its reservation.
@@ -238,7 +239,13 @@ export async function evaluatePanel(
           timer = setInterval(() => {
             try {
               if (clockError) throw clockError;
-              try { clock.pulse(); } catch (e) { stopped=true; clockError=e; throw e; }
+              try {
+                clock.pulse();
+              } catch (e) {
+                stopped = true;
+                clockError = e;
+                throw e;
+              }
               if (performance.now() - start >= timeoutMs)
                 throw Object.assign(Error('Panel worker response timed out'), {
                   transient: true,
