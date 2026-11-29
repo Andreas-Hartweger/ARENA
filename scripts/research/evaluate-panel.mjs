@@ -14,29 +14,37 @@ const { scenario } = await import('../../src/training/episode.ts');
 const { sameAssignment } = await import('../../src/runtime/compute.ts');
 const { canonical } = await import('../../src/ai/schema.ts');
 
-let sourceHash;
-function evaluationSources() {
-  return (sourceHash ??= sha(
-    execFileSync('git', [
-      'ls-tree',
-      '-r',
-      'HEAD',
-      '--',
-      'src/ai',
-      'src/physics',
-      'src/collision',
-      'src/vehicles',
-      'src/tracks',
-      'src/core',
-      'src/input',
-      'src/game',
-      'src/training',
-      'src/runtime/compute.ts',
-      'src/runtime/simulationWorker.ts',
-      'scripts/episode-worker.mjs',
-      'scripts/node-compute-port.mjs',
-    ]),
-  ));
+const sourceHashes = new Map();
+function evaluationSources(race = false) {
+  if (!sourceHashes.has(race))
+    sourceHashes.set(
+      race,
+      sha(
+        execFileSync('git', [
+          'ls-tree',
+          '-r',
+          'HEAD',
+          '--',
+          'src/ai',
+          'src/physics',
+          'src/collision',
+          'src/vehicles',
+          'src/tracks',
+          'src/core',
+          'src/input',
+          'src/game',
+          'src/training',
+          ...(race
+            ? ['src/racing', 'scripts/research/evaluate-panel.mjs']
+            : []),
+          'src/runtime/compute.ts',
+          'src/runtime/simulationWorker.ts',
+          'scripts/episode-worker.mjs',
+          'scripts/node-compute-port.mjs',
+        ]),
+      ),
+    );
+  return sourceHashes.get(race);
 }
 export function loadCandidate(directory, experimentId, role = 'champion') {
   if (!/^[\w-]+$/.test(experimentId)) throw Error('Invalid experiment ID');
@@ -193,7 +201,7 @@ export async function evaluatePanel(
         s.key,
         genome.hash,
         process.version,
-        evaluationSources(),
+        evaluationSources(!!s.race),
         tracing,
       ]);
     const existing = ledger.readManifest(cache);
@@ -257,7 +265,8 @@ export async function evaluatePanel(
         const runId = candidate.experimentId,
           sessionId = ledger.token,
           jobId = randomUUID(),
-          max = s.task.maxTicks;
+          field = s.race?.vehicles.length ?? 1,
+          max = s.task.maxTicks * field;
         const context = {
           experimentId: runId,
           panel: panel.name,
@@ -327,10 +336,20 @@ export async function evaluatePanel(
             if (
               !Number.isSafeInteger(last.tick) ||
               last.tick < 0 ||
-              last.tick > max
+              last.tick > s.task.maxTicks
             )
               throw Error('Invalid measured ticks');
-            spent = last.tick;
+            spent =
+              last.ok && s.race ? last.race?.vehicleTicks : last.tick * field;
+            if (
+              !Number.isSafeInteger(spent) ||
+              spent < 0 ||
+              spent > max ||
+              (s.race &&
+                last.ok &&
+                (spent !== max || last.race?.effective !== c.effective))
+            )
+              throw Error('Invalid measured vehicle work');
           } catch (error) {
             worker?.close();
             worker = undefined;
