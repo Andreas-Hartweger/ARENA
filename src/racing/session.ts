@@ -28,7 +28,7 @@ export class RaceSession {
   readonly #runtime;
   readonly #director;
   readonly #incidents;
-  readonly trial: TrialCapture | null;
+  #trial: TrialCapture | null;
   readonly id = crypto.randomUUID();
   #phase: RacePhase = 'ready';
   #paused = false;
@@ -47,7 +47,7 @@ export class RaceSession {
     this.#models = new Map(models);
     this.#source = this.#runtime.config;
     const { world, track } = this.#runtime;
-    this.trial = ['singleTrial', 'continuousTrial'].includes(this.#source.mode)
+    this.#trial = ['singleTrial', 'continuousTrial'].includes(this.#source.mode)
       ? new TrialCapture(
           this.id,
           this.#runtime.digest,
@@ -65,7 +65,7 @@ export class RaceSession {
     this.#published = this.#snapshot(world.frame);
   }
   #snapshot(frame: WorldFrame): RaceSnapshot {
-    return freezeTree({
+    const snapshot = freezeTree({
       session: this.id,
       configDigest: this.#runtime.digest,
       phase: this.#phase,
@@ -76,6 +76,15 @@ export class RaceSession {
       standings: classify(this.#director.drivers.values()),
       lastEvent: this.#eventSeq,
     });
+    this.#trimEvents();
+    return snapshot;
+  }
+  #trimEvents() {
+    if (this.#events.length > historyCapacity)
+      this.#events.splice(0, this.#events.length - historyCapacity);
+  }
+  get trial() {
+    return this.#trial;
   }
   get snapshot() {
     return this.#published;
@@ -110,7 +119,6 @@ export class RaceSession {
       canonical([this.#eventDigest, next.sequence, tick, fraction, data]),
     );
     this.#eventSeq++;
-    if (this.#events.length === historyCapacity) this.#events.shift();
     this.#events.push(next);
   }
   #transition(next: RacePhase) {
@@ -310,6 +318,8 @@ export class RaceSession {
   }
   #advance() {
     const { world } = this.#runtime;
+    const committedDigest = this.#eventDigest;
+    const committedLength = this.#events.length;
     try {
       const commands = new Map<string, DriverCommand>();
       for (const [id, command] of this.#input) {
@@ -361,6 +371,11 @@ export class RaceSession {
       if (this.#director.completed) this.#complete();
       this.#published = this.#snapshot(frame);
     } catch (error) {
+      // Keep the last complete boundary even if a result or event fails late in the tick.
+      this.#events.length = committedLength;
+      this.#eventSeq = this.#published.lastEvent;
+      this.#eventDigest = committedDigest;
+      this.#trial = null;
       this.#phase = 'fault';
       this.#paused = false;
       this.#result = null;
@@ -368,6 +383,7 @@ export class RaceSession {
         kind: 'fault',
         message: String(error),
       });
+      this.#trimEvents();
       this.#published = freezeTree({
         ...this.#published,
         phase: this.#phase,

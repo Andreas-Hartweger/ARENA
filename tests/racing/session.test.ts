@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import { DriveWorld } from '../../src/game/world';
+import { TrialCapture } from '../../src/racing/trialCapture';
+import { RaceIncidents } from '../../src/racing/incidents';
 import { RaceSession } from '../../src/racing/session';
 import {
   raceContracts,
@@ -86,6 +89,61 @@ it('holds human and AI at a common GO tick and replays at 30/60/144 FPS', () => 
   expect(run(30)).toEqual(run(60));
   expect(run(144)).toEqual(run(60));
 });
+it.each(['world', 'timing', 'ghost', 'incidents', 'result'])(
+  'only exposes the prior committed frame and one fault after a %s failure',
+  (stage) => {
+    const s = new RaceSession({
+      ...setup,
+      mode: 'singleTrial',
+      roster: [human],
+    });
+    commands(s)({ kind: 'start' });
+    for (let t = 0; t < 180; t++) s.tick();
+    const before = s.snapshot;
+    const fail = () => {
+      throw Error(stage);
+    };
+    try {
+      if (stage === 'world')
+        vi.spyOn(DriveWorld.prototype, 'step').mockImplementationOnce(fail);
+      if (stage === 'timing')
+        vi.spyOn(RaceDirector.prototype, 'advance').mockImplementationOnce(
+          fail,
+        );
+      if (stage === 'ghost')
+        vi.spyOn(TrialCapture.prototype, 'update').mockImplementationOnce(fail);
+      if (stage === 'incidents')
+        vi.spyOn(RaceIncidents.prototype, 'accept').mockImplementationOnce(
+          fail,
+        );
+      if (stage === 'result') {
+        vi.spyOn(RaceDirector.prototype, 'advance').mockImplementationOnce(
+          function (this: RaceDirector, frame, emit) {
+            emit(frame.index / 60, { kind: 'finish', driver: 'player' });
+            this.completed = true;
+          },
+        );
+        vi.spyOn(RaceIncidents.prototype, 'metrics').mockImplementationOnce(
+          fail,
+        );
+      }
+      const fault = s.tick();
+      expect(fault.phase).toBe('fault');
+      expect(fault.tick).toBe(before.tick);
+      expect(fault.standings).toBe(before.standings);
+      expect(fault.frame).toBe(before.frame);
+      expect(s.eventsSince(before.lastEvent).map((e) => e.data.kind)).toEqual([
+        'fault',
+      ]);
+      expect(s.trial).toBeNull();
+      expect(s.result).toBeNull();
+      expect(s.tick()).toBe(fault);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  },
+);
+
 it('applies tick-stamped keyboard edges and clears pedals on the first resumed tick', () => {
   const s = new RaceSession(setup),
     send = commands(s);
