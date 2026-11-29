@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**R2-301 ist auswertbar. R2-302 läuft seit 14:49 MEZ.** R2-301 fuhr 13 vollständige Generationen, 1664 Bewertungen und 35.942.400 Fahrzeugticks in 27,89 Minuten Generationszeit. Die Anfangspopulation war identisch mit R1-301. Bei 47 von 64 Slots wich die erste Trainingsbewertung ab. In der letzten Generation stimmten vier Slotgenome überein, darunter der ausgewählte Champion. Sein belegter Entwicklungsstand beträgt 1/24 Erfolge und 15 schwere Kontaktfälle gegenüber 12/24 und einem schweren Fall bei S17-42. Der unabhängige Prüfer hat die Korrekturen zur GPU-Verbrauchsbuchung und Quellherkunft auf a9d13c2 bestätigt. [Entwicklungsergebnisse](../racing-game-modes/RESEARCH_RESULTS.md) · [Technischer GPU-Vergleich](../racing-game-modes/CORE_PERFORMANCE.md)
+**R2-302, D12 und der Headless-Rennpfad laufen.** Seit 15:03:44 MEZ läuft der Vierer-Dauertest auf zwei zugeteilten logischen CPUs. Die erste vollständige Sitzung ergibt 50,386 s aktive Zeit. Der unabhängige Prüfer hat alle 128 GPU-gesteuerten Rennergebnisse bestätigt. Auf 280bca9 sind alle 301 Tests, der Build, die Kalibrierung und die Planprüfung bestanden. Der aktuelle Forschungsstand bleibt R2-301 mit demselben Entwicklungsgenom wie R1-301. [Laufplanung](../racing-game-modes/NIGHT_RUN.md) · [Forschung](../racing-game-modes/RESEARCH_RESULTS.md) · [Gesamtprüfung](../racing-game-modes/SCOPE_AND_REGRESSIONS.md)
 
 ## Batch 02D · Abgenommen
 
