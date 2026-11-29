@@ -3,10 +3,10 @@
 Der Worker-Vergleich am 29.11.2026 verwendete den gemeinsamen 7200-Tick-Horizont, T-DUEL und T-FIELD, acht Kandidaten mit identischem Genomstart und Seed 301. Je Workerzahl wurde eine ganze Generation aufgewärmt und dreimal gemessen. Alle zwölf Prüfungen ergaben denselben Fingerabdruck für Slots, Genome, Fitness und Einzelresultate. Die CPU war ein Core Ultra 7 255H mit 16 logischen Prozessoren, Node v24.22.3. Die zwölf realen Generationen kosteten 4.147.200 Fahrzeug-Ticks. Die Leistungsversorgung war unkontrolliert. [Messprotokoll](evidence/worker-scaling.json)
 
 | Worker | Minimum | Median | Maximum Fahrzeug-Ticks/s |
-| ---: | ---: | ---: | ---: |
-| 1 | 4327 | 4566 | 5104 |
-| 4 | 9719 | 13364 | 16033 |
-| 8 | 12606 | 15626 | 19223 |
+| -----: | ------: | -----: | -----------------------: |
+|      1 |    4327 |   4566 |                     5104 |
+|      4 |    9719 |  13364 |                    16033 |
+|      8 |   12606 |  15626 |                    19223 |
 
 Kleinste gemessene Konfiguration innerhalb 5 % des schnellsten Medians sind acht Worker. Nach Vorbereitung, R0 und Skalierung stehen im gewöhnlichen Konto 234.196.800 Ticks, 33.854.967 ms und 24.000 reguläre Episoden zur Verfügung. Verbucht sind insgesamt 705.033 ms, 5.803.200 Ticks und null reguläre Episoden. Der erste Bootstrap-Versuch endete vor einer Fahrzeugbewertung. Die Endreserve von 60 Mio. Ticks und 2,4 h ist vollständig verfügbar.
 
