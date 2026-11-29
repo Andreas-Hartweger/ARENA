@@ -15,3 +15,19 @@ Die Durchsätze sind die Mediane der drei Wiederholungen. Die Kontaktszenen erze
 ## R0 vor Start
 
 Für drei unveränderte Kandidaten sind 1.555.200 Fahrzeugticks bzw. 72 einzelne fokale Entwicklungsfälle vorgesehen. Bei den Zwei- und Vierer-Messwerten von rund 5100–8500 Fahrzeugticks/s beträgt die reine Kernzeit 3,1–5,1 Minuten. Mit Workerstart, zusätzlichen Sportmetriken, Szenariopreflight, D13-Import und SQLite-Sicherung werden **4–8 Minuten** geplant. Ein Node-Worker plus Koordinator auf dem lokalen Rechner, D12-Custom-Grenze 1024 MiB. Es gibt einen verifizierten Wiederanlauf pro abgeschlossenem Entwicklungsfall. Dies ist keine Trainingsgeneration. Die normale Restquote vor R0 beträgt 239.899.200 Fahrzeugticks und 9 h 35 min 52,215 s. Die Abschlussreserve von 60 Mio. Ticks und 2,4 Maschinenstunden ist vollständig verfügbar. Das Wiederholen eines verlorenen Auftrags wird zusätzlich verrechnet. [Auswahlprotokoll](RESEARCH_PROTOCOL.md)
+
+## Vergleich am abschließenden Produktstand
+
+Die Einzelmessung auf a2a72a8 lag in allen normalen Feldern unter der früheren Messung. Beim Achterfeld sank der Median von 6462 auf 4250 Fahrzeugticks/s (−34,2 %). Für 1, 2, 4 und 16 Fahrzeuge ergaben sich 3696, 5266, 4153 und 4230 Fahrzeugticks/s. Beide Läufe verwendeten denselben Windows-Leistungsplan. Bei der späteren Diagnose wurde zeitweise erhebliche fremde CPU-Last beobachtet. Die Stichproben reichen zur eindeutigen Zuordnung dieser Schwankung nicht aus. [Erste Messung](evidence/core-benchmark-76dfb948.json) · [Zweite Messung](evidence/core-benchmark-a2a72a8a.json)
+
+Am 29.11. von 12:58 bis 13:05 MEZ liefen der Originalkern aus 76dfb948 und der aktuelle Kern aus 0cde81a unter demselben Node-Prozess abwechselnd. Je 15 Bedingungen und Kern wurden drei Fenster von mindestens 5 s gemessen, nach Aufwärmen und Vergleich der ersten 64 vollständigen Frame-/Beobachtungsfingerabdrücke. In allen Bedingungen waren diese Fingerabdrücke identisch. Der Vergleich dauerte 471,36 s. Bei 14 Bedingungen lagen die Mediandifferenzen zwischen −3,5 und +3,1 %. Im normalen Achterfeld waren es 5123 gegenüber 6538 Fahrzeugticks/s (+27,6 %). Die wechselnde Rechnerlast gestattet aus diesem einzelnen positiven Ausschlag keine Prognose einer Codebeschleunigung. Bei keiner gepaarten Bedingung verlor der aktuelle Kern mehr als 15 %. [90 Einzelfenster mit Weltticks, Fahrzeugticks, Inferenz, Latenzen und Speicher](evidence/core-interleaved.json) · [Ausführbarer Vergleich und Laststichproben](evidence/core-interleaved-method.zip)
+
+| Fahrzeuge | Normal alt / neu | Dicht alt / neu | Kontakt alt / neu |
+| --------: | ---------------: | --------------: | ----------------: |
+|         1 |      5476 / 5592 |     3353 / 3362 |       8012 / 8258 |
+|         2 |      5362 / 5517 |     5843 / 5720 |       3858 / 3949 |
+|         4 |      5258 / 5288 |     8257 / 7968 |       6016 / 6105 |
+|         8 |      5123 / 6538 |     6560 / 6673 |       6758 / 6867 |
+|        16 |      5383 / 5356 |     6596 / 6675 |       5286 / 5218 |
+
+Die Werte sind Median-Fahrzeugticks je Sekunde. Die native Acht-Wagen-Prüfung erfüllte 30 Bilder/s, p95 ≤ 50 ms und ≥ 0,99 simulierte Sekunden je Echtzeitsekunde in allen drei Fenstern. Entscheidung für die Abnahme ist die belegte reguläre Feldgröße acht. Die 16er-Kernprobe allein begründet keine Erweiterung der Spielmodi. Für Forschungsprognosen gelten die Messungen des Mehrworker-Trainings mit D12 und anschließend die tatsächlichen Durchsätze je Experiment. [Native Referenz](evidence/visible-final-reference.json) · [Forschungszuteilung](RESEARCH_ALLOCATION.md)
