@@ -1,3 +1,4 @@
+import { keyboardProof } from './keyboardProof';
 import { TrainingDatabase } from '../../src/storage/database';
 import { defaultDraft, preflight } from '../../src/runtime/runConfig';
 import { fingerprint } from '../../src/runtime/fingerprint';
@@ -228,6 +229,11 @@ async function verify() {
     );
     check(exportStandings(saved).includes('"\'=FORMULA()"'), 'CSV formula');
     return {
+      keyboard: await keyboardProof(
+        next,
+        new Map([[version.version.id, version.genome]]),
+      ),
+      existingGhostAfterUpgrade: migrated.ghost,
       session: s.id,
       genome: release.freeze.genome,
       rows: rows.length,
