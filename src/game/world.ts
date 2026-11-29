@@ -286,6 +286,73 @@ export class DriveWorld {
       this.#busy = false;
     }
   }
+  // Race commands run between committed ticks. A rejected reset cannot advance time.
+  recoverAtBoundary(id: string, lastLegalStation: number): boolean {
+    if (this.#busy || this.#failed || !Number.isFinite(lastLegalStation))
+      return false;
+    const prior = this.#frame,
+      i = prior.cars.findIndex((c) => c.id === id);
+    if (i < 0) return false;
+    const car = prior.cars[i];
+    const occupied = this.#shared
+      ? prior.cars.flatMap((other, j) =>
+          j === i
+            ? []
+            : [
+                {
+                  position: other.state.positionM,
+                  heading: other.state.headingRad,
+                  lengthM: this.#vehicles[j].definition.lengthM,
+                  widthM: this.#vehicles[j].definition.widthM,
+                },
+              ],
+        )
+      : [];
+    const safe = recoveryCandidate(
+      this.#track,
+      car.history,
+      Math.min(lastLegalStation, car.lap.s),
+      occupied,
+    );
+    if (!safe) return false;
+    const state = createVehicle({
+      id,
+      startNumber: 0,
+      definition: this.#vehicles[i].definition,
+      initialState: { positionM: safe.position, headingRad: safe.heading },
+    }).state;
+    const replacement: Racer = {
+      id,
+      state,
+      lap: invalidateLap(car.lap, safe.s),
+      keyboard: NEUTRAL_KEYBOARD_STATE,
+      input: neutralControl('forward'),
+      history: car.history.filter((p) => p.s <= safe.s),
+      recovery: 'accepted',
+    };
+    this.#frame = freezeTree({
+      index: prior.index,
+      events: [],
+      fallback: false,
+      cars: prior.cars.map((c, j) => (j === i ? replacement : c)),
+    });
+    return true;
+  }
+  removeAtBoundary(id: string): boolean {
+    if (this.#busy || this.#failed) return false;
+    const i = this.#vehicles.findIndex((v) => v.id === id);
+    if (i < 0) return false;
+    const next = freezeTree({
+      index: this.#frame.index,
+      events: [],
+      fallback: false,
+      cars: this.#frame.cars.filter((c) => c.id !== id),
+    });
+    this.#vehicles.splice(i, 1);
+    this.#drivers.splice(i, 1);
+    this.#frame = next;
+    return true;
+  }
   get timeSeconds() {
     return this.#frame.index / TICKS_PER_SECOND;
   }

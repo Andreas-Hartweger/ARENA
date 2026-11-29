@@ -4,8 +4,29 @@ import { fingerprint } from '../runtime/fingerprint';
 import { bounded } from '../training/fitness';
 import { raceContracts, type RaceConfig } from './contracts';
 
+function fields(value: object, keys: string[]) {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    Object.keys(value).length !== keys.length ||
+    !keys.every((k) => Object.hasOwn(value, k))
+  )
+    throw Error('Unknown or missing race configuration field');
+}
+
 export function prepareRaceConfig(source: RaceConfig) {
   const config = structuredClone(source);
+  fields(config, [
+    'contracts',
+    'seed',
+    'mode',
+    'roster',
+    'objective',
+    'interaction',
+    'rules',
+    'execution',
+  ]);
   if (canonical(config.contracts) !== canonical(raceContracts))
     throw Error('Unsupported race contract');
   bounded(config.seed, 0, 0xffffffff, 'race seed', true);
@@ -25,6 +46,14 @@ export function prepareRaceConfig(source: RaceConfig) {
   )
     throw Error('Unsupported race setting');
   const objective = config.objective;
+  fields(
+    objective,
+    objective.kind === 'laps'
+      ? ['kind', 'laps']
+      : objective.kind === 'timed'
+        ? ['kind', 'minutes']
+        : ['kind'],
+  );
   switch (objective.kind) {
     case 'laps':
       bounded(objective.laps, 1, 100, 'race laps', true);
@@ -45,9 +74,22 @@ export function prepareRaceConfig(source: RaceConfig) {
   )
     throw Error('Duplicate driver or grid slot');
   for (const p of roster) {
+    fields(p, ['id', 'name', 'color', 'number', 'slot', 'driver']);
+    fields(
+      p.driver,
+      p.driver.kind === 'neural'
+        ? ['kind', 'version', 'genome']
+        : p.driver.kind === 'fixture'
+          ? ['kind', 'fixture']
+          : ['kind'],
+    );
     bounded(p.slot, 0, roster.length - 1, 'grid slot', true);
     if (
+      typeof p.id !== 'string' ||
       !/^[a-zA-Z0-9_-]{1,64}$/.test(p.id) ||
+      p.id.startsWith('wall-') ||
+      typeof p.name !== 'string' ||
+      p.name.length > 64 ||
       !p.name?.trim() ||
       !/^#[a-f0-9]{6}$/i.test(p.color) ||
       !Number.isSafeInteger(p.number) ||
@@ -59,7 +101,7 @@ export function prepareRaceConfig(source: RaceConfig) {
         break;
       case 'neural':
         if (
-          !p.driver.version?.trim() ||
+          !/^version:[A-Za-z0-9_.:-]{1,160}$/.test(p.driver.version) ||
           !/^[a-f0-9]{64}$/.test(p.driver.genome)
         )
           throw Error('Invalid model reference');

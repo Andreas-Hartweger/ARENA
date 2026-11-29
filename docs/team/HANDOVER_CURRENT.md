@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**RA-004 · Rennsitzung und Ziele** ist der aktuelle Arbeitsschritt. RA-002/003 sind lokal geprüft. 58 Kurztests bestanden, einschließlich des Vergleichs zum fein aufgelösten Kontaktverlauf. Die Grid-Geometrie ist für 1/2/4/8/16 geprüft. Rechenleistung und Modellreife sind offen. Forschungsbudget vollständig verfügbar. [Nachweise](../racing-game-modes/WORLD_AND_GRID.md)
+**AI-001 · Szenarien und eingefrorene Gegner** ist der aktuelle Arbeitsschritt. Die Rennsitzung, Zeitnahme, Regeln und D13-Transaktion sind lokal integriert. Der Gesamtcheck mit 274 Tests und ein echter Chromium-Speicherversuch bestanden. Der Solo-Starter reproduziert 59,664695489336495 s bis zum Ziel. Resultat-Dashboard, Spielstatistik und die Nachprüfung des weiterfahrenden Finishers bleiben im Prüfregister offen. Forschungsausgaben bisher null. [Sitzungsnachweise](../racing-game-modes/SESSION_AND_RESULTS.md)
 
 ## Übergabe · Batch 02D
 

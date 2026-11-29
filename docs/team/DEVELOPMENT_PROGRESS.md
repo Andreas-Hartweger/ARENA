@@ -83,3 +83,7 @@ RA-001 ist lokal geprüft. Der Planabgleich ergab 24 Pakete, 192 Entscheidungen 
 ## 29.11.2026 · Prüfstand 03A
 
 RA-002/003 sind lokal geprüft. 58 Kurztests bestanden, einschließlich des Vergleichs zum fein aufgelösten Kontaktverlauf. Die Grid-Geometrie ist für 1/2/4/8/16 geprüft. Rechenleistung und Modellreife sind offen. Forschungsbudget vollständig verfügbar. [Nachweise](../racing-game-modes/WORLD_AND_GRID.md) **RA-004 · Rennsitzung und Ziele** ist der aktuelle Arbeitsschritt.
+
+## 29.11.2026 · Prüfstand 03A
+
+Die Rennsitzung, Zeitnahme, Regeln und D13-Transaktion sind lokal integriert. Der Gesamtcheck mit 274 Tests und ein echter Chromium-Speicherversuch bestanden. Der Solo-Starter reproduziert 59,664695489336495 s bis zum Ziel. Resultat-Dashboard, Spielstatistik und die Nachprüfung des weiterfahrenden Finishers bleiben im Prüfregister offen. Forschungsausgaben bisher null. [Sitzungsnachweise](../racing-game-modes/SESSION_AND_RESULTS.md) **AI-001 · Szenarien und eingefrorene Gegner** ist der aktuelle Arbeitsschritt.

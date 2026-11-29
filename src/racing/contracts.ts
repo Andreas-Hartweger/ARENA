@@ -1,3 +1,5 @@
+import type { RaceMetrics } from './incidents';
+import type { LapTime } from './timing';
 import type { ControlInput } from '../input/controlInput';
 import type { CollisionEvent } from '../collision/solver';
 import type { WorldFrame } from '../game/world';
@@ -75,6 +77,19 @@ export interface RaceCommand {
 export type RaceEventData =
   | { kind: 'phase'; phase: RacePhase }
   | { kind: 'contact'; impact: CollisionEvent }
+  | { kind: 'control'; driver: string; input: ControlInput }
+  | {
+      kind: 'pass';
+      maneuver: 'lap' | 'unlap' | 'overtake';
+      driver: string;
+      other: string;
+    }
+  | {
+      kind: 'signal';
+      signal: 'blue' | 'yellow' | 'wrongWay' | 'inactive';
+      driver: string;
+    }
+  | { kind: 'pause' | 'resume' }
   | {
       kind: 'lap' | 'finish' | 'invalidLap' | 'recovery' | 'withdraw';
       driver: string;
@@ -96,6 +111,10 @@ export interface RaceStanding {
   readonly progressM: number;
   readonly rawTime: number | null;
   readonly correctedTime: number | null;
+  readonly gapSeconds: number | null;
+  readonly lapsBehind: number;
+  readonly bestLap: number | null;
+  readonly validLap: boolean;
 }
 export interface RaceSnapshot {
   readonly session: string;
@@ -103,6 +122,7 @@ export interface RaceSnapshot {
   readonly phase: RacePhase;
   readonly paused: boolean;
   readonly tick: number;
+  readonly countdownTicks: number;
   readonly frame: WorldFrame;
   readonly standings: readonly RaceStanding[];
   readonly lastEvent: number;
@@ -115,4 +135,11 @@ export interface RaceResult {
   readonly elapsedSeconds: number;
   readonly standings: readonly RaceStanding[];
   readonly eventDigest: string;
+  readonly drivers: readonly {
+    id: string;
+    distanceM: number;
+    metrics: RaceMetrics;
+    history: readonly LapTime[];
+    bestSectors: readonly number[] | null;
+  }[];
 }
