@@ -14,6 +14,7 @@ import { validateGrid } from './grid';
 export type OpponentScript = {
   kind: 'pace-v1';
   speedMps: number;
+  laneM?: number;
   delayTicks: number;
   brakeTick: number;
   brakeDuration: number;
@@ -78,8 +79,17 @@ export function compileRaceScenario(
       bounded(o.delayTicks, 0, 7200, 'fixture delay', true);
       bounded(o.brakeTick, 0, 7200, 'fixture brake boundary', true);
       bounded(o.brakeDuration, 0, 7200, 'braking duration', true);
-      scripts.set(v.id, { ...o });
-      return o;
+      const laneM = bounded(o.laneM ?? 0, -2.5, 2.5, 'fixture lateral target');
+      const fixture = {
+        kind: o.kind,
+        speedMps: o.speedMps,
+        laneM,
+        delayTicks: o.delayTicks,
+        brakeTick: o.brakeTick,
+        brakeDuration: o.brakeDuration,
+      };
+      scripts.set(v.id, fixture);
+      return fixture;
     }
     if (o.kind !== 'neural-v1' || !o.version?.trim())
       throw Error('Invalid opponent controller');
@@ -154,7 +164,10 @@ export function paceCommand(
 ): DriverCommand {
   const state = car.state,
     velocity = Math.hypot(state.velocityMps.x, state.velocityMps.y);
-  const point = track.sample(car.lap.s + Math.max(6, velocity * 0.6)).position;
+  const point = track.sample(
+    car.lap.s + Math.max(6, velocity * 0.6),
+    script.laneM ?? 0,
+  ).position;
   const angle = normalizeAngle(
     Math.atan2(point.y - state.positionM.y, point.x - state.positionM.x) -
       state.headingRad,
@@ -170,7 +183,7 @@ export function paceCommand(
       request: {
         throttle: Math.max(0, Math.min(1, (target - velocity) * 0.22)),
         brake: Math.max(0, Math.min(1, (velocity - target) * 0.4)),
-        steering: Math.max(-1, Math.min(1, angle * 1.35)),
+        steering: Math.max(-1, Math.min(1, -angle * 1.35)),
         direction: 'forward',
       },
     },
