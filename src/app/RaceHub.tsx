@@ -99,7 +99,7 @@ export default function RaceHub({ route }: { route: string }) {
   try {
     base = modeConfig(setup, models, certifiedRaceModels, gameFieldLimit);
     config =
-      edited?.key === canonical(base.roster)
+      setup.mode === 'custom' && edited?.key === canonical(base.roster)
         ? prepareRaceConfig({ ...base, roster: edited!.rows }).config
         : base;
   } catch (e) {

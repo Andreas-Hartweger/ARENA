@@ -89,17 +89,48 @@ export async function historicalBestLaps(db: StorePort) {
       index.set(l.context, applyLap(index.get(l.context), l));
     }
   }
-  // Keep a still-matching prior ghost on a strict tie. Ghosts exist only for solo TT.
-  for (const pb of index.values()) {
-    const row = await db.get(pointer(pb.context));
-    if (!row || row.meta.imported) continue;
-    const old = decode<BestLap>(row);
+  // An existing pointer wins an exact tie, including its ghost and sector witnesses.
+  // A formerly pooled field pointer is eligible only in the witness driver's own slot.
+  for (const m of all.filter(
+    (m) => !m.imported && m.kind === 'settings' && m.id.startsWith(prefix),
+  )) {
+    const old = decode<BestLap>((await db.get(m.id))!);
+    const lookup = async (id: string) => {
+      if (!m.refs.includes(id)) return;
+      const src = await db.get(id);
+      if (!src || src.meta.imported || src.meta.refs.length !== 1) return;
+      const parent = await db.get(src.meta.refs[0]);
+      if (!parent || parent.meta.imported) return;
+      const result = decode<RaceResult>(parent);
+      const lap = eligibleLaps(result).find((l) => lapId(l) === id);
+      if (!lap) return;
+      checkLapWitness(result, lap, src);
+      const stored = decode<Lap>(src);
+      if (old.context !== stored.context && old.context !== lap.context) return;
+      return lap;
+    };
+    const best = await lookup(old.record);
+    const pb = best && index.get(best.context);
     if (
-      old.seconds === pb.seconds &&
-      old.record === pb.record &&
-      old.context === pb.context
-    )
+      best &&
+      pb &&
+      best.seconds === old.seconds &&
+      pb.seconds === old.seconds
+    ) {
+      pb.record = old.record;
       pb.ghost = old.ghost;
+    }
+    for (const [i, sector] of old.sectors.entries()) {
+      if (!sector) continue;
+      const lap = await lookup(sector.record);
+      const current = lap && index.get(lap.context);
+      if (
+        current &&
+        lap?.sectors?.[i] === sector.seconds &&
+        current.sectors[i]?.seconds === sector.seconds
+      )
+        current.sectors[i] = sector;
+    }
   }
   return index;
 }

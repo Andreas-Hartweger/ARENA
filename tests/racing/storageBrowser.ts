@@ -3,7 +3,7 @@ import { defaultDraft, preflight } from '../../src/runtime/runConfig';
 import { fingerprint } from '../../src/runtime/fingerprint';
 import { Evolution } from '../../src/training/evolution';
 import { boundary, restore } from '../../src/storage/checkpoint';
-import { jsonObject } from '../../src/storage/objects';
+import { decode, jsonObject } from '../../src/storage/objects';
 import { releaseCatalog } from '../../src/storage/releaseCatalog';
 import { installReleasedModel } from '../../src/storage/releasedModels';
 import { readVersion } from '../../src/storage/library';
@@ -152,6 +152,50 @@ async function verify() {
         playback.at(0)?.t === 0 &&
         playback.at(pb.seconds)?.progress === playback.data.info.length,
       'Ghost boundaries missing',
+    );
+    // Reproduce a pre-index archival round A and the equal v1 PB B with its real captured trace.
+    const historical = { ...s.result!, session: crypto.randomUUID() };
+    const earlierId = 'record:race:' + historical.session;
+    const priorWitness = decode<Record<string, unknown>>(
+      (await next.get(pb.record))!,
+    );
+    const earlier = jsonObject(
+      'record',
+      earlierId,
+      historical,
+      [version.version.id],
+      true,
+    );
+    earlier.meta.created = 0;
+    const earlierLap = jsonObject(
+      'record',
+      earlierId + ':racer:1',
+      { ...priorWitness, session: historical.session },
+      [earlierId],
+      true,
+    );
+    const pointerId = 'settings:race-pb:' + context,
+      previousPointer = (await next.get(pointerId))!;
+    await next.commit(
+      [
+        earlier,
+        earlierLap,
+        jsonObject(
+          'settings',
+          pointerId,
+          { ...pb, schema: 'arena.race.pb.v1' },
+          previousPointer.meta.refs,
+          true,
+        ),
+      ],
+      { replace: [pointerId], remove: ['settings:race-lap-index-v2'] },
+    );
+    const migrated = await readBestLap(next, context);
+    check(
+      migrated?.record === pb.record &&
+        migrated.ghost === pb.ghost &&
+        !!(await readGhost(next, migrated)),
+      'Tied historical lap hid a previously stored ghost',
     );
     const duplicate = new RaceSession(
       s.config,
