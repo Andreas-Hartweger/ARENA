@@ -46,6 +46,16 @@ Alle Dreiergruppen sind Maschinenmillisekunden, Fahrzeugticks und reguläre foka
 - R1-302, Seed 302, 8 Worker. Terminalcheckpoint `checkpoint:d53b322e-c0bf-4d0f-8a3f-2f48a9380324`, Objekt-SHA-256 `a9457a7b0e8dd0c7ec4d29188ead263f280c959d088b7a2b721aa1a3e637c52f`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r1-302.json)
 - R2-301, Seed 301, 8 Worker. Terminalcheckpoint `checkpoint:26f959cf-138b-4a25-a5ec-cad43694d97d`, Objekt-SHA-256 `d9b34649ea09f02333a6c6fc6734ab3c9f706e6ba0820d4fa387c50e74927747`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r2-301.json)
 
+## Ergebnisse der einzelnen Trainingsfahrten
+
+Jede fokale Trainingsaufgabe zählt einmal. Ein zeitlicher Abbruch und das Ausbleiben zertifizierten Fortschritts sind getrennte Endgründe. Kontaktfrei zählt hier erfolgreiche Fahrten ohne Fahrzeugkontaktcluster im fokalen Wertungsintervall. Ein positiver C-Wert setzt zusätzlich mindestens einen tatsächlich später gültig angekommenen Gegner voraus. Bei D10 erscheint C nur als Diagnose. Die Entwicklungsfälle für die Modellentscheidung stehen in der ersten Tabelle.
+
+| Lauf   | Fokale Fahrten | Erfolgreich | Ohne Fortschritt beendet | Zeit abgelaufen | Andere Endgründe | Kontaktfreie Erfolge | C > 0 |
+| ------ | -------------: | ----------: | -----------------------: | --------------: | ---------------: | -------------------: | ----: |
+| R1-301 |          1.664 |          74 |                    1.588 |               2 |                0 |                   70 |     1 |
+| R1-302 |          1.664 |          61 |                    1.601 |               2 |                0 |                   45 |     0 |
+| R2-301 |          1.664 |          76 |                    1.585 |               3 |                0 |                   70 |     5 |
+
 ## Trainingsvergleich D10 und race-v1
 
 Die Slotvergleiche verwenden die Genomhashes der publizierten Generationen. Die dritte Spalte zählt unterschiedliche Trainingsscores derselben Slotposition bei der ersten Bewertung. Die letzte Spalte vergleicht die tatsächlich ausgewählten Champions beider Fitnessverfahren.
