@@ -2,7 +2,7 @@
 
 ## Batch 02D · Bestätigungsläufe
 
-PRE-D01, die sechs Baselines und sämtliche 94 gepaarten Screeningläufe sind abgeschlossen. Beim 24-Stunden-Bericht hatte RS-009 zwölf der 18 Bestätigungsläufe abgeschlossen. Der Hauptcursor stand bei C05-101. [Budgetbericht](../intelligence-validation/evidence/budget-24h.json) Es folgen die Langzeitläufe, der Kandidatenfreeze und die finalen Fälle. Für das unabhängige Review von 02D ist A in PR #8 angefragt. [Auswahlnachweis](../intelligence-validation/evidence/selection-confirmation.json) · [158 Abnahmepunkte](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+PRE-D01, die sechs Baselines und sämtliche 94 gepaarten Screeningläufe sind abgeschlossen. RS-009 hat alle 18 Bestätigungen abgeschlossen. Der Hauptcursor liegt bei den Langzeitläufen für S17 und S23. Danach folgen der Kandidatenfreeze und die finalen Fälle. [Phasenauswahl](../intelligence-validation/evidence/selection-long.json) · [24-Stunden-Bericht](../intelligence-validation/evidence/budget-24h.json) Für das unabhängige Review von 02D ist A in PR #8 angefragt. [Auswahlnachweis](../intelligence-validation/evidence/selection-confirmation.json) · [158 Abnahmepunkte](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
 
 ## Batch 02C
 

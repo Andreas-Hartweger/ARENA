@@ -43,3 +43,5 @@ Am 28.11.2026 wurden die sechs Baseline-Audits, die Entwicklungsvergleiche bei 8
 Am 28.11.2026 waren nach 94 Screeningläufen alle 97 Bewertungen auf den 40 Entwicklungsfällen verfügbar. Der Hauptcursor wechselte zur Bestätigung von Referenz, S17, S21, S23, S28 und S01. Die Eingabedateien der Auswahl und der vollständige Auswahlentscheid wurden in das separate Sicherungsverzeichnis kopiert und über ihre Prüfsummen abgeglichen. [Auswahlprotokoll](../intelligence-validation/evidence/selection-confirmation.json)
 
 Am 28.11.2026 um 23:09 Uhr MEZ lag der zweite Budgetbericht vor. Bei C05-101 waren G0 bis G101 festgeschrieben. Prüfsumme, Verbrauch und Zustände wurden im Abgleich gegen das Ereignisprotokoll gesichert. [24-Stunden-Bericht](../intelligence-validation/evidence/budget-24h.json)
+
+Am 29.11.2026 wechselte der Hauptcursor von der Bestätigung zur Langzeitphase. Das Auswahlmanifest und alle 18 zugrunde liegenden Entwicklungsdateien wurden in der separaten Kopie bytegenau geprüft. [Auswahl der beiden Konfigurationen](../intelligence-validation/evidence/selection-long.json)
