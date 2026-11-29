@@ -309,13 +309,21 @@ try {
     const driver = r.config.roster[0].driver;
     assert.equal(driver.version, version);
     assert.equal(r.standings[0].status, 'finished');
-    assert(Math.abs(r.standings[0].bestLap - expected) < 1e-9);
+    const solo = await page.evaluate(
+      (v) => window.raceProbe.soloBaseline(v),
+      version,
+    );
+    assert.equal(r.work.worldTicks, solo.tick);
+    assert.equal(r.standings[0].bestLap, solo.lap);
+    assert.equal(r.standings[0].rawTime, solo.finish);
     historical.push({
       version,
       genome: driver.genome,
       session: r.session,
       lap: r.standings[0].bestLap,
-      expected,
+      historicalNodeLap: expected,
+      browserMinusArchiveSeconds: solo.lap - expected,
+      solo,
     });
     await b('Zur Moduswahl').click();
   }

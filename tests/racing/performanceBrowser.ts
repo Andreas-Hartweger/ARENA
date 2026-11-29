@@ -1,4 +1,7 @@
 import '../../src/app/main';
+import { readVersion } from '../../src/storage/library';
+import { scenario, evaluate } from '../../src/training/episode';
+import { fingerprint } from '../../src/runtime/fingerprint';
 import { raceClient } from '../../src/app/raceClient';
 import { RaceSession } from '../../src/racing/session';
 import { TrainingDatabase } from '../../src/storage/database';
@@ -68,6 +71,23 @@ const status = () => {
 };
 const tools = {
   status,
+  async soloBaseline(version: string) {
+    const db = await TrainingDatabase.open();
+    try {
+      const { genome } = await readVersion(db, version);
+      const r = evaluate(scenario(fingerprint), genome.brain());
+      if (!r.ok || r.reason !== 'completed')
+        throw Error('Missing historical solo finish');
+      return {
+        genome: genome.hash,
+        tick: r.tick,
+        lap: r.lapTimes[0],
+        finish: r.duration,
+      };
+    } finally {
+      db.close();
+    }
+  },
   trialReference() {
     const session = raceClient.session,
       trial = session?.trial;
