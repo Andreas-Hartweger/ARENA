@@ -1,0 +1,92 @@
+{
+  "source": "9d2699eba64e2ff8c066611f860c9196beeef68a",
+  "runner": 54148,
+  "browser": "151.0.7922.34",
+  "started": "2026-11-29T14:03:44.798Z",
+  "ended": "2026-11-29T16:49:35.343Z",
+  "activeMs": 7240242.899992108,
+  "wallMs": 9950543,
+  "required": 7200000,
+  "count": 163,
+  "contacts": 326,
+  "digest": "75f42f06289e4952066aa99636daf49a853e23a71054145056ad7f094792ecab",
+  "errors": [],
+  "pass": true,
+  "worldTicks": 1778982,
+  "vehicleTicks": 7115928,
+  "finished": 489,
+  "dnf": 163,
+  "sampleCount": 510,
+  "RSS": {
+    "first": 377159680,
+    "last": 209661952,
+    "min": 186949632,
+    "max": 422936576,
+    "median": 198133760.0
+  },
+  "JSHeap": {
+    "first": 6791040,
+    "last": 28650152,
+    "min": 6791040,
+    "max": 45808408,
+    "median": 25893254.0
+  },
+  "pending": 0,
+  "cleanupObjects": {
+    "first": 14,
+    "last": 14,
+    "min": 14,
+    "max": 14,
+    "median": 14
+  },
+  "retainedBytes": {
+    "first": 207768,
+    "last": 207768,
+    "min": 207768,
+    "max": 207768,
+    "median": 207768
+  },
+  "removed": 648,
+  "sourceArchive": "headless-endurance.zip",
+  "archiveSHA256": "70913eb805d116546655074db8c9a1baafcf6cf8bf9d4fe8e887924984a72c3a",
+  "wallTimeQuarters": [
+    {
+      "quarter": 1,
+      "samples": 122,
+      "medianBrowserRSS": 234711040.0,
+      "medianHeapUsed": 22306592.0,
+      "maxHeapUsed": 45808408,
+      "maxDOMNodes": 665
+    },
+    {
+      "quarter": 2,
+      "samples": 128,
+      "medianBrowserRSS": 200265728.0,
+      "medianHeapUsed": 27497522.0,
+      "maxHeapUsed": 43889040,
+      "maxDOMNodes": 670
+    },
+    {
+      "quarter": 3,
+      "samples": 130,
+      "medianBrowserRSS": 196491264.0,
+      "medianHeapUsed": 24252242.0,
+      "maxHeapUsed": 41755768,
+      "maxDOMNodes": 668
+    },
+    {
+      "quarter": 4,
+      "samples": 130,
+      "medianBrowserRSS": 197943296.0,
+      "medianHeapUsed": 27373074.0,
+      "maxHeapUsed": 43220292,
+      "maxDOMNodes": 659
+    }
+  ],
+  "vehicleTicksPerWallSecond": 715.1296165445444,
+  "vehicleTicksPerActiveSecond": 982.8300097511585,
+  "cleanupStorageBudgetBytes": [
+    1073741824
+  ],
+  "uniqueConfigDigests": 1
+}

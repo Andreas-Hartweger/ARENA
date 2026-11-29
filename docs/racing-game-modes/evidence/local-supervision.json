@@ -1,0 +1,39 @@
+{
+  "run": "night-20261129-early",
+  "source": "ff04c44c83f24b95bb4f1cf08b585ee9eff41d76",
+  "technicalCoordinator": 3568,
+  "completed": {
+    "event": "completed",
+    "researchExit": 0,
+    "validationExit": 0,
+    "duplicateHeadlessChildren": 0,
+    "headlessActiveMs": 7240242.899992108,
+    "trainingObservedMs": 7218304.615100002,
+    "trainingControllerMs": 8099232.699999988,
+    "utc": "2026-11-29T16:49:36.3240222Z"
+  },
+  "researchAndValidation": [
+    {
+      "utc": "2026-11-29T15:01:34.229Z",
+      "phase": "research",
+      "state": "ended",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "utc": "2026-11-29T15:01:55.335Z",
+      "phase": "validation",
+      "state": "ended",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "originalQueueFence": {
+    "utc": "2026-11-29T15:01:55.506Z",
+    "state": "stopped",
+    "error": "Error: EEXIST: file already exists, open 'C:\\Users\\finde\\Documents\\GitHub\\ARENA-03A\\race-runs\\03a\\night-20261129-early\\headless.stdout'"
+  },
+  "archive": "local-supervision.zip",
+  "archiveSHA256": "6c0c518285cac5082feca3abbee59704776087fe65441d97bbbaa32ec19fc88d",
+  "files": 28
+}

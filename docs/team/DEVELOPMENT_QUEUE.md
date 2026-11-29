@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**Unabhängiges Forschungsreview abgeschlossen. Der technische Headless-Dauertest läuft.** Der Prüfer bestätigte alle 90 Generationsblöcke, 11.520 reservierten Trainingsaufträge, 17 exportierten Modelldateien, 13 Entwicklungsrangplätze und die einmalige R6-Auswertung. Die Entscheidung zur Rennreife bleibt negativ. D12 hat seine zweistündige aktive Laufzeit und den echten Wiederanlauf belegt. [Unabhängiges Forschungsreview](../racing-game-modes/RESEARCH_OUTCOME.md) · [Dauerprüfungen](../racing-game-modes/NIGHT_RUN.md)
+**Alle drei lokalen Dauerprüfungen sind abgeschlossen. REL-A01 wartet auf die tatsächliche 03A-PR-CI.** Der Headless-Endbeleg umfasst 163 vollständige Viererrennen, 7240,243 s aktive Rennrechnung, 7.115.928 Fahrzeugticks und null Browserfehler. Das Register führt 221 belegte und vier bedingte Punkte. AC-A226 ist offen. Die Forschung und ihr unabhängiges Review sind abgeschlossen, die Rennfreigabe wurde mit 13/24 verfehlt. [Technischer Bericht und Modellreife](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md) · [Register](../racing-game-modes/ACCEPTANCE_RESULTS.csv)
 
 ## Batch 02D · Abgenommen
 
