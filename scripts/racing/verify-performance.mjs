@@ -47,7 +47,7 @@ const server = await preview({
   preview: { host: '127.0.0.1', port: 0, open: false },
   logLevel: 'error',
 });
-let browser;
+let browser, page;
 try {
   browser = await chromium.launch({
     headless,
@@ -61,8 +61,8 @@ try {
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
   });
-  const page = await context.newPage(),
-    cdp = await context.newCDPSession(page),
+  page = await context.newPage();
+  const cdp = await context.newCDPSession(page),
     errors = [];
   await cdp.send('Performance.enable');
   page.on('pageerror', (e) => {
@@ -125,13 +125,18 @@ try {
       ),
     });
   }
-  await page.getByLabel('Modus', { exact: true }).selectOption('aiRace');
   await page
-    .getByLabel('Ausführung', { exact: true })
+    .getByRole('combobox', { name: 'Modus', exact: true })
+    .selectOption('aiRace');
+  await page
+    .getByRole('combobox', { name: 'Ausführung', exact: true })
     .selectOption(headless ? 'headless' : 'live');
   if (mode === 'benchmark')
     await page.getByLabel('Runden', { exact: true }).fill('1');
-  else await page.getByLabel('Ziel', { exact: true }).selectOption('timed');
+  else
+    await page
+      .getByRole('combobox', { name: 'Ziel', exact: true })
+      .selectOption('timed');
   await page
     .getByLabel('Feldgröße', { exact: true })
     .fill(mode === 'benchmark' ? '8' : '4');
@@ -258,6 +263,20 @@ try {
     });
     assert(pass, 'Missing repeat/contact/cleanup coverage');
   }
+} catch (e) {
+  write('failure', {
+    error: String(e),
+    url: page?.url(),
+    body: page
+      ? (
+          await page
+            .locator('body')
+            .innerText({ timeout: 3000 })
+            .catch(() => '')
+        ).slice(0, 3000)
+      : null,
+  });
+  throw e;
 } finally {
   await browser?.close();
   await server.close();

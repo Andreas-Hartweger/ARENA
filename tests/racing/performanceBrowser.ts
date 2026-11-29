@@ -68,6 +68,29 @@ const status = () => {
 };
 const tools = {
   status,
+  events() {
+    const session = raceClient.session!;
+    return session.eventsSince(Math.max(0, session.snapshot.lastEvent - 512));
+  },
+  frame() {
+    return raceClient.session!.snapshot.frame.cars.map((c) => ({
+      id: c.id,
+      index: c.ai?.decisionTick,
+      input: c.input,
+    }));
+  },
+  async inventory() {
+    const db = await TrainingDatabase.open();
+    try {
+      return (await db.list())
+        .filter((m) =>
+          ['version', 'record', 'series', 'settings'].includes(m.kind),
+        )
+        .map((m) => ({ id: m.id, checksum: m.checksum }));
+    } finally {
+      db.close();
+    }
+  },
   async window(ms: number) {
     const s = raceClient.session!,
       canvas = document.querySelector('canvas')!,
