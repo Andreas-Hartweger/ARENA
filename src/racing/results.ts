@@ -7,6 +7,7 @@ export function recordContext(
   driver: Participant,
   lap: number,
   start?: 'first-after-grid' | 'flying',
+  legacy = false,
 ) {
   const { contracts, objective, interaction, rules, mode } = config;
   return fingerprint(
@@ -17,6 +18,14 @@ export function recordContext(
       rules,
       mode,
       control: driver.driver,
+      ...(!legacy &&
+      config.roster.some(
+        (p) =>
+          p.id !== driver.id &&
+          canonical(p.driver) === canonical(driver.driver),
+      )
+        ? { slot: driver.slot }
+        : {}),
       start: start ?? (lap === 1 ? 'first-after-grid' : 'flying'),
       field: config.roster
         .map((p) => ({ slot: p.slot, controller: p.driver }))

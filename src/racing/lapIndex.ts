@@ -1,0 +1,143 @@
+import { decode, jsonObject, type StorePort } from '../storage/objects';
+import type { RaceResult } from './contracts';
+import { eligibleLaps } from './results';
+import { validateResult, checkLapWitness } from './resultValidation';
+
+export type Lap = ReturnType<typeof eligibleLaps>[number];
+type Sector = { seconds: number; record: string };
+export interface BestLap {
+  schema: 'arena.race.pb.v2';
+  context: string;
+  record: string;
+  seconds: number;
+  sectors: (Sector | null)[];
+  ghost: string | null;
+}
+export const lapId = (l: Lap) =>
+  'record:race:' + l.session + ':' + l.driver + ':' + l.lap;
+const prefix = 'settings:race-pb:';
+export const pointer = (context: string) => prefix + context;
+export const indexVersion = 'settings:race-lap-index-v2';
+export function bestObject(pb: BestLap) {
+  return jsonObject(
+    'settings',
+    pointer(pb.context),
+    pb,
+    [
+      pb.record,
+      ...pb.sectors.flatMap((s) => (s ? [s.record] : [])),
+      ...(pb.ghost ? [pb.ghost] : []),
+    ],
+    true,
+  );
+}
+function applyLap(old: BestLap | undefined, l: Lap): BestLap {
+  const record = lapId(l);
+  const pb: BestLap = old ?? {
+    schema: 'arena.race.pb.v2',
+    context: l.context,
+    record,
+    seconds: l.seconds,
+    sectors: [null, null, null],
+    ghost: null,
+  };
+  if (l.seconds < pb.seconds) {
+    pb.record = record;
+    pb.seconds = l.seconds;
+    pb.ghost = null;
+  }
+  l.sectors?.forEach((seconds, i) => {
+    if (!pb.sectors[i] || seconds < pb.sectors[i]!.seconds)
+      pb.sectors[i] = { record, seconds };
+  });
+  return pb;
+}
+// Old lap objects stay immutable. Resolve their verified parent to distinguish each clone's own grid slot.
+export async function historicalBestLaps(db: StorePort) {
+  const stamp = await db.get(indexVersion);
+  if (
+    stamp &&
+    !stamp.meta.imported &&
+    decode<{ version: number }>(stamp).version === 2
+  )
+    return null;
+  const index = new Map<string, BestLap>();
+  const all = await db.list();
+  const races = all
+    .filter(
+      (m) =>
+        !m.imported &&
+        m.kind === 'record' &&
+        /^record:race:[a-f0-9-]{36}$/.test(m.id),
+    )
+    .sort((a, b) => a.created - b.created || a.id.localeCompare(b.id));
+  for (const meta of races) {
+    const result = decode<RaceResult>((await db.get(meta.id))!);
+    validateResult(result);
+    if (meta.id !== 'record:race:' + result.session)
+      throw Error('Invalid race parent');
+    for (const l of eligibleLaps(result)) {
+      const witness = await db.get(lapId(l));
+      if (!witness || witness.meta.imported) continue;
+      if (
+        witness.meta.kind !== 'record' ||
+        witness.meta.refs.length !== 1 ||
+        witness.meta.refs[0] !== meta.id
+      )
+        throw Error('Invalid lap source');
+      checkLapWitness(result, l, witness);
+      index.set(l.context, applyLap(index.get(l.context), l));
+    }
+  }
+  // Keep a still-matching prior ghost on a strict tie. Ghosts exist only for solo TT.
+  for (const pb of index.values()) {
+    const row = await db.get(pointer(pb.context));
+    if (!row || row.meta.imported) continue;
+    const old = decode<BestLap>(row);
+    if (
+      old.seconds === pb.seconds &&
+      old.record === pb.record &&
+      old.context === pb.context
+    )
+      pb.ghost = old.ghost;
+  }
+  return index;
+}
+export async function indexedBestLap(db: StorePort, context: string) {
+  const row = await db.get(pointer(context));
+  if (!row || row.meta.imported) return null;
+  const pb = decode<BestLap>(row);
+  if (pb.schema !== 'arena.race.pb.v2') return null;
+  if (pb.context !== context || !row.meta.refs.includes(pb.record))
+    throw Error('Ungültiger Bestzeitverweis.');
+  const src = await db.get(pb.record);
+  if (!src || src.meta.imported || src.meta.refs.length !== 1)
+    throw Error('Bestzeitenbeleg fehlt.');
+  const parent = await db.get(src.meta.refs[0]);
+  if (!parent || parent.meta.imported) throw Error('Sitzungsbeleg fehlt.');
+  const race = decode<RaceResult>(parent);
+  const lap = eligibleLaps(race).find(
+    (l) =>
+      lapId(l) === pb.record &&
+      l.context === context &&
+      l.seconds === pb.seconds,
+  );
+  if (!lap) throw Error('Bestzeit passt nicht zur gespeicherten Runde.');
+  checkLapWitness(race, lap, src);
+  return pb;
+}
+export async function readBestLap(db: StorePort, context: string) {
+  const old = await historicalBestLaps(db);
+  return old ? (old.get(context) ?? null) : indexedBestLap(db, context);
+}
+export async function allBestLaps(db: StorePort) {
+  const old = await historicalBestLaps(db);
+  if (old) return [...old.values()];
+  const list = (await db.list()).filter(
+    (m) => !m.imported && m.kind === 'settings' && m.id.startsWith(prefix),
+  );
+  const rows = await Promise.all(
+    list.map((m) => indexedBestLap(db, m.id.slice(prefix.length))),
+  );
+  return rows.filter((pb): pb is BestLap => !!pb);
+}

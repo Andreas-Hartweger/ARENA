@@ -34,6 +34,7 @@ it('validates complete presets, diagnoses immutable dependencies and preserves a
     bytes = enc.encode(JSON.stringify(p));
   expect(parsePreset(bytes)).toEqual(p);
   expect(missingModels(p.config, [m])).toEqual([]);
+  expect(missingModels(p.config, [{ ...m, installed: false }])).toHaveLength(3);
   expect(
     missingModels(config, [{ ...m, genome: 'f'.repeat(64) }]),
   ).toHaveLength(3);

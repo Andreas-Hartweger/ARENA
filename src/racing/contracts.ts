@@ -1,5 +1,6 @@
 import type { RaceMetrics } from './incidents';
 import type { LapTime } from './timing';
+import type { KeyboardSample } from '../input/keyboardControls';
 import type { ControlInput } from '../input/controlInput';
 import type { CollisionEvent } from '../collision/solver';
 import type { WorldFrame } from '../game/world';
@@ -69,6 +70,7 @@ export type RaceAction =
         'start' | 'pause' | 'resume' | 'cancel' | 'finish' | 'step' | 'restart';
     }
   | { kind: 'recover' | 'withdraw'; driver: string }
+  | { kind: 'keyboard'; driver: string; tick: number; sample: KeyboardSample }
   | { kind: 'input'; driver: string; tick: number; input: ControlInput };
 export interface RaceCommand {
   readonly session: string;

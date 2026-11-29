@@ -42,7 +42,12 @@ export const modeRegistry = {
   },
   custom: { title: 'Eigenes Rennen', field: 4, goal: 'laps', human: true },
 } as const;
-export type RaceChoice = { name: string; version: string; genome: string };
+export type RaceChoice = {
+  name: string;
+  version: string;
+  genome: string;
+  installed?: boolean;
+};
 export interface ModeSetup {
   practiceStart?: RaceConfig['practiceStart'];
   mode: RaceMode;

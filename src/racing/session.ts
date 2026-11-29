@@ -2,8 +2,8 @@ import { TrialCapture } from './trialCapture';
 import { canonical } from '../ai/schema';
 import { TICKS_PER_SECOND } from '../core/ticks';
 import type { DriverCommand, WorldFrame } from '../game/world';
-import { neutralControl, type ControlInput } from '../input/controlInput';
-import { freezeTree } from '../physics/vehicleTick';
+import { neutralControl } from '../input/controlInput';
+import { freezeTree, type TickCommand } from '../physics/vehicleTick';
 import { fingerprint } from '../runtime/fingerprint';
 import { createRaceWorld, type RaceModels } from './roster';
 import { RaceIncidents } from './incidents';
@@ -38,7 +38,8 @@ export class RaceSession {
   #commandSeq = 0;
   #events: RaceEvent[] = [];
   #eventDigest = '';
-  #input = new Map<string, ControlInput>();
+  #input = new Map<string, TickCommand>();
+  #resetKeys = false;
   #published: RaceSnapshot;
   #result: RaceResult | null = null;
   constructor(source: RaceConfig, models: RaceModels = new Map()) {
@@ -156,6 +157,7 @@ export class RaceSession {
         if (this.#paused || (!this.#active() && this.#phase !== 'countdown'))
           break;
         this.#paused = true;
+        this.#resetKeys = true;
         this.#input.clear();
         this.#emit(world.timeSeconds, { kind: 'pause' });
         return null;
@@ -190,6 +192,7 @@ export class RaceSession {
           if (d.status === 'running') d.finish(world.timeSeconds);
         this.#complete();
         return null;
+      case 'keyboard':
       case 'input': {
         if (
           !this.#active() ||
@@ -200,6 +203,31 @@ export class RaceSession {
           !world.frame.cars.some((c) => c.id === action.driver)
         )
           break;
+        if (action.kind === 'keyboard') {
+          const sample = action.sample;
+          if (
+            !sample?.buttons ||
+            ![
+              sample.buttons.forward,
+              sample.buttons.reverse,
+              sample.buttons.left,
+              sample.buttons.right,
+            ].every((v) => typeof v === 'boolean') ||
+            ![sample.suspended, sample.reset, sample.holdInterrupted].every(
+              (v) => v === undefined || typeof v === 'boolean',
+            )
+          )
+            break;
+          this.#input.set(action.driver, {
+            kind: 'keyboard',
+            sample: {
+              ...sample,
+              buttons: { ...sample.buttons },
+              reset: this.#resetKeys || sample.reset,
+            },
+          });
+          return null;
+        }
         const input = action.input;
         if (
           ![input.throttle, input.brake, input.steering].every(
@@ -213,7 +241,10 @@ export class RaceSession {
           !['forward', 'reverse'].includes(input.direction)
         )
           break;
-        this.#input.set(action.driver, { ...input });
+        this.#input.set(action.driver, {
+          kind: 'target',
+          request: { ...input },
+        });
         return null;
       }
       case 'recover': {
@@ -281,8 +312,13 @@ export class RaceSession {
     const { world } = this.#runtime;
     try {
       const commands = new Map<string, DriverCommand>();
-      for (const [id, request] of this.#input)
-        commands.set(id, { command: { kind: 'target', request } });
+      for (const [id, command] of this.#input) {
+        commands.set(id, { command });
+        if (command.kind === 'keyboard') {
+          this.#resetKeys = false;
+          this.#input.delete(id);
+        }
+      }
       const frame = world.step(commands);
       this.#vehicleTicks += frame.cars.length;
       const events: { time: number; data: RaceEventData }[] = [];

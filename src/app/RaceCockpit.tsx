@@ -62,6 +62,7 @@ export function RaceCockpit({
       last = 0,
       reported = 0,
       frames = 0,
+      acceleratedRemainder = 0,
       reportedTick = session.snapshot.tick,
       previous = session.snapshot.frame;
     const keys = attachBrowserKeyboard(window, document, (paused) => {
@@ -84,18 +85,11 @@ export function RaceCockpit({
         s.phase !== 'countdown' &&
         s.frame.cars.some((c) => c.id === human)
       ) {
-        const buttons = keys.readSample().buttons;
         raceClient.send({
-          kind: 'input',
+          kind: 'keyboard',
           driver: human,
           tick: s.tick + 1,
-          input: {
-            direction:
-              buttons.reverse && !buttons.forward ? 'reverse' : 'forward',
-            brake: Number(buttons.forward && buttons.reverse),
-            throttle: Number(buttons.forward !== buttons.reverse),
-            steering: Number(buttons.right) - Number(buttons.left),
-          },
+          sample: keys.readSample(),
         });
       }
       session.tick();
@@ -107,6 +101,7 @@ export function RaceCockpit({
         keys.setPaused(current.paused);
         if (current.paused) {
           clock.pause();
+          acceleratedRemainder = 0;
         } else clock.resume();
         let alpha = 1;
         if (headless) {
@@ -121,8 +116,28 @@ export function RaceCockpit({
               )
             );
           }
-        } else
-          alpha = clock.advanceFrame(ms / 1000, tick, live.current.rate).alpha;
+        } else if (
+          session.config.execution === 'accelerated' &&
+          !current.paused
+        ) {
+          const speed = live.current.rate,
+            end = performance.now() + 10;
+          const due =
+            acceleratedRemainder +
+            Math.min(250, last ? ms - last : 0) * 0.06 * speed;
+          const steps = speed === 0 ? Infinity : Math.floor(due);
+          acceleratedRemainder = due - Math.floor(due);
+          for (let n = 0; n < steps && performance.now() < end; n++) {
+            if (
+              !['countdown', 'racing', 'finishing'].includes(
+                session.snapshot.phase,
+              )
+            )
+              break;
+            tick();
+          }
+          alpha = speed === 0 ? 1 : acceleratedRemainder;
+        } else alpha = clock.advanceFrame(ms / 1000, tick).alpha;
         const s = session.snapshot;
         const focus =
           live.current.selected === 'leader'
@@ -141,6 +156,7 @@ export function RaceCockpit({
                 ?.ghost?.at((s.tick - 1 + alpha) / 60 - session.trial.origin)
             : null,
         );
+        if (canvas.current) canvas.current.dataset.worldTick = String(s.tick);
         frames++;
         last = ms;
         const ended = ['completed', 'cancelled', 'fault'].includes(s.phase);
@@ -305,9 +321,9 @@ export function RaceCockpit({
               value={rate}
               onChange={(e) => setRate(Number(e.target.value))}
             >
-              {[1, 2, 5, 10].map((n) => (
+              {[1, 2, 5, 10, 25, 50, 0].map((n) => (
                 <option key={n} value={n}>
-                  {n}×
+                  {n === 0 ? 'Max' : n + '×'}
                 </option>
               ))}
             </select>

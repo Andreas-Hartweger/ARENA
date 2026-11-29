@@ -57,7 +57,12 @@ export function missingModels(
   return config.roster.flatMap((p) => {
     const d = p.driver;
     return d.kind === 'neural' &&
-      !models.some((m) => m.version === d.version && m.genome === d.genome)
+      !models.some(
+        (m) =>
+          m.installed !== false &&
+          m.version === d.version &&
+          m.genome === d.genome,
+      )
       ? [p.name + ' · ' + d.version]
       : [];
   });

@@ -1,3 +1,11 @@
+import {
+  startMarker,
+  recoverInterrupted,
+  closedMarker,
+  pendingSession,
+  interruptedPrefix,
+  type SessionMarker,
+} from '../racing/sessionJournal';
 import { validateChallengeSource, type Challenge } from '../racing/challenges';
 import { canonical } from '../ai/schema';
 import {
@@ -7,7 +15,12 @@ import {
   type RaceSeries,
 } from '../racing/series';
 import { recordContext } from '../racing/results';
-import { readBestLap, readGhost, type BestLap } from '../racing/bestLaps';
+import {
+  allBestLaps,
+  readBestLap,
+  readGhost,
+  type BestLap,
+} from '../racing/bestLaps';
 import { ghostLimits, type GhostPlayback } from '../racing/ghost';
 import { TrainingDatabase } from '../storage/database';
 import {
@@ -34,6 +47,7 @@ export async function raceChoices(): Promise<RaceChoice[]> {
         name: 'S17-42 · Solo-Starter',
         version: starter.freeze.version,
         genome: starter.freeze.genome,
+        installed: !!(await db.get(starter.freeze.version)),
       });
     for (const p of await profiles(db))
       if (!p.trashedAt && !p.archived) {
@@ -67,18 +81,35 @@ export async function localResults() {
 export async function localBestLaps() {
   const db = await TrainingDatabase.open();
   try {
-    const rows = (await db.list('settings')).filter(
-      (r) => !r.imported && r.id.startsWith('settings:race-pb:'),
-    );
-    return (
-      await Promise.all(
-        rows.map((r) =>
-          readBestLap(db, r.id.slice('settings:race-pb:'.length)),
-        ),
-      )
-    ).filter((r): r is BestLap => !!r);
+    return await allBestLaps(db);
   } finally {
     db.close();
+  }
+}
+export async function localInterruptions() {
+  const db = await TrainingDatabase.open();
+  try {
+    if (!raceClient.session && (await db.get(pendingSession))) {
+      let owns = false;
+      try {
+        await db.acquire('race-recovery:' + crypto.randomUUID());
+        owns = true;
+      } catch (e) {
+        if (!/another tab|coordinated release/i.test(String(e))) throw e;
+      }
+      if (owns) await recoverInterrupted(db);
+    }
+    return await Promise.all(
+      (await db.list('settings'))
+        .filter((r) => !r.imported && r.id.startsWith(interruptedPrefix))
+        .map(async (r) => decode<SessionMarker>((await db.get(r.id))!)),
+    );
+  } finally {
+    try {
+      await db.release();
+    } finally {
+      db.close();
+    }
   }
 }
 export async function localSeries() {
@@ -111,6 +142,7 @@ class RaceClient {
     config: RaceConfig,
     seriesRequest?: number | string,
     challenge?: Challenge,
+    localModelsOnly = false,
   ) {
     if (this.#starting || this.#saving || this.#store)
       throw Error('Die aktuelle Sitzung zuerst abschließen oder verwerfen.');
@@ -131,6 +163,7 @@ class RaceClient {
     try {
       db = await TrainingDatabase.open();
       await db.acquire('race:' + crypto.randomUUID());
+      await recoverInterrupted(db);
       const series =
         typeof seriesRequest === 'string'
           ? await readSeries(db, seriesRequest)
@@ -149,6 +182,7 @@ class RaceClient {
           continue;
         const starter = releaseCatalog.Starter;
         if (
+          !localModelsOnly &&
           starter &&
           p.driver.version === starter.freeze.version &&
           !(await installedOfficial(db, 'Starter'))
@@ -183,8 +217,12 @@ class RaceClient {
           }
           this.references.set(context, { pb, ghost });
         }
-      if (series && typeof seriesRequest === 'number')
-        await db.commit([seriesObject(series)]);
+      await db.commit([
+        ...(series && typeof seriesRequest === 'number'
+          ? [seriesObject(series)]
+          : []),
+        startMarker(session, series),
+      ]);
       this.series = series;
       this.challenge = challenge;
       this.#sequence = 0;
@@ -229,16 +267,16 @@ class RaceClient {
       this.#sequence = 0;
     }
   }
-  repeatPractice() {
+  async repeatPractice() {
     if (
       this.session?.config.mode !== 'practice' ||
       !this.#store ||
       this.#saving
     )
       throw Error('Keine aktive Übung.');
-    this.send({ kind: 'restart' });
-    this.send({ kind: 'start' });
-    return this.session!;
+    const config = this.session.config;
+    await this.discard();
+    return this.start(config);
   }
   async save() {
     if (this.committed) return this.committed;
@@ -269,6 +307,10 @@ class RaceClient {
       !['cancelled', 'fault', 'completed'].includes(this.session.snapshot.phase)
     )
       this.send({ kind: 'cancel' });
+    if (this.#store && this.session) {
+      const remove = await closedMarker(this.#store, this.session.id);
+      if (remove.length) await this.#store.commit([], { remove });
+    }
     await this.#release();
     this.session = null;
     this.committed = null;

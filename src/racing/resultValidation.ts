@@ -1,6 +1,6 @@
 import type { RaceResult } from './contracts';
 import { prepareRaceConfig } from './config';
-import { eligibleLaps } from './results';
+import { eligibleLaps, recordContext } from './results';
 import { canonical } from '../ai/schema';
 import { bounded } from '../training/fitness';
 import { decode, type StoredObject, type StorePort } from '../storage/objects';
@@ -89,6 +89,27 @@ export function validateResult(result: RaceResult) {
     }
   }
 }
+export function checkLapWitness(
+  result: RaceResult,
+  expected: ReturnType<typeof eligibleLaps>[number],
+  value: StoredObject,
+) {
+  const actual = decode<typeof expected>(value);
+  if (canonical(expected) === canonical(actual)) return;
+  const driver = result.config.roster.find((p) => p.id === expected.driver)!;
+  const lap = result.drivers
+    .find((p) => p.id === expected.driver)!
+    .history.find((l) => l.lap === expected.lap)!;
+  const context = recordContext(
+    result.config,
+    driver,
+    expected.lap,
+    lap.start,
+    true,
+  );
+  if (canonical({ ...expected, context }) !== canonical(actual))
+    throw Error('Invalid race lap record');
+}
 export async function checkRaceObject(
   store: Pick<StorePort, 'get'>,
   value: StoredObject,
@@ -102,8 +123,8 @@ export async function checkRaceObject(
     const expected = eligibleLaps(result).find(
       (l) => id === refs[0] + ':' + l.driver + ':' + l.lap,
     );
-    if (!expected || canonical(expected) !== canonical(decode(value)))
-      throw Error('Invalid race lap record');
+    if (!expected) throw Error('Invalid race lap record');
+    checkLapWitness(result, expected, value);
     return;
   }
   const result = decode<RaceResult>(value);

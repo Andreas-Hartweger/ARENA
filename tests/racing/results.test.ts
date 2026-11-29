@@ -9,6 +9,17 @@ import {
   type RaceConfig,
   type RaceResult,
 } from '../../src/racing/contracts';
+import {
+  readBestLap,
+  allBestLaps,
+  prepareBestLaps,
+} from '../../src/racing/bestLaps';
+import {
+  jsonObject,
+  type StorePort,
+  type StoredObject,
+} from '../../src/storage/objects';
+import { prepareRaceConfig } from '../../src/racing/config';
 import { RaceSession } from '../../src/racing/session';
 const racer = {
   id: 'p',
@@ -74,6 +85,118 @@ it('compares laps only within an explicit approach, model, interaction and physi
     spread: 4,
     best: 8,
   });
+});
+it('recovers pre-index lap and sector records and separates identical model slots without rewriting old witnesses', async () => {
+  const session = new RaceSession(config);
+  session.command({
+    session: session.id,
+    sequence: 1,
+    action: { kind: 'start' },
+  });
+  for (let i = 0; i < 180; i++) session.tick();
+  session.command({
+    session: session.id,
+    sequence: 2,
+    action: { kind: 'finish' },
+  });
+  const base = session.result!;
+  const driver = {
+    kind: 'neural' as const,
+    version: 'version:test',
+    genome: 'a'.repeat(64),
+  };
+  const field = prepareRaceConfig({
+    ...config,
+    mode: 'aiRace',
+    objective: { kind: 'laps', laps: 1 },
+    roster: [0, 1].map((slot) => ({
+      ...racer,
+      driver,
+      slot,
+      id: 'ai-' + slot,
+    })),
+  });
+  const prior: RaceResult = {
+    ...base,
+    elapsedSeconds: 100,
+    work: { worldTicks: 6000, vehicleTicks: 12000 },
+    config: field.config,
+    configDigest: field.digest,
+    drivers: field.config.roster.map((p, i) => ({
+      ...base.drivers[0],
+      id: p.id,
+      history: [
+        {
+          lap: 1,
+          seconds: 60 + 6 * i,
+          sectors: [20 + i, 20 + 2 * i, 20 + 3 * i],
+        },
+      ],
+    })),
+    standings: field.config.roster.map((p, i) => ({
+      ...base.standings[0],
+      id: p.id,
+      status: 'finished',
+      rank: i + 1,
+      laps: 1,
+      rawTime: 60 + 6 * i,
+      correctedTime: 60 + 6 * i,
+    })),
+  };
+  const records = new Map<string, StoredObject>(),
+    db: StorePort = {
+      async get(id) {
+        return records.get(id);
+      },
+      async list() {
+        return [...records.values()].map((v) => v.meta);
+      },
+      async commit(rows) {
+        for (const v of rows) records.set(v.meta.id, v);
+        return 1;
+      },
+    };
+  const parent = 'record:race:' + prior.session;
+  await db.commit([
+    jsonObject('record', parent, prior, [driver.version], true),
+  ]);
+  const laps = eligibleLaps(prior),
+    oldKey = recordContext(
+      field.config,
+      field.config.roster[0],
+      1,
+      undefined,
+      true,
+    );
+  for (const lap of laps)
+    await db.commit([
+      jsonObject(
+        'record',
+        parent + ':' + lap.driver + ':1',
+        { ...lap, context: oldKey },
+        [parent],
+        true,
+      ),
+    ]);
+  const before = await allBestLaps(db);
+  expect(before.map((p) => p.seconds)).toEqual([60, 66]);
+  expect(new Set(before.map((p) => p.context)).size).toBe(2);
+  const slower = {
+    ...laps[0],
+    session: crypto.randomUUID(),
+    seconds: 70,
+    sectors: [25, 25, 20],
+  };
+  const update = await prepareBestLaps(db, [slower], null);
+  await db.commit(update.values, update.options);
+  expect((await readBestLap(db, laps[0].context))?.seconds).toBe(60);
+  expect(
+    (await readBestLap(db, laps[1].context))?.sectors.map((s) => s?.seconds),
+  ).toEqual([21, 22, 23]);
+  expect(await readBestLap(db, oldKey)).toBeNull();
+  expect((await allBestLaps(db)).sort((a, b) => a.seconds - b.seconds)).toEqual(
+    before,
+  );
 });
 it('retains completed laps for a classified DNF, excludes DSQ/Practice and has no record after Cancel', () => {
   const s = new RaceSession(config);

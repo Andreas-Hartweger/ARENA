@@ -10,49 +10,23 @@ import {
   type GhostInfo,
   ghostLimits,
 } from './ghost';
-import type { eligibleLaps } from './results';
 import type { TrialCapture } from './trialCapture';
-
-type Lap = ReturnType<typeof eligibleLaps>[number];
-type Sector = { seconds: number; record: string };
-export interface BestLap {
-  schema: 'arena.race.pb.v1';
-  context: string;
-  record: string;
-  seconds: number;
-  sectors: (Sector | null)[];
-  ghost: string | null;
-}
-const lapId = (l: Lap) =>
-  'record:race:' + l.session + ':' + l.driver + ':' + l.lap;
-const pointer = (context: string) => 'settings:race-pb:' + context;
+import {
+  historicalBestLaps,
+  indexedBestLap,
+  bestObject,
+  indexVersion,
+  pointer,
+  lapId,
+  type BestLap,
+  type Lap,
+} from './lapIndex';
+export { readBestLap, allBestLaps, type BestLap } from './lapIndex';
 function encodeGhost(data: GhostData) {
   let encoded = '';
   for (let i = 0; i < data.bytes.length; i += 12000)
     encoded += btoa(String.fromCharCode(...data.bytes.subarray(i, i + 12000)));
   return { info: data.info, encoding: 'float64le-base64.v1', samples: encoded };
-}
-export async function readBestLap(db: Pick<StorePort, 'get'>, context: string) {
-  const row = await db.get(pointer(context));
-  if (!row || row.meta.imported) return null;
-  const pb = decode<BestLap>(row);
-  const src = await db.get(pb.record);
-  if (
-    !src ||
-    src.meta.imported ||
-    pb.schema !== 'arena.race.pb.v1' ||
-    pb.context !== context ||
-    !row.meta.refs.includes(pb.record)
-  )
-    throw Error('Ungültiger Bestzeitverweis.');
-  const lap = decode<Lap>(src);
-  if (
-    lap.context !== context ||
-    lap.seconds !== pb.seconds ||
-    lapId(lap) !== pb.record
-  )
-    throw Error('Bestzeit passt nicht zur gespeicherten Runde.');
-  return pb;
 }
 export async function readGhost(db: Pick<StorePort, 'get'>, pb: BestLap) {
   if (!pb.ghost) return null;
@@ -100,8 +74,21 @@ export async function prepareBestLaps(
   const values: StoredObject[] = [],
     replace: string[] = [],
     remove: string[] = [];
+  const historical = await historicalBestLaps(db);
+  if (historical) {
+    values.push(jsonObject('settings', indexVersion, { version: 2 }, [], true));
+    replace.push(indexVersion);
+    for (const [context, pb] of historical) {
+      if (!groups.has(context)) {
+        values.push(bestObject(pb));
+        replace.push(pointer(context));
+      }
+    }
+  }
   for (const [context, group] of groups) {
-    const old = await readBestLap(db, context);
+    const old = historical
+      ? (historical.get(context) ?? null)
+      : await indexedBestLap(db, context);
     const best = group.reduce((a, b) => (b.seconds < a.seconds ? b : a)),
       improves = !old || best.seconds < old.seconds;
     const sectors = [...(old?.sectors ?? [null, null, null])];
@@ -113,7 +100,7 @@ export async function prepareBestLaps(
           changed = true;
         }
       });
-    if (!changed) continue;
+    if (!changed && !historical) continue;
     let ghost = old?.ghost ?? null;
     if (improves) {
       const retained = trial?.best.get(context);
@@ -149,19 +136,14 @@ export async function prepareBestLaps(
       }
     }
     const pb: BestLap = {
-      schema: 'arena.race.pb.v1',
+      schema: 'arena.race.pb.v2',
       context,
       record: improves ? lapId(best) : old.record,
       seconds: improves ? best.seconds : old.seconds,
       sectors,
       ghost,
     };
-    const refs = [
-      pb.record,
-      ...sectors.flatMap((s) => (s ? [s.record] : [])),
-      ...(ghost ? [ghost] : []),
-    ];
-    values.push(jsonObject('settings', pointer(context), pb, refs, true));
+    values.push(bestObject(pb));
     replace.push(pointer(context));
   }
   return { values, options: { replace, remove } };

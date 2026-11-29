@@ -86,6 +86,40 @@ it('holds human and AI at a common GO tick and replays at 30/60/144 FPS', () => 
   expect(run(30)).toEqual(run(60));
   expect(run(144)).toEqual(run(60));
 });
+it('applies tick-stamped keyboard edges and clears pedals on the first resumed tick', () => {
+  const s = new RaceSession(setup),
+    send = commands(s);
+  send({ kind: 'start' });
+  for (let i = 0; i < 180; i++) s.tick();
+  const key = (forward: boolean, reverse: boolean, holdInterrupted = false) => {
+    send({
+      kind: 'keyboard',
+      driver: 'player',
+      tick: s.snapshot.tick + 1,
+      sample: {
+        buttons: { forward, reverse, left: false, right: false },
+        holdInterrupted,
+      },
+    });
+    return s.tick().frame.cars.find((c) => c.id === 'player')!;
+  };
+  for (let i = 0; i < 17; i++) key(false, true);
+  expect(key(false, true, true).state.drive).toMatchObject({
+    direction: 'forward',
+    oppositeHeldTicks: 1,
+  });
+  for (let i = 0; i < 17; i++) key(false, true);
+  expect(
+    s.snapshot.frame.cars.find((c) => c.id === 'player')!.state.drive.direction,
+  ).toBe('reverse');
+  for (let i = 0; i < 16; i++) key(false, true);
+  expect(
+    s.snapshot.frame.cars.find((c) => c.id === 'player')!.input.throttle,
+  ).toBe(1);
+  send({ kind: 'pause' });
+  send({ kind: 'resume' });
+  expect(key(false, false).input.throttle).toBe(0);
+});
 it('pauses the clock, cancels without results and restarts with a clean identity', () => {
   const s = new RaceSession(setup),
     send = commands(s);

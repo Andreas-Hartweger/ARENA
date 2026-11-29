@@ -1,5 +1,6 @@
 import { challengeObject, type Challenge } from './challenges';
 import { advanceSeries, readSeries, seriesObject } from './series';
+import { closedMarker } from './sessionJournal';
 import { prepareBestLaps } from './bestLaps';
 import { canonical } from '../ai/schema';
 import { fingerprint } from '../runtime/fingerprint';
@@ -42,6 +43,7 @@ export async function saveRace(
     best.values.push(seriesObject(next));
     best.options.replace.push(next.id);
   }
+  best.options.remove.push(...(await closedMarker(db, session.id)));
   await db.commit([summary, ...laps, ...best.values], best.options);
   return id;
 }

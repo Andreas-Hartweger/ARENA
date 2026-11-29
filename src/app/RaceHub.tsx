@@ -22,6 +22,7 @@ import {
   raceClient,
   raceChoices,
   localResults,
+  localInterruptions,
   localBestLaps,
   localSeries,
 } from './raceClient';
@@ -40,6 +41,9 @@ export default function RaceHub({ route }: { route: string }) {
     [edited, setEdited] = useState<{ key: string; rows: Participant[] } | null>(
       null,
     ),
+    [interrupted, setInterrupted] = useState<
+      Awaited<ReturnType<typeof localInterruptions>>
+    >([]),
     [bests, setBests] = useState<BestLap[]>([]),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -51,9 +55,14 @@ export default function RaceHub({ route }: { route: string }) {
       const plans = await localSeries();
       if (active) setSeries(plans);
       if (route === 'records') {
-        const [r, b] = await Promise.all([localResults(), localBestLaps()]);
+        const [r, b, i] = await Promise.all([
+          localResults(),
+          localBestLaps(),
+          localInterruptions(),
+        ]);
         if (active) {
           setResults(r);
+          setInterrupted(i);
           setBests(b);
         }
       } else {
@@ -90,7 +99,7 @@ export default function RaceHub({ route }: { route: string }) {
   try {
     base = modeConfig(setup, models, certifiedRaceModels, gameFieldLimit);
     config =
-      edited?.key === canonical(base)
+      edited?.key === canonical(base.roster)
         ? prepareRaceConfig({ ...base, roster: edited!.rows }).config
         : base;
   } catch (e) {
@@ -100,11 +109,14 @@ export default function RaceHub({ route }: { route: string }) {
     c: RaceConfig,
     seriesRequest?: number | string,
     challenge?: Challenge,
+    localModelsOnly = false,
   ) {
     setBusy(true);
     setError('');
     try {
-      setSession(await raceClient.start(c, seriesRequest, challenge));
+      setSession(
+        await raceClient.start(c, seriesRequest, challenge, localModelsOnly),
+      );
       if (route === 'challenges') location.hash = '/racing';
     } catch (e) {
       setError(String(e));
@@ -180,7 +192,15 @@ export default function RaceHub({ route }: { route: string }) {
       <div className="lab-page">
         {error && <p role="alert">{error}</p>}
         {route === 'records' ? (
-          <RaceRecords results={results} bests={bests} series={series} />
+          <>
+            {interrupted.map((m) => (
+              <p key={m.session}>
+                Unterbrochene Fahrt · {m.session.slice(-8)}
+                {m.index !== null ? ' · Serienlauf ' + (m.index + 1) : ''}
+              </p>
+            ))}
+            <RaceRecords results={results} bests={bests} series={series} />
+          </>
         ) : route === 'challenges' ? (
           <RaceChallenges
             choices={choices}
@@ -192,9 +212,9 @@ export default function RaceHub({ route }: { route: string }) {
             key={session.id}
             session={session}
             onExit={() => setSession(null)}
-            onRepeat={() => {
+            onRepeat={async () => {
               try {
-                setSession(raceClient.repeatPractice());
+                setSession(await raceClient.repeatPractice());
               } catch (e) {
                 setError(String(e));
               }
@@ -486,17 +506,21 @@ export default function RaceHub({ route }: { route: string }) {
               {setup.mode === 'custom' && extra && base && (
                 <RaceRoster
                   rows={
-                    edited?.key === canonical(base) ? edited!.rows : base.roster
+                    edited?.key === canonical(base.roster)
+                      ? edited!.rows
+                      : base.roster
                   }
                   choices={choices}
-                  onChange={(rows) => setEdited({ key: canonical(base), rows })}
+                  onChange={(rows) =>
+                    setEdited({ key: canonical(base.roster), rows })
+                  }
                 />
               )}
               {setup.mode === 'custom' && (
                 <Presets
                   config={config}
                   choices={choices}
-                  start={(c) => void start(c)}
+                  start={(c) => void start(c, undefined, undefined, true)}
                 />
               )}
               {setup.mode === 'aiRace' && (

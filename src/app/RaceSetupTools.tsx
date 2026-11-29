@@ -2,11 +2,7 @@ import { useEffect, useState } from 'react';
 import { TrainingDatabase } from '../storage/database';
 import { jsonObject } from '../storage/objects';
 import { archiveLimits } from '../storage/archive';
-import {
-  installReleasedModel,
-  installedOfficial,
-} from '../storage/releasedModels';
-import { releaseCatalog } from '../storage/releaseCatalog';
+import { readVersion } from '../storage/library';
 import {
   makePreset,
   parsePreset,
@@ -140,13 +136,18 @@ export function Presets({
       const versions = p.config.roster.flatMap((p) =>
         p.driver.kind === 'neural' ? [p.driver.version] : [],
       );
-      const starter = releaseCatalog.Starter;
-      if (
-        starter &&
-        versions.includes(starter.freeze.version) &&
-        !(await installedOfficial(db, 'Starter'))
-      )
-        await installReleasedModel(db, 'Starter', starter);
+      for (const version of new Set(versions)) {
+        const stored = await readVersion(db, version);
+        if (
+          p.config.roster.some(
+            (row) =>
+              row.driver.kind === 'neural' &&
+              row.driver.version === version &&
+              row.driver.genome !== stored.genome.hash,
+          )
+        )
+          throw Error('Modell-Fingerabdruck der Vorlage stimmt nicht.');
+      }
       const id = 'settings:race-preset:' + p.checksum;
       await db.commit([jsonObject('settings', id, p, versions, true)]);
       setPresets(await storedPresets());
@@ -243,7 +244,10 @@ export function Presets({
             {preview.config.seed} · {preview.config.rules}
           </p>
           {missing.length > 0 && (
-            <p>Fehlende Versionen: {missing.join(', ')}</p>
+            <p>
+              Fehlende Versionen: {missing.join(', ')} ·{' '}
+              <a href="#/models">Modellbibliothek öffnen</a>
+            </p>
           )}
           <div className="race-actions">
             <button
