@@ -11,6 +11,7 @@ Für jeden aufgeführten Lauf liegt die Auswertung des letzten Champions auf den
 | [R3-301](evidence/development-r3-301.json)     | R3        |           13 |              7 / 2 |    9/24 |      6 |      6 |    77,693 s |     1 |            0 |
 | [R3-302](evidence/development-r3-302.json)     | R3        |           13 |              6 / 4 |   10/24 |      3 |      4 |    72,270 s |     0 |            1 |
 | [R4-A-401](evidence/development-r4-a-401.json) | R3        |            3 |              7 / 4 |   11/24 |      2 |      5 |    71,947 s |     0 |            4 |
+| [R4-A-402](evidence/development-r4-a-402.json) | R3        |            3 |              3 / 1 |    4/24 |      1 |      3 |    85,265 s |     0 |            0 |
 
 Schwer zählt Fälle mit fokalem Anprall ab 10 m/s im gesamten Horizont. Sauber zählt erfolgreiche Aufgaben ohne fokalen Fahrzeugkontaktcluster bis zum Ziel. Ein sauberer Sieg verlangt die spätere gültige Ankunft sämtlicher zugewiesener Gegner.
 
@@ -27,6 +28,7 @@ Neu und verloren zählen dieselben effektiven Startzustände gegenüber der Refe
 | R3-301   |               3 |               6 |                     6 |             17,726 | `676ad76b725dc04ae5aa42a667a6b7737ec20a5d20f023e647f772511e9980ba` |
 | R3-302   |               3 |               5 |                     7 |             11,131 | `efe0c30d7a493ddbb92996edb36abbe096a02badd07fc9d1881b86635b47e90f` |
 | R4-A-401 |               3 |               4 |                     8 |              8,504 | `7d9017305b133b7cb012ee067e4e499834d23aee19494ec8d5ba078bee9ea0ae` |
+| R4-A-402 |               0 |               8 |                     4 |             22,209 | `acedf86eb6e15d16c478fb6e72ff019b25931a48ed00f34f6dcb2dd6b9ef6c93` |
 
 ## Arbeitsmenge und Dauer
 
@@ -41,6 +43,7 @@ Die Segmentspalte nennt die vollständig veröffentlichten Generationen in jeder
 | R3-301   |           4 / 4 / 4 / 1 |          1.664 / 1.664 |     24.883.200 |       12,42 min |          33.388 |                12,78 min |           6,02 |  1.475,9 |
 | R3-302   |           4 / 4 / 4 / 1 |          1.664 / 1.664 |     24.883.200 |       13,43 min |          30.885 |                13,77 min |           5,39 |  1.433,4 |
 | R4-A-401 |                       3 |              384 / 384 |      5.529.600 |        2,47 min |          37.361 |                 2,81 min |           6,13 |  1.466,3 |
+| R4-A-402 |                       3 |              384 / 384 |      5.529.600 |        2,45 min |          37.686 |                 2,72 min |           6,19 |  1.476,1 |
 
 ## Gewöhnliches Konto je Abschluss
 
@@ -55,6 +58,7 @@ Alle Dreiergruppen sind Maschinenmillisekunden, Fahrzeugticks und reguläre foka
 | R3-301   |  7.469.048 / 176.529.600 / 8.320 | 120.000 / 0 / 0 |  26.970.952 / 63.470.400 / 15.680 |
 | R3-302   |  8.253.850 / 201.931.200 / 9.984 | 120.000 / 0 / 0 |  26.186.150 / 38.068.800 / 14.016 |
 | R4-A-401 | 8.435.041 / 207.979.200 / 10.368 | 120.000 / 0 / 0 |  26.004.959 / 32.020.800 / 13.632 |
+| R4-A-402 | 8.615.575 / 214.027.200 / 10.752 | 120.000 / 0 / 0 |  25.824.425 / 25.972.800 / 13.248 |
 
 ## Dauerhafte Modellgrenzen
 
@@ -65,6 +69,7 @@ Alle Dreiergruppen sind Maschinenmillisekunden, Fahrzeugticks und reguläre foka
 - R3-301, Seed 301, 8 Worker. Terminalcheckpoint `checkpoint:f712b301-aa31-4a6b-b571-fe17d69bfd94`, Objekt-SHA-256 `afe96873540732f8d8ca956e0e0dbc8b47ce2ce1a3e472f2c80548f0377b6091`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r3-301.json)
 - R3-302, Seed 302, 8 Worker. Terminalcheckpoint `checkpoint:c1a4c52a-9ac3-4b40-8fb3-49cf83d5836d`, Objekt-SHA-256 `30821f95dcf0f2e67ebae8a8d98b8f9bcb3f01e28a0004edc8a754756517717e`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r3-302.json)
 - R4-A-401, Seed 401, 8 Worker. Terminalcheckpoint `checkpoint:b5327699-ee04-4116-bfb8-028d62cd73c8`, Objekt-SHA-256 `d2d151c23037b16b6b8ec07b36627fc9d1f247dd6dc75f21ba84883c751b3bfe`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r4-a-401.json)
+- R4-A-402, Seed 402, 8 Worker. Terminalcheckpoint `checkpoint:77bbad8b-4b7d-4b31-8683-1c99febf25d1`, Objekt-SHA-256 `b50b66040349a457cc8a199c1b069976e377df1770e00e0ed331ee43c104ee69`. Quellstand `b90763e7d61088f438b8e9c4f2c60c64c7c5acc5`. [Fall- und Artefaktnachweis](evidence/development-r4-a-402.json)
 
 ## Ergebnisse der einzelnen Trainingsfahrten
 
@@ -79,6 +84,7 @@ Jede fokale Trainingsaufgabe zählt einmal. Ein zeitlicher Abbruch und das Ausbl
 | R3-301   |          1.664 |         206 |                    1.457 |               1 |                0 |                  106 |     0 |
 | R3-302   |          1.664 |         265 |                    1.396 |               3 |                0 |                  135 |     0 |
 | R4-A-401 |            384 |          34 |                      350 |               0 |                0 |                   27 |     0 |
+| R4-A-402 |            384 |          34 |                      347 |               3 |                0 |                   26 |     0 |
 
 ## Trainingsvergleich D10 und race-v1
 

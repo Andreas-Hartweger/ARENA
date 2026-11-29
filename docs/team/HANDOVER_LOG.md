@@ -161,3 +161,7 @@ Der zweite Curriculumfahrer erreichte 10/24 Erfolge und einen gezählten Überho
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 Die erste Curriculumreplikation fuhr 384 fokale Trainingsaufgaben in drei vollständigen Generationen der ersten Stufe. Auf den 24 Entwicklungskonstellationen erreichte der Fahrer 11 Ziele, fünf kontaktfreie Erfolge und vier regelkonform gezählte Überholungen. Zwei schwere Kontaktfälle blieben. Nach dem Panel standen 32.020.800 gewöhnliche Fahrzeugticks zur Verfügung. [R4-Ergebnisse und Referenz](../racing-game-modes/RESEARCH_RESULTS.md) **R4-A-401 abgeschlossen, R4-A-402 läuft.**
+
+## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
+
+Der zweite frische Seed erreichte nach drei Generationen der ersten Stufe 4/24 Entwicklungserfolge, drei kontaktfreie Erfolge und einen schweren Kontaktfall. Der erste Seed derselben Stufe erreichte 11/24 bei zwei schweren Fällen. Das gewöhnliche Konto enthielt nach acht vollständigen Läufen noch 25.972.800 Fahrzeugticks. [R4-Ergebnisse und Ressourcen](../racing-game-modes/RESEARCH_RESULTS.md) **Beide Curriculumreplikationen sind abgeschlossen. R4-B-401 misst jetzt die feste Rennfitness.**
