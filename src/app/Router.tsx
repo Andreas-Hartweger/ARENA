@@ -11,7 +11,7 @@ export function Router() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
-  if (/^#\/(racing|records)(?:\?|$)/.test(hash))
+  if (/^#\/(racing|records|challenges)(?:\?|$)/.test(hash))
     return (
       <Suspense
         fallback={<main role="status">Rennbetrieb wird geladen …</main>}

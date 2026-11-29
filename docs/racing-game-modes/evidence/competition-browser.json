@@ -1,0 +1,258 @@
+{
+  "source": "a453ec0f55e81c06f9b4518e099f2bfc233bc60b",
+  "sourceTree": "cb30651c8033b09850f760d9ec04262c6f93f5ff42db5e0df6b18deedba4c903",
+  "browser": "151.0.7922.34",
+  "proof": {
+    "beforeBlur": "player · Gas 100 % · Bremse 0 % · Lenkwinkel 0.0°",
+    "afterResume": "player · Gas 0 % · Bremse 0 % · Lenkwinkel 0.0°",
+    "free": {
+      "id": "6e04063f-affe-4a95-8d9c-89011ad6dc46",
+      "elapsed": 1.1833333333333333,
+      "distance": 0.7771490627331685,
+      "events": "f6a1439f9ebb0e1eee18b761bd6cfd04a19d1d4f6a050b33c0db0d74d6a9a212"
+    },
+    "diagnostic": "0–100 km/h in 3.817 s · Bremsweg aus 100 km/h 31.175 m · Höchstgeschwindigkeit 248.341 km/h",
+    "researchFields": [
+      {
+        "field": 2,
+        "objective": {
+          "kind": "laps",
+          "laps": 1
+        },
+        "id": "7a7f327f-c482-4386-a520-47a51ec60ecb",
+        "elapsed": 116.33333333333333,
+        "digest": "a04290460e9e874b4a6dd28369f7b7339505afb2627d8a4af6e85f872524b8c4",
+        "standings": [
+          {
+            "id": "ai-02",
+            "status": "finished",
+            "rank": 1,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 58.36088960869673,
+            "correctedTime": 58.36088960869673,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": 55.82475334062015,
+            "validLap": true
+          },
+          {
+            "id": "ai-01",
+            "status": "finished",
+            "rank": 2,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 116.32552038620894,
+            "correctedTime": 116.32552038620894,
+            "gapSeconds": 57.3360821700854,
+            "lapsBehind": 0,
+            "bestLap": 113.82911817437217,
+            "validLap": true
+          }
+        ],
+        "genomes": [
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        ]
+      },
+      {
+        "field": 4,
+        "objective": {
+          "kind": "timed",
+          "minutes": 1
+        },
+        "id": "ae050d17-4433-4500-b937-97615185da04",
+        "elapsed": 181.9,
+        "digest": "75f42f06289e4952066aa99636daf49a853e23a71054145056ad7f094792ecab",
+        "standings": [
+          {
+            "id": "ai-02",
+            "status": "finished",
+            "rank": 1,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 61.89400071346397,
+            "correctedTime": 61.89400071346397,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": 58.785275443626894,
+            "validLap": true
+          },
+          {
+            "id": "ai-04",
+            "status": "finished",
+            "rank": 2,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 71.48905444436907,
+            "correctedTime": 71.48905444436907,
+            "gapSeconds": 8.56073566974191,
+            "lapsBehind": 0,
+            "bestLap": 64.51687714094055,
+            "validLap": true
+          },
+          {
+            "id": "ai-01",
+            "status": "finished",
+            "rank": 3,
+            "laps": 1,
+            "progressM": 0,
+            "rawTime": 79.70476393434467,
+            "correctedTime": 79.70476393434467,
+            "gapSeconds": 16.527127054428334,
+            "lapsBehind": 0,
+            "bestLap": 76.82989804131553,
+            "validLap": true
+          },
+          {
+            "id": "ai-03",
+            "status": "dnf",
+            "rank": 4,
+            "laps": 0,
+            "progressM": 0,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 1,
+            "bestLap": null,
+            "validLap": false
+          }
+        ],
+        "genomes": [
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        ]
+      },
+      {
+        "field": 8,
+        "objective": {
+          "kind": "laps",
+          "laps": 1
+        },
+        "id": "1a1d1e8e-eaf5-458d-89b7-e4c2e0aada76",
+        "elapsed": 240,
+        "digest": "ac07d4ddea42956c4fdd03c1c1ee516d87c5c137f72fec370194181fa113dca3",
+        "standings": [
+          {
+            "id": "ai-02",
+            "status": "dnf",
+            "rank": 1,
+            "laps": 0,
+            "progressM": 620.8481099549813,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": 0,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": true
+          },
+          {
+            "id": "ai-01",
+            "status": "dnf",
+            "rank": 2,
+            "laps": 0,
+            "progressM": 79.9010237046615,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": -0.20472954623424355,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": true
+          },
+          {
+            "id": "ai-04",
+            "status": "dnf",
+            "rank": 3,
+            "laps": 0,
+            "progressM": 59.616192559608976,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": 4.002719388846323,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": true
+          },
+          {
+            "id": "ai-06",
+            "status": "dnf",
+            "rank": 4,
+            "laps": 0,
+            "progressM": 1.9254537489464383,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": 21.635529046331055,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": true
+          },
+          {
+            "id": "ai-03",
+            "status": "dnf",
+            "rank": 5,
+            "laps": 0,
+            "progressM": 0,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": false
+          },
+          {
+            "id": "ai-05",
+            "status": "dnf",
+            "rank": 6,
+            "laps": 0,
+            "progressM": -7.438498045546339,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": false
+          },
+          {
+            "id": "ai-08",
+            "status": "dnf",
+            "rank": 7,
+            "laps": 0,
+            "progressM": -35.06747285007759,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": false
+          },
+          {
+            "id": "ai-07",
+            "status": "dnf",
+            "rank": 8,
+            "laps": 0,
+            "progressM": -37.98654207746972,
+            "rawTime": null,
+            "correctedTime": null,
+            "gapSeconds": null,
+            "lapsBehind": 0,
+            "bestLap": null,
+            "validLap": false
+          }
+        ],
+        "genomes": [
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+          "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc"
+        ]
+      }
+    ],
+    "trainingOwnership": "Paused → Library → race start rejected → same paused training → explicit cancellation"
+  },
+  "errors": []
+}

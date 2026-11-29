@@ -15,6 +15,19 @@ export function validateResult(result: RaceResult) {
   )
     throw Error('Invalid race header');
   bounded(result.elapsedSeconds, 0, Number.MAX_SAFE_INTEGER, 'elapsed');
+  if (result.work) {
+    const ticks = result.work.worldTicks;
+    bounded(ticks, 0, Number.MAX_SAFE_INTEGER, 'world ticks', true);
+    bounded(
+      result.work.vehicleTicks,
+      ticks,
+      ticks * result.config.roster.length,
+      'vehicle ticks',
+      true,
+    );
+    if (Math.abs(ticks / 60 - result.elapsedSeconds) > 1e-8)
+      throw Error('Invalid race resource receipt');
+  }
   const ids = new Set(result.config.roster.map((p) => p.id));
   for (const rows of [result.standings, result.drivers]) {
     if (

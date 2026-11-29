@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**GM-004 bis GM-007 · Vergleichsrennen, Presets und Ziele.** Zeitfahr-Ghost und Bestzeit auf sauberem Stand c6de8a1 mit Chromium geprüft. 1718 Datensätze, 57,2112652448 s gültige Runde, zeitgleiches Rematch behielt den ursprünglichen Bestzeitbeleg. [Zeitfahren und D13](../racing-game-modes/TIME_TRIAL.md)
+**QA-A01 · Worker-Vergleich und Vorbereitung der Rennforschung.** Seriencursor, Vorlagen und Herausforderungen lokal umgesetzt. 290 Tests und Produktionsbuild bestanden. Der Quotenfehler im dritten Serienlauf erhielt beide Vorgänger. Die nächste Compute-Entscheidung folgt dem gemessenen Worker-Vergleich, das Modellgate ist offen. [Spielmodus-Nachweise](../racing-game-modes/COMPETITION_MODES.md)
 
 ## Batch 02D · Abgenommen
 

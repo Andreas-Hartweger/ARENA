@@ -1,3 +1,11 @@
+import { validateChallengeSource, type Challenge } from '../racing/challenges';
+import { canonical } from '../ai/schema';
+import {
+  createSeries,
+  readSeries,
+  seriesObject,
+  type RaceSeries,
+} from '../racing/series';
 import { recordContext } from '../racing/results';
 import { readBestLap, readGhost, type BestLap } from '../racing/bestLaps';
 import { ghostLimits, type GhostPlayback } from '../racing/ghost';
@@ -73,7 +81,21 @@ export async function localBestLaps() {
     db.close();
   }
 }
+export async function localSeries() {
+  const db = await TrainingDatabase.open();
+  try {
+    return await Promise.all(
+      (await db.list('series'))
+        .filter((m) => !m.imported && m.id.startsWith('series:race:'))
+        .map((m) => readSeries(db, m.id)),
+    );
+  } finally {
+    db.close();
+  }
+}
 class RaceClient {
+  series: RaceSeries | null = null;
+  challenge: Challenge | undefined;
   readonly references = new Map<
     string,
     { pb: BestLap; ghost: GhostPlayback | null }
@@ -85,7 +107,11 @@ class RaceClient {
   #saving: Promise<string> | null = null;
   #sequence = 0;
   committed: string | null = null;
-  async start(config: RaceConfig) {
+  async start(
+    config: RaceConfig,
+    seriesRequest?: number | string,
+    challenge?: Challenge,
+  ) {
     if (this.#starting || this.#saving || this.#store)
       throw Error('Die aktuelle Sitzung zuerst abschließen oder verwerfen.');
     if (config.roster.length > gameFieldLimit)
@@ -105,6 +131,18 @@ class RaceClient {
     try {
       db = await TrainingDatabase.open();
       await db.acquire('race:' + crypto.randomUUID());
+      const series =
+        typeof seriesRequest === 'string'
+          ? await readSeries(db, seriesRequest)
+          : typeof seriesRequest === 'number'
+            ? createSeries(config, seriesRequest)
+            : null;
+      if (
+        series &&
+        canonical(series.plan[series.results.length]) !== canonical(config)
+      )
+        throw Error('Seriencursor oder Startkonfiguration hat sich geändert.');
+      if (challenge) await validateChallengeSource(db, challenge, config);
       const models = new Map<string, Genome>();
       for (const p of config.roster) {
         if (p.driver.kind !== 'neural' || models.has(p.driver.version))
@@ -145,6 +183,10 @@ class RaceClient {
           }
           this.references.set(context, { pb, ghost });
         }
+      if (series && typeof seriesRequest === 'number')
+        await db.commit([seriesObject(series)]);
+      this.series = series;
+      this.challenge = challenge;
       this.#sequence = 0;
       this.committed = null;
       this.session = session;
@@ -204,9 +246,14 @@ class RaceClient {
     const db = this.#store,
       s = this.session;
     if (!s || !db) throw Error('Rennsitzung fehlt.');
-    this.#saving = saveRace(db, s)
+    this.#saving = saveRace(db, s, this.series?.id, this.challenge)
       .then(async (id) => {
         this.committed = id;
+        if (this.series)
+          this.series = {
+            ...this.series,
+            results: [...this.series.results, id],
+          };
         await this.#release();
         return id;
       })

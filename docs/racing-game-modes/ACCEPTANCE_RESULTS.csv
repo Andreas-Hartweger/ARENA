@@ -51,7 +51,7 @@ AC-A049,AI-002,D15.5.10,Race Fitness,Gültige Ankunft dominiert Fehlversuch; kei
 AC-A050,AI-001,D15.5.11,Opponent Library,Gegnerhash bleibt über gesamte Generation gleich.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
 AC-A051,AI-002,D15.5.12,Competitive Learning,Kein Gewichtsupdate beim Gegner während einer Bewertung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
 AC-A052,AI-003,D15.5.13,Competitive Benchmark,Getauschte Gridplätze und gleiche Seeds; keine vier unabhängigen Samples aus einem Rennen behaupten.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A053,AI-001,D15.5.14,Driving Style,Speed-Profil ohne Verhaltensbeleg erzeugt kein Aggressiv-Label.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A053,AI-001,D15.5.14,Driving Style,Speed-Profil ohne Verhaltensbeleg erzeugt kein Aggressiv-Label.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A054,AI-004,D15.5.15,Race Capability Gate,"Grenzfälle 17/24, 7/12, 1 schwerer Kontakt und Kontaktquote unter Grenze jeweils abweisen.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/RESEARCH_PROTOCOL.md
 AC-A055,AI-003,D15.5.16,Research Budget,Budgetledger stoppt vor nächster Generation; Retry und alle aktiven Fahrzeuge zählen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A056,AI-001,D15.5.17,Super-KI Racing,Roadmap vollständig; keine neuen Pflichtimplementierungen im 03A-Scope.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
@@ -113,7 +113,7 @@ AC-A111,GM-002,D16.2.9,Vehicle Test Lab,Kalibrierwerte unverändert; Testmodus a
 AC-A112,GM-002,D16.2.10,AI Practice,Modellhash vor/nach Test gleich.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A113,GM-002,D16.2.11,Interactive Scenarios,Stehender Gegner gültig platziert; keine unphysische Materialisierung im Fahrzeug.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/DRIVING_MODES.md
 AC-A114,GM-002,D16.2.12,Driving Results,Free Drive Ergebnis zählt keine Rennniederlage; Export konsistent.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/DRIVING_MODES.md
-AC-A115,GM-003,D16.3.1,Time Trial Objectives,"Einzelrunde endet bei Erfolg/Limit, Continuous bleibt aktiv bis Finish.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A115,GM-003,D16.3.1,Time Trial Objectives,"Einzelrunde endet bei Erfolg/Limit, Continuous bleibt aktiv bis Finish.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A116,GM-003,D16.3.2,Start Contract,Startanfahrt nicht in Rundenzeit; rollender Vorteil nicht in falsche Kategorie.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/TIME_TRIAL.md
 AC-A117,GM-003,D16.3.3,Validity Gate,Gate-Skip/Reset/ungültige Fahrt keine PB.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A118,GM-003,D16.3.4,Finalization,Continuous Finish vs Cancel nach gültiger Runde unterscheiden.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
@@ -138,9 +138,9 @@ AC-A136,GM-004,D16.4.10,Rematch,"Gleicher Setup-Digest, neue ID; neue Grid-Varia
 AC-A137,GM-004,D16.4.11,Driver Handover,Versuch Human→AI im Standard wird abgewiesen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A138,GM-004,D16.4.12,Future Human AI,"Roadmap, keine angeblich fertige adaptive Super-KI.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A139,GM-005,D16.5.1,AI Competition,2er/4er/8er und gültige Zeitrennen vollständig ausführen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/DRIVING_MODES.md
-AC-A140,GM-005,D16.5.2,Competition Roster,"Historischer Fahrer inkompatibel → klare Meldung, kein Ersatz.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A141,GM-005,D16.5.3,Paired Protocol,"Jedes Modell einmal je Startplatz, gleicher Szenariovertrag.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A142,GM-005,D16.5.4,Series,"Fehler in Session3 erhält gespeicherte Session1/2, keine Doppelzählung bei Resume.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A140,GM-005,D16.5.2,Competition Roster,"Historischer Fahrer inkompatibel → klare Meldung, kein Ersatz.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A141,GM-005,D16.5.3,Paired Protocol,"Jedes Modell einmal je Startplatz, gleicher Szenariovertrag.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A142,GM-005,D16.5.4,Series,"Fehler in Session3 erhält gespeicherte Session1/2, keine Doppelzählung bei Resume.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A143,GM-005,D16.5.5,Speed Control,Wechsel 1→10→1 ergibt gleiche Welt und Timing.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A144,GM-005,D16.5.6,Render Independent,Wechsel erhält Session-ID und Zustand oder wird eindeutig abgelehnt.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A145,GM-005,D16.5.7,Spectator Cameras,"Fahrerwechsel nur Darstellung, kein Steuerungswechsel.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
@@ -149,27 +149,27 @@ AC-A147,GM-005,D16.5.9,Debug Step,Ein Schritt aktualisiert alle Fahrer und genau
 AC-A148,GM-005,D16.5.10,Competitive Dashboard,Fiktive/fehlende Werte nicht als real ausgeben; Serienaggregation korrekt.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A149,GM-005,D16.5.11,Competition Lifecycle,"Race und Benchmark unveränderte Genome, kein Zertifikat aus freiem Spiel.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A150,GM-005,D16.5.12,Intelligence League,Roadmap erfasst und Scope bleibt begrenzt.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A151,GM-006,D16.6.1,Advanced Configuration,Beide Ansichten liefern bei gleichen Werten denselben Setup-Digest.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A152,GM-006,D16.6.2,Race Objectives,"Grenzwerte 1/100, 1/60min gültig, außerhalb Reject.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A153,GM-006,D16.6.3,Roster Builder,"Duplizierte Modellinstanz ok, doppelte Instanz-ID nicht.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A154,GM-006,D16.6.4,Content Assignment,Fehlende Version verhindert Start.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A155,GM-006,D16.6.5,Custom Grid,Manuelles doppeltes Slot oder ungültiger Platz blockiert.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A151,GM-006,D16.6.1,Advanced Configuration,Beide Ansichten liefern bei gleichen Werten denselben Setup-Digest.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A152,GM-006,D16.6.2,Race Objectives,"Grenzwerte 1/100, 1/60min gültig, außerhalb Reject.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A153,GM-006,D16.6.3,Roster Builder,"Duplizierte Modellinstanz ok, doppelte Instanz-ID nicht.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A154,GM-006,D16.6.4,Content Assignment,Fehlende Version verhindert Start.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A155,GM-006,D16.6.5,Custom Grid,Manuelles doppeltes Slot oder ungültiger Platz blockiert.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A156,GM-006,D16.6.6,Ruleset Editor,Custom kann keine Gate-Skips zu regulären Rekorden machen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A157,GM-006,D16.6.7,Interaction Setup,Kontaktfreie Konfiguration eigener Vergleichskontext und korrekte Sensorpolicy.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A158,GM-006,D16.6.8,Seed System,UI-Zufall oder Kameraänderung verschiebt Grid-RNG nicht.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A159,GM-006,D16.6.9,Execution Setup,Menschlicher Headless/Accelerated Rekordstart abweisen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A160,GM-006,D16.6.10,Preset Registry,Fehlende Abhängigkeit/Script/inkompatible Version abweisen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A159,GM-006,D16.6.9,Execution Setup,Menschlicher Headless/Accelerated Rekordstart abweisen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A160,GM-006,D16.6.10,Preset Registry,Fehlende Abhängigkeit/Script/inkompatible Version abweisen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A161,GM-006,D16.6.11,Preflight,"Configänderung nach Start abgewiesen, Kameraoption erlaubt.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A162,GM-006,D16.6.12,World Sandbox,Roadmap und Nicht-Scope überprüft.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A163,GM-007,D16.7.1,Difficulty Classification,Unzuverlässig langsam ≠ automatisch geeigneter Beginner.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A164,GM-007,D16.7.2,Difficulty Registry,Nicht belegte Stufe nicht auswählbar.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A164,GM-007,D16.7.2,Difficulty Registry,Nicht belegte Stufe nicht auswählbar.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A165,GM-007,D16.7.3,Calibration,Stufenreihenfolge mit Vergleichsbelegen; bei widersprüchlicher Evidenz offen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A166,GM-007,D16.7.4,Capabilities/Style/Objectives,Speed-Profil allein beweist weder Aggressivität noch Schwierigkeit.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A166,GM-007,D16.7.4,Capabilities/Style/Objectives,Speed-Profil allein beweist weder Aggressivität noch Schwierigkeit.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A167,GM-007,D16.7.5,Opponent Composition,Automatische Mischung nachvollziehbar und reproduzierbar.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A168,GM-007,D16.7.6,Adaptive Challenge,"Spielergebnis kann Empfehlung ändern, nicht laufenden Gegner.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A169,GM-007,D16.7.7,Asymmetric Competition,Ungleiche Bedingungen nicht in Standardrekord aufnehmen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A170,GM-007,D16.7.8,Challenge Objectives,Pass/Fail/Invalid bei definiertem Ziel korrekt.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
-AC-A171,GM-007,D16.7.9,Achievements,Ungültige schnelle Fahrt keine Auszeichnung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A170,GM-007,D16.7.8,Challenge Objectives,Pass/Fail/Invalid bei definiertem Ziel korrekt.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A171,GM-007,D16.7.9,Achievements,Ungültige schnelle Fahrt keine Auszeichnung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A172,GM-007,D16.7.10,Content Access,Karrierefortschritt kann Modellzertifizierung nicht ersetzen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A173,GM-007,D16.7.11,Accessible Racing,Einsteigerhilfe verändert Physik nicht heimlich.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A174,GM-007,D16.7.12,Universal Challenge,Roadmap enthält alle Ziele und unabhängige Teststrategie.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
@@ -215,8 +215,8 @@ AC-A213,GM-002,D16.2.4,Focus/keys,Focus loss clears pressed input; after resume 
 AC-A214,GM-003,D16.8.12,Ghost exact boundaries,"Record interpolated start/end even off sample grid, shortest-arc orientation interpolation; max120000+bounded endpoints and 8MiB, no out-of-range time.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Belegt,docs/racing-game-modes/TIME_TRIAL.md
 AC-A215,GM-003,D16.3.8,Delta repeated progress,"Reference first certified passage, current backward/unprojectable invalid => unavailable; no fabricated improvement.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,
 AC-A216,GM-004,D16.4.5,No hidden boosts,Compare vehicle spec and controller pipeline at different player ranks; no rubber banding or hidden AI data.,Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,
-AC-A217,GM-005,D16.5.4,Series cursor,"Fail session 3, retry only according to plan; 1/2 not double written, no 33rd entry.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,
-AC-A218,GM-006,D16.6.10,Preset integrity,Unknown schemas/oversize/path/script/duplicate ID; no code execution or silent dependency substitution.,Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,
+AC-A217,GM-005,D16.5.4,Series cursor,"Fail session 3, retry only according to plan; 1/2 not double written, no 33rd entry.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
+AC-A218,GM-006,D16.6.10,Preset integrity,Unknown schemas/oversize/path/script/duplicate ID; no code execution or silent dependency substitution.,Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Belegt,docs/racing-game-modes/COMPETITION_MODES.md
 AC-A219,GM-007,D16.7.3,Calibration provenance,"Different seed/start rotation, measured opponent set; no final holdout labels used for tuning.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,
 AC-A220,QA-A01,D16.8.14,Core benchmark,"3 measured replicates >=5s per supported field 1/2/4/8/16, warmup; normal/dense/contact; actual throughput, p95 and parity; >15% regression investigate.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Belegt,docs/racing-game-modes/CORE_PERFORMANCE.md
 AC-A221,QA-A02,D16.8.14,Visible reference,"Normal eight-car case median FPS >=30 and p95 frame time <=50ms, verified near-real-time 60Hz sim; hardware/viewport/settings recorded; otherwise blocker not reduced physics.",Pflicht bzw. dokumentierte bedingte Verfügbarkeit,Offen,

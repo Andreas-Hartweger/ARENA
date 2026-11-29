@@ -1,3 +1,5 @@
+import { challengeObject, type Challenge } from './challenges';
+import { advanceSeries, readSeries, seriesObject } from './series';
 import { prepareBestLaps } from './bestLaps';
 import { canonical } from '../ai/schema';
 import { fingerprint } from '../runtime/fingerprint';
@@ -8,7 +10,12 @@ import type { RaceSession } from './session';
 import { eligibleLaps } from './results';
 import { validateResult } from './resultValidation';
 
-export async function saveRace(db: StorePort, session: RaceSession) {
+export async function saveRace(
+  db: StorePort,
+  session: RaceSession,
+  seriesId?: string,
+  challenge?: Challenge,
+) {
   const result = session.result;
   if (!result || session.snapshot.phase !== 'completed')
     throw Error('Race has no completed result');
@@ -29,6 +36,12 @@ export async function saveRace(db: StorePort, session: RaceSession) {
   );
   const summary = jsonObject('record', id, result, modelVersions, true);
   // The existing D13 writer fences the whole transaction and verifies immutable IDs byte-for-byte.
+  if (challenge) best.values.push(challengeObject(challenge, result));
+  if (seriesId) {
+    const next = advanceSeries(await readSeries(db, seriesId), result);
+    best.values.push(seriesObject(next));
+    best.options.replace.push(next.id);
+  }
   await db.commit([summary, ...laps, ...best.values], best.options);
   return id;
 }

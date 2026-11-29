@@ -33,6 +33,7 @@ export class RaceSession {
   #phase: RacePhase = 'ready';
   #paused = false;
   #remaining = countdown;
+  #vehicleTicks = 0;
   #eventSeq = 0;
   #commandSeq = 0;
   #events: RaceEvent[] = [];
@@ -124,6 +125,10 @@ export class RaceSession {
       config: this.#source,
       configDigest: this.#runtime.digest,
       elapsedSeconds: this.#runtime.world.timeSeconds,
+      work: {
+        worldTicks: this.#runtime.world.frame.index,
+        vehicleTicks: this.#vehicleTicks,
+      },
       standings: classify(this.#director.drivers.values()),
       eventDigest: this.#eventDigest,
       drivers: Array.from(this.#director.drivers.values(), (d) => ({
@@ -279,6 +284,7 @@ export class RaceSession {
       for (const [id, request] of this.#input)
         commands.set(id, { command: { kind: 'target', request } });
       const frame = world.step(commands);
+      this.#vehicleTicks += frame.cars.length;
       const events: { time: number; data: RaceEventData }[] = [];
       const at = (time: number, data: RaceEventData) => {
         events.push({ time, data });

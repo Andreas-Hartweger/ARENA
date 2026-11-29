@@ -7,6 +7,14 @@ import {
   type ModeSetup,
   type RaceChoice,
 } from '../racing/modes';
+import { RaceRoster, Presets } from './RaceSetupTools';
+import { prepareRaceConfig } from '../racing/config';
+import { assignGrid } from '../racing/roster';
+import { canonical } from '../ai/schema';
+import type { RaceSeries } from '../racing/series';
+import type { Participant } from '../racing/contracts';
+import { RaceChallenges } from './RaceChallenges';
+import type { Challenge } from '../racing/challenges';
 import { RaceCockpit } from './RaceCockpit';
 import { RaceRecords } from './RaceResults';
 import type { BestLap } from '../racing/bestLaps';
@@ -15,6 +23,7 @@ import {
   raceChoices,
   localResults,
   localBestLaps,
+  localSeries,
 } from './raceClient';
 import { certifiedRaceModels, gameFieldLimit } from '../racing/releases';
 import '../styles/training.css';
@@ -26,6 +35,11 @@ export default function RaceHub({ route }: { route: string }) {
     [selected, setSelected] = useState<string[]>([]);
   const [session, setSession] = useState(raceClient.session),
     [results, setResults] = useState<RaceResult[]>([]),
+    [series, setSeries] = useState<RaceSeries[]>([]),
+    [count, setCount] = useState(1),
+    [edited, setEdited] = useState<{ key: string; rows: Participant[] } | null>(
+      null,
+    ),
     [bests, setBests] = useState<BestLap[]>([]),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -34,6 +48,8 @@ export default function RaceHub({ route }: { route: string }) {
   useEffect(() => {
     let active = true;
     const update = async () => {
+      const plans = await localSeries();
+      if (active) setSeries(plans);
       if (route === 'records') {
         const [r, b] = await Promise.all([localResults(), localBestLaps()]);
         if (active) {
@@ -42,6 +58,10 @@ export default function RaceHub({ route }: { route: string }) {
         }
       } else {
         const c = await raceChoices();
+        if (route === 'challenges') {
+          const b = await localBestLaps();
+          if (active) setBests(b);
+        }
         if (active) {
           setChoices(c);
           setSelected((ids) =>
@@ -64,18 +84,28 @@ export default function RaceHub({ route }: { route: string }) {
   const models = selected.flatMap((id) =>
     choices.filter((m) => m.version === id),
   );
+  let base: RaceConfig | undefined;
   let config: RaceConfig | undefined,
     reason = '';
   try {
-    config = modeConfig(setup, models, certifiedRaceModels, gameFieldLimit);
+    base = modeConfig(setup, models, certifiedRaceModels, gameFieldLimit);
+    config =
+      edited?.key === canonical(base)
+        ? prepareRaceConfig({ ...base, roster: edited!.rows }).config
+        : base;
   } catch (e) {
     reason = e instanceof Error ? e.message : String(e);
   }
-  async function start(c: RaceConfig) {
+  async function start(
+    c: RaceConfig,
+    seriesRequest?: number | string,
+    challenge?: Challenge,
+  ) {
     setBusy(true);
     setError('');
     try {
-      setSession(await raceClient.start(c));
+      setSession(await raceClient.start(c, seriesRequest, challenge));
+      if (route === 'challenges') location.hash = '/racing';
     } catch (e) {
       setError(String(e));
     } finally {
@@ -137,6 +167,12 @@ export default function RaceHub({ route }: { route: string }) {
         >
           Ergebnisse
         </a>
+        <a
+          href="#/challenges"
+          aria-current={route === 'challenges' ? 'page' : undefined}
+        >
+          Herausforderungen
+        </a>
         <a href="#/models">Modelle</a>
         <a href="#/training">Trainingslabor</a>
         <a href="#/">First Drive</a>
@@ -144,7 +180,13 @@ export default function RaceHub({ route }: { route: string }) {
       <div className="lab-page">
         {error && <p role="alert">{error}</p>}
         {route === 'records' ? (
-          <RaceRecords results={results} bests={bests} />
+          <RaceRecords results={results} bests={bests} series={series} />
+        ) : route === 'challenges' ? (
+          <RaceChallenges
+            choices={choices}
+            bests={bests}
+            start={(c, g) => void start(c, undefined, g)}
+          />
         ) : session ? (
           <RaceCockpit
             key={session.id}
@@ -158,6 +200,20 @@ export default function RaceHub({ route }: { route: string }) {
               }
             }}
             onRematch={() => void start(session.config)}
+            onNext={() => {
+              const s = raceClient.series;
+              if (s && s.plan[s.results.length])
+                void start(s.plan[s.results.length], s.id);
+            }}
+            onNewGrid={() => {
+              const c = session.config,
+                seed = (c.seed + 1) >>> 0;
+              void start({
+                ...c,
+                seed,
+                roster: assignGrid(c.roster, 'seeded', seed),
+              });
+            }}
           />
         ) : (
           <>
@@ -427,12 +483,63 @@ export default function RaceHub({ route }: { route: string }) {
                   )}
                 </fieldset>
               )}
+              {setup.mode === 'custom' && extra && base && (
+                <RaceRoster
+                  rows={
+                    edited?.key === canonical(base) ? edited!.rows : base.roster
+                  }
+                  choices={choices}
+                  onChange={(rows) => setEdited({ key: canonical(base), rows })}
+                />
+              )}
+              {setup.mode === 'custom' && (
+                <Presets
+                  config={config}
+                  choices={choices}
+                  start={(c) => void start(c)}
+                />
+              )}
+              {setup.mode === 'aiRace' && (
+                <>
+                  <label>
+                    Serienlänge{' '}
+                    <select
+                      value={count}
+                      onChange={(e) => setCount(Number(e.target.value))}
+                    >
+                      {[1, 2, 4, 8, 16, 32].map((n) => (
+                        <option key={n} value={n}>
+                          {n === 1 ? 'Einzelrennen' : n + ' Rennen'}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {series
+                    .filter((s) => s.results.length < s.plan.length)
+                    .map((s) => (
+                      <button
+                        key={s.id}
+                        disabled={busy}
+                        onClick={() =>
+                          void start(s.plan[s.results.length], s.id)
+                        }
+                      >
+                        Serie fortsetzen · {s.results.length}/{s.plan.length} ·{' '}
+                        {s.id.slice(-8)}
+                      </button>
+                    ))}
+                </>
+              )}
               {reason && <p role="status">{reason}</p>}
               <button
                 className="race-start"
                 disabled={!config || busy}
                 onClick={() => {
-                  if (config) void start(config);
+                  if (config)
+                    void start(
+                      config,
+                      setup.mode === 'aiRace' && count > 1 ? count : undefined,
+                    );
                 }}
               >
                 Fahrt starten

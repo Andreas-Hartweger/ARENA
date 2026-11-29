@@ -134,6 +134,7 @@ export interface RaceResult {
   readonly config: RaceConfig;
   readonly configDigest: string;
   readonly elapsedSeconds: number;
+  readonly work?: { worldTicks: number; vehicleTicks: number };
   readonly standings: readonly RaceStanding[];
   readonly eventDigest: string;
   readonly drivers: readonly {

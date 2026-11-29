@@ -1,6 +1,7 @@
 import type { RaceResult } from '../racing/contracts';
 import { exportStandings } from '../racing/results';
 import { exportResult } from '../racing/persistence';
+import { seriesStatistics, type RaceSeries } from '../racing/series';
 import type { BestLap } from '../racing/bestLaps';
 import { modeRegistry, personalRaceStatistics } from '../racing/modes';
 import { download } from './labData';
@@ -26,6 +27,12 @@ export function RaceResultTable({ result }: { result: RaceResult }) {
   return (
     <section className="race-results" aria-label="Rennergebnis">
       <h2>Ergebnis</h2>
+      {result.work && (
+        <p>
+          {result.work.worldTicks} Weltticks · {result.work.vehicleTicks}{' '}
+          Fahrzeugticks
+        </p>
+      )}
       <div className="race-scroll">
         <table>
           <thead>
@@ -97,9 +104,11 @@ export function RaceResultTable({ result }: { result: RaceResult }) {
 export function RaceRecords({
   results,
   bests,
+  series,
 }: {
   results: RaceResult[];
   bests: BestLap[];
+  series: RaceSeries[];
 }) {
   const stats = personalRaceStatistics(results);
   return (
@@ -111,6 +120,38 @@ export function RaceRecords({
       </p>
       {!results.length && (
         <p>Noch keine lokal abgeschlossene Fahrt gespeichert.</p>
+      )}
+      {series.length > 0 && (
+        <section>
+          <h2>Serienvergleich</h2>
+          {series.map((s) => (
+            <details key={s.id}>
+              <summary>
+                {s.results.length}/{s.plan.length} Rennen · {s.id.slice(-8)}
+              </summary>
+              <p>
+                Rotierende Startplätze · {s.plan[0].roster.length} Fahrzeuge ·
+                erster Seed {s.plan[0].seed}
+              </p>
+              {s.results.every((id) =>
+                results.some((r) => id === 'record:race:' + r.session),
+              ) &&
+                seriesStatistics(s, results).map((r) => (
+                  <p key={r.model}>
+                    Modell {r.model.split('|')[1].slice(0, 12)} · {r.starts}{' '}
+                    Starts · {r.completions} Ziele · {r.wins} Siege
+                    einschließlich Gleichständen ·{' '}
+                    {r.contactsPerStart.toFixed(2)} Fahrzeugkontakte je Start ·{' '}
+                    {r.overtakes} Überholungen · Medianrunde{' '}
+                    {raceTime(r.laps.median)} · Spannweite{' '}
+                    {raceTime(r.laps.spread)} · Startplätze{' '}
+                    {r.slots.map((x) => x + 1).join(', ')} · Ränge{' '}
+                    {r.ranks.join(', ') || '—'}
+                  </p>
+                ))}
+            </details>
+          ))}
+        </section>
       )}
       {bests.length > 0 && (
         <section>

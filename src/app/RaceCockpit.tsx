@@ -6,6 +6,7 @@ import { FixedStepClock } from '../core/fixedStepClock';
 import { attachBrowserKeyboard } from '../input/browserKeyboard';
 import { raceView } from '../rendering/raceView';
 import type { CameraMode } from '../rendering/camera';
+import { challengeVerdict } from '../racing/challenges';
 import { modeRegistry } from '../racing/modes';
 
 export function RaceCockpit({
@@ -13,11 +14,15 @@ export function RaceCockpit({
   onExit,
   onRematch,
   onRepeat,
+  onNext,
+  onNewGrid,
 }: {
   session: RaceSession;
   onExit: () => void;
   onRematch: () => void;
   onRepeat: () => void;
+  onNext: () => void;
+  onNewGrid: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [snap, setSnap] = useState(session.snapshot),
@@ -32,6 +37,7 @@ export function RaceCockpit({
     [store, setStore] = useState(raceClient.committed ? 'Gespeichert' : ''),
     [error, setError] = useState('');
   const terminal = ['completed', 'cancelled', 'fault'].includes(snap.phase);
+  const [comparisons, setComparisons] = useState<string[]>([]);
   const [showGhost, setShowGhost] = useState(true);
   const live = useRef({ camera, selected, rate, showGhost });
   useEffect(() => {
@@ -417,6 +423,32 @@ export function RaceCockpit({
           </tbody>
         </table>
       </div>
+      {snap.phase === 'racing' &&
+        session
+          .eventsSince(Math.max(0, session.snapshot.lastEvent - 32))
+          .filter(
+            (e) =>
+              e.data.kind === 'signal' &&
+              snap.tick >= e.tick &&
+              snap.tick - e.tick < 180,
+          )
+          .slice(-2)
+          .map(
+            (e) =>
+              e.data.kind === 'signal' && (
+                <p key={e.sequence}>
+                  {
+                    {
+                      blue: 'Blaue Flagge',
+                      yellow: 'Gelbe Flagge',
+                      wrongWay: 'Falsche Fahrtrichtung',
+                      inactive: 'Inaktiv',
+                    }[e.data.signal]
+                  }{' '}
+                  · {e.data.driver}
+                </p>
+              ),
+          )}
       {car?.ai && (
         <>
           <button aria-expanded={inspect} onClick={() => setInspect(!inspect)}>
@@ -424,16 +456,68 @@ export function RaceCockpit({
           </button>
           {inspect && (
             <p>
-              Entscheidungstick {car.ai.decisionTick} · Eingaben{' '}
+              {car.id} · Beobachtungstick {car.ai.inputTick} · Entscheidungstick{' '}
+              {car.ai.decisionTick} · Eingaben{' '}
               {car.ai.observation.values.length} · Ausgabe{' '}
               {car.ai.output.map((v) => v.toFixed(4)).join(' / ')}
             </p>
+          )}
+          {inspect && (
+            <fieldset>
+              <legend>Vergleichsfahrer (bis zu zwei)</legend>
+              {snap.frame.cars
+                .filter((c) => c.id !== car.id && c.ai)
+                .map((c) => (
+                  <label key={c.id}>
+                    <input
+                      type="checkbox"
+                      checked={comparisons.includes(c.id)}
+                      disabled={
+                        comparisons.length >= 2 && !comparisons.includes(c.id)
+                      }
+                      onChange={(e) =>
+                        setComparisons((ids) =>
+                          e.target.checked
+                            ? [...ids, c.id]
+                            : ids.filter((x) => x !== c.id),
+                        )
+                      }
+                    />
+                    {c.id}
+                  </label>
+                ))}
+              {snap.frame.cars
+                .filter(
+                  (c) => c.id !== car.id && c.ai && comparisons.includes(c.id),
+                )
+                .map((c) => (
+                  <p key={c.id}>
+                    {c.id} · Tick {c.ai!.decisionTick} ·{' '}
+                    {(
+                      Math.hypot(c.state.velocityMps.x, c.state.velocityMps.y) *
+                      3.6
+                    ).toFixed(1)}{' '}
+                    km/h · Ausgabe{' '}
+                    {c.ai!.output.map((v) => v.toFixed(3)).join(' / ')}
+                  </p>
+                ))}
+            </fieldset>
           )}
         </>
       )}
       {session.result && (
         <>
           <p role="status">{store || 'Vorläufig'}</p>
+          {raceClient.challenge && (
+            <p>
+              Herausforderung ·{' '}
+              {
+                { pass: 'Erfüllt', fail: 'Verfehlt', invalid: 'Ungültig' }[
+                  challengeVerdict(raceClient.challenge, session.result)
+                ]
+              }
+            </p>
+          )}
           <RaceResultTable result={session.result} />
           {!raceClient.committed && (
             <button
@@ -449,6 +533,15 @@ export function RaceCockpit({
             >
               Ergebnis speichern
             </button>
+          )}
+          {raceClient.committed &&
+            raceClient.series &&
+            raceClient.series.results.length <
+              raceClient.series.plan.length && (
+              <button onClick={onNext}>Nächsten Serienlauf starten</button>
+            )}
+          {raceClient.committed && session.config.roster.length > 1 && (
+            <button onClick={onNewGrid}>Neues Startfeld fahren</button>
           )}
           {raceClient.committed && (
             <button onClick={onRematch}>Gleiches Setup erneut fahren</button>
