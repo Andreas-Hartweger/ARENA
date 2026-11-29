@@ -227,6 +227,28 @@ try {
     elapsedSeconds: headless.elapsedSeconds,
   };
   await b('Zur Moduswahl').click();
+  // Identical command history: camera and display rate only, no pause or step.
+  await s('Ausführung', 'accelerated');
+  await b('Fahrt starten').click();
+  await wait(() => window.raceProbe.status().tick > 0);
+  await s('Kamera', 'Frei');
+  await s('Tempo', '10');
+  await wait(() => window.raceProbe.status().tick >= 120);
+  await s('Tempo', '1');
+  await wait(() => window.raceProbe.status().tick >= 170);
+  await s('Tempo', '0');
+  await saved();
+  const rateOnly = await result();
+  assert.equal(rateOnly.eventDigest, headless.eventDigest);
+  assert.deepEqual(rateOnly.standings, headless.standings);
+  assert.deepEqual(rateOnly.drivers, headless.drivers);
+  proof.speed.equalEventDigests = {
+    headless: headless.eventDigest,
+    accelerated: rateOnly.eventDigest,
+    session: rateOnly.session,
+    work: rateOnly.work,
+  };
+  await b('Zur Moduswahl').click();
   // Finish a real neural practice lap and compare the persisted D13 version bytes.
   await s('Modus', 'practice');
   await s('Fahrzeugsteuerung', 'ai');

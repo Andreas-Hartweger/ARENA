@@ -134,6 +134,7 @@ try {
       requiredActiveMs &&
       !stopping &&
       observedActiveMs >= requiredActiveMs &&
+      last.state.sessionActiveMs >= requiredActiveMs &&
       last.state.durableGeneration >= 3
     ) {
       await page.evaluate(() => window.testRun.finish());
@@ -143,8 +144,19 @@ try {
       throw Error('Test exceeded time budget');
     await wait(mode === 'short' ? 150 : mode === 'pilot' ? 2000 : 10000);
   }
-  const durable = await page.evaluate(() => window.testRun.verify());
-  if (errors.length || observedActiveMs < requiredActiveMs)
+  await page.evaluate(() => window.testRun.close());
+  await page.reload();
+  const durable = await page.evaluate(async () => {
+    window.testRun = await window.probe();
+    return window.testRun.verify();
+  });
+  if (
+    errors.length ||
+    observedActiveMs < requiredActiveMs ||
+    last.state.sessionActiveMs < requiredActiveMs ||
+    durable.run.id !== last.state.runId ||
+    durable.run.globalGeneration !== last.state.durableGeneration
+  )
     throw Error('Incomplete browser evidence');
   record('end', {
     ended: new Date().toISOString(),

@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · 03A
 
-**Sichtbarer Dauertest abgeschlossen. AI-003 für den Abend vorbereitet.** Sieben Vierer-Zeitrennen liefen 1274,570 s aktiv, mit 21 Zielankünften und sieben DNF. Die Wiederherstellung auf einer Ledgerkopie bestand. Weitere 594 ms entfielen auf die D14-Panelvorbereitung. Im Forschungskonto stehen 705.627 ms, 5.803.200 Fahrzeugticks und null reguläre Trainingsepisoden. Die unabhängigen Renn- und Solofinalfälle sind versiegelt. Die Browserprüfung der Moduswechsel und die getrennten zweistündigen Headless-Nachweise werden fortgeführt.
+**QA-A02 mit sieben Moduseinstiegen geprüft. Die Nachtzuteilung für AI-003 und QA-A03 ist vorbereitet.** Der Node-Rennpfad reproduzierte G31/49 und G99/65 exakt. Unter Chromium betrug die G31-Abweichung vom historischen Node-Lauf 26,79 ns, im selben Browser waren Solo- und Rennzeiten identisch. Der Starter gewann im Tastatur-Fehlerfall, der Spieler erhielt DNF. Die native Acht-Wagen-Prüfung erreichte dreimal 100 Bilder/s und exakt Echtzeit. Die letzte Kernmessung war langsamer als die Vormittagsreferenz. Ein gepaarter Quellenvergleich und die Endprüfung laufen weiter. Die Wiederanlauffehler im Forscher und die Panel-Retry-Grenze sind korrigiert. Vor regulärem Nachttraining beträgt das gewöhnliche Restbudget 234.196.800 Fahrzeugticks und 33.854.373 ms. [Modusmatrix](../racing-game-modes/MODE_ACCEPTANCE.md) · [Nachtlauf](../racing-game-modes/NIGHT_RUN.md)
 
 ## Übergabe · Batch 02D
 
