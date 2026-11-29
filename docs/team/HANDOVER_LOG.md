@@ -189,3 +189,7 @@ Der Headless-Endbeleg umfasst 163 vollständige Viererrennen, 7240,243 s aktive 
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 Die frische Installation auf `f0f7cc7a` bestand alle 301 Tests, den Build, die Kalibrierung und die Planprüfung. Das unabhängige Endreview bestätigte die drei Dauernachweise und den Prozessübergang. Das Register führt 221 belegte und vier bedingt dokumentierte Punkte. S17-42 verfehlte mit 13/24 Finalfällen die Rennfreigabe. [Abschlussbericht und Lieferindex](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md) **03A ist lokal geprüft. Einziger offener technischer Pflichtpunkt ist die tatsächliche PR-CI (AC-A226).**
+
+## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
+
+Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md) **03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.**

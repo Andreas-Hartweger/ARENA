@@ -1,0 +1,77 @@
+{
+  "repository": "Andreas-Hartweger/ARENA",
+  "pullRequest": "https://github.com/Andreas-Hartweger/ARENA/pull/9",
+  "number": 9,
+  "base": "main",
+  "baseSHA": "80f96c24c1de17a1bb7958093b1bf2916e3d8d65",
+  "head": "feature/batch-03a-racing-game-modes",
+  "headSHA": "338b9f3be4e10ebc13161c74695410c3e72515b5",
+  "event": "pull_request",
+  "runId": 46286763886,
+  "runAttempt": 1,
+  "runURL": "https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886",
+  "workflow": ".github/workflows/ci.yml",
+  "conclusion": "success",
+  "jobId": 141421052757,
+  "jobURL": "https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886/job/141421052757",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:56:16Z",
+      "completed_at": "2026-11-29T16:56:17Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:56:17Z",
+      "completed_at": "2026-11-29T16:56:19Z"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:56:19Z",
+      "completed_at": "2026-11-29T16:56:20Z"
+    },
+    {
+      "name": "Run npm ci",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:56:20Z",
+      "completed_at": "2026-11-29T16:56:23Z"
+    },
+    {
+      "name": "Run npm run check",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:56:23Z",
+      "completed_at": "2026-11-29T16:57:36Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:57:36Z",
+      "completed_at": "2026-11-29T16:57:37Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:57:37Z",
+      "completed_at": "2026-11-29T16:57:37Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T16:57:37Z",
+      "completed_at": "2026-11-29T16:57:37Z"
+    }
+  ],
+  "localChecksManifestSHA256": "541177694e01f0b7e01deba7f23ec79dfa632216326cb6b7b2f19a30aa9f77a6",
+  "deliveryIndexSHA256": "db27e375085c5dec8f18ee701c0a17823c2558beb739a3f90030b6e7ccbaf05a"
+}
