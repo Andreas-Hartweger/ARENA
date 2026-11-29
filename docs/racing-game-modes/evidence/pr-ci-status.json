@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-29T16:24:39.488850+00:00",
+  "localSource": "70eadd50ba3f885ff772ebf79bf4c7dbfb6cacbf",
+  "repository": "Andreas-Hartweger/ARENA",
+  "base": "main",
+  "head": "feature/batch-03a-racing-game-modes",
+  "remoteRefs": [],
+  "pullRequests": [],
+  "workflowBlob": "a228e9aabb79fcca30bf9eaf11587de87d0a1125",
+  "ciTrigger": [
+    "pull_request -> main",
+    "push -> main"
+  ]
+}
