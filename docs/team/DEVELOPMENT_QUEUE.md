@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Batch 03A · Racing System & Game Modes
+## Aktiver Arbeitsschritt · 03A
 
-PRE-A01 ist geprüft. Der nächste Arbeitsschritt ist **RA-001 · Architektur und Schnittstellen**. Danach folgen RA-002–008, AI-001/002 und QA-A01. Erst deren Messungen geben die Grundlage für AI-003. Während eines geeigneten autonomen Forschungslaufs können unabhängige GM-Pakete gemäß ihren Abhängigkeiten und mit eigenem Worktree übernommen werden. Ein Nebenauftrag wird bei Zuteilung hier vermerkt. 03B wartet auf die technische Abnahme und bedingte Merge-Freigabe von 03A. [Vorgänger und Laufplanung](../racing-game-modes/PRE-A01.md) · [Alle 24 Pakete und ihre Abhängigkeiten](../racing-game-modes/specification/tasks.csv)
+**RA-002 · Gemeinsame Welt und Kontakte** ist der nächste Arbeitsschritt. RA-001 ist lokal geprüft. Der Planabgleich ergab 24 Pakete, 192 Entscheidungen und 226 Prüfpunkte. 11 Tests zu Referenzvertrag, Modellfreigabe und Speicherung bestanden. [Integrationsplan](../racing-game-modes/INTEGRATION.md) · [Compute-Plan](../racing-game-modes/PRE-A01.md)
 
 ## Batch 02D · Abgenommen
 

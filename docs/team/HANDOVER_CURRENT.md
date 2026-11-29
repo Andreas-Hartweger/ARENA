@@ -1,6 +1,8 @@
 # Aktuelle Übergabe · Batch 03A
 
-Der 03A-Hauptchat übernimmt RA-001 auf `feature/batch-03a-racing-game-modes`. Der Worktree liegt auf dem Entwicklungsrechner unter `C:\Users\finde\Documents\GitHub\ARENA-03A`. Die Baseline ist der grüne 02D-Merge `80f96c2`. Lokaler Check, Kalibrierung, Integrität des v0.12-Pakets und 02D-Nachweise sind geprüft. Aktuell gibt es keinen 03A-Trainingslauf oder Trainingscheckpoint. Beim ersten Dispatch Lauf-ID, Budget und dauerhaften Ablageort ergänzen. [PRE-A01 mit Prüfarchiv](../racing-game-modes/PRE-A01.md) · [Warteschlange](DEVELOPMENT_QUEUE.md) · [Compute- und Nachtlaufplanung](DEVELOPMENT_CONTINUITY_CONTRACT.md)
+## Aktueller Entwicklungsstand · 03A
+
+**RA-002 · Gemeinsame Welt und Kontakte** ist der nächste Arbeitsschritt. RA-001 ist lokal geprüft. Der Planabgleich ergab 24 Pakete, 192 Entscheidungen und 226 Prüfpunkte. 11 Tests zu Referenzvertrag, Modellfreigabe und Speicherung bestanden. [Integrationsplan](../racing-game-modes/INTEGRATION.md) · [Compute-Plan](../racing-game-modes/PRE-A01.md)
 
 ## Übergabe · Batch 02D
 

@@ -75,3 +75,7 @@ A bestätigte die Übergabe zu Commit `2ecd4dc` im Auftragschat und erteilte ges
 ## 29.11.2026 · 03A · PRE-A01
 
 Auf dem tatsächlichen 02D-Merge wurden die 158 Pflichtbelege zugeordnet und die von A getrennt dokumentierten technischen und Modellentscheidungen überprüft. Lokale Baseline mit 247 bestandenen Tests, erfolgreichem Build und identischer Kalibrierung. 03A-Paket archiviert und mit Manifest, separatem Prompt und Masterplan verglichen. Die 02C-Dauerprüfung ist für QA-A03 vorgemerkt. Nächste Aufgabe ist RA-001. [Messwerte, Git-Stände und lokale Prüfprotokolle](../racing-game-modes/PRE-A01.md)
+
+## 29.11.2026 · Prüfstand 03A
+
+RA-001 ist lokal geprüft. Der Planabgleich ergab 24 Pakete, 192 Entscheidungen und 226 Prüfpunkte. 11 Tests zu Referenzvertrag, Modellfreigabe und Speicherung bestanden. [Integrationsplan](../racing-game-modes/INTEGRATION.md) · [Compute-Plan](../racing-game-modes/PRE-A01.md) **RA-002 · Gemeinsame Welt und Kontakte** ist der nächste Arbeitsschritt.
