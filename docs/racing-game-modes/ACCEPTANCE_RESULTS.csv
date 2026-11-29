@@ -46,7 +46,7 @@ AC-A044,AI-001,D15.5.5,Overtaking Intelligence,"Überholen auf Gerade/Kurve, abg
 AC-A045,AI-001,D15.5.6,Defensive Intelligence,Blockieren durch Rammen darf keinen zertifizierten defensiven Erfolg erzeugen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/MODE_ACCEPTANCE.md
 AC-A046,AI-001,D15.5.7,Traffic Intelligence,Mehrere Gegner mit verdeckten Fahrzeugen; keine zusätzlichen Inputfelder.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/SCOPE_AND_REGRESSIONS.md
 AC-A047,AI-001,D15.5.8,Hazard Response,Gültige Hindernissituation ohne Teleport; Recovery-Leistung nur selbstständig.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/SCENARIO_PANELS.md
-AC-A048,AI-001,D15.5.9,Racing Curriculum,Szenariowechsel erfordert neuen Segmentvertrag und vollständige Vergleichsbewertung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A048,AI-001,D15.5.9,Racing Curriculum,Szenariowechsel erfordert neuen Segmentvertrag und vollständige Vergleichsbewertung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/SCENARIO_PANELS.md
 AC-A049,AI-002,D15.5.10,Race Fitness,Gültige Ankunft dominiert Fehlversuch; kein Bonus für DNF oder wiederholtes Überholen.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
 AC-A050,AI-001,D15.5.11,Opponent Library,Gegnerhash bleibt über gesamte Generation gleich.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
 AC-A051,AI-002,D15.5.12,Competitive Learning,Kein Gewichtsupdate beim Gegner während einer Bewertung.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
@@ -176,7 +176,7 @@ AC-A174,GM-007,D16.7.12,Universal Challenge,Roadmap enthält alle Ziele und unab
 AC-A175,PRE-A01,D16.8.1,Batch Preflight,Offener Pflichtnachweis blockiert Merge; fehlender Starter allein getrennt behandeln.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/PRE-A01.md
 AC-A176,RA-001,D16.8.2,Implementation Plan,"Task DAG azyklisch, alle Entscheidungen mit Owner/Tests verknüpft.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/INTEGRATION.md
 AC-A177,AI-002,D16.8.3,Race Fitness Contract,R zwischen 0–1000; DNF/Reset/tie/Crash-Farming kein unzulässiger Bonus.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/COMPETITIVE_EVALUATION.md
-AC-A178,AI-001,D16.8.4,Scenario/Curriculum,Zeit-/Laphierarchie und Gegnerfreeze; keine gemischten Scores.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
+AC-A178,AI-001,D16.8.4,Scenario/Curriculum,Zeit-/Laphierarchie und Gegnerfreeze; keine gemischten Scores.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Belegt,docs/racing-game-modes/SCENARIO_PANELS.md
 AC-A179,AI-003,D16.8.5,Research Matrix,"Nominal 22528 fokale Episoden, ganze Generationen zu128, Reserve geschützt.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A180,AI-004,D16.8.6,Candidate Freeze,"Holdoutzugriff vor Freeze blockiert, kein Austausch nach Fail.",Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,
 AC-A181,AI-004,D16.8.7,Promotion Gate,Grenzwerte und Modellhashwechsel testen; kein falsches Zertifikat.,Pflicht im Scope; optionale Fähigkeit nur falls beansprucht,Offen,

@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**R1 und R2 sind vollständig. Das Curriculum R3-301 läuft seit 15:17 MEZ.** Bei Seed 302 erreichte die Rennfitness 11/24 Erfolge (8 im Duell, 3 im Viererfeld), acht kontaktfreie Erfolge und zwei schwere Kontaktfälle. D10 erreichte mit demselben Startseed 1/24 und acht schwere Fälle. Gegenüber S17-42 mit 12/24 gelangen dem neuen Champion zwei zusätzliche Bedingungen, bei drei verlorenen. Auf den neun gemeinsam geschafften Fällen lag seine gepaarte Medianrunde 17,690 s höher. R2-302 verbrauchte 35.942.400 Trainingsticks. Am Abschluss waren gewöhnlich 88.872.000 Ticks frei. D12- und Headless-Dauertest laufen. [Verbrauch und Paarvergleich](../racing-game-modes/RESEARCH_RESULTS.md) · [Dauertests](../racing-game-modes/NIGHT_RUN.md)
+**Die drei tatsächlichen Curriculumwechsel von R3-301 sind belegt. R3-302 läuft seit 15:30 MEZ.** R3-301 schaffte 9/24 Entwicklungsaufgaben mit einem kontaktfreien Duellsieg und sechs schweren Kontaktfällen. Bei G4, G8 und G12 wurden je 64 Genomhashes und alle 128 frischen Episoden am neuen Vertrag geprüft. Die vollständige Nachrechnung bindet 1664 Episoden an die vier Stufen. Nach diesem Lauf waren gewöhnlich 63.470.400 Ticks verfügbar. [Curriculum und Abnahme](../racing-game-modes/SCENARIO_PANELS.md) · [Ergebnisse und Verbrauch](../racing-game-modes/RESEARCH_RESULTS.md)
 
 ## Batch 02D · Abgenommen
 
