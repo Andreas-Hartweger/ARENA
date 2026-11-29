@@ -35,6 +35,21 @@ Die lokale Kampagne liegt auf diesem Rechner unter `C:\Users\finde\Documents\ARE
 
 `npm run research -- <Kampagnenverzeichnis> baseline` führt die genehmigten Baselines nach dem Worker-Vergleich aus. Weitere Phasen sind `screen`, `confirmation` und `long`. Eine bereits eingefrorene Experimentdatei kann mit `--manifest <Datei>` anstelle des Phasennamens ausgeführt werden. Bei der Wiederaufnahme prüft die CLI die publizierten Daten, lädt den letzten dauerhaften Checkpoint und beginnt eine neue Session. Ein gesetztes `--recover` übernimmt eine verwaiste Rechnersitzung. Aktive Läufe behalten ihren Rechner und ihren Cursor. Der reale Abbruch-/Wiederanlauftest umfasst einen verworfenen Worker-Versuch und den Vergleich mit dem seriellen Resultat. [Wiederanlauftest](../../tests/research-resume.test.ts)
 
+### Auswahl und Messwerte nachrechnen
+
+Aus der Projektwurzel erzeugen die folgenden Befehle auf diesem Forschungsrechner eine separate Prüfausgabe. Der erste Befehl zur Auswertung prüft die Auswahl anhand der 40 Entwicklungsfälle und der versiegelten Quelldateien. Der zweite liest die abgeschlossenen Trainingsaudits und kennzeichnet offene Plätze. Beide verwenden die bereits gespeicherten Fahrten.
+
+```powershell
+$kampagne = 'C:\Users\finde\Documents\ARENA-Research\Batch-02D'
+$pruefung = Join-Path $env:TEMP ('ARENA-Pruefung-' + [guid]::NewGuid().ToString('N'))
+$null = New-Item -ItemType Directory -Path $pruefung
+node scripts/research/report-selection.mjs $kampagne long (Join-Path $pruefung 'selection-long.json')
+node scripts/research/report-campaign.mjs $kampagne replications (Join-Path $pruefung 'replications.csv')
+Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $pruefung 'selection-long.json')
+```
+
+Nach dem Kandidatenfreeze ist derselbe Auswahlabgleich mit `freeze` möglich. Nach abgeschlossenem Rohdatenaudit und vorliegender Archivquittung erzeugt `node scripts/research/report-campaign.mjs $kampagne final (Join-Path $pruefung 'final.json')` die Abschlussdatei samt Vergleichs- und Einzelfalltabellen. [Auswahlprüfung](../../scripts/research/report-selection.mjs) · [Messberichte](../../scripts/research/report-campaign.mjs)
+
 ## Szenarien und Modellauswahl
 
 Ein optionaler Interaktionsversuch setzt abgeschlossene oder budgetbedingt zurückgestellte Screeningläufe voraus. Vor seinem Start berücksichtigt die CLI die noch offenen regulären Episoden der zugeteilten Bestätigungs- und Langzeitläufe sowie die zugehörigen Entwicklungsfahrten. Abgeschlossene, auditierte Interaktionen können anhand derselben 40 Entwicklungsfälle in die Endauswahl gelangen. Das Einfrieren der Kandidaten schließt neue Trainings- und Entwicklungsfahrten. Bereits gespeicherte Entwicklungsnachweise lassen sich anschließend prüfen. [Phasenprüfung](../../scripts/research/status.mjs) · [Kandidatenauswahl](../../scripts/research/select.mjs)
@@ -100,6 +115,17 @@ S01 hatte auf jedem Seed 800 vollständige Generationen mit je 32 Episoden. Auf 
 | Referenz      |                           0 |        0 |        8 |                  0 |                              40 |
 
 S17 und S23 belegen die beiden Langzeitplätze. Beide starten neu auf den Seeds 201 und 202 mit je 51.200 Episoden. Keine der 18 Entwicklungsbewertungen wurde ausgeschlossen. Die Auswahl und die 18 Quelldateien wurden per SHA-256 gegen die separate Kopie geprüft. Eine zweite Auswertung in einem temporären Verzeichnis verwendete die gesicherten Dateien, die beiden Ledger-Manifeste und ausschließlich das Entwicklungs-Panel. Sie reproduzierte den Auswahlnachweis bytegleich mit SHA-256 `aaa9ebff10abfca61a78fe96fae048d3b5182efd28ed9eab8d476fa3948a5444`. Der Datenstand der Auswahl umfasst 1.294.848 neu berechnete Trainingsepisoden. [Auswahlregeln, Einzelergebnisse und Hashes](evidence/selection-long.json)
+
+In allen 15 Paarvergleichen der Bestätigung stimmten die geordneten G0-Genome und die vollständigen physischen Episodenrecords einschließlich Score mit dem jeweiligen Referenzseed überein. Für S01 wurden die ersten 32 Referenzslots verglichen, für die vier anderen Alternativen alle 128. Die Prüfung verwendete 1.632 Slotpaare aus den gesicherten Rohdaten und benötigte keine zusätzlichen Fahrzeugticks. [Verglichene Slots, Quellen und SHA-256](evidence/confirmation-initial-states.json)
+
+**RS-009 · Langzeitläufe.** Jeder Versuch startet mit einer neuen Population. Die Medianzeit bezieht sich auf die erfolgreichen Runden im Training.
+
+| Versuch | Variante | Generationen | Episoden | Erste erfolgreiche Generation | Erfolgreiche Episoden | Medianzeit (s) | Schnellste Runde (s) | Fahrzeugticks |
+| ------- | -------- | -----------: | -------: | ----------------------------: | --------------------: | -------------: | -------------------: | ------------: |
+| L01-201 | S17      |          400 |   51.200 |                           G22 |                 3.600 |         38,163 |               33,064 |    96.282.932 |
+| L01-202 | S17      |          400 |   51.200 |                           G49 |                 3.190 |         55,166 |               35,288 |   100.784.351 |
+
+Für beide S17-Läufe enthält der Generationsindex genau G0 bis G399. Beide D13-Abschlusscheckpoints melden 400 abgeschlossene Generationen und 51.200 logische Episoden, referenzieren 400 Historieneinträge und tragen den Abschlussgrund `budget`. Ihre gespeicherten SHA-256-Werte stimmen mit den Objektbytes überein. Für L01-201 lautet der Wert `a20a38bced04f5c4db3fca94be12fb7c6c6d28a1a5d35ab5a784ab0c541fdbf0`, für L01-202 `9eaa8df6ddfa5d7f63b7603aaf25342e49fb54cd0fe30facdabc7adb9fd47f40`.
 
 Für acht abgeschlossene Screeningläufe wurden G0 und G1 aus Seed, Konfiguration und den tatsächlich gemessenen G0-Fitnesswerten rekonstruiert. Bei allen 2.048 Kandidaten stimmten Genomhash, Herkunft, Eltern und Mutationsstatistik mit den gespeicherten Records überein. Jeder Seed begann in allen vier Varianten mit denselben 128 Genomen. Bei Turniergröße 2 belegten die für G1 ausgewählten Eltern in G0 einen Medianrang von 38 und 33 (Seeds 42 und 43, Rang 1 ist der beste). Bei Größe 5 lagen die Mediane bei 20 und 18, bei Größe 8 bei 12 und 10,5. Der Lauf mit Turniergröße 8 erzielte mit Seed 42 in 8.192 Episoden keine gültige Runde, mit Seed 43 waren es 490. Im gesonderten Versuch mit Turniergröße 3 und 25 % Elternpool lagen alle Elternränge innerhalb der zugelassenen 32 Plätze. Eine absichtlich geänderte Eltern-ID in einer isolierten Datenkopie wurde auch bei neu berechneter Chunk-Prüfsumme erkannt. Für die Nachprüfung waren null neue Fahrzeugticks erforderlich. [Rohdatenverweise und Paarmessungen](evidence/tournament-inheritance.json) · [Rekonstruktion](../../scripts/research/audit-inheritance.mjs)
 
