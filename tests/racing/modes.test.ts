@@ -62,6 +62,49 @@ it('preflights quick race, experimental roster, capacity and visible ghosts', ()
       }),
   ).toThrow();
 });
+it('reproduces mixed frozen opponents, rejects hidden assistance and refuses a live controller handover', () => {
+  const second = { ...source, version: 'version:two', genome: 'b'.repeat(64) };
+  const setup = {
+    ...defaultSetup('custom'),
+    field: 6,
+    grid: 'seeded' as const,
+  };
+  const field = config(setup, [source, second]);
+  expect(config(setup, [source, second])).toEqual(field);
+  expect(
+    field.roster.map((p) =>
+      p.driver.kind === 'neural' ? p.driver.version : 'human',
+    ),
+  ).toEqual([
+    source.version,
+    second.version,
+    source.version,
+    second.version,
+    source.version,
+    'human',
+  ]);
+  expect(() =>
+    prepareRaceConfig(Object.assign({}, field, { assistance: 'steering' })),
+  ).toThrow();
+  expect(() =>
+    prepareRaceConfig({
+      ...field,
+      roster: field.roster.map((p) => ({ ...p, horsepower: 300 })),
+    }),
+  ).toThrow();
+  const s = new RaceSession(config(defaultSetup('singleTrial'), []));
+  const send = go(s),
+    before = s.snapshot;
+  expect(() =>
+    send({
+      kind: 'handover',
+      driver: 'player',
+      version: source.version,
+    } as unknown as RaceAction),
+  ).toThrow();
+  expect(s.snapshot).toBe(before);
+  expect(s.config.roster[0].driver.kind).toBe('human');
+});
 it('restores the same legal moving or parked practice and rejects the same preset outside practice', () => {
   const rolling = config({
     ...defaultSetup('practice'),

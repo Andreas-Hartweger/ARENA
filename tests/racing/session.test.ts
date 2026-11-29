@@ -332,6 +332,39 @@ it('orders true same-tick finishes, preserves ties and credits deadline crossing
     expect(rows[0].rawTime).toBe(240 - offset);
   }
 });
+it('preserves a ten-microsecond finish margin under 30, 60 and 144 Hz presentation', () => {
+  const run = (fps: number) => {
+    const d = new RaceDirector(setup, base, 600, 8);
+    const clock = new FixedStepClock();
+    let tick = 0;
+    const finishes: [number, string][] = [];
+    for (let i = 0; i <= 2 * fps; i++) {
+      clock.advanceFrame(i / fps, () => {
+        tick++;
+        const facts =
+          tick === 60
+            ? [[init], [init]]
+            : tick === 120
+              ? [[fin(1.99999)], [fin(1.99998)]]
+              : [[], []];
+        d.advance(frame(tick, facts), (time, event) => {
+          if (event.kind === 'finish') finishes.push([time, event.driver]);
+        });
+      });
+    }
+    expect(tick).toBe(120);
+    expect(d.completed).toBe(true);
+    const rows = classify(d.drivers.values());
+    expect(rows.map((r) => [r.rank, r.rawTime])).toEqual([
+      [1, 1.99998],
+      [2, 1.99999],
+    ]);
+    expect(finishes).toHaveLength(2);
+    return { rows, finishes };
+  };
+  expect(run(30)).toEqual(run(60));
+  expect(run(144)).toEqual(run(60));
+});
 it('checks the timed leader at expiry, lapped finish and grace-period DNF', () => {
   const d = new RaceDirector(
     { ...setup, objective: { kind: 'timed', minutes: 1 } },

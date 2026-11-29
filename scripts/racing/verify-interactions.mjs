@@ -227,6 +227,32 @@ try {
     elapsedSeconds: headless.elapsedSeconds,
   };
   await b('Zur Moduswahl').click();
+  // Finish a real neural practice lap and compare the persisted D13 version bytes.
+  await s('Modus', 'practice');
+  await s('Fahrzeugsteuerung', 'ai');
+  await s('Ausführung', 'headless');
+  await s('Ziel', 'laps');
+  await page.getByLabel('Runden', { exact: true }).fill('1');
+  await b('Fahrt starten').click();
+  await saved();
+  const practice = await result();
+  const afterPractice = (await inv()).filter((m) =>
+    m.id.startsWith('version:'),
+  );
+  assert.equal(practice.standings[0].status, 'finished');
+  assert.deepEqual(afterPractice, versions);
+  assert(
+    versions.some((m) => m.id === practice.config.roster[0].driver.version),
+  );
+  proof.practice = {
+    session: practice.session,
+    driver: practice.config.roster[0].driver,
+    versionsBefore: versions,
+    versionsAfter: afterPractice,
+    lap: practice.standings[0].bestLap,
+    work: practice.work,
+  };
+  await b('Zur Moduswahl').click();
   await s('Modus', 'continuousTrial');
   await s('Fahrzeugsteuerung', 'ai');
   await s('Ausführung', 'headless');
