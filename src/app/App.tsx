@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { TrainingDatabase } from '../storage/database';
 import { Inspector } from './Inspector';
 import {
   startDrive,
@@ -32,7 +33,47 @@ export function App() {
     [error, setError] = useState('');
   const [driver, setDriver] = useState<DriverMode>('human');
   const [inspect, setInspect] = useState(false);
+  const [ownsSession, setOwnsSession] = useState(false);
   useEffect(() => {
+    let active = true,
+      held: TrainingDatabase | undefined;
+    async function enter() {
+      const db = await TrainingDatabase.open();
+      try {
+        if (!active) {
+          db.close();
+          return;
+        }
+        await db.acquire('first-drive:' + crypto.randomUUID());
+        if (!active) {
+          await db.release();
+          db.close();
+          return;
+        }
+        held = db;
+        setOwnsSession(true);
+      } catch (e) {
+        db.close();
+        if (active)
+          setError(
+            'First Drive angehalten. Eine aktive oder pausierte Sitzung kann den Speicher belegen. ' +
+              String(e),
+          );
+      }
+    }
+    enter().catch((e) => {
+      if (active) setError(String(e));
+    });
+    return () => {
+      active = false;
+      if (held) {
+        const db = held;
+        void db.release().finally(() => db.close());
+      }
+    };
+  }, []);
+  useEffect(() => {
+    if (!ownsSession) return;
     setHud(null);
     setError('');
     setInspect(false);
@@ -51,7 +92,7 @@ export function App() {
       controller.current?.dispose();
       controller.current = null;
     };
-  }, [driver]);
+  }, [driver, ownsSession]);
   useEffect(() => {
     controller.current?.inspect(inspect && !!hud?.debug);
   }, [inspect, hud?.debug]);
@@ -65,6 +106,7 @@ export function App() {
         </div>
         <span className="edition">FIRST DRIVE</span>
         <nav className="drive-links" aria-label="ARENA">
+          <a href="#/racing">Spielmodi</a>
           <a href="#/training">Trainingslabor</a>
           <a href="#/models">Modelle</a>
         </nav>

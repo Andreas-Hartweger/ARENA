@@ -1,0 +1,85 @@
+.race-shell .race-setup {
+  max-width: 54rem;
+  display: grid;
+  gap: 1rem;
+  background: #1b2225;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+}
+.race-setup label,
+.race-actions label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.race-setup label input[type='number'],
+.race-setup label select {
+  margin-left: auto;
+}
+.race-setup fieldset {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  padding: 1rem;
+  min-width: 0;
+}
+.race-setup p {
+  color: #c6d1cf;
+  margin: 0;
+}
+.race-setup button {
+  justify-self: start;
+}
+.race-shell button.race-start {
+  padding: 0.7rem 1.6rem;
+  background: var(--accent);
+  color: #151b1b;
+  font-weight: 700;
+}
+.race-shell button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.race-cockpit header,
+.race-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+}
+.race-cockpit header {
+  justify-content: space-between;
+}
+.race-shell canvas {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 52vh, 660px);
+  touch-action: none;
+}
+.race-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.race-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.race-shell td,
+.race-shell th {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.race-shell details {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.race-shell summary {
+  cursor: pointer;
+}
+.race-shell [role='alert'] {
+  color: #ffb797;
+}

@@ -1,3 +1,4 @@
+import { startState } from '../training/scenarioStart';
 import { validateGrid } from './grid';
 import { signature } from '../ai/schema';
 import type { DriverOptions } from '../ai/driver';
@@ -59,7 +60,17 @@ export function createRaceWorld(
       id: p.id,
       startNumber: p.number,
       color: p.color,
-      initialState: { positionM: pose.position, headingRad: pose.heading },
+      initialState:
+        config.practiceStart === 'rolling'
+          ? startState(track, {
+              version: 1,
+              kind: 'road',
+              stationM: track.project(pose.position, 0).s,
+              lateralM: track.project(pose.position, 0).lateral,
+              headingRad: 0,
+              speedMps: 6,
+            })
+          : { positionM: pose.position, headingRad: pose.heading },
     };
     if (p.driver.kind === 'neural') {
       const genome = models.get(p.driver.version);

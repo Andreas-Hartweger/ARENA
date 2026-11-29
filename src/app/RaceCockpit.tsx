@@ -1,0 +1,421 @@
+import { useEffect, useRef, useState } from 'react';
+import type { RaceSession } from '../racing/session';
+import { RaceResultTable, raceTime } from './RaceResults';
+import { raceClient } from './raceClient';
+import { FixedStepClock } from '../core/fixedStepClock';
+import { attachBrowserKeyboard } from '../input/browserKeyboard';
+import { raceView } from '../rendering/raceView';
+import type { CameraMode } from '../rendering/camera';
+import { modeRegistry } from '../racing/modes';
+
+export function RaceCockpit({
+  session,
+  onExit,
+  onRematch,
+  onRepeat,
+}: {
+  session: RaceSession;
+  onExit: () => void;
+  onRematch: () => void;
+  onRepeat: () => void;
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [snap, setSnap] = useState(session.snapshot),
+    [camera, setCamera] = useState<CameraMode>('Übersicht'),
+    [selected, setSelected] = useState(session.config.roster[0].id),
+    [rate, setRate] = useState(
+      session.config.execution === 'accelerated' ? 5 : 1,
+    ),
+    [inspect, setInspect] = useState(false),
+    [fps, setFps] = useState(0),
+    [actualSpeed, setActualSpeed] = useState(0),
+    [store, setStore] = useState(raceClient.committed ? 'Gespeichert' : ''),
+    [error, setError] = useState('');
+  const terminal = ['completed', 'cancelled', 'fault'].includes(snap.phase);
+  const live = useRef({ camera, selected, rate });
+  useEffect(() => {
+    live.current = { camera, selected, rate };
+  }, [camera, selected, rate]);
+  const human = session.config.roster.find(
+    (d) => d.driver.kind === 'human',
+  )?.id;
+  useEffect(() => {
+    const headless = session.config.execution === 'headless';
+    let view: ReturnType<typeof raceView> | undefined;
+    try {
+      if (!headless) view = raceView(canvas.current!, session.config);
+    } catch (e) {
+      setError(String(e));
+      return;
+    }
+    const clock = new FixedStepClock();
+    let request = 0,
+      timer = 0,
+      closed = false,
+      last = 0,
+      reported = 0,
+      frames = 0,
+      reportedTick = session.snapshot.tick,
+      previous = session.snapshot.frame;
+    const keys = attachBrowserKeyboard(window, document, (paused) => {
+      const s = session.snapshot;
+      if (
+        ['racing', 'finishing', 'countdown'].includes(s.phase) &&
+        s.paused !== paused
+      ) {
+        raceClient.send({ kind: paused ? 'pause' : 'resume' });
+        setSnap(session.snapshot);
+      }
+    });
+    const tick = () => {
+      const s = session.snapshot;
+      if (s.paused || !['countdown', 'racing', 'finishing'].includes(s.phase))
+        return;
+      previous = s.frame;
+      if (
+        human &&
+        s.phase !== 'countdown' &&
+        s.frame.cars.some((c) => c.id === human)
+      ) {
+        const buttons = keys.readSample().buttons;
+        raceClient.send({
+          kind: 'input',
+          driver: human,
+          tick: s.tick + 1,
+          input: {
+            direction:
+              buttons.reverse && !buttons.forward ? 'reverse' : 'forward',
+            brake: Number(buttons.forward && buttons.reverse),
+            throttle: Number(buttons.forward !== buttons.reverse),
+            steering: Number(buttons.right) - Number(buttons.left),
+          },
+        });
+      }
+      session.tick();
+    };
+    function frame(ms: number) {
+      if (closed) return;
+      try {
+        const current = session.snapshot;
+        keys.setPaused(current.paused);
+        if (current.paused) {
+          clock.pause();
+        } else clock.resume();
+        let alpha = 1;
+        if (headless) {
+          if (!current.paused) {
+            const end = performance.now() + 10;
+            do {
+              tick();
+            } while (
+              performance.now() < end &&
+              ['racing', 'finishing', 'countdown'].includes(
+                session.snapshot.phase,
+              )
+            );
+          }
+        } else
+          alpha = clock.advanceFrame(ms / 1000, tick, live.current.rate).alpha;
+        const s = session.snapshot;
+        const focus =
+          live.current.selected === 'leader'
+            ? s.standings[0].id
+            : live.current.selected;
+        view?.setCamera(live.current.camera);
+        view?.draw(
+          previous,
+          s.frame,
+          alpha,
+          focus,
+          last ? Math.min(0.25, (ms - last) / 1000) : 0,
+        );
+        frames++;
+        last = ms;
+        const ended = ['completed', 'cancelled', 'fault'].includes(s.phase);
+        if (ended || ms - reported >= 100) {
+          setSnap(s);
+          setActualSpeed(
+            (((s.tick - reportedTick) / 60) * 1000) /
+              Math.max(1, ms - reported),
+          );
+          reportedTick = s.tick;
+          setFps(headless ? 0 : (1000 * frames) / Math.max(1, ms - reported));
+          reported = ms;
+          frames = 0;
+        }
+        if (ended) return;
+        if (headless)
+          timer = window.setTimeout(
+            () => frame(performance.now()),
+            current.paused ? 100 : 0,
+          );
+        else request = requestAnimationFrame(frame);
+      } catch (e) {
+        setError(String(e));
+        setSnap(session.snapshot);
+      }
+    }
+    const lost = (e: Event) => {
+      e.preventDefault();
+      if (
+        !session.snapshot.paused &&
+        ['countdown', 'racing', 'finishing'].includes(session.snapshot.phase)
+      )
+        raceClient.send({ kind: 'pause' });
+      setError('Grafikkontext verloren. Die Sitzung wurde angehalten.');
+    };
+    const el = canvas.current;
+    el?.addEventListener('webglcontextlost', lost);
+    frame(performance.now());
+    return () => {
+      closed = true;
+      cancelAnimationFrame(request);
+      clearTimeout(timer);
+      keys.dispose();
+      view?.dispose();
+      el?.removeEventListener('webglcontextlost', lost);
+      if (
+        raceClient.session === session &&
+        !location.hash.startsWith('#/racing') &&
+        !session.snapshot.paused &&
+        ['countdown', 'racing', 'finishing'].includes(session.snapshot.phase)
+      )
+        raceClient.send({ kind: 'pause' });
+    };
+  }, [session, human]);
+  useEffect(() => {
+    if (snap.phase !== 'completed' || raceClient.committed) return;
+    let here = true;
+    setStore('Speicherung läuft …');
+    raceClient.save().then(
+      () => {
+        if (here) setStore('Gespeichert');
+      },
+      (e) => {
+        if (here) {
+          setStore('Vorläufig · Speichern fehlgeschlagen');
+          setError(String(e));
+        }
+      },
+    );
+    return () => {
+      here = false;
+    };
+  }, [snap.phase]);
+  const driver = selected === 'leader' ? snap.standings[0].id : selected,
+    car = snap.frame.cars.find((c) => c.id === driver);
+  const send = (kind: 'pause' | 'resume' | 'step' | 'finish' | 'recover') => {
+    try {
+      if (kind === 'recover') {
+        if (!car) return;
+        raceClient.send({ kind, driver: car.id });
+      } else raceClient.send({ kind });
+      setSnap(session.snapshot);
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  const leave = async () => {
+    try {
+      await raceClient.discard();
+      onExit();
+    } catch (e) {
+      setError(String(e));
+    }
+  };
+  return (
+    <section className="race-cockpit">
+      <header>
+        <h1>{modeRegistry[session.config.mode].title}</h1>
+        <output aria-live="polite">
+          {snap.phase === 'countdown'
+            ? 'Start in ' + Math.ceil(snap.countdownTicks / 60)
+            : snap.paused
+              ? 'Pause'
+              : snap.phase === 'finishing'
+                ? 'Zielflagge'
+                : snap.phase === 'completed'
+                  ? 'Abgeschlossen'
+                  : snap.phase === 'fault'
+                    ? 'Technischer Fehler'
+                    : 'Auf der Strecke'}
+        </output>
+      </header>
+      {error && <p role="alert">{error}</p>}
+      {session.config.execution !== 'headless' && (
+        <canvas ref={canvas} aria-label="Academy-Rennstrecke" />
+      )}
+      <div className="race-actions">
+        <label>
+          Fahrer{' '}
+          <select
+            value={selected}
+            onChange={(e) => setSelected(e.target.value)}
+          >
+            <option value="leader">Führung</option>
+            {session.config.roster.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {session.config.execution !== 'headless' && (
+          <label>
+            Kamera{' '}
+            <select
+              value={camera}
+              onChange={(e) => setCamera(e.target.value as CameraMode)}
+            >
+              {(['Follow', 'Frei', 'Übersicht'] as const).map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {!human && session.config.execution === 'accelerated' && (
+          <label>
+            Tempo{' '}
+            <select
+              value={rate}
+              onChange={(e) => setRate(Number(e.target.value))}
+            >
+              {[1, 2, 5, 10].map((n) => (
+                <option key={n} value={n}>
+                  {n}×
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {!terminal && (
+          <button onClick={() => send(snap.paused ? 'resume' : 'pause')}>
+            {snap.paused ? 'Fortsetzen' : 'Pause'}
+          </button>
+        )}
+        {snap.paused && !human && snap.phase !== 'countdown' && (
+          <button onClick={() => send('step')}>Ein Tick</button>
+        )}
+        {!terminal &&
+          ['free', 'practice', 'continuousTrial'].includes(
+            session.config.mode,
+          ) &&
+          !snap.paused &&
+          snap.phase !== 'countdown' && (
+            <button onClick={() => send('finish')}>Fahrt abschließen</button>
+          )}
+        {!terminal &&
+          !snap.paused &&
+          snap.phase !== 'countdown' &&
+          (session.config.mode === 'free' ||
+            session.config.mode === 'practice' ||
+            session.config.rules === 'casual') && (
+            <button onClick={() => send('recover')}>Fahrzeug bergen</button>
+          )}
+        {!terminal && session.config.mode === 'practice' && (
+          <button onClick={onRepeat}>Übung wiederholen</button>
+        )}
+        <button onClick={() => void leave()}>
+          {terminal ? 'Zur Moduswahl' : 'Fahrt verwerfen'}
+        </button>
+      </div>
+      <p>
+        Simulationszeit {raceTime(snap.tick / 60)} · Tick {snap.tick} ·{' '}
+        {actualSpeed.toFixed(2)}× Echtzeit
+        {session.config.execution !== 'headless'
+          ? ' · ' + fps.toFixed(0) + ' FPS'
+          : ''}
+        {car
+          ? ' · ' +
+            (
+              Math.hypot(car.state.velocityMps.x, car.state.velocityMps.y) * 3.6
+            ).toFixed(1) +
+            ' km/h'
+          : ''}
+      </p>
+      {human && !terminal && (
+        <p>
+          W/S oder ↑/↓ zum Fahren und Bremsen · A/D oder ←/→ zum Lenken · Esc
+          für Pause
+        </p>
+      )}
+      {car && (
+        <p>
+          {car.id} · Gas {(100 * car.input.throttle).toFixed(0)} % · Bremse{' '}
+          {(100 * car.input.brake).toFixed(0)} % · Lenkwinkel{' '}
+          {((car.state.steeringAngleRad * 180) / Math.PI).toFixed(1)}°
+        </p>
+      )}
+      <div className="race-scroll">
+        <table>
+          <thead>
+            <tr>
+              {['Rang', 'Fahrer', 'Runden', 'Beste Runde', 'Abstand'].map(
+                (c) => (
+                  <th key={c}>{c}</th>
+                ),
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {snap.standings.map((s) => (
+              <tr key={s.id}>
+                <td>{s.rank ?? '—'}</td>
+                <th scope="row">
+                  {session.config.roster.find((d) => d.id === s.id)?.name}
+                </th>
+                <td>{s.laps}</td>
+                <td>{raceTime(s.bestLap)}</td>
+                <td>
+                  {s.lapsBehind
+                    ? s.lapsBehind + ' Rd.'
+                    : s.gapSeconds === null
+                      ? '—'
+                      : s.gapSeconds.toFixed(3) + ' s'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {car?.ai && (
+        <>
+          <button aria-expanded={inspect} onClick={() => setInspect(!inspect)}>
+            Fahrerinspektor
+          </button>
+          {inspect && (
+            <p>
+              Entscheidungstick {car.ai.decisionTick} · Eingaben{' '}
+              {car.ai.observation.values.length} · Ausgabe{' '}
+              {car.ai.output.map((v) => v.toFixed(4)).join(' / ')}
+            </p>
+          )}
+        </>
+      )}
+      {session.result && (
+        <>
+          <p role="status">{store || 'Vorläufig'}</p>
+          <RaceResultTable result={session.result} />
+          {!raceClient.committed && (
+            <button
+              onClick={() =>
+                void raceClient.save().then(
+                  () => {
+                    setStore('Gespeichert');
+                    setError('');
+                  },
+                  (e) => setError(String(e)),
+                )
+              }
+            >
+              Ergebnis speichern
+            </button>
+          )}
+          {raceClient.committed && (
+            <button onClick={onRematch}>Gleiches Setup erneut fahren</button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

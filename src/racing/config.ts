@@ -26,6 +26,7 @@ export function prepareRaceConfig(source: RaceConfig) {
     'interaction',
     'rules',
     'execution',
+    ...(Object.hasOwn(config, 'practiceStart') ? ['practiceStart'] : []),
   ]);
   if (canonical(config.contracts) !== canonical(raceContracts))
     throw Error('Unsupported race contract');
@@ -113,6 +114,20 @@ export function prepareRaceConfig(source: RaceConfig) {
         throw Error('Unknown driver');
     }
   }
+  if (
+    Object.hasOwn(config, 'practiceStart') &&
+    (config.mode !== 'practice' ||
+      !['rolling', 'parked'].includes(config.practiceStart!) ||
+      (config.practiceStart === 'parked' &&
+        (roster.length !== 2 ||
+          roster.filter(
+            (p) =>
+              p.driver.kind === 'fixture' &&
+              p.driver.fixture === 'arena.fixture.parked.v1' &&
+              p.slot === 0,
+          ).length !== 1)))
+  )
+    throw Error('Invalid practice scenario');
   const human = roster.filter((p) => p.driver.kind === 'human').length;
   if (
     human > 1 ||
@@ -136,6 +151,7 @@ export function prepareRaceConfig(source: RaceConfig) {
       contracts: config.contracts,
       mode: config.mode,
       seed: config.seed,
+      ...(config.practiceStart ? { practiceStart: config.practiceStart } : {}),
       objective,
       rules: config.rules,
       interaction: config.interaction,

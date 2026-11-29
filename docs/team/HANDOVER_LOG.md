@@ -85,3 +85,7 @@ Sechs eingefrorene Trainingsfälle sind mit tatsächlicher Physik und Originalge
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 72 Entwicklungsfälle mit 12/24, 8/24 und 1/24 gültigen Zielen. Kein Rennfahrer qualifiziert. 1.656.000 Fahrzeugticks kumuliert, 0 Trainingsepisoden, Abschlussfeld versiegelt. [Vergleich und Ledger](../racing-game-modes/R0.md) **R0 abgeschlossen · GM-001/GM-002 in Umsetzung.**
+
+## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
+
+Chromium-Funktionsprüfung mit echten Bedienaktionen und D13-Daten. Freie Fahrt und Übungswiederholung geprüft, pausiertes Training gegen Rennstart geschützt. In den Forschungsfeldern erreichten 2/2, 3/4 und 0/8 das Ziel. R0 und die unveränderte Finalreserve sind dokumentiert. [Spielmodi](../racing-game-modes/DRIVING_MODES.md) **GM-003 · Zeitfahren, Bestzeiten und Ghosts.**

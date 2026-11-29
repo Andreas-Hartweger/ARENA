@@ -1,0 +1,191 @@
+import { TrainingDatabase } from '../storage/database';
+import {
+  installedOfficial,
+  installReleasedModel,
+} from '../storage/releasedModels';
+import { releaseCatalog } from '../storage/releaseCatalog';
+import { profiles, readVersion } from '../storage/library';
+import type { Genome } from '../training/genome';
+import type { RaceAction, RaceConfig } from '../racing/contracts';
+import { certifiedRaceModels, gameFieldLimit } from '../racing/releases';
+import { RaceSession } from '../racing/session';
+import { readRace, saveRace } from '../racing/persistence';
+import type { RaceChoice } from '../racing/modes';
+import { decode } from '../storage/objects';
+
+export async function raceChoices(): Promise<RaceChoice[]> {
+  const db = await TrainingDatabase.open();
+  try {
+    const rows: RaceChoice[] = [];
+    const starter = releaseCatalog.Starter;
+    if (starter)
+      rows.push({
+        name: 'S17-42 · Solo-Starter',
+        version: starter.freeze.version,
+        genome: starter.freeze.genome,
+      });
+    for (const p of await profiles(db))
+      if (!p.trashedAt && !p.archived) {
+        for (const [i, id] of p.versions.entries()) {
+          if (rows.some((v) => v.version === id)) continue;
+          const raw = await db.get(id);
+          if (raw)
+            rows.push({
+              name: p.name + ' · V' + (i + 1),
+              version: id,
+              genome: decode<{ genome: string }>(raw).genome.split(':')[1],
+            });
+        }
+      }
+    return rows;
+  } finally {
+    db.close();
+  }
+}
+export async function localResults() {
+  const db = await TrainingDatabase.open();
+  try {
+    const records = (await db.list('record')).filter(
+      (m) => !m.imported && /^record:race:[a-f0-9-]{36}$/.test(m.id),
+    );
+    return await Promise.all(records.map((m) => readRace(db, m.id)));
+  } finally {
+    db.close();
+  }
+}
+class RaceClient {
+  session: RaceSession | null = null;
+  #store: TrainingDatabase | null = null;
+  #starting = false;
+  #saving: Promise<string> | null = null;
+  #sequence = 0;
+  committed: string | null = null;
+  async start(config: RaceConfig) {
+    if (this.#starting || this.#saving || this.#store)
+      throw Error('Die aktuelle Sitzung zuerst abschließen oder verwerfen.');
+    if (config.roster.length > gameFieldLimit)
+      throw Error('Feldgröße überschreitet die freigegebene Kapazität.');
+    if (
+      config.mode === 'playerRace' &&
+      config.roster.some(
+        (p) =>
+          p.driver.kind !== 'human' &&
+          (p.driver.kind !== 'neural' ||
+            !certifiedRaceModels.has(p.driver.version + '|' + p.driver.genome)),
+      )
+    )
+      throw Error('Rennnachweis für reguläres Gegnerfeld fehlt.');
+    this.#starting = true;
+    let db: TrainingDatabase | undefined;
+    try {
+      db = await TrainingDatabase.open();
+      await db.acquire('race:' + crypto.randomUUID());
+      const models = new Map<string, Genome>();
+      for (const p of config.roster) {
+        if (p.driver.kind !== 'neural' || models.has(p.driver.version))
+          continue;
+        const starter = releaseCatalog.Starter;
+        if (
+          starter &&
+          p.driver.version === starter.freeze.version &&
+          !(await installedOfficial(db, 'Starter'))
+        )
+          await installReleasedModel(db, 'Starter', starter);
+        const ref = await readVersion(db, p.driver.version);
+        models.set(p.driver.version, ref.genome);
+      }
+      const session = new RaceSession(config, models);
+      this.#sequence = 0;
+      this.committed = null;
+      this.session = session;
+      this.#store = db;
+      this.send({ kind: 'start' });
+      return session;
+    } catch (error) {
+      if (db) {
+        if (db === this.#store) {
+          this.session = null;
+          this.#store = null;
+        }
+        try {
+          await db.release();
+        } finally {
+          db.close();
+        }
+      }
+      if (/another tab|Previous writer|lease required/i.test(String(error)))
+        throw Error(
+          'Eine andere Sitzung besitzt den Speicher. Aktives oder pausiertes Training zuerst sicher beenden.',
+          { cause: error },
+        );
+      throw error;
+    } finally {
+      this.#starting = false;
+    }
+  }
+  send(action: RaceAction) {
+    const s = this.session;
+    if (!s) throw Error('Keine Rennsitzung aktiv.');
+    const ack = s.command({
+      session: s.id,
+      sequence: this.#sequence + 1,
+      action,
+    });
+    this.#sequence = ack.sequence;
+    if (ack.restart) {
+      this.session = ack.restart;
+      this.#sequence = 0;
+    }
+  }
+  repeatPractice() {
+    if (
+      this.session?.config.mode !== 'practice' ||
+      !this.#store ||
+      this.#saving
+    )
+      throw Error('Keine aktive Übung.');
+    this.send({ kind: 'restart' });
+    this.send({ kind: 'start' });
+    return this.session!;
+  }
+  async save() {
+    if (this.committed) return this.committed;
+    if (this.#saving) return this.#saving;
+    const db = this.#store,
+      s = this.session;
+    if (!s || !db) throw Error('Rennsitzung fehlt.');
+    this.#saving = saveRace(db, s)
+      .then(async (id) => {
+        this.committed = id;
+        await this.#release();
+        return id;
+      })
+      .finally(() => {
+        this.#saving = null;
+      });
+    return this.#saving;
+  }
+  async discard() {
+    if (this.#starting || this.#saving) throw Error('Speichervorgang läuft.');
+    if (
+      this.session &&
+      !['cancelled', 'fault', 'completed'].includes(this.session.snapshot.phase)
+    )
+      this.send({ kind: 'cancel' });
+    await this.#release();
+    this.session = null;
+    this.committed = null;
+  }
+  async #release() {
+    const db = this.#store;
+    if (db) {
+      this.#store = null;
+      try {
+        await db.release();
+      } finally {
+        db.close();
+      }
+    }
+  }
+}
+export const raceClient = new RaceClient();

@@ -1,0 +1,457 @@
+import { useEffect, useState } from 'react';
+import type { RaceConfig, RaceMode, RaceResult } from '../racing/contracts';
+import {
+  defaultSetup,
+  modeConfig,
+  modeRegistry,
+  type ModeSetup,
+  type RaceChoice,
+} from '../racing/modes';
+import { RaceCockpit } from './RaceCockpit';
+import { RaceRecords } from './RaceResults';
+import { raceClient, raceChoices, localResults } from './raceClient';
+import { certifiedRaceModels, gameFieldLimit } from '../racing/releases';
+import '../styles/training.css';
+import '../styles/racing.css';
+
+export default function RaceHub({ route }: { route: string }) {
+  const [setup, setSetup] = useState(() => defaultSetup('free')),
+    [choices, setChoices] = useState<RaceChoice[]>([]),
+    [selected, setSelected] = useState<string[]>([]);
+  const [session, setSession] = useState(raceClient.session),
+    [results, setResults] = useState<RaceResult[]>([]),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(''),
+    [extra, setExtra] = useState(false),
+    [calibration, setCalibration] = useState('');
+  useEffect(() => {
+    let active = true;
+    const update = async () => {
+      if (route === 'records') {
+        const r = await localResults();
+        if (active) setResults(r);
+      } else {
+        const c = await raceChoices();
+        if (active) {
+          setChoices(c);
+          setSelected((ids) =>
+            ids.length ? ids : c.slice(0, 1).map((x) => x.version),
+          );
+        }
+      }
+    };
+    update().catch((e) => {
+      if (active) setError(String(e));
+    });
+    return () => {
+      active = false;
+    };
+  }, [route, session]);
+  function change<K extends keyof ModeSetup>(key: K, value: ModeSetup[K]) {
+    setSetup((s) => ({ ...s, [key]: value }));
+    setError('');
+  }
+  const models = selected.flatMap((id) =>
+    choices.filter((m) => m.version === id),
+  );
+  let config: RaceConfig | undefined,
+    reason = '';
+  try {
+    config = modeConfig(setup, models, certifiedRaceModels, gameFieldLimit);
+  } catch (e) {
+    reason = e instanceof Error ? e.message : String(e);
+  }
+  async function start(c: RaceConfig) {
+    setBusy(true);
+    setError('');
+    try {
+      setSession(await raceClient.start(c));
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function diagnose() {
+    setBusy(true);
+    setError('');
+    let db: import('../storage/database').TrainingDatabase | undefined;
+    try {
+      const { TrainingDatabase } = await import('../storage/database');
+      db = await TrainingDatabase.open();
+      await db.acquire('diagnostic:' + crypto.randomUUID());
+      const { measureVehicle } = await import('../../scripts/calibration');
+      const r = measureVehicle().straight;
+      setCalibration(
+        '0–100 km/h in ' +
+          r.accelerationSeconds.toFixed(3) +
+          ' s · Bremsweg aus 100 km/h ' +
+          r.brakeDistanceM.toFixed(3) +
+          ' m · Höchstgeschwindigkeit ' +
+          r.topSpeedKmh.toFixed(3) +
+          ' km/h',
+      );
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      try {
+        await db?.release();
+      } finally {
+        db?.close();
+        setBusy(false);
+      }
+    }
+  }
+  const flexible = ['aiRace', 'custom', 'playerRace', 'practice'].includes(
+    setup.mode,
+  );
+  return (
+    <main className="lab-shell race-shell">
+      <header className="lab-head">
+        <a href="#/" className="wordmark" aria-label="ARENA First Drive">
+          <i />
+          ARENA
+        </a>
+        <span className="edition">RACING</span>
+      </header>
+      <nav aria-label="Rennbetrieb">
+        <a
+          href="#/racing"
+          aria-current={route === 'racing' ? 'page' : undefined}
+        >
+          Spielmodi
+        </a>
+        <a
+          href="#/records"
+          aria-current={route === 'records' ? 'page' : undefined}
+        >
+          Ergebnisse
+        </a>
+        <a href="#/models">Modelle</a>
+        <a href="#/training">Trainingslabor</a>
+        <a href="#/">First Drive</a>
+      </nav>
+      <div className="lab-page">
+        {error && <p role="alert">{error}</p>}
+        {route === 'records' ? (
+          <RaceRecords results={results} />
+        ) : session ? (
+          <RaceCockpit
+            key={session.id}
+            session={session}
+            onExit={() => setSession(null)}
+            onRepeat={() => {
+              try {
+                setSession(raceClient.repeatPractice());
+              } catch (e) {
+                setError(String(e));
+              }
+            }}
+            onRematch={() => void start(session.config)}
+          />
+        ) : (
+          <>
+            <h1>Spielmodi</h1>
+            <section className="race-setup" aria-label="Fahrsetup">
+              <label>
+                Modus{' '}
+                <select
+                  value={setup.mode}
+                  onChange={(e) => {
+                    setSetup(defaultSetup(e.target.value as RaceMode));
+                    setError('');
+                  }}
+                >
+                  {Object.entries(modeRegistry).map(([id, m]) => (
+                    <option key={id} value={id}>
+                      {m.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p>Academy Training Circuit · GT-01</p>
+              {[
+                'practice',
+                'singleTrial',
+                'continuousTrial',
+                'custom',
+              ].includes(setup.mode) && (
+                <label>
+                  Fahrzeugsteuerung{' '}
+                  <select
+                    value={setup.human ? 'human' : 'ai'}
+                    onChange={(e) =>
+                      setSetup((s) => ({
+                        ...s,
+                        human: e.target.value === 'human',
+                        execution: 'live',
+                      }))
+                    }
+                  >
+                    <option value="human">Tastatur</option>
+                    <option value="ai">Modellversion</option>
+                  </select>
+                </label>
+              )}
+              {setup.mode === 'practice' && (
+                <label>
+                  Übungsszenario{' '}
+                  <select
+                    value={setup.practiceStart ?? 'grid'}
+                    onChange={(e) =>
+                      setSetup((s) => ({
+                        ...s,
+                        practiceStart:
+                          e.target.value === 'grid'
+                            ? undefined
+                            : (e.target.value as ModeSetup['practiceStart']),
+                        field: e.target.value === 'parked' ? 2 : 1,
+                        grid: 'manual',
+                      }))
+                    }
+                  >
+                    <option value="grid">Startaufstellung</option>
+                    <option value="rolling">Rollender Start · 6 m/s</option>
+                    <option value="parked">Stehendes Fahrzeug voraus</option>
+                  </select>
+                </label>
+              )}
+              {flexible && setup.practiceStart !== 'parked' && (
+                <label>
+                  Feldgröße{' '}
+                  <input
+                    type="number"
+                    min="1"
+                    max={gameFieldLimit}
+                    value={setup.field}
+                    onChange={(e) => change('field', e.target.valueAsNumber)}
+                  />
+                </label>
+              )}
+              {setup.field >
+                Number(setup.human) +
+                  Number(setup.practiceStart === 'parked') && (
+                <fieldset>
+                  <legend>Modellversionen im Startfeld</legend>
+                  {choices.map((c) => (
+                    <label key={c.version}>
+                      <input
+                        type="checkbox"
+                        checked={selected.includes(c.version)}
+                        onChange={(e) =>
+                          setSelected((ids) =>
+                            e.target.checked
+                              ? [...ids, c.version]
+                              : ids.filter((id) => id !== c.version),
+                          )
+                        }
+                      />
+                      {c.name} · {c.genome.slice(0, 12)}
+                    </label>
+                  ))}
+                  {setup.mode !== 'playerRace' && (
+                    <p>
+                      Forschungsfeld · Modellversionen ohne Rennzertifikat sind
+                      zugelassen.
+                    </p>
+                  )}
+                </fieldset>
+              )}
+              {flexible && (
+                <>
+                  <label>
+                    Ziel{' '}
+                    <select
+                      value={setup.objective.kind}
+                      onChange={(e) =>
+                        change(
+                          'objective',
+                          e.target.value === 'laps'
+                            ? { kind: 'laps', laps: 5 }
+                            : e.target.value === 'timed'
+                              ? { kind: 'timed', minutes: 1 }
+                              : { kind: 'open' },
+                        )
+                      }
+                    >
+                      {setup.mode === 'practice' && (
+                        <option value="open">Freies Ende</option>
+                      )}
+                      <option value="laps">Rundenzahl</option>
+                      <option value="timed">Zeitrennen</option>
+                    </select>
+                  </label>
+                  {setup.objective.kind === 'laps' && (
+                    <label>
+                      Runden{' '}
+                      <input
+                        type="number"
+                        min="1"
+                        max="100"
+                        value={setup.objective.laps}
+                        onChange={(e) =>
+                          change('objective', {
+                            kind: 'laps',
+                            laps: e.target.valueAsNumber,
+                          })
+                        }
+                      />
+                    </label>
+                  )}
+                  {setup.objective.kind === 'timed' && (
+                    <label>
+                      Rennzeit in Minuten{' '}
+                      <input
+                        type="number"
+                        min="1"
+                        max="60"
+                        value={setup.objective.minutes}
+                        onChange={(e) =>
+                          change('objective', {
+                            kind: 'timed',
+                            minutes: e.target.valueAsNumber,
+                          })
+                        }
+                      />
+                    </label>
+                  )}
+                </>
+              )}
+              {!setup.human && (
+                <label>
+                  Ausführung{' '}
+                  <select
+                    value={setup.execution}
+                    onChange={(e) =>
+                      change(
+                        'execution',
+                        e.target.value as RaceConfig['execution'],
+                      )
+                    }
+                  >
+                    <option value="live">Live</option>
+                    <option value="accelerated">Beschleunigt</option>
+                    <option value="headless">Headless</option>
+                  </select>
+                </label>
+              )}
+              <button aria-expanded={extra} onClick={() => setExtra(!extra)}>
+                Erweiterte Einstellungen
+              </button>
+              {extra && (
+                <fieldset>
+                  <legend>Start und Regeln</legend>
+                  <label>
+                    Seed{' '}
+                    <input
+                      type="number"
+                      min="0"
+                      max="4294967295"
+                      value={setup.seed}
+                      onChange={(e) => change('seed', e.target.valueAsNumber)}
+                    />
+                  </label>
+                  {setup.field > 1 && setup.practiceStart !== 'parked' && (
+                    <label>
+                      Startplätze{' '}
+                      <select
+                        value={setup.grid}
+                        onChange={(e) =>
+                          change('grid', e.target.value as ModeSetup['grid'])
+                        }
+                      >
+                        <option value="manual">Roster-Reihenfolge</option>
+                        <option value="seeded">Gelost mit Seed</option>
+                        <option value="rotation">Rotation</option>
+                      </select>
+                    </label>
+                  )}
+                  {setup.grid === 'rotation' && (
+                    <label>
+                      Rotation{' '}
+                      <input
+                        type="number"
+                        min="0"
+                        value={setup.rotation}
+                        onChange={(e) =>
+                          change('rotation', e.target.valueAsNumber)
+                        }
+                      />
+                    </label>
+                  )}
+                  {setup.mode === 'custom' && (
+                    <>
+                      <label>
+                        Regeln{' '}
+                        <select
+                          value={setup.rules}
+                          onChange={(e) =>
+                            change(
+                              'rules',
+                              e.target.value as RaceConfig['rules'],
+                            )
+                          }
+                        >
+                          <option value="standard">Standard</option>
+                          <option value="casual">
+                            Casual · Bergung erlaubt
+                          </option>
+                        </select>
+                      </label>
+                      <label>
+                        Interaktion{' '}
+                        <select
+                          value={setup.interaction}
+                          onChange={(e) =>
+                            change(
+                              'interaction',
+                              e.target.value as RaceConfig['interaction'],
+                            )
+                          }
+                        >
+                          <option value="physical">Physische Kontakte</option>
+                          <option value="isolated">Isoliert</option>
+                        </select>
+                      </label>
+                    </>
+                  )}
+                </fieldset>
+              )}
+              {reason && <p role="status">{reason}</p>}
+              <button
+                className="race-start"
+                disabled={!config || busy}
+                onClick={() => {
+                  if (config) void start(config);
+                }}
+              >
+                Fahrt starten
+              </button>
+              {setup.mode === 'playerRace' && reason && (
+                <button
+                  onClick={() =>
+                    setSetup({
+                      ...defaultSetup('custom'),
+                      field: 8,
+                      grid: 'seeded',
+                    })
+                  }
+                >
+                  Eigenes Rennen mit Forschungsmodellen konfigurieren
+                </button>
+              )}
+              {setup.mode === 'practice' && (
+                <div>
+                  <button disabled={busy} onClick={() => void diagnose()}>
+                    GT-01-Diagnose ausführen
+                  </button>
+                  {calibration && <p role="status">{calibration}</p>}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

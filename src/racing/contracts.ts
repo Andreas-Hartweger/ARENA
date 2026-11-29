@@ -52,6 +52,7 @@ export interface RaceConfig {
   readonly objective: Objective;
   readonly interaction: 'physical' | 'isolated';
   readonly rules: 'standard' | 'casual';
+  readonly practiceStart?: 'rolling' | 'parked';
   readonly execution: 'live' | 'accelerated' | 'headless';
 }
 export type RacePhase =
