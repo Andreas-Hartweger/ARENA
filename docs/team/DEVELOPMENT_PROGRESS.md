@@ -131,3 +131,11 @@ Der Node-Rennpfad reproduzierte G31/49 und G99/65 exakt. Unter Chromium betrug d
 ## 29.11.2026 · Prüfstand 03A
 
 Auf 0cde81a bestanden 300 Tests, Kalibrierung, Build und Planprüfung. Der echte D12-Browserneustart stellte G12 mit Population und G13 mit Champion wieder her. Zwei Vierer-Rennen ergaben bei verschiedenen Tempi denselben Ereignishash. Der unabhängige Prüfer bestätigte die Abrechnung vor und nach Übergabe eines Panelauftrags. Der Nacht-Supervisor wartet als PID 46048. Das Forschungskonto führt unverändert 5.803.200 Ticks, 705.627 ms, null reguläre Episoden und null offene Reservierungen. [Prüfung](../racing-game-modes/SCOPE_AND_REGRESSIONS.md) · [Laufplan und Belege](../racing-game-modes/NIGHT_RUN.md) **AI-003 ist für 17:00 MEZ auf Benjamins-Yoga eingereiht. QA-A03 bereitet die erneute sichtbare Messung vor.**
+
+## 29.11.2026 · Prüfstand 03A
+
+Die gepaarten Kernmessungen ergaben für die aktuelle Version bei 15 Bedingungen maximal 3,5 % Rückgang. Das native Viererfeld läuft seit 13:06 MEZ. Der Ghost-Korrekturtest und zwei bestehende Ghost-Prüfungen bestanden. Die erste Nacht-Einreihung wurde im Wartezustand zurückgenommen. Nach den übrigen Reviewbefunden bekommt die Forschung vor 17:00 MEZ die korrigierte Quellbindung. Null reguläre Episoden und unveränderter gewöhnlicher Rest von 234.196.800 Ticks. [Kernvergleich](../racing-game-modes/CORE_PERFORMANCE.md) · [Reviewkorrektur](../racing-game-modes/TIME_TRIAL.md) · [Laufjournal](../racing-game-modes/NIGHT_RUN.md) **QA-A03 läuft sichtbar auf 0cde81a. Der im Review gefundene Fehler der Ghost-Deltazeit ist auf 2ca82eb korrigiert.**
+
+## 29.11.2026 · Prüfstand 03A
+
+Der vollständige lokale Check bestand mit 301 Tests. Der Browser bestätigte die gespeicherte Versions- und Gegnerangabe. Das unabhängige Nachreview schloss Ghost- und Serienbefund. Der erste neue sichtbare Lauf wurde nach 452 s beobachteter Aktivität abgebrochen. Der neue Vierer-Prüfer mit temporärer Displayanforderung hat PID 53332. Der Nacht-Supervisor 46684 wartet auf 17:00 MEZ. Seit den 5.803.200 Forschungsticks und 705.627 ms der Vorbereitung gab es keinen regulären Dispatch. [Abnahmebelege](../racing-game-modes/MODE_ACCEPTANCE.md) · [Sichtbare Prüfung](../racing-game-modes/VISIBLE_QA.md) · [Laufjournal](../racing-game-modes/NIGHT_RUN.md) **QA-A03 auf ff04c44 und Nacht-Einreihung v2 sind aktiv.**
