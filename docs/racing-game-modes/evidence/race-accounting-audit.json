@@ -1,0 +1,133 @@
+{
+  "regularTraining": {
+    "ticks": 221184000,
+    "evaluations": 11520,
+    "attempts": 11520,
+    "generationMs": 8453823.1626
+  },
+  "regularGenerations": 90,
+  "completeRuns": 10,
+  "partialGenerations": 0,
+  "charges": {
+    "research": {
+      "ms": 9366462,
+      "ticks": 231652800,
+      "episodes": 11520
+    },
+    "validation": {
+      "ms": 20213,
+      "ticks": 518400,
+      "episodes": 0
+    }
+  },
+  "workerBenchmarkTicks": 4147200,
+  "fixtureTicks": 100800,
+  "developmentMeasuredCases": 288,
+  "developmentMeasuredTicks": 6220800,
+  "frozenUTC": "2026-11-29T15:01:34.018Z",
+  "freezeSHA256": "8f4744ae27e7e36c3b6cf3b5835dc4054b6bc784337c4d76e2af7e23d8de48a1",
+  "firstFinalReservationUTC": "2026-11-29T15:01:36.937000+00:00",
+  "uniqueFinalCases": 24,
+  "researchPhaseEvents": [
+    {
+      "utc": "2026-11-29T12:37:12.921Z",
+      "state": "scheduled",
+      "id": "night-20261129-early",
+      "host": "Benjamins-Yoga",
+      "supervisor": 49964,
+      "source": "ff04c44c83f24b95bb4f1cf08b585ee9eff41d76",
+      "notBefore": "2026-11-29T12:37:12.000Z"
+    },
+    {
+      "utc": "2026-11-29T12:37:13.023Z",
+      "phase": "research",
+      "state": "started",
+      "pid": 51192,
+      "args": [
+        "scripts/racing/train-campaign.mjs"
+      ]
+    },
+    {
+      "utc": "2026-11-29T15:01:34.229Z",
+      "phase": "research",
+      "state": "ended",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "utc": "2026-11-29T15:01:34.435Z",
+      "phase": "validation",
+      "state": "started",
+      "pid": 54268,
+      "args": [
+        "scripts/racing/train-campaign.mjs",
+        "--final"
+      ]
+    },
+    {
+      "utc": "2026-11-29T15:01:55.335Z",
+      "phase": "validation",
+      "state": "ended",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "researchFinalAccounting": {
+    "utc": "2026-11-29T15:01:34.020Z",
+    "event": "accounting",
+    "research": {
+      "charged": {
+        "ms": 9366462,
+        "ticks": 231652800,
+        "episodes": 11520
+      },
+      "reserved": {
+        "ms": 0,
+        "ticks": 0,
+        "episodes": 0
+      }
+    },
+    "validation": {
+      "charged": {
+        "ms": 0,
+        "ticks": 0,
+        "episodes": 0
+      },
+      "reserved": {
+        "ms": 0,
+        "ticks": 0,
+        "episodes": 0
+      }
+    }
+  },
+  "finalAccounting": {
+    "utc": "2026-11-29T15:01:55.185Z",
+    "event": "accounting",
+    "research": {
+      "charged": {
+        "ms": 9366462,
+        "ticks": 231652800,
+        "episodes": 11520
+      },
+      "reserved": {
+        "ms": 0,
+        "ticks": 0,
+        "episodes": 0
+      }
+    },
+    "validation": {
+      "charged": {
+        "ms": 20213,
+        "ticks": 518400,
+        "episodes": 0
+      },
+      "reserved": {
+        "ms": 0,
+        "ticks": 0,
+        "episodes": 0
+      }
+    }
+  },
+  "selectionFileSHA256": "31f916cd9984131696e8f45a26cf53768b6b38b39e37afee112ce3019def7e44",
+  "finalFileSHA256": "5cb91a52da69726597d896146cdf0fc265defb7b544a096b63f4621f34b553a8"
+}

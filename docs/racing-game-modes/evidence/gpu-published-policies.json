@@ -1,0 +1,132 @@
+{
+  "bankSHA256": "18bdf53d58222798826f997fa5760f1ce73391b637979733140c7ccc708deb05",
+  "sourceObservations": 3600,
+  "uniqueGenomes": 10,
+  "vehicleTicks": 0,
+  "verifiedPredictionsIncludingRepeatedReferences": 61200,
+  "rows": [
+    {
+      "run": "S17-42",
+      "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "measuredAs": "S17-42",
+      "receipt": "review-0164e17-policies",
+      "outputSHA256": "530fc94de8fe922cdd97301a4445f237299d2a04162792e44c7878621ef59999",
+      "meanThrottle": 0.1280880110977568,
+      "meanBrake": 0.08762793267110101,
+      "meanAbsoluteSteeringDifferenceFromS17": 0,
+      "pedalSignChangesFromS17": 0
+    },
+    {
+      "run": "R1-301",
+      "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+      "measuredAs": "R1-301",
+      "receipt": "review-0164e17-policies",
+      "outputSHA256": "b26a6c943cc35e4cd61306ebf68b124725c4ae3ce3daa1827a5e88d545236b7b",
+      "meanThrottle": 0.15422363048698062,
+      "meanBrake": 0.06982986465167118,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.22586079145126306,
+      "pedalSignChangesFromS17": 615
+    },
+    {
+      "run": "R1-302",
+      "genome": "bbcf18e79c026b332315770579699bb38fd0a08455ed40b96194dfd2c41b1e5c",
+      "measuredAs": "R1-302",
+      "receipt": "review-0164e17-policies",
+      "outputSHA256": "96794be99dc5995070093578f8c33ca2e817c035ea26046575868336fdf67e46",
+      "meanThrottle": 0.16556645427186234,
+      "meanBrake": 0.07056302601850786,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.31391540703535253,
+      "pedalSignChangesFromS17": 408
+    },
+    {
+      "run": "R2-301",
+      "genome": "2baa5b694bd3370922d08a414fe4c6d279509bc91041d7978a7e27a23fceaec9",
+      "measuredAs": "R1-301",
+      "receipt": "review-0164e17-policies",
+      "outputSHA256": "b26a6c943cc35e4cd61306ebf68b124725c4ae3ce3daa1827a5e88d545236b7b",
+      "meanThrottle": 0.15422363048698062,
+      "meanBrake": 0.06982986465167118,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.22586079145126306,
+      "pedalSignChangesFromS17": 615
+    },
+    {
+      "run": "R2-302",
+      "genome": "b4d2bfd87ea0817881d38702e8e7cf6615fd7a0cb740ad58f91b04bcdb08b761",
+      "measuredAs": "R2-302",
+      "receipt": "published-r2-302",
+      "outputSHA256": "3ae4776c182f7af1a850e38aaa3d6e9d27ecadef573ebfa2ebf1bd27e39b6761",
+      "meanThrottle": 0.12615051138743996,
+      "meanBrake": 0.09175770331133996,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.10109275602622986,
+      "pedalSignChangesFromS17": 390
+    },
+    {
+      "run": "R3-301",
+      "genome": "676ad76b725dc04ae5aa42a667a6b7737ec20a5d20f023e647f772511e9980ba",
+      "measuredAs": "R3-301",
+      "receipt": "published-r3-301",
+      "outputSHA256": "5f1db5baedb8cbc8da831c62182a438cf6e92f18238fa6f8a86b92d1c95ab56c",
+      "meanThrottle": 0.18428592384349585,
+      "meanBrake": 0.10963330403973748,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.10192471294605393,
+      "pedalSignChangesFromS17": 717
+    },
+    {
+      "run": "R3-302",
+      "genome": "efe0c30d7a493ddbb92996edb36abbe096a02badd07fc9d1881b86635b47e90f",
+      "measuredAs": "R3-302",
+      "receipt": "published-r3-302",
+      "outputSHA256": "f909e9d6e40e26d41a62d9ae87bdf6d18d85f0ba51c1f09482decc239d664905",
+      "meanThrottle": 0.13620136394872756,
+      "meanBrake": 0.06758052519428144,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.09752660656629782,
+      "pedalSignChangesFromS17": 518
+    },
+    {
+      "run": "R4-A-401",
+      "genome": "7d9017305b133b7cb012ee067e4e499834d23aee19494ec8d5ba078bee9ea0ae",
+      "measuredAs": "R4-A-401",
+      "receipt": "published-r4-a-401",
+      "outputSHA256": "8abd2670994b245eca92b24cc617bd955d89149ee7b122d9ce35978312515f3e",
+      "meanThrottle": 0.1309496085556661,
+      "meanBrake": 0.09045079737161846,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.10979801030766172,
+      "pedalSignChangesFromS17": 144
+    },
+    {
+      "run": "R4-A-402",
+      "genome": "acedf86eb6e15d16c478fb6e72ff019b25931a48ed00f34f6dcb2dd6b9ef6c93",
+      "measuredAs": "R4-A-402",
+      "receipt": "published-r4-a-402",
+      "outputSHA256": "c17905bb7a9baeceabf1c9b604e0b2cd8855f7a8d0cfde78db3d28c4a2af29c3",
+      "meanThrottle": 0.11619288818082991,
+      "meanBrake": 0.09291058018763614,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.19503528458188762,
+      "pedalSignChangesFromS17": 262
+    },
+    {
+      "run": "R4-B-401",
+      "genome": "e2f4f939f6c7f50ded3a0910633b29352fbf534a1aae3a01d441f84537ec5b84",
+      "measuredAs": "R4-B-401",
+      "receipt": "published-r4-b-401",
+      "outputSHA256": "868c0fcc2a10806f513d6fa660616995302af160182f9f836bc673979070093b",
+      "meanThrottle": 0.17578998477810737,
+      "meanBrake": 0.07027105192394871,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.09099450491338922,
+      "pedalSignChangesFromS17": 269
+    },
+    {
+      "run": "R4-B-402",
+      "genome": "b0a9bc26ed90e73ee1665daf3ad106506734db7344c1ca1183e0ea040153b44d",
+      "measuredAs": "R4-B-402",
+      "receipt": "published-r4-b-402",
+      "outputSHA256": "8a8d6297f9393f97dc571bf1c29c5f6f17d971da7f7addb23e7ac95e75ef1ca1",
+      "meanThrottle": 0.1575898443774617,
+      "meanBrake": 0.08716690800933172,
+      "meanAbsoluteSteeringDifferenceFromS17": 0.2807736270395072,
+      "pedalSignChangesFromS17": 278
+    }
+  ],
+  "archive": "gpu-published-policies.zip",
+  "archiveSHA256": "c2f558c6ff4cf2a76fb9306b5735cac64a173379d89961d220651c5feaff183d"
+}

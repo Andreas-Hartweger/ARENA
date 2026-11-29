@@ -187,3 +187,7 @@ Der zweite frische Seed erreichte nach drei Generationen der ersten Stufe 4/24 E
 ## 29.11.2026 · Prüfstand 03A
 
 R4-B-401 bewältigte 6/24 Entwicklungsfälle mit zwei kontaktfreien Erfolgen, acht schweren Kontaktfällen und zwei gezählten Überholvorgängen. 384 fokale Bewertungen kosteten 8.294.400 Trainingsticks. Gewöhnlich waren anschließend 17.160.000 Fahrzeugticks verfügbar. Nach dem letzten Entwicklungspanel ist genau ein fester Kandidat für R6 vorgesehen. [Ergebnisse und vollständige Kontostände](../racing-game-modes/RESEARCH_RESULTS.md) **R4-B-402 läuft als letzte reguläre Replikation.**
+
+## 29.11.2026 · Prüfstand 03A
+
+Auf dem einmalig geöffneten Finalfeld erreichte der eingefrorene Fahrer 13/24 Ziele, davon 10/12 im Duell und 3/12 im Viererfeld. Neun Erfolge waren kontaktfrei, vier Fälle hatten schwere Kontakte. Es wurde kein Rennmodell zertifiziert. Die Forschung kostete mit Validierung 232.171.200 Fahrzeugticks und 2 h 36 min 26,675 s. Alle 90 Generationen und der einmal geprüfte Kandidat sind archiviert. Die Dauertests und der unabhängige Abschlussabgleich laufen. [Forschungsabschluss und Modellgate](../racing-game-modes/RESEARCH_OUTCOME.md) · [Technische Prüfplanung](../racing-game-modes/NIGHT_RUN.md) **R6 abgeschlossen. S17-42 erfüllt die Soloanforderung und verfehlt die Rennfreigabe.**
