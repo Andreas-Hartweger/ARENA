@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**Alle sechs Primärläufe sind abgeschlossen. R4 repliziert R3 und R2 auf den neuen Seeds 401 und 402.** Der zweite Curriculumfahrer erreichte 10/24 Erfolge und einen gezählten Überholvorgang. Im betreffenden Viererfeld kam es zugleich zu einem schweren Kontakt. Die sechs Primärläufe umfassen 78 vollständige Generationen, 9984 fokale Auswertungen und 193.536.000 Trainingsticks. Das Ledger ließ vier Replikationen mit je drei ganzen Generationen zu. R4-A-401 begann um 15:43:52 MEZ. [Forschung](../racing-game-modes/RESEARCH_RESULTS.md) · [Gebundener R4-Plan](../racing-game-modes/RESEARCH_ALLOCATION.md)
+**R4-A-401 abgeschlossen, R4-A-402 läuft.** Die erste Curriculumreplikation fuhr 384 fokale Trainingsaufgaben in drei vollständigen Generationen der ersten Stufe. Auf den 24 Entwicklungskonstellationen erreichte der Fahrer 11 Ziele, fünf kontaktfreie Erfolge und vier regelkonform gezählte Überholungen. Zwei schwere Kontaktfälle blieben. Nach dem Panel standen 32.020.800 gewöhnliche Fahrzeugticks zur Verfügung. [R4-Ergebnisse und Referenz](../racing-game-modes/RESEARCH_RESULTS.md)
 
 ## Batch 02D · Abgenommen
 
