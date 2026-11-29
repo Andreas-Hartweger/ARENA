@@ -1,6 +1,6 @@
 import process from 'node:process';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { commitSoloPanels, finalSolo } from './solo.mjs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -22,34 +22,6 @@ const { racePerformance, rankRaceDevelopment } =
 const { preflight } = await import('../../src/runtime/runConfig.ts');
 const { readGenome } = await import('../../src/storage/checkpoint.ts');
 const { decode } = await import('../../src/storage/objects.ts');
-const { validatePromotionReview } =
-  await import('../../src/storage/capabilities.ts');
-const { releaseCatalog } = await import('../../src/storage/releaseCatalog.ts');
-function soloEvidence(genome) {
-  const entry = releaseCatalog.Starter;
-  if (
-    !entry ||
-    genome.hash !== entry.freeze.genome ||
-    genome.model.key !== entry.freeze.modelKey
-  )
-    return { status: 'fresh-independent-D14-required', genome: genome.hash };
-  const bytes = readFileSync(fileURLToPath(entry.evidenceUrl));
-  if (sha(bytes) !== entry.evidenceSHA256)
-    throw Error('Historical D14 evidence changed');
-  const validationHash = validatePromotionReview(
-    'Starter',
-    entry.freeze,
-    JSON.parse(bytes),
-    entry.review,
-  );
-  return {
-    status: 'passed',
-    version: entry.freeze.version,
-    genome: genome.hash,
-    validationHash,
-    source: entry.review.implementationSHA,
-  };
-}
 const runtime = environment(),
   hardware = availableParallelism();
 if (runtime.sourceDiff)
@@ -345,6 +317,8 @@ try {
     if (ledger.readManifest('final-candidates')) {
       log({ event: 'already-frozen' });
     } else {
+      const soloPanels = commitSoloPanels(ledger);
+      publishJSON(join(publicEvidence, 'solo-commitments.json'), soloPanels);
       const dev = panel('development', models),
         primary = declarePlan(ledger, 'primary', primaryArms);
       log({ event: 'primary-plan', primary });
@@ -374,6 +348,7 @@ try {
         schema: 'arena.race.freeze.v1',
         source: runtime.sha,
         panels: ledger.readManifest('race-panels'),
+        soloPanels,
         ranked,
         budgetStop: ledger.readManifest('race-budget-stop') ?? null,
         primary,
@@ -413,7 +388,7 @@ try {
       frozen.primary.workers,
     );
     const stats = racePerformance(measured, c.genome.hash);
-    const solo = soloEvidence(c.genome);
+    const solo = await finalSolo(ledger, clock, c, frozen.primary.workers);
     const report = {
       schema: 'arena.race.final.v1',
       gates: {

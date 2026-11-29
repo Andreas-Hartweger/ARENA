@@ -11,7 +11,7 @@ const archive = 'docs/intelligence-validation/evidence/candidate-review.zip';
 const archiveHash =
   'dcb0b99ee16740b56f64b7442abf0d96f42d47f44d26b79259f22b7978216b61';
 const selection = 'selection/freeze.json';
-// Only the pre-existing selection and the three model packages enter the race research input.
+// Only the pre-existing selection and the three model packages enter the race training input.
 function readEntry(name) {
   return execFileSync(
     'python',
@@ -23,6 +23,11 @@ function readEntry(name) {
     ],
     { maxBuffer: 8 * 1024 * 1024 },
   );
+}
+export function reviewed02DEntry(name) {
+  if (sha(readFileSync(archive)) !== archiveHash)
+    throw Error('Unexpected 02D candidate archive');
+  return readEntry(name);
 }
 export async function frozenModels(ledger, namespace) {
   if (sha(readFileSync(archive)) !== archiveHash)
