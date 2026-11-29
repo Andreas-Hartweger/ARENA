@@ -1,0 +1,295 @@
+{
+  "schema": "arena.offline-role-recalculation.v1",
+  "inputFinalSHA256": "9c0ca8bdabfe539fa11d98c95c7ab31bb4a2cc54ec05105e68bd94a42eddb115",
+  "caseTableSHA256": "179b2d15696d158f5fbd27a79ea7464e4066f9a5430fcf0ca3a6c967d7ec9aca",
+  "sourceValidation": "2184dcc15077f79b58f1c9f1e4574ba4ac4e4087baccfa9e811663aa2b348038",
+  "scoredWithoutSimulation": true,
+  "additionalVehicleTicks": 0,
+  "candidates": [
+    {
+      "genome": "db2a795efa0c550640bc7e3047b4fe0e93d71632a6c920cbcf69defc8a5d06bc",
+      "version": "version:eee46ea9-9ead-4ee5-8d9d-688e87b46462",
+      "cases": 74,
+      "standard": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 57.21126524483346,
+        "cleanSuccessful": 1,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "holdout": {
+        "scheduled": 60,
+        "scored": 60,
+        "successes": 58,
+        "byGroup": [
+          20,
+          19,
+          19
+        ],
+        "medianSuccessfulLapS": 57.00760496739117,
+        "cleanSuccessful": 58,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.13333333333333292
+      },
+      "endurance": {
+        "scheduled": 12,
+        "scored": 12,
+        "successes": 11,
+        "byGroup": [
+          4,
+          4,
+          3
+        ],
+        "medianSuccessfulLapS": 54.692688490539155,
+        "cleanSuccessful": 11,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "standardEndurance": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 54.40945814295283,
+        "cleanSuccessful": 1,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "roles": [
+        {
+          "role": "Starter",
+          "status": "passed",
+          "checks": {
+            "coverage": true,
+            "standard": true,
+            "reliability": true,
+            "pace": true,
+            "contacts": true,
+            "grass": true,
+            "multi": true,
+            "specialty": true
+          }
+        },
+        {
+          "role": "Performance",
+          "status": "failed",
+          "checks": {
+            "coverage": true,
+            "standard": false,
+            "reliability": true,
+            "pace": true,
+            "contacts": true,
+            "grass": true,
+            "multi": true,
+            "specialty": true
+          }
+        }
+      ]
+    },
+    {
+      "genome": "6bd6c1d4286deca21e519dc9f6a330eb9e5aa7c447f31870fe1bebcdb5889662",
+      "version": "version:0e76825e-d8dd-4021-bb08-05eecc005751",
+      "cases": 74,
+      "standard": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 58.49025567290306,
+        "cleanSuccessful": 1,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "holdout": {
+        "scheduled": 60,
+        "scored": 60,
+        "successes": 56,
+        "byGroup": [
+          20,
+          18,
+          18
+        ],
+        "medianSuccessfulLapS": 57.273622288550555,
+        "cleanSuccessful": 56,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.9083333333333199
+      },
+      "endurance": {
+        "scheduled": 12,
+        "scored": 12,
+        "successes": 11,
+        "byGroup": [
+          4,
+          4,
+          3
+        ],
+        "medianSuccessfulLapS": 57.92088511714073,
+        "cleanSuccessful": 11,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.6166666666666647
+      },
+      "standardEndurance": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 58.18713769788755,
+        "cleanSuccessful": 1,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "roles": [
+        {
+          "role": "Starter",
+          "status": "passed",
+          "checks": {
+            "coverage": true,
+            "standard": true,
+            "reliability": true,
+            "pace": true,
+            "contacts": true,
+            "grass": true,
+            "multi": true,
+            "specialty": true
+          }
+        },
+        {
+          "role": "Performance",
+          "status": "failed",
+          "checks": {
+            "coverage": true,
+            "standard": false,
+            "reliability": true,
+            "pace": true,
+            "contacts": true,
+            "grass": true,
+            "multi": true,
+            "specialty": true
+          }
+        }
+      ]
+    },
+    {
+      "genome": "a2982a91c7481c32100486c7845b92e65368b9dc3e61c1b316dc7b75223f42fe",
+      "version": "version:1d462e75-520a-40b9-a3b7-4373d784a419",
+      "cases": 74,
+      "standard": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 48.2420208804605,
+        "cleanSuccessful": 1,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 0.0
+      },
+      "holdout": {
+        "scheduled": 60,
+        "scored": 60,
+        "successes": 45,
+        "byGroup": [
+          14,
+          19,
+          12
+        ],
+        "medianSuccessfulLapS": 46.84257505763409,
+        "cleanSuccessful": 45,
+        "severeCases": 4,
+        "medianSuccessfulGrassS": 0.0,
+        "maximumSuccessfulGrassS": 2.433333333333325
+      },
+      "endurance": {
+        "scheduled": 12,
+        "scored": 12,
+        "successes": 1,
+        "byGroup": [
+          1,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": 47.551258525667336,
+        "cleanSuccessful": 0,
+        "severeCases": 5,
+        "medianSuccessfulGrassS": 5.34999999999773,
+        "maximumSuccessfulGrassS": 5.34999999999773
+      },
+      "standardEndurance": {
+        "scheduled": 1,
+        "scored": 1,
+        "successes": 0,
+        "byGroup": [
+          0,
+          0,
+          0
+        ],
+        "medianSuccessfulLapS": null,
+        "cleanSuccessful": 0,
+        "severeCases": 0,
+        "medianSuccessfulGrassS": null,
+        "maximumSuccessfulGrassS": null
+      },
+      "roles": [
+        {
+          "role": "Starter",
+          "status": "failed",
+          "checks": {
+            "coverage": true,
+            "standard": true,
+            "reliability": false,
+            "pace": true,
+            "contacts": false,
+            "grass": true,
+            "multi": false,
+            "specialty": true
+          }
+        },
+        {
+          "role": "Performance",
+          "status": "failed",
+          "checks": {
+            "coverage": true,
+            "standard": true,
+            "reliability": false,
+            "pace": true,
+            "contacts": false,
+            "grass": true,
+            "multi": false,
+            "specialty": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Batch 02D · Bestätigungsläufe
+## Batch 02D · Unabhängiges Review
 
-PRE-D01, die sechs Baselines und sämtliche 94 gepaarten Screeningläufe sind abgeschlossen. RS-009 hat alle 18 Bestätigungen abgeschlossen. Der Hauptcursor liegt bei den Langzeitläufen für S17 und S23. Danach folgen der Kandidatenfreeze und die finalen Fälle. [Phasenauswahl](../intelligence-validation/evidence/selection-long.json) · [24-Stunden-Bericht](../intelligence-validation/evidence/budget-24h.json) Für das unabhängige Review von 02D ist A in PR #8 angefragt. [Auswahlnachweis](../intelligence-validation/evidence/selection-confirmation.json) · [158 Abnahmepunkte](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
+B hat alle 14 Arbeitspakete bis zur unabhängigen Abnahme bearbeitet. Die nominale Matrix ist mit 122 Laufplätzen und 1.512.448 ausgewerteten Episoden vollständig. Der Hauptcursor liegt beim unabhängigen Review von A. S17-42 und S21-43 erfüllen die gemessenen Starterkriterien. Der First Release wartet auf die offizielle Rollenfreigabe. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
 
 ## Batch 02C
 

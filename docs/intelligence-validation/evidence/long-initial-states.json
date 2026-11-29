@@ -1,0 +1,65 @@
+{
+  "schema": "arena.paired-starts.v1",
+  "phase": "long",
+  "comparedPhysicalRecordsPerSide": 256,
+  "pairs": [
+    {
+      "comparedGeneration": 0,
+      "comparedSlots": 128,
+      "arm": {
+        "id": "L02-201",
+        "seed": 201,
+        "config": "S23",
+        "population": 128,
+        "initialGenomes": "307381148607c0262b756a391d2db92ea4cb695bef64070f008349ba98ecedbc",
+        "initialOutcomes": "2964bd1eea2adb3cc937994c5ebc53dc63c454e007c7e566f1c2334f6dd3bb88",
+        "regularEpisodes": 51200,
+        "source": "1bd41f948e890793695eedb23b7d77f27f1e9411ab962a1952d2aa55f85c396b",
+        "auditSHA256": "a42f4606fcf12ad1af311b3096e1506c3a3ba4ebb826a5e32a1b941cc12c3e6d",
+        "definition": "197daa95d5a633d9f9ca260955b8d575b38d2448d02acd131b533b0f64a79d48"
+      },
+      "control": {
+        "id": "L01-201",
+        "seed": 201,
+        "config": "S17",
+        "population": 128,
+        "initialGenomes": "307381148607c0262b756a391d2db92ea4cb695bef64070f008349ba98ecedbc",
+        "initialOutcomes": "2964bd1eea2adb3cc937994c5ebc53dc63c454e007c7e566f1c2334f6dd3bb88",
+        "regularEpisodes": 51200,
+        "source": "6ad22be15a1d42b3a4d8b51024d4bec74d3106fbae68c20043be4547ea0235d4",
+        "auditSHA256": "fbe80e581b6ee628cd601d2bf8edf50c7a64f4bfada313eceec9ff35da7b7a42",
+        "definition": "6471442b42e4a5e04c94a605ee10b2542d7e8d3e1d5ea8128a7b20260d2ac676"
+      }
+    },
+    {
+      "comparedGeneration": 0,
+      "comparedSlots": 128,
+      "arm": {
+        "id": "L02-202",
+        "seed": 202,
+        "config": "S23",
+        "population": 128,
+        "initialGenomes": "03f15eef5593d99de9b5af76d0252c28193d4c7393d32cca510e940e5121a530",
+        "initialOutcomes": "04f2e83a59fb3fb7be0b9d61b8f7a74feed371d603cf4309dd19200ab380f9b8",
+        "regularEpisodes": 51200,
+        "source": "ec5bcb92a725619ea146c0063c4a858dfd4e8329724f1c0ed7a758f1e33bcd35",
+        "auditSHA256": "5e5f3c62f3d4270bc7093fbb6ae87cfd157af439d56fb76451f46739b3d643fc",
+        "definition": "32cba190ac99808c1786b4d5f4320985933dfdeb2a2a0b8412639e01c93827a7"
+      },
+      "control": {
+        "id": "L01-202",
+        "seed": 202,
+        "config": "S17",
+        "population": 128,
+        "initialGenomes": "03f15eef5593d99de9b5af76d0252c28193d4c7393d32cca510e940e5121a530",
+        "initialOutcomes": "04f2e83a59fb3fb7be0b9d61b8f7a74feed371d603cf4309dd19200ab380f9b8",
+        "regularEpisodes": 51200,
+        "source": "83f8454697d769ababf543d7b4cce3ff203e660ec364d6a2501f6274d455438f",
+        "auditSHA256": "817d3441cca054bc83637f1e39932b7582ab2d24a2489adf5f51f358581489ea",
+        "definition": "455d962e9815fa0694ee46a4af704d1c3a4bb311802c8457dd29c9bfa827df3d"
+      }
+    }
+  ],
+  "missing": [],
+  "additionalVehicleTicks": 0
+}

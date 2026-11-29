@@ -1,0 +1,65 @@
+{
+  "schema": "arena.archived-long-checkpoints.v1",
+  "archiveIndexSHA256": "21318e666a2fc500fa66a7eafb333d5a284acfec64d1ad38399b0fc2a3cce221",
+  "canonicalArchiveHash": "3f5188cb5f8321d27e278301bab9af624bd07838152ddd3fe9b31cf5173c927d",
+  "archiveDatabaseSHA256": "75a4aa8a294c304d78c285ca352eb33202ac77f174d7c64889081f3d10166ce9",
+  "checked": [
+    {
+      "id": "L01-201",
+      "config": "S17",
+      "regularEpisodes": 51200,
+      "generations": 400,
+      "firstGeneration": 0,
+      "lastGeneration": 399,
+      "terminalCheckpoint": "checkpoint:e54c5d40-3554-4233-acc0-1a433d72742c",
+      "checkpointSHA256": "a20a38bced04f5c4db3fca94be12fb7c6c6d28a1a5d35ab5a784ab0c541fdbf0",
+      "orderedGenerationChecksumsSHA256": "4717695589689cab673311706a14e05f268dd14dd9da06654e502aca2baacb03",
+      "historyEntries": 400,
+      "archivedEpisodeDataSHA256": "6ad22be15a1d42b3a4d8b51024d4bec74d3106fbae68c20043be4547ea0235d4",
+      "archivedRunSHA256": "dd59a4a5d8e946680e1524bc3747d6559c2ab33e3bebc5ad174b29c3c6a66453"
+    },
+    {
+      "id": "L01-202",
+      "config": "S17",
+      "regularEpisodes": 51200,
+      "generations": 400,
+      "firstGeneration": 0,
+      "lastGeneration": 399,
+      "terminalCheckpoint": "checkpoint:77556435-8db3-4d5c-a0c7-583bd6a7cecf",
+      "checkpointSHA256": "9eaa8df6ddfa5d7f63b7603aaf25342e49fb54cd0fe30facdabc7adb9fd47f40",
+      "orderedGenerationChecksumsSHA256": "4656ebe6526162855d1c378981568f32261c853fef6e85ce2abea0071a071238",
+      "historyEntries": 400,
+      "archivedEpisodeDataSHA256": "83f8454697d769ababf543d7b4cce3ff203e660ec364d6a2501f6274d455438f",
+      "archivedRunSHA256": "41fe5dcffc536028cbb58b98dec7d5931662067d70c138bff652800f090a9661"
+    },
+    {
+      "id": "L02-201",
+      "config": "S23",
+      "regularEpisodes": 51200,
+      "generations": 400,
+      "firstGeneration": 0,
+      "lastGeneration": 399,
+      "terminalCheckpoint": "checkpoint:94976b9b-1456-4c45-b006-5455412adb2c",
+      "checkpointSHA256": "953f6fad841e1a29cc883d70b30e44786387101a3936edd75efd346fdfb6b42d",
+      "orderedGenerationChecksumsSHA256": "e78f3d73d7e7cd4b992d5918626e3d8f0d85df181f12037d79e98a0c07014786",
+      "historyEntries": 400,
+      "archivedEpisodeDataSHA256": "1bd41f948e890793695eedb23b7d77f27f1e9411ab962a1952d2aa55f85c396b",
+      "archivedRunSHA256": "e043559fcba2fcc3fd1dccbae6b0a497275a5d4524d8f1c53552711fcfd54f14"
+    },
+    {
+      "id": "L02-202",
+      "config": "S23",
+      "regularEpisodes": 51200,
+      "generations": 400,
+      "firstGeneration": 0,
+      "lastGeneration": 399,
+      "terminalCheckpoint": "checkpoint:fce41259-e7b5-467d-a29d-03448847b487",
+      "checkpointSHA256": "54fc1016fc19abf5b0519ebac08f8850bc5ec4af69c77619a59c988de65f2b2e",
+      "orderedGenerationChecksumsSHA256": "53f7aed8f4c3777fd1997678349288c07e591ceadb7e65198450d833c94f04b2",
+      "historyEntries": 400,
+      "archivedEpisodeDataSHA256": "ec5bcb92a725619ea146c0063c4a858dfd4e8329724f1c0ed7a758f1e33bcd35",
+      "archivedRunSHA256": "cb6a6e2df353d21bbfa8dd935f02560708fb5fcf7adaf65e6233d704ba0dca9e"
+    }
+  ],
+  "additionalVehicleTicks": 0
+}

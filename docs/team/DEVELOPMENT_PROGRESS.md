@@ -63,3 +63,7 @@ Die ersten neun Bestätigungsläufe umfassen 230.400 Trainingsepisoden und 449.9
 Am 28.11.2026 um 23:09 Uhr MEZ waren alle 94 Screeningläufe und zwölf Bestätigungsläufe abgeschlossen. Die gebuchten 1.154.304 neuen Trainingsepisoden stimmten mit den gespeicherten ganzen Generationen überein. Der Prüfsummenvergleich umfasste den Originalbericht und die separate lokale Kopie. [24-Stunden-Abrechnung](../intelligence-validation/evidence/budget-24h.json)
 
 Alle 18 Bestätigungen sind mit je 25.600 Episoden abgeschlossen. Der Abgleich der 18 Entwicklungsdateien über je 40 Fälle reproduzierte die Auswahl von S17 und S23. S01 erreichte auf Seed 102 seine erste gültige Runde jenseits des Screeningbudgets. Die vier Langzeitplätze verwenden die neuen Seeds 201 und 202. [Auswahlnachweis](../intelligence-validation/evidence/selection-long.json)
+
+## 02D · Kampagnenabschluss und Abnahme
+
+Am 29.11.2026 waren alle vier Langzeitläufe, der Freeze und die 222 finalen Einzelfälle abgeschlossen. 30,122 aktive Maschinenstunden und 3.128.125.013 Fahrzeugticks wurden gebucht. Die Gesamtkopie enthielt 931 Dateien. Alle 121 terminalen Checkpoints wurden wiederhergestellt. 247 Tests, die lokale Kalibrierung und der getrennte Rechenabgleich der Rollengates bestanden. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)

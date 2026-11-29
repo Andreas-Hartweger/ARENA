@@ -45,3 +45,7 @@ Am 28.11.2026 waren nach 94 Screeningläufen alle 97 Bewertungen auf den 40 Entw
 Am 28.11.2026 um 23:09 Uhr MEZ lag der zweite Budgetbericht vor. Bei C05-101 waren G0 bis G101 festgeschrieben. Prüfsumme, Verbrauch und Zustände wurden im Abgleich gegen das Ereignisprotokoll gesichert. [24-Stunden-Bericht](../intelligence-validation/evidence/budget-24h.json)
 
 Am 29.11.2026 wechselte der Hauptcursor von der Bestätigung zur Langzeitphase. Das Auswahlmanifest und alle 18 zugrunde liegenden Entwicklungsdateien wurden in der separaten Kopie bytegenau geprüft. [Auswahl der beiden Konfigurationen](../intelligence-validation/evidence/selection-long.json)
+
+## 29.11.2026 · Batch 02D zur unabhängigen Prüfung
+
+B übergibt den geprüften Softwarestand sowie das portable Reviewpaket. Zwei Starterkandidaten erfüllen die gemessenen Kriterien, der dritte scheiterte an Zuverlässigkeit, schweren Kontakten und Drei-Runden-Fällen. Für die fachliche Begutachtung stehen alle 222 Einzelfahrten, acht Trajektorien und drei importierbare Forschungsmodelle bereit. Das Technical Gate und die offizielle Rollenentscheidung liegen bei A. [Abschlussbericht](../intelligence-validation/BATCH-02D_COMPLETION_REPORT.md) · [Abnahmeregister](../intelligence-validation/ACCEPTANCE_RESULTS.csv) · [Reviewpaket](../intelligence-validation/evidence/candidate-review.zip) · [PR #8](https://github.com/Andreas-Hartweger/ARENA/pull/8)
