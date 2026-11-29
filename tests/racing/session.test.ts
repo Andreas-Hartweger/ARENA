@@ -176,6 +176,40 @@ it('drives the released S17-42 from its original binary package to a certified s
     expect(
       s.eventsSince(0).filter((e) => e.data.kind === 'finish'),
     ).toHaveLength(1);
+    const shared = new RaceSession(
+      {
+        ...setup,
+        mode: 'aiRace',
+        execution: 'headless',
+        roster: [{ ...human, driver }, fixture],
+      },
+      new Map([[driver.version, version.genome]]),
+    );
+    const sharedSend = commands(shared);
+    sharedSend({ kind: 'start' });
+    for (
+      let i = 0;
+      i < 14580 &&
+      shared.snapshot.phase !== 'finishing' &&
+      shared.snapshot.phase !== 'completed';
+      i++
+    )
+      shared.tick();
+    expect(shared.snapshot.phase).toBe('finishing');
+    const row = () => shared.snapshot.standings.find((p) => p.id === human.id)!;
+    const pose = () =>
+      shared.snapshot.frame.cars.find((p) => p.id === human.id)!.state
+        .positionM;
+    const before = row(),
+      position = pose();
+    for (let i = 0; i < 90; i++) shared.tick();
+    expect(row()).toEqual(before);
+    expect(pose()).not.toEqual(position);
+    sharedSend({ kind: 'withdraw', driver: fixture.id });
+    expect(
+      shared.result!.standings.find((p) => p.id === human.id),
+    ).toMatchObject({ rawTime: before.rawTime, laps: before.laps });
+    expect(shared.snapshot.frame.cars.map((c) => c.id)).toEqual([human.id]);
   } finally {
     ledger.release();
     ledger.close();

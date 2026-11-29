@@ -13,6 +13,7 @@ export class DriverTiming {
   progressM: number;
   distanceM = 0;
   rawTime: number | null = null;
+  stoppedAt: number | null = null;
   penaltySeconds = 0;
   valid = false;
   forward = true;
@@ -28,13 +29,12 @@ export class DriverTiming {
   #approach = true;
   #nextGate = 1;
   #sectorEnds: number[] = [];
-  constructor(
-    id: string,
-    startStation: number,
-    readonly length: number,
-    readonly gates: number,
-  ) {
+  readonly length: number;
+  readonly gates: number;
+  constructor(id: string, startStation: number, length: number, gates: number) {
     this.id = id;
+    this.length = length;
+    this.gates = gates;
     this.progressM = this.#position = this.#physicalEnd = startStation;
   }
   invalidate(reason: string) {
@@ -125,7 +125,7 @@ export class DriverTiming {
   }
   finish(seconds: number) {
     this.status = 'finished';
-    this.rawTime = seconds;
+    this.rawTime = this.stoppedAt = seconds;
   }
   get correctedTime() {
     return this.rawTime === null ? null : this.rawTime + this.penaltySeconds;

@@ -166,7 +166,9 @@ export class ActiveTime {
         });
       }
       const usage = this.ledger.usage();
-      for (const hours of [12, 24, 48]) {
+      for (const hours of this.ledger.definition.contract === '03a'
+        ? [3, 6, 9.6, 12]
+        : [12, 24, 48]) {
         const id = 'report-hour-' + hours;
         if (
           usage.charged.ms >= hours * 3600000 &&

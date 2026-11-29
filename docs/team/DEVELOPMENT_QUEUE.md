@@ -2,7 +2,7 @@
 
 ## Aktiver Arbeitsschritt · 03A
 
-**AI-001 · Szenarien und eingefrorene Gegner** ist der aktuelle Arbeitsschritt. Die Rennsitzung, Zeitnahme, Regeln und D13-Transaktion sind lokal integriert. Der Gesamtcheck mit 274 Tests und ein echter Chromium-Speicherversuch bestanden. Der Solo-Starter reproduziert 59,664695489336495 s bis zum Ziel. Resultat-Dashboard, Spielstatistik und die Nachprüfung des weiterfahrenden Finishers bleiben im Prüfregister offen. Forschungsausgaben bisher null. [Sitzungsnachweise](../racing-game-modes/SESSION_AND_RESULTS.md)
+**AI-001 · Szenariobelege und Commitments** Der Mehrfahrzeug-Evaluator und sein Wiederanlauf sind geprüft. Zwei reale Vergleichsläufe im technischen Testledger ergeben mit einem verlorenen Worker-Auftrag 6370 Fahrzeugticks in 49 fokalen Ausführungen. Im Rennmodus fährt der Finisher nach seiner Wertung weiter. Die Numerikfrage DR-03A-001 betrifft AC-A205. Szenarien, Moduseinstiege und technische Nachweise bleiben in Arbeit. Forschungsausgaben null. [Prüffälle](../racing-game-modes/COMPETITIVE_EVALUATION.md)
 
 ## Batch 02D · Abgenommen
 

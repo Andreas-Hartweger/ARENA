@@ -1,0 +1,12 @@
+# Mehrfahrzeug-Auswertung und Wiederanlauf
+
+Der fokale Fahrer und die eingefrorenen Gegner benutzen dieselbe DriveWorld mit 60 Physikticks/s. Neuronale Fahrer benutzen die bisherigen 248 Eingaben und die 30-Hz-Entscheidung. Pace-Fahrzeuge sind gekennzeichnete Testcontroller. Jedes Fahrzeug behält seine eigene Startanfahrt, Torfolge und D10-Fortschrittsfrist. Nach Ende der fokalen Wertung fährt die Welt bis zum gemeinsamen Horizont weiter. Kontakte nach der Zielankunft können im Sicherheitsnachweis auftreten. Der gemeinsame Horizont liefert keinen rückwirkenden Qualitätsgewinn.
+
+## Technische Prüffälle
+
+- `tests/racing/evaluation.test.ts` prüft fehlende, gleichzeitige, frühere und spätere Zielankünfte, Kontaktcluster, die vollständige gemeinsame Laufzeit nach frühem Stillstand und die Unveränderlichkeit des Gegnergenoms. In einer zweiten Generation stimmen alle EpisodeResult-Daten und die Genomfolge des seriellen Pfads mit zwei Node-Workern nach verlorenem Auftrag und D13-Wiederherstellung überein.
+- `tests/research-resume.test.ts` beendet zusätzlich einen echten Prozess nach dessen erster dauerhaft gespeicherter Generation. Ein neuer Prozess öffnet dieselbe SQLite-Datei. Eine verlorene Worker-Antwort löst genau eine Wiederholung aus. Für zwei getrennte Dreigenerationsläufe mit acht Kandidaten, einem Zweierfeld und je 65 Weltticks bucht das Testledger 49 fokale Ausführungen einschließlich Retry und 6370 Fahrzeugticks. Der historische Solotest bleibt bei 48 regulären Ergebnissen und 3185 Ticks. Die technischen Miniaturläufe haben getrennte temporäre Datenbanken.
+- `tests/racing/session.test.ts` fährt S17-42 in einem physischen Zweierfeld bis ins Ziel. Sein Fahrzeug fährt über 90 weitere Ticks, während Zielzeit und sportliche Wertung feststehen. Der anschließende Rückzug des anderen Fahrers entfernt diesen aus der Welt und veröffentlicht die Klassifikation.
+- Der reale Chromium-D13-Nachweis auf `9f19216` dokumentiert unter anderem Quotenfehler, Wiederholung nach erneutem Öffnen, die erhaltene Trainingsgrenze und den byteverschiedenen Wiederholungsversuch. [Rohdaten](evidence/race-storage.json)
+
+Die numerische Erfolgsgrenze bei verkürzter gültiger Anfahrt ist im Entscheidungsregister unter DR-03A-001 reproduziert. Die neue Formel verwendet dieselben tatsächlich gutgeschriebenen Meter wie D10. Das Abnahmeregister lässt AC-A205 bis zur Entscheidung offen. Es liegt bislang weder eine gemessene Verbesserung eines Rennmodells noch ein R0-Forschungsergebnis vor. [Entscheidungsanfrage](../team/DECISION_REQUESTS.md)

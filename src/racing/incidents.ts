@@ -70,7 +70,10 @@ export class RaceIncidents {
       const d = drivers.get(car.id)!,
         m = this.#monitors.get(car.id)!,
         r = m.metrics;
-      if (d.status !== 'running') continue;
+      const start = (frame.index - 1) / 60,
+        end = Math.min(frame.index / 60, d.stoppedAt ?? Infinity);
+      if (end <= start || (d.status !== 'running' && d.stoppedAt === null))
+        continue;
       const sample = frame.evaluation![i],
         before = m.lastProgress,
         now = d.laps * d.length + d.progressM;
@@ -81,7 +84,10 @@ export class RaceIncidents {
       m.lastProgress = now;
       m.wrongTicks = delta * 60 < -1 ? m.wrongTicks + 1 : 0;
       m.idleTicks = now <= before + 1e-8 ? m.idleTicks + 1 : 0;
-      if (m.wrongTicks === 121 || m.idleTicks === 901)
+      if (
+        d.status === 'running' &&
+        (m.wrongTicks === 121 || m.idleTicks === 901)
+      )
         emit({
           kind: 'signal',
           signal: m.wrongTicks === 121 ? 'wrongWay' : 'inactive',
@@ -95,10 +101,12 @@ export class RaceIncidents {
       const axles = car.physics;
       if (axles)
         r.grassSeconds +=
-          (Number(axles.front.surface.surface === 'grass') +
-            Number(axles.rear.surface.surface === 'grass')) /
-          120;
+          ((end - start) *
+            (Number(axles.front.surface.surface === 'grass') +
+              Number(axles.rear.surface.surface === 'grass'))) /
+          2;
       for (const c of sample.contacts) {
+        if (Math.min(c.end, end) <= Math.max(start, c.start)) continue;
         if (c.start >= m.contactEnd + 0.25) {
           r.contactClusters++;
           emit({ kind: 'signal', signal: 'yellow', driver: d.id });
@@ -110,7 +118,7 @@ export class RaceIncidents {
           m.vehicleEnd = Math.max(m.vehicleEnd, c.end);
         }
       }
-      if (d.valid && d.forward) active.push(d);
+      if (d.status === 'running' && d.valid && d.forward) active.push(d);
       else this.discontinuity(d.id, false);
     }
     for (let i = 0; i < active.length; i++)

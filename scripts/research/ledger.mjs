@@ -13,7 +13,10 @@ function amounts(value) {
     throw Error('Invalid budget amounts');
   return value;
 }
-export function campaign(id, matrixHash, sha, machines) {
+export function campaign(id, matrixHash, sha, machines, contract = '02d') {
+  if (!['02d', '03a'].includes(contract))
+    throw Error('Unknown research budget');
+  const race = contract === '03a';
   if (
     !/^[\w-]{1,80}$/.test(id) ||
     !/^[\da-f]{64}$/.test(matrixHash) ||
@@ -44,8 +47,14 @@ export function campaign(id, matrixHash, sha, machines) {
     }
   }
   for (const [name, limit] of [
-    ['total', caps],
-    ['training', trainingCaps],
+    [
+      'total',
+      race ? { ms: 43200000, ticks: 300000000, episodes: 24000 } : caps,
+    ],
+    [
+      'training',
+      race ? { ms: 34560000, ticks: 240000000, episodes: 24000 } : trainingCaps,
+    ],
   ]) {
     if (
       units.some((k) => machines.reduce((n, m) => n + m[name][k], 0) > limit[k])
@@ -54,6 +63,7 @@ export function campaign(id, matrixHash, sha, machines) {
   }
   return {
     version: 1,
+    ...(race ? { contract } : {}),
     id,
     matrixHash,
     sha,
@@ -69,6 +79,7 @@ export class ResearchLedger {
       definition.matrixHash,
       definition.sha,
       definition.machines,
+      definition.contract,
     );
     this.machine = spec.machines.find((m) => m.id === machineId);
     if (!this.machine) throw Error('Machine has no assigned quota');
@@ -135,7 +146,13 @@ export class ResearchLedger {
           this.closeReservation(
             owner.token,
             r.id,
-            { ms: r.ms, ticks: r.ticks, episodes: 0 },
+            this.definition.contract === '03a' && r.id.startsWith('generation:')
+              ? zero
+              : {
+                  ms: r.ms,
+                  ticks: r.ticks,
+                  episodes: this.definition.contract === '03a' ? r.episodes : 0,
+                },
             'fenced-uncertain',
           );
         this.event(owner.token, 'fenced', 'research', {}, zero, zero);
@@ -185,7 +202,7 @@ export class ResearchLedger {
         .get(...args);
     return { charged: sum('charges'), reserved: sum('reservations') };
   }
-  reserve(id, scope, context, limit) {
+  reserve(id, scope, context, limit, parent) {
     amounts(limit);
     if (!id || !['research', 'validation'].includes(scope))
       throw Error('Invalid reservation');
@@ -195,6 +212,20 @@ export class ResearchLedger {
         this.db.prepare("SELECT 1 FROM manifests WHERE id='clock-hold'").get()
       )
         throw Error('Unreconciled campaign clock');
+      if (parent) {
+        const row = this.db
+          .prepare(
+            'SELECT * FROM reservations WHERE id=? AND lease=? AND scope=?',
+          )
+          .get(parent, this.token, scope);
+        if (!row || units.some((k) => row[k] < limit[k]))
+          throw Error('Insufficient generation reservation');
+        this.db
+          .prepare(
+            'UPDATE reservations SET ms=ms-?,ticks=ticks-?,episodes=episodes-? WHERE id=?',
+          )
+          .run(limit.ms, limit.ticks, limit.episodes, parent);
+      }
       for (const [filter, cap] of [
         [undefined, this.machine.total],
         ...(scope === 'research' ? [['research', this.machine.training]] : []),

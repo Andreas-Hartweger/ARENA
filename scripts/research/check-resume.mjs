@@ -13,10 +13,16 @@ import { ResearchLedger, campaign } from './ledger.mjs';
 import { runExperiment } from './coordinator.mjs';
 import { nodeComputePort } from '../node-compute-port.mjs';
 import { ActiveTime } from './campaign.mjs';
-const [dir, mode] = process.argv.slice(2);
-const spec = campaign('qa', matrixHash, '1'.repeat(40), [
-  { id: 'test', total: caps, training: trainingCaps },
-]);
+const [dir, mode, contract = '02d'] = process.argv.slice(2);
+const race = contract === '03a';
+const quota = race ? { ms: 600000, ticks: 200000, episodes: 200 } : undefined;
+const spec = campaign(
+  'qa',
+  matrixHash,
+  '1'.repeat(40),
+  [{ id: 'test', total: quota ?? caps, training: quota ?? trainingCaps }],
+  contract,
+);
 const db = new ResearchLedger(join(dir, 'qa.sqlite'), spec, 'test');
 db.claim({ recover: mode === 'resume' });
 const clock = new ActiveTime(db, { experimentId: 'technical-recovery' });
@@ -29,6 +35,32 @@ def.experimentId = id;
 def.episodeBudget = 24;
 Object.assign(def.draft.options, { n: 8, generations: 3, budget: 24 });
 def.draft.scenarios = [{ task: { maxTicks: 65, graceTicks: 0 } }];
+if (race) {
+  const starts = [-8, -14].map((stationM, i) => ({
+    version: 1,
+    kind: 'road',
+    stationM,
+    lateralM: i ? 2 : -2,
+    headingRad: 0,
+    speedMps: 0,
+  }));
+  const scenario = {
+    schema: 'arena.race.scenario.v1',
+    scoring: 'race-v1',
+    focal: 0,
+    starts,
+    opponents: [
+      {
+        kind: 'pace-v1',
+        speedMps: 9,
+        delayTicks: 1,
+        brakeTick: 0,
+        brakeDuration: 0,
+      },
+    ],
+  };
+  def.draft.scenarios[0].race = scenario;
+}
 def.configHash = hashJSON(def.draft);
 const entry = { definition: def, hash: hashJSON(def) };
 let injected = false;
@@ -84,8 +116,8 @@ try {
     );
   if (mode === 'resume') {
     assert.deepEqual(scores('serial'), scores('resume'));
-    assert.equal(db.usage().charged.episodes, 48);
-    assert.equal(db.usage().charged.ticks, 49 * 65);
+    assert.equal(db.usage().charged.episodes, race ? 49 : 48);
+    assert.equal(db.usage().charged.ticks, 49 * 65 * (race ? 2 : 1));
     assert(injected);
   }
   clock.finish();

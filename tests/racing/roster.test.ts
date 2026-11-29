@@ -5,11 +5,8 @@ import { GT_01 } from '../../src/vehicles/vehicleDefinition';
 import { scenario } from '../../src/training/episode';
 import { Genome, model } from '../../src/training/genome';
 import { fingerprint } from '../../src/runtime/fingerprint';
-import {
-  assignGrid,
-  createRaceWorld,
-  validateGrid,
-} from '../../src/racing/roster';
+import { assignGrid, createRaceWorld } from '../../src/racing/roster';
+import { validateGrid } from '../../src/racing/grid';
 import { prepareRaceConfig } from '../../src/racing/config';
 import { raceContracts, type RaceConfig } from '../../src/racing/contracts';
 const track = createTrack();

@@ -11,12 +11,14 @@ export class RaceDirector {
   #leaders: Set<string> | null = null;
   flagTime: number | null = null;
   completed = false;
+  readonly config: RaceConfig;
   constructor(
-    readonly config: RaceConfig,
+    config: RaceConfig,
     frame: WorldFrame,
     length: number,
     gates: number,
   ) {
+    this.config = config;
     this.drivers = new Map(
       frame.cars.map((c) => [
         c.id,
@@ -115,11 +117,14 @@ export class RaceDirector {
       end >= this.deadline ||
       ![...this.drivers.values()].some((d) => d.status === 'running')
     )
-      this.close();
+      this.close(Math.min(end, this.deadline));
   }
-  close() {
+  close(time?: number) {
     for (const d of this.drivers.values())
-      if (d.status === 'running') d.status = 'dnf';
+      if (d.status === 'running') {
+        d.status = 'dnf';
+        d.stoppedAt = time ?? null;
+      }
     this.completed = true;
   }
 }

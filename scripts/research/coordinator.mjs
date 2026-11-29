@@ -8,6 +8,7 @@ import { nodeComputePort } from '../node-compute-port.mjs';
 import { NodeStore } from './store.mjs';
 import { hashJSON, sha } from './manifest.mjs';
 const { TrainingController } = await import('../../src/runtime/controller.ts');
+const { readVersion } = await import('../../src/storage/library.ts');
 const { decode } = await import('../../src/storage/objects.ts');
 
 const units = (ticks = 0, episodes = 0) => ({ ms: 0, ticks, episodes });
@@ -75,6 +76,7 @@ export async function runExperiment(
         'src/game',
         'src/physics',
         'src/training',
+        ...(ledger.definition.contract === '03a' ? ['src/racing'] : []),
         'src/runtime/controller.ts',
         'src/runtime/workerPool.ts',
         'src/runtime/simulationWorker.ts',
@@ -102,6 +104,7 @@ export async function runExperiment(
       index: decode(index),
     };
   }
+  const racing = ledger.definition.contract === '03a';
   const reservations = new Map(),
     attempts = new Map(),
     pending = new Map();
@@ -150,7 +153,11 @@ export async function runExperiment(
           );
         });
       if (state === 'lost' && key.attempt === 0) return;
-      ledger.settle(item.id, units(item.spent), state);
+      ledger.settle(
+        item.id,
+        units(item.spent, racing && regular ? item.receipts.length : 0),
+        state,
+      );
       attempts.delete(idOf(key));
       pending.get(generationId(key)).push(...item.receipts);
     }
@@ -174,18 +181,35 @@ export async function runExperiment(
           };
           if (!reservations.has(gid)) {
             const id = 'generation:' + gid;
+            const activeDraft = controller.draft;
+            const episodeCount =
+              activeDraft.options.n * activeDraft.scenarios.length;
+            const vehicleTicks = racing
+              ? activeDraft.options.n *
+                activeDraft.scenarios.reduce(
+                  (sum, scenario) =>
+                    sum +
+                    (scenario.race?.starts.length ?? 1) *
+                      (scenario.task?.maxTicks ?? 7200),
+                  0,
+                )
+              : 0;
             ledger.reserve(
               id,
               scope,
               context,
-              units(0, regular ? draft.options.n * draft.scenarios.length : 0),
+              units(
+                2 * vehicleTicks,
+                regular ? episodeCount * (racing ? 2 : 1) : 0,
+              ),
             );
             reservations.set(gid, id);
             pending.set(gid, []);
             generationStart = performance.now();
             generationCPU = process.cpuUsage();
           }
-          const limit = job.scenario.task?.maxTicks ?? 7200;
+          const field = job.scenario.race?.starts.length ?? 1;
+          const limit = (job.scenario.task?.maxTicks ?? 7200) * field;
           if (k.attempt === 0) {
             const id = 'job:' + jid;
             ledger.reserve(
@@ -202,7 +226,8 @@ export async function runExperiment(
                 attempt: 0,
                 lease: k.workerLease,
               },
-              units(2 * limit),
+              units(2 * limit, racing && regular ? 2 : 0),
+              racing ? reservations.get(gid) : undefined,
             );
             attempts.set(jid, { id, spent: 0, receipts: [] });
           } else if (
@@ -210,7 +235,7 @@ export async function runExperiment(
             attempts.get(jid).receipts.length !== 1
           )
             throw Error('Retry without durable reservation');
-          active = { key: k, limit, start: performance.now() };
+          active = { key: k, limit, field, start: performance.now() };
         }
         worker.send(message, transfers);
       },
@@ -252,9 +277,12 @@ export async function runExperiment(
               }
               if (msg.type === 'result') {
                 const transient = !msg.result.ok && msg.result.transient;
-                closeAttempt(msg.result.tick, transient ? 'lost' : 'result');
+                const ticks =
+                  msg.result.race?.vehicleTicks ??
+                  msg.result.tick * active.field;
+                closeAttempt(ticks, transient ? 'lost' : 'result');
               } else if (msg.type === 'cancelled')
-                closeAttempt(msg.tick, 'cancelled');
+                closeAttempt(msg.tick * active.field, 'cancelled');
               else if (msg.type === 'fault')
                 closeAttempt(
                   active.limit,
@@ -305,7 +333,7 @@ export async function runExperiment(
         receipts = pending.get(gid);
       const count = records.reduce((n, r) => n + r.episodes.length, 0);
       if (
-        count !== draft.options.n * draft.scenarios.length ||
+        count !== cp.draft.options.n * cp.draft.scenarios.length ||
         receipts.filter((r) => r.state === 'result').length !== count
       )
         throw Error('Partial generation');
@@ -349,7 +377,7 @@ export async function runExperiment(
       ledger.closeReservation(
         ledger.token,
         rid,
-        units(0, regular ? count : 0),
+        units(0, regular && !racing ? count : 0),
         'generation-committed',
       );
       // Clear only after COMMIT succeeds, so a storage fault can retry the same boundary.
@@ -384,7 +412,15 @@ export async function runExperiment(
       const cp = decode(index);
       await controller.recover(cp.latest);
       await controller.resume();
-    } else await controller.start(draft, undefined, undefined, runId);
+    } else
+      await controller.start(
+        draft,
+        draft.sourceVersion
+          ? (await readVersion(store, draft.sourceVersion)).genome
+          : undefined,
+        undefined,
+        runId,
+      );
     await control?.(controller);
     const state = await done;
     if (
@@ -398,7 +434,11 @@ export async function runExperiment(
   } finally {
     clearInterval(watch);
     for (const item of attempts.values())
-      ledger.settle(item.id, units(item.spent), 'discarded-attempt');
+      ledger.settle(
+        item.id,
+        units(item.spent, racing && regular ? item.receipts.length : 0),
+        'discarded-attempt',
+      );
     for (const rid of reservations.values())
       ledger.settle(rid, units(), 'discarded-generation');
   }

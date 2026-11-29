@@ -1,11 +1,10 @@
+import { validateGrid } from './grid';
 import { signature } from '../ai/schema';
 import type { DriverOptions } from '../ai/driver';
-import { compileWalls, wallCandidates } from '../collision/broadphase';
-import { bounds, sat } from '../collision/contact';
 import { SeededRandom } from '../core/random';
 import { DriveWorld } from '../game/world';
-import { createTrack, type Track } from '../tracks/track';
-import { corners, startGrid, type Footprint } from '../tracks/grid';
+import { createTrack } from '../tracks/track';
+import { startGrid } from '../tracks/grid';
 import { GT_01 } from '../vehicles/vehicleDefinition';
 import { createVehicle } from '../vehicles/vehicle';
 import type { Genome } from '../training/genome';
@@ -39,25 +38,6 @@ export function assignGrid(
   return sorted.map((p, i) => ({ ...p, slot: order[i] }));
 }
 
-export function validateGrid(track: Track, grid: readonly Footprint[]) {
-  const walls = compileWalls(track.barriers);
-  const shapes = grid.map(corners);
-  for (const [i, shape] of shapes.entries()) {
-    const station = track.project(grid[i].position, 0).s;
-    if (
-      shape.some(
-        (p) =>
-          track.surfaceQuery(p) !== 'asphalt' ||
-          track.project(p, station).s >= 0,
-      ) ||
-      wallCandidates(walls, bounds(shape)).some(
-        (k) => sat(shape, walls[k].shape) !== null,
-      ) ||
-      shapes.slice(0, i).some((other) => sat(shape, other) !== null)
-    )
-      throw Error('Illegal grid footprint at slot ' + i);
-  }
-}
 export type RaceModels = ReadonlyMap<string, Genome>;
 export function createRaceWorld(
   source: RaceConfig,
