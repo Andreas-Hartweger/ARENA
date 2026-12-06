@@ -33,3 +33,16 @@ Vor einem neuen Langlauf dokumentiert B im Repository den Zweck, die offene Prü
 - Vor Wiederholung eines vollständigen Langtests SHA, Pfad, Konfiguration, Rohdaten und relevante Änderungen prüfen. Den betroffenen Nachweis wiederholen, wenn er fehlt oder durch eine Änderung seine Gültigkeit verloren hat.
 
 Die geltenden Budgetobergrenzen, Qualitätskriterien, Batch-Gates und TR-01 bis TR-08 gelten weiter. [Zeitfenster und Zahlen für 03A](../racing-game-modes/PRE-A01.md)
+
+## 03B · Ergänzende Teamregeln
+
+- **TR-09** B führt den Batch im Hauptchat. Höchstens zwei Codex-Aufgaben laufen gleichzeitig. Eine zweite Aufgabe braucht einen abgegrenzten, freigegebenen Umfang und eine eigene Dateiverantwortung. Ein lokaler Runner zählt als Prozess.
+- **TR-10** Entwicklung, Messlast und eingefrorener Runner verwenden getrennte Worktrees, Build-Verzeichnisse, Ports und mutable Datenpfade. Kampagne, Checkpoints, DB und Logs gehören einem Writer. Auch beim Abbruch bleiben fremde Dateien erhalten.
+- **TR-11** Der Runner erhält ein unveränderliches Manifest mit Commit, Lockfile-Hash und absolutem Ausgabepfad. Das Protokoll erfasst PID, Startzeit, Status, Exit und Fehler. Zustandswechsel der Forschung folgen den dauerhaften Generationsgrenzen und den vorhandenen Ledger- und Checkpoint-Verträgen. Der isolierte Wiederanlauf wird vor einem Langlauf geprüft.
+- **TR-12** Die statische Zuteilung berücksichtigt alle gleichzeitigen Prozesse. D12 begrenzt Worker auf `min(16, max(1, logische CPUs − 2))` und verwalteten Speicher auf höchstens 4096 MiB je anwendbarem Vertrag. RSS wird gesondert gemessen. Nebenlast und Workerwechsel folgen dem Messbefund und sicheren Grenzen.
+- **TR-13** Skripte verdichten Rohlogs zu Laufstatus, Checkpoint, Zeit, Budget und Fehlerauszügen. Die Begleitung meldet wesentliche Änderungen und Entscheidungen. Nutzungsersparnisse brauchen vergleichbare Messdaten.
+- **TR-14** B besitzt die gemeinsamen Verträge und integriert geprüfte Teiländerungen in der dokumentierten Abhängigkeitsreihenfolge. Gültigkeit betroffener Nachweise wird am Integrationsstand neu bewertet.
+- **TR-15** Das unabhängige A-Review kennt den konkreten Commit, die Prüfevidenz und den CI-Stand. A oder eine unabhängig beauftragte QA-Stelle verwahrt die geschützten Finaldaten.
+- **TR-16** Läufe über eine Stunde bevorzugen geeignete unbeaufsichtigte Zeitfenster. Geschätzte Zeitfenster ändern weder das Forschungsbudget noch den letzten bestätigten Checkpoint.
+
+[Ergänzung v0.13](../profiles-tracks/specification/PARALLEL_CONTINUITY.md) · [Organisation und Prüfnachweise](../profiles-tracks/ORG-B01.md)

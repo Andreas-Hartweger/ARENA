@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Nächster Arbeitsschritt · ORG-B01
+## Aktive Arbeitsschritte · PF-001 und TRK-001
 
-**`PRE-03B01` abgeschlossen.** Der technische Übergang ist belegt. Der lokale Branch `feature/batch-03b-profiles-tracks-generalization` basiert auf `07f20ce`. Der nächste Schritt ist ORG-B01 mit Zuständigkeiten, isoliertem Runner und Ressourcenprüfung. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [03B-Arbeitsplan](../profiles-tracks/specification/BATCH-03B_TASKS.md)
+PRE-03B01 und die Organisationsgrundlage liegen vor. Der isolierte Runner, Wiederanlauf und die 18 gepaarten Ressourcenmessungen sind belegt. AC-03B-145 bleibt wegen fehlender Temperaturmessung teilbelegt. Die Arbeitsfolge führt jetzt zu den Profil- und Academy-Verträgen. [Organisation](../profiles-tracks/ORG-B01.md) · [Prüfregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
 
 ## Batch 02D · Abgenommen
 

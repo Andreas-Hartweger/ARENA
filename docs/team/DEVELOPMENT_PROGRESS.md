@@ -222,3 +222,7 @@ Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist be
 ### Abschluss PRE-03B01
 
 A bestätigte im 03B-Hauptchat den Abschluss der Bewertung für den nachgeprüften PR-Head `0f55d797`. Die lokale Baseline auf dem Merge `07f20ce` bestand `npm ci`, `npm run check` mit 301 Tests und `npm run calibrate` mit beiden historischen Referenzen. Der API-Abgleich und der vollständige Quell-Diff zwischen 02D und 03A sind archiviert. Der Audit meldete einen kritischen und einen niedrigen Befund in Entwicklungsabhängigkeiten. Die Prüfung ohne Entwicklungsabhängigkeiten meldete null Befunde. Der lokale 03B-Branch ist eingerichtet, der nächste eingereihte Schritt ist ORG-B01. [Prüfbericht und Archiv](../profiles-tracks/PRE-03B01.md)
+
+### ORG-B01 · Runner und Ressourcen
+
+Der isolierte Windows-Supervisor überstand das Ende seines Startprozesses. Der seriengleiche Wiederanlauftest prüfte sechs dauerhafte Generationsbelege. Der vollständige Benchmark lieferte 18 gleichwertige Durchläufe. Der Temperaturkanal von Windows blieb unbrauchbar. TR-09 bis TR-16 sind dokumentiert, das Abnahmeregister führt alle 195 geplanten Prüfungen. [Organisation und Messwerte](../profiles-tracks/ORG-B01.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
