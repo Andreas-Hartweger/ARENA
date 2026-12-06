@@ -1,0 +1,14 @@
+﻿Run,Phase,Seed,Population,Scenarios,Generations,Episodes,Layout,Source,Status
+MT01-601,Screen,601,64,3,16,3072,AAA,Frozen clone,Geplant / bedarfsabhängig
+MT01-602,Screen,602,64,3,16,3072,AAA,Frozen clone,Geplant / bedarfsabhängig
+MT02-601,Screen,601,64,3,16,3072,weakest×3,Frozen clone,Geplant / bedarfsabhängig
+MT02-602,Screen,602,64,3,16,3072,weakest×3,Frozen clone,Geplant / bedarfsabhängig
+MT03-601,Screen,601,64,3,16,3072,AVX,Frozen clone,Geplant / bedarfsabhängig
+MT03-602,Screen,602,64,3,16,3072,AVX,Frozen clone,Geplant / bedarfsabhängig
+MT04-601,Screen,601,64,3,16,3072,AAV→AVX (G8),Frozen clone,Geplant / bedarfsabhängig
+MT04-602,Screen,602,64,3,16,3072,AAV→AVX (G8),Frozen clone,Geplant / bedarfsabhängig
+MTC1-701,Confirm,701,64,3,16,3072,Dev-selected arm 1,Same frozen clone,Geplant / bedarfsabhängig
+MTC1-702,Confirm,702,64,3,16,3072,Dev-selected arm 1,Same frozen clone,Geplant / bedarfsabhängig
+MTC2-701,Confirm,701,64,3,16,3072,Dev-selected arm 2,Same frozen clone,Geplant / bedarfsabhängig
+MTC2-702,Confirm,702,64,3,16,3072,Dev-selected arm 2,Same frozen clone,Geplant / bedarfsabhängig
+MTS-801,Scratch optional,801,64,3,20,3840,Selected fixed protocol,Fresh D09 init,Optional

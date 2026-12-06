@@ -193,3 +193,11 @@ Die frische Installation auf `f0f7cc7a` bestand alle 301 Tests, den Build, die K
 ## 29.11.2026 · Lokaler Entwicklungscheckpoint 03A
 
 Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md) **03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.**
+
+## 06.12.2026 · Übergabe an Batch 03B
+
+Der Auftrag für 03B v0.13 liegt vor. Der Vorgänger ist als `07f20ce` integriert. Der 03B-Hauptchat `01a24b1e-7349-7041-ac55-f9f7caaf647f` übernimmt `PRE-03B01` mit der ergänzten Parallelentwicklungsregel und den dokumentierten offenen Nachweisen. [Prüfstand](DEVELOPMENT_PROGRESS.md#06122026--03b-vorprüfung) · [Teamvertrag](DEVELOPMENT_CONTINUITY_CONTRACT.md)
+
+### 06.12.2026 · Entwicklungscheckpoint PRE-03B01
+
+Der technische Vorgängernachweis einschließlich der Bestätigung von A, des API-Abgleichs und der Baseline ist abgeschlossen. Die fünf lokalen Teamdateien und die v0.13-Spezifikation wurden auf den 03B-Branch übernommen. Der 03A-Merge `07f20ce` bildet die Basis. Der Warteschlangeneintrag ist ORG-B01. Für 03B gibt es noch keinen Trainingscheckpoint. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [Aktuelle Übergabe](HANDOVER_CURRENT.md)

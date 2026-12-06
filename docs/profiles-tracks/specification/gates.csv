@@ -1,0 +1,11 @@
+﻿Prüfung,Vorgabe,Status,Erläuterung
+Technical,Alle verpflichtenden Nachweise und Forschungsdoku,Offen,Keine 03B Implementierung ausgeführt
+Academy Solo,D14 vollständig 54/60; ≥16/20,Offen,"Unveränderte Referenz, standard/median ≤75s, 12×3lap ≥10 plus standard"
+Velocity Solo,"≥27/30, ≥8/10 pro Gruppe",Offen,"220s deadline, ≤140s standard+median, 6×3lap ≥5 +standard"
+Apex Solo,"≥27/30, ≥8/10 pro Gruppe",Offen,"180s deadline, ≤110s standard+median, 6×3lap ≥5 +standard"
+Solo safety,"0 schwer ≥10m/s, ≥90% erfolgreiche clusterfrei",Offen,Grass median≤2s max≤10s; V/X target freeze
+Multi-Track Solo,Dasselbe Genom A+V+X,Offen,Keine Kombination verschiedener Genome als ein Zertifikat
+Unseen H1/H2,≥8/12 je und ≥18/24 gesamt,Offen,0 schwer; ≥90% successful clusterfrei; optionaler Generalisierungsnachweis
+Competitive V/X,Je ≥18/24 und ≥8/12 pro Feldgruppe,Offen,"0 schwer, ≥80% erfolgreiche ohne Fahrzeugcluster; 03A contract"
+First Release,Solo + Race Coverage alle drei öffentlichen Tracks,Offen,Multi-Track bevorzugt; H1/H2 allein kein Blocker
+Merge 03B,Nächster A-Auftrag / explizite Freigabe,Offen,Tatsächliches unabhängiges Review und CI

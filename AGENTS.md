@@ -40,4 +40,8 @@ A erteilt mit Prompt und Paket v0.11 die bedingte Mergefreigabe ausschließlich 
 
 ## Batch 03A und Rechenplanung
 
-Der aktive Auftrag ist 03A gemäß v0.12 auf `feature/batch-03a-racing-game-modes`. Teamfortschritt, dauerhafte Checkpoints und Übergaben im Repository führen. Die [Regeln zur Compute- und Nachtlaufplanung](docs/team/DEVELOPMENT_CONTINUITY_CONTRACT.md) ergänzen TR-01 bis TR-08. Die [Warteschlange](docs/team/DEVELOPMENT_QUEUE.md) nennt den aktuellen Arbeitsschritt. Für den Beginn von 03B sind die technische Abnahme und die bedingte Merge-Freigabe von 03A Voraussetzung.
+Der Auftrag für 03A galt gemäß v0.12 auf `feature/batch-03a-racing-game-modes`. Teamfortschritt, dauerhafte Checkpoints und Übergaben im Repository führen. Die [Regeln zur Compute- und Nachtlaufplanung](docs/team/DEVELOPMENT_CONTINUITY_CONTRACT.md) ergänzen TR-01 bis TR-08. Die [Warteschlange](docs/team/DEVELOPMENT_QUEUE.md) nennt den aktuellen Arbeitsschritt. Für den Beginn von 03B sind die technische Abnahme und die bedingte Merge-Freigabe von 03A Voraussetzung.
+
+## Development Batch 03B
+
+PRE-03B01 hat das 03A-Gate, den API-Abgleich und die lokale Baseline auf `07f20ce74e2f92d70772fa84b6c82a87680c3e5f` abgeschlossen. Der lokale Arbeitsbranch ist `feature/batch-03b-profiles-tracks-generalization`. Die [v0.13-Spezifikation](docs/profiles-tracks/specification/TECHNICAL_SPEC.md) und die [Warteschlange](docs/team/DEVELOPMENT_QUEUE.md) legen Abhängigkeiten und nächsten Arbeitsschritt fest. Für Veröffentlichungen gelten die ausdrücklich erteilten Freigaben.

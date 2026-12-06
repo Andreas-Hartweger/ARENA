@@ -1,0 +1,15 @@
+﻿Kennzahl,Wert,Einheit,Erläuterung
+Maschinenzeit,12,h,Summierte aktive Maschinenstunden
+Reguläre Episoden,40960,Episoden,"Neue Trainingsepisoden, inkl Re-eval"
+Fahrzeugticks,450000000,Ticks,"Alle tatsächlich ausgeführten, incl Gegner, retry, abort, diagnosis"
+Reserve,0.25,Anteil,Zeit und Ticks
+Pre-final time,9,h,Maximal vor unabhängiger Validierung
+Final time,3,h,Geschützt
+Pre-final ticks,337500000,Ticks,Maximal
+Final ticks,112500000,Ticks,Geschützt
+Nominal,40704,Episoden,Nicht verpflichtend ausschöpfen
+Visible,20,reale Minuten,Technische Abnahme separat
+Headless,2,reale Stunden,Technische Abnahme separat
+Tag Worker,6–8,Worker,Benchmark-Start auf 16 logical CPUs
+Nacht Worker,14,Worker,"Bis 14, nach Benchmark, sicherer Grenze"
+Milestones,3/6/9/final,aktive h,Kompakte Reports und Ledger

@@ -1,0 +1,10 @@
+﻿Regel,Thema,Inhalt
+TR-01–08,Original unverändert,"Scope, Cursor, Isolation, CP, Ressourcen, Resume, Qualität, Konflikt"
+TR-09,Parallelisierung,"Max2 aktive Agenten, unabhängige freigegebene Tasks"
+TR-10,Isolation,"Separate Worktrees, DB/CP/Build/Ports; frozen runner"
+TR-11,Runner,Manifest/PID/status/logs/checkpoint; lifecycle proof
+TR-12,Compute,"Benchmark, RAM/CPU budgets, safe boundary"
+TR-13,Efficiency,"Scripts statt LLM polling; scoped reports, usage sofern messbar"
+TR-14,Integration,"Ein Owner, reviewed diff, keine fremden Änderungen löschen"
+TR-15,Review,Tatsächliches unabhängiges A/B Review; keine Selbstzertifizierung
+TR-16,Nachtläufe,>1h bevorzugt Nacht; keine unnötigen Unterbrechungen

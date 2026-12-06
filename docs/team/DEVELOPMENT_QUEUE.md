@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Aktiver Arbeitsschritt · 03A
+## Nächster Arbeitsschritt · ORG-B01
 
-**03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.** Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md)
+**`PRE-03B01` abgeschlossen.** Der technische Übergang ist belegt. Der lokale Branch `feature/batch-03b-profiles-tracks-generalization` basiert auf `07f20ce`. Der nächste Schritt ist ORG-B01 mit Zuständigkeiten, isoliertem Runner und Ressourcenprüfung. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [03B-Arbeitsplan](../profiles-tracks/specification/BATCH-03B_TASKS.md)
 
 ## Batch 02D · Abgenommen
 

@@ -1,0 +1,81 @@
+{
+  "schema": "arena.plan.03b.v1",
+  "status": "confirmed planning; runtime unimplemented",
+  "technicalGate": "open",
+  "publicTracks": [
+    "Academy",
+    "Velocity",
+    "Apex"
+  ],
+  "internalHoldout": [
+    "H1",
+    "H2"
+  ],
+  "trackTargets": {
+    "Academy": {
+      "lengthM": 659.91148575,
+      "widthM": [
+        12,
+        12
+      ],
+      "deadlineS": 120,
+      "lapTargetS": 75
+    },
+    "Velocity": {
+      "lengthM": [
+        1140,
+        1260
+      ],
+      "widthM": [
+        12,
+        14
+      ],
+      "deadlineS": 220,
+      "lapTargetS": 140
+    },
+    "Apex": {
+      "lengthM": [
+        900,
+        1000
+      ],
+      "widthM": [
+        9,
+        12
+      ],
+      "deadlineS": 180,
+      "lapTargetS": 110
+    }
+  },
+  "research": {
+    "population": 64,
+    "scenariosPerCandidate": 3,
+    "screenSeeds": [
+      601,
+      602
+    ],
+    "confirmSeeds": [
+      701,
+      702
+    ],
+    "scratchSeed": 801,
+    "nominalEpisodes": 40704,
+    "episodeCap": 40960,
+    "machineHours": 12,
+    "vehicleTickCap": 450000000,
+    "reserveFraction": 0.25,
+    "meanWeight": 0.7,
+    "minWeight": 0.3,
+    "finalMaxGenomes": 2
+  },
+  "technical": {
+    "visibleActiveMin": 20,
+    "headlessActiveHours": 2,
+    "workerDaySuggested": [
+      6,
+      8
+    ],
+    "workerNightSuggestedMax": 14,
+    "maxActiveCodexTasks": 2
+  },
+  "defaultsNote": "Seeds, additional schema fields, H1/H2 deadlines and exact technical layouts are proposed engineering defaults; freeze before research, no material changes without A."
+}

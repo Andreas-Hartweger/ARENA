@@ -1,0 +1,7 @@
+﻿Bereich,Stand,Quelle
+main,e6a95a92b6241a750ba7fff599ff2dac123c3149,https://github.com/Andreas-Hartweger/ARENA/pull/7
+PR8 head,d1d6e4a0ac48637940f07c5f86184cad02ffdfa6,https://github.com/Andreas-Hartweger/ARENA/pull/8
+02D checks,132 belegt /21 teilbelegt /5 offen,https://github.com/Andreas-Hartweger/ARENA/blob/d1d6e4a0ac48637940f07c5f86184cad02ffdfa6/docs/intelligence-validation/ACCEPTANCE_RESULTS.csv
+02D Model Gate,Offen,https://github.com/Andreas-Hartweger/ARENA/blob/d1d6e4a0ac48637940f07c5f86184cad02ffdfa6/docs/team/HANDOVER_CURRENT.md
+03A,"Planung bestätigt, nicht implementiert",Original v0.12 unverändert
+03B,"141 bestätigt, Preflight blockiert",PRE-03B01 nach 03A Technical Gate/Merge/CI

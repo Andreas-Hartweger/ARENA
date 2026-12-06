@@ -1,8 +1,8 @@
-# Aktuelle Übergabe · Batch 03A
+# Aktuelle Übergabe · Batch 03B
 
-## Aktueller Entwicklungsstand · 03A
+## Aktueller Entwicklungsstand · PRE-03B01 abgeschlossen
 
-**03A ist technisch abgenommen. PR #9 ist offen und liegt A zur Mergeentscheidung vor.** Die GitHub-CI auf `338b9f3` bestand `npm ci` und `npm run check`. AC-A226 ist belegt. Das Register schließt mit 222 belegten und vier bedingt dokumentierten Punkten. S17-42 verfehlte im Finale mit 13/24 die Rennfreigabe. 03B setzt die gesonderte bedingte Merge-Freigabe und einen eigenen Hauptchat voraus. [PR #9](https://github.com/Andreas-Hartweger/ARENA/pull/9) · [CI](https://github.com/Andreas-Hartweger/ARENA/actions/runs/46286763886) · [Abschlussbericht](../racing-game-modes/BATCH-03A_COMPLETION_REPORT.md)
+Der 03B-Worktree führt das unveränderte v0.13-Paket, die vorläufige Teamübergabe und den Prüfabschluss. A bestätigte den Abschluss seiner Bewertung im 03B-Hauptchat. Technisches Nachreview, PR-CI und Main-CI sind an den jeweiligen SHA gebunden. Die lokale Baseline und der API-Abgleich sind archiviert. S17-42 bleibt für Academy-Solo qualifiziert. Die Rennfreigabe bleibt nach 13/24 Finalfällen offen. Die Warteschlange steht auf ORG-B01. Forschungsbudgetverbrauch von 03B liegt bei null. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [Warteschlange](DEVELOPMENT_QUEUE.md)
 
 ## Übergabe · Batch 02D
 
