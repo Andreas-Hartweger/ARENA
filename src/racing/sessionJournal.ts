@@ -15,8 +15,14 @@ export function startMarker(race: RaceSession, series: RaceSeries | null) {
       series: series?.id ?? null,
       index: series?.results.length ?? null,
       started: Date.now(),
+      ...(race.owner ? { owner: race.owner } : {}),
     },
-    series ? [series.id] : [],
+    [
+      ...(series ? [series.id] : []),
+      ...(race.owner?.owner.kind === 'profile'
+        ? ['settings:' + race.owner.owner.id]
+        : []),
+    ],
     true,
   );
 }
@@ -27,6 +33,7 @@ export type SessionMarker = {
   series: string | null;
   index: number | null;
   started: number;
+  owner?: RaceSession['owner'];
 };
 // Caller owns the D13 writer. Any marker left by its predecessor belongs to an abandoned session.
 export async function recoverInterrupted(db: StorePort) {

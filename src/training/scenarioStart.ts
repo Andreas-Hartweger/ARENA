@@ -32,10 +32,15 @@ export function startState(track: Track, start: ScenarioStart) {
     )
   )
     throw Error('Invalid scenario start');
-  const recovery = start.kind === 'recovery',
-    outer = track.def.width / 2 + track.def.runoff;
+  const recovery = start.kind === 'recovery';
+  const width = track.dimensions(start.stationM);
   bounded(start.stationM, -track.length / 4, -0.001, 'start station');
-  bounded(start.lateralM, -outer, outer, 'start lateral offset');
+  bounded(
+    start.lateralM,
+    -width.right - width.rightRunoff,
+    width.left + width.leftRunoff,
+    'start lateral offset',
+  );
   bounded(
     start.headingRad,
     recovery ? -Math.PI : -Math.PI / 6,
@@ -59,8 +64,9 @@ export function startState(track: Track, start: ScenarioStart) {
     Math.abs(projection.lateral - start.lateralM) > 1e-7 ||
     polygon.some((p) => {
       const loc = track.project(p, start.stationM);
+      const limits = track.lateralLimits(loc.s, loc.lateral);
       return (
-        loc.s >= 0 || loc.distance > (recovery ? outer : track.def.width / 2)
+        loc.s >= 0 || loc.distance > (recovery ? limits.limit : limits.edge)
       );
     }) ||
     track.barriers.some((w) => {

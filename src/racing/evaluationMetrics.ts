@@ -12,7 +12,14 @@ export class EvaluationMetrics {
     this.#timings = new Map(
       frame.cars.map((c) => [
         c.id,
-        new DriverTiming(c.id, c.lap.s, track.length, track.gates.length),
+        new DriverTiming(
+          c.id,
+          c.lap.s,
+          track.length,
+          track.gates.length,
+          track.gateStations,
+          track.sectorStations,
+        ),
       ]),
     );
     this.#incidents = new RaceIncidents(this.#timings.values(), track);

@@ -2,7 +2,12 @@ import { canonical } from '../ai/schema';
 import { freezeTree } from '../physics/vehicleTick';
 import { fingerprint } from '../runtime/fingerprint';
 import { bounded } from '../training/fitness';
-import { raceContracts, type RaceConfig } from './contracts';
+import {
+  raceContracts,
+  type RaceConfig,
+  type RaceContracts,
+} from './contracts';
+import { getPublicTrack } from '../tracks/registry';
 
 function fields(value: object, keys: string[]) {
   if (
@@ -15,6 +20,20 @@ function fields(value: object, keys: string[]) {
     throw Error('Unknown or missing race configuration field');
 }
 
+export function contractsForTrack(
+  version: string,
+  route: string,
+): RaceContracts {
+  const track = getPublicTrack(version, route);
+  if (version === raceContracts.track) return raceContracts;
+  return Object.freeze({
+    ...raceContracts,
+    schema: 'arena.race.config.v2',
+    track: version,
+    route,
+    geometryHash: track.geometryHash,
+  });
+}
 export function prepareRaceConfig(source: RaceConfig) {
   const config = structuredClone(source);
   fields(config, [
@@ -28,7 +47,11 @@ export function prepareRaceConfig(source: RaceConfig) {
     'execution',
     ...(Object.hasOwn(config, 'practiceStart') ? ['practiceStart'] : []),
   ]);
-  if (canonical(config.contracts) !== canonical(raceContracts))
+  const expected = contractsForTrack(
+    config.contracts?.track,
+    config.contracts?.route,
+  );
+  if (canonical(config.contracts) !== canonical(expected))
     throw Error('Unsupported race contract');
   bounded(config.seed, 0, 0xffffffff, 'race seed', true);
   if (

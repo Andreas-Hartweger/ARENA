@@ -45,8 +45,16 @@ export type RaceMode =
   | 'playerRace'
   | 'aiRace'
   | 'custom';
+export type RaceContracts =
+  | typeof raceContracts
+  | (Omit<typeof raceContracts, 'schema' | 'track' | 'route'> & {
+      readonly schema: 'arena.race.config.v2';
+      readonly track: string;
+      readonly route: string;
+      readonly geometryHash: string;
+    });
 export interface RaceConfig {
-  readonly contracts: typeof raceContracts;
+  readonly contracts: RaceContracts;
   readonly seed: number;
   readonly mode: RaceMode;
   readonly roster: readonly Participant[];

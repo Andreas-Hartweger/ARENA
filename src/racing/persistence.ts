@@ -1,3 +1,4 @@
+import { raceScopeObject } from '../profiles/raceData';
 import { challengeObject, type Challenge } from './challenges';
 import { advanceSeries, readSeries, seriesObject } from './series';
 import { closedMarker } from './sessionJournal';
@@ -17,6 +18,8 @@ export async function saveRace(
   seriesId?: string,
   challenge?: Challenge,
 ) {
+  if (session.owner?.owner.kind === 'guest')
+    throw Error('Gastsitzungen erzeugen keine dauerhaften Rennresultate.');
   const result = session.result;
   if (!result || session.snapshot.phase !== 'completed')
     throw Error('Race has no completed result');
@@ -44,7 +47,8 @@ export async function saveRace(
     best.options.replace.push(next.id);
   }
   best.options.remove.push(...(await closedMarker(db, session.id)));
-  await db.commit([summary, ...laps, ...best.values], best.options);
+  const scope = session.owner ? [raceScopeObject(session.owner, summary)] : [];
+  await db.commit([summary, ...scope, ...laps, ...best.values], best.options);
   return id;
 }
 export async function readRace(db: StorePort, id: string) {

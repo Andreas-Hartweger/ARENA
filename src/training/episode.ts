@@ -12,6 +12,7 @@ import { freezeTree } from '../physics/vehicleTick';
 import type { PhysicsDiagnostics } from '../physics/vehicleDynamics';
 import { startGrid } from '../tracks/grid';
 import { createTrack, type TrackDefinition } from '../tracks/track';
+import { getPublicTrack } from '../tracks/registry';
 import { createVehicle } from '../vehicles/vehicle';
 import { GT_01 } from '../vehicles/vehicleDefinition';
 import {
@@ -89,7 +90,9 @@ export function scenario(digest: Digest, options: ScenarioOptions = {}) {
   );
   if (!(Number.isFinite(task.progressM) && task.progressM > 0))
     throw Error('Invalid progress threshold');
-  const track = createTrack(options.track);
+  const track = options.track
+    ? createTrack(options.track)
+    : getPublicTrack().geometry;
   let initialState;
   if (options.start) {
     initialState = startState(track, options.start);
@@ -359,7 +362,8 @@ export function* stepEpisode(
       const tangent = s.track.sample(car.lap.s).tangent;
       const local = s.track.project(car.state.positionM, car.lap.s);
       const tangential =
-        local.distance <= s.track.def.width / 2 + s.track.def.runoff + 1e-7
+        local.distance <=
+        s.track.lateralLimits(local.s, local.lateral).limit + 1e-7
           ? dot(p.velocityMps, tangent)
           : null;
       penalty.accept(

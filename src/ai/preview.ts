@@ -93,22 +93,14 @@ export function preview(
   const sign = Math.sign(align),
     start = anchor.station;
   const sample = (d: number) => track.sample(start + sign * d);
+  const { left, right } = track.dimensions(start);
+  const width = left + right;
   // Orientation requires a visible tangent neighborhood, even when the anchor itself is visible.
   const before = sample(-0.25).position,
     after = sample(0.25).position;
   if (
-    !clear(
-      position,
-      before,
-      anchor.sample.position,
-      0.25 ** 2 / (4 * track.def.width),
-    ) ||
-    !clear(
-      position,
-      anchor.sample.position,
-      after,
-      0.25 ** 2 / (4 * track.def.width),
-    )
+    !clear(position, before, anchor.sample.position, 0.25 ** 2 / (4 * width)) ||
+    !clear(position, anchor.sample.position, after, 0.25 ** 2 / (4 * width))
   )
     return { local: null, points };
   const local = {

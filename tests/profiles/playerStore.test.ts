@@ -1,0 +1,210 @@
+import { describe, expect, it } from 'vitest';
+import {
+  captureSessionOwner,
+  ownedByPlayer,
+} from '../../src/profiles/ownership';
+import {
+  addPlayer,
+  ensureDefaultPlayer,
+  listPlayers,
+  modelAccess,
+  readDevicePreferences,
+  readPlayerPreferences,
+  renamePlayer,
+  saveDevicePreferences,
+  savePlayerPreferences,
+  setModelAccess,
+  type PlayerStore,
+} from '../../src/profiles/playerStore';
+import {
+  jsonObject,
+  type StoredObject,
+  type WriteOptions,
+} from '../../src/storage/objects';
+
+import {
+  migrateLegacyRaces,
+  playerRaces,
+  readPlayerRace,
+} from '../../src/profiles/raceData';
+import { defaultSetup, modeConfig } from '../../src/racing/modes';
+import { RaceSession } from '../../src/racing/session';
+import { saveRace } from '../../src/racing/persistence';
+import type { OwnerRef } from '../../src/profiles/ownership';
+
+class ProfileFixture implements PlayerStore {
+  objects = new Map<string, StoredObject>();
+  revision = 0;
+  async status() {
+    return {
+      owner: 'fixture',
+      epoch: 1,
+      revision: this.revision,
+      total: 0,
+      budget: 1024,
+    };
+  }
+  async list(kind?: StoredObject['meta']['kind']) {
+    return [...this.objects.values()]
+      .map((row) => row.meta)
+      .filter((meta) => !kind || meta.kind === kind);
+  }
+  async get(id: string) {
+    return structuredClone(this.objects.get(id));
+  }
+  async commit(rows: readonly StoredObject[], options: WriteOptions = {}) {
+    if (
+      options.expectedRevision !== undefined &&
+      options.expectedRevision !== this.revision
+    )
+      throw Error('Stale writer or revision');
+    const next = new Map(this.objects);
+    for (const row of rows) {
+      const existing = next.get(row.meta.id);
+      if (existing && !options.replace?.includes(row.meta.id)) {
+        if (existing.meta.checksum !== row.meta.checksum)
+          throw Error('Immutable ID conflict');
+        continue;
+      }
+      next.set(row.meta.id, structuredClone(row));
+    }
+    for (const id of options.remove ?? []) next.delete(id);
+    for (const row of rows) {
+      if (row.meta.refs.some((key) => !next.has(key)))
+        throw Error('Referenced object missing');
+    }
+    this.objects = next;
+    return ++this.revision;
+  }
+}
+
+describe('local profile contracts', () => {
+  it('creates one default, keeps UUIDs stable on rename and isolates preferences', async () => {
+    const db = new ProfileFixture();
+    const a = await ensureDefaultPlayer(db);
+    expect(await ensureDefaultPlayer(db)).toEqual(a);
+    const b = await addPlayer(db, 'Zweiter');
+    expect((await listPlayers(db)).map((r) => r.id).sort()).toEqual(
+      [a.id, b.id].sort(),
+    );
+    await savePlayerPreferences(db, {
+      ...(await readPlayerPreferences(db, a.id)),
+      camera: 'Frei',
+    });
+    const updated = await renamePlayer(db, a.id, a.revision, 'Erster');
+    expect(updated).toMatchObject({
+      id: a.id,
+      displayName: 'Erster',
+      revision: 1,
+    });
+    expect((await readPlayerPreferences(db, a.id)).camera).toBe('Frei');
+    expect((await readPlayerPreferences(db, b.id)).camera).toBe('Follow');
+    await expect(renamePlayer(db, a.id, a.revision, 'Stale')).rejects.toThrow();
+  });
+
+  it('validates device resources against local hardware and keeps the scope separate', async () => {
+    const db = new ProfileFixture();
+    const a = await addPlayer(db, 'Erster');
+    const device = {
+      schema: 'arena.device-preferences.v1',
+      resourceProfile: 'Custom',
+      custom: { workers: 4, managedMiB: 512 },
+      renderer: 'low',
+    } as const;
+    await expect(saveDevicePreferences(db, device, 4)).rejects.toThrow();
+    await saveDevicePreferences(db, device, 8);
+    await expect(readDevicePreferences(db, 4)).rejects.toThrow();
+    expect((await readPlayerPreferences(db, a.id)).steeringSensitivity).toBe(1);
+  });
+
+  it('shares one immutable version and its references without transferring ownership', async () => {
+    const db = new ProfileFixture();
+    const a = await addPlayer(db, 'Erster');
+    const b = await addPlayer(db, 'Zweiter');
+    const version = jsonObject('version', 'version:fixture', {});
+    const official = jsonObject(
+      'version',
+      'version:official',
+      {},
+      [],
+      true,
+      true,
+    );
+    await db.commit([version, official]);
+    await setModelAccess(db, version.meta.id, a.id, [b.id]);
+    expect(await modelAccess(db, version.meta.id)).toMatchObject({
+      kind: 'profile',
+      access: { owner: a.id, sharedWith: [b.id] },
+    });
+    expect(await db.get(version.meta.id)).toEqual(version);
+    expect(await modelAccess(db, official.meta.id)).toEqual({
+      kind: 'installation',
+    });
+    await expect(
+      setModelAccess(db, official.meta.id, a.id, []),
+    ).rejects.toThrow();
+    await expect(
+      setModelAccess(db, version.meta.id, b.id, []),
+    ).rejects.toThrow();
+  });
+
+  it('freezes the actor separately from the owner and gives guests no profile', async () => {
+    const db = new ProfileFixture();
+    const a = await addPlayer(db, 'Erster');
+    const owner = { kind: 'profile', id: a.id } as const;
+    const frozen = captureSessionOwner(owner, 'ai', 'session', 'a'.repeat(64));
+    expect(frozen.actorKind).toBe('ai');
+    expect(frozen.owner).not.toBe(owner);
+    expect(Object.isFrozen(frozen.owner)).toBe(true);
+    expect(ownedByPlayer({ kind: 'guest' }, a.id)).toBe(false);
+  });
+});
+
+function completedDrive(owner?: OwnerRef) {
+  const race = new RaceSession(
+    modeConfig(defaultSetup('free'), [], new Set(), 8),
+    undefined,
+    owner,
+  );
+  race.command({ session: race.id, sequence: 1, action: { kind: 'start' } });
+  for (let i = 0; i < 181; i++) race.tick();
+  race.command({ session: race.id, sequence: 2, action: { kind: 'finish' } });
+  return race;
+}
+
+it('commits results and their frozen ownership once and rejects cross-profile and guest access', async () => {
+  const db = new ProfileFixture();
+  const a = await addPlayer(db, 'Owner');
+  const b = await addPlayer(db, 'Other');
+  const race = completedDrive({ kind: 'profile', id: a.id });
+  const result = await saveRace(db, race);
+  expect(await saveRace(db, race)).toBe(result);
+  expect((await playerRaces(db, a.id)).items).toEqual([race.result]);
+  expect((await playerRaces(db, b.id)).items).toEqual([]);
+  await expect(readPlayerRace(db, b.id, race.id)).rejects.toThrow();
+  expect(await readPlayerRace(db, a.id, race.id)).toEqual(race.result);
+  const guest = completedDrive({ kind: 'guest' });
+  await expect(saveRace(db, guest)).rejects.toThrow();
+  expect((await playerRaces(db, a.id)).items).toHaveLength(1);
+});
+
+it('migrates only explicitly attributable legacy results without modifying original bytes', async () => {
+  const legacy = completedDrive();
+  const db = new ProfileFixture();
+  const owner = await addPlayer(db, 'Owner');
+  const originalId = await saveRace(db, legacy);
+  const original = await db.get(originalId);
+  const driver = legacy.config.roster[0].id;
+  expect(await migrateLegacyRaces(db, { driver, player: owner.id })).toEqual({
+    migrated: 1,
+    reused: false,
+  });
+  expect(await migrateLegacyRaces(db)).toEqual({ migrated: 1, reused: true });
+  expect(await db.get(originalId)).toEqual(original);
+  expect(await readPlayerRace(db, owner.id, legacy.id)).toEqual(legacy.result);
+  const unknown = new ProfileFixture();
+  const unrelated = await addPlayer(unknown, 'Unrelated');
+  await saveRace(unknown, legacy);
+  await migrateLegacyRaces(unknown);
+  expect((await playerRaces(unknown, unrelated.id)).items).toEqual([]);
+});

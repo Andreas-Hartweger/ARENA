@@ -3,14 +3,17 @@ import * as THREE from 'three';
 import { circuitMesh, trackGuides } from './circuitMesh';
 import { carMesh } from './carMesh';
 import { follow, viewWidth, zoom, type CameraMode } from './camera';
-import { createTrack } from '../tracks/track';
+import { getPublicTrack } from '../tracks/registry';
 import type { WorldFrame } from '../game/world';
 import type { RaceConfig } from '../racing/contracts';
 import { GT_01 } from '../vehicles/vehicleDefinition';
 import { interpolateAngle, interpolatePosition } from '../core/math';
 
 export function raceView(canvas: HTMLCanvasElement, config: RaceConfig) {
-  const track = createTrack(),
+  const track = getPublicTrack(
+      config.contracts.track,
+      config.contracts.route,
+    ).geometry,
     scene = new THREE.Scene(),
     gl = canvas.getContext('webgl2', { antialias: true });
   if (!gl) throw Error('Academy benötigt WebGL 2.');

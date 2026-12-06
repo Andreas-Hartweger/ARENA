@@ -226,3 +226,7 @@ A bestätigte im 03B-Hauptchat den Abschluss der Bewertung für den nachgeprüft
 ### ORG-B01 · Runner und Ressourcen
 
 Der isolierte Windows-Supervisor überstand das Ende seines Startprozesses. Der seriengleiche Wiederanlauftest prüfte sechs dauerhafte Generationsbelege. Der vollständige Benchmark lieferte 18 gleichwertige Durchläufe. Der Temperaturkanal von Windows blieb unbrauchbar. TR-09 bis TR-16 sind dokumentiert, das Abnahmeregister führt alle 195 geplanten Prüfungen. [Organisation und Messwerte](../profiles-tracks/ORG-B01.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
+
+### Profile und Streckenkandidaten
+
+Die getrennten Spieler- und Geräteeinstellungen, der unveränderliche Sitzungsbesitzer, atomare Rennspeicherung und die additive Altbestandmigration sind als technische Grundlagen implementiert. Die Registry kompiliert Academy unverändert und je einen Kandidaten für Velocity und Apex. Ein technischer Testfahrer absolvierte auf beiden Kandidaten gültige Runden ohne Kontakte. 312 Tests und Produktionsbuild bestanden. [Entwicklungscheckpoint](../profiles-tracks/FOUNDATION_CHECKPOINT.md)

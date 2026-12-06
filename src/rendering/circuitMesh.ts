@@ -20,30 +20,58 @@ export function circuitMesh(track: Track) {
     for (const p of [a, b, c, a, c, d]) data.push(p.x, height, -p.y);
   }
   const points = track.stations;
-  const half = track.def.width / 2;
+  const dimensions = track.dimensions(0);
+  const startWidth = dimensions.left + dimensions.right;
   for (let i = 0; i < points.length; i++) {
     const s = points[i],
       end = points[(i + 1) % points.length];
-    const strip = (a: number, b: number, h: number, color: number) =>
+    const strip = (
+      a: number,
+      b: number,
+      h: number,
+      color: number,
+      endA = a,
+      endB = b,
+    ) =>
       quad(
         track.sample(s, a).position,
-        track.sample(end, a).position,
-        track.sample(end, b).position,
+        track.sample(end, endA).position,
+        track.sample(end, endB).position,
         track.sample(s, b).position,
         h,
         color,
       );
-    strip(-half, half, 0.02, track.def.colors.asphalt);
+    const from = track.dimensions(s),
+      to = track.dimensions(end);
+    strip(
+      -from.right,
+      from.left,
+      0.02,
+      track.def.colors.asphalt,
+      -to.right,
+      to.left,
+    );
     for (const side of [-1, 1]) {
-      strip(side * (half - 0.16), side * (half - 0.03), 0.04, 0xf4f2dc);
+      const edge = side < 0 ? from.right : from.left;
+      const endEdge = side < 0 ? to.right : to.left;
+      strip(
+        side * (edge - 0.16),
+        side * (edge - 0.03),
+        0.04,
+        0xf4f2dc,
+        side * (endEdge - 0.16),
+        side * (endEdge - 0.03),
+      );
       const isCorner =
         Math.abs(track.sample(s).heading - track.sample(end).heading) > 1e-5;
       if (isCorner)
         strip(
-          side * half,
-          side * (half + 0.7),
+          side * edge,
+          side * (edge + 0.7),
           0.045,
           i % 6 < 3 ? track.def.colors.curb : 0xf4eddb,
+          side * endEdge,
+          side * (endEdge + 0.7),
         );
     }
   }
@@ -83,8 +111,8 @@ export function circuitMesh(track: Track) {
       patch(
         row * 0.6,
         (row + 1) * 0.6,
-        -half + col * 0.6,
-        -half + (col + 1) * 0.6,
+        -dimensions.right + (col * startWidth) / 20,
+        -dimensions.right + ((col + 1) * startWidth) / 20,
         0.06,
         (col + row) % 2 ? 0x272a2e : 0xf3f0dc,
       );
@@ -128,16 +156,13 @@ export function trackGuides(track: Track) {
       track.sample(track.stations[(i + 1) % track.stations.length]).position,
     ),
   );
-  track.gates.forEach((_, i) =>
+  track.gateStations.forEach((station) => {
+    const { left, right } = track.dimensions(station);
     line(
-      track.sample(
-        (i * track.length) / track.gates.length,
-        -track.def.width / 2,
-      ).position,
-      track.sample((i * track.length) / track.gates.length, track.def.width / 2)
-        .position,
-    ),
-  );
+      track.sample(station, -right).position,
+      track.sample(station, left).position,
+    );
+  });
   track.barriers.forEach((w) => line(w.a, w.b));
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(data, 3));

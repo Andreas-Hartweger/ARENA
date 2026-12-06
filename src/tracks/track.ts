@@ -1,6 +1,14 @@
 import { dot, headingAxes, normalizeAngle, type Vector2 } from '../core/math';
 import { requireFinite } from '../core/validation';
 import type { SurfaceQuery } from '../physics/surface';
+import {
+  asphaltFromBoundaries,
+  prepareCorridor,
+  ringLines,
+  sidesAt,
+  type BoundaryLine,
+  type CorridorKnot,
+} from './corridor';
 
 type Piece =
   | { kind: 'line'; length: number }
@@ -19,6 +27,9 @@ export interface TrackDefinition {
   gateCount: number;
   grid: { behind: number; columnGap: number; rowGap: number; stagger: number };
   colors: { grass: number; asphalt: number; curb: number };
+  corridor?: readonly CorridorKnot[];
+  gateFractions?: readonly number[];
+  sectorFractions?: readonly [number, number];
 }
 const quarter: Piece = { kind: 'arc', radius: 35, turnRad: -Math.PI / 2 };
 export const academy: TrackDefinition = {
@@ -113,6 +124,13 @@ export function createTrack(input: TrackDefinition = academy) {
     pieces: input.pieces.map((p) => ({ ...p })),
     grid: { ...input.grid },
     colors: { ...input.colors },
+    ...(input.corridor
+      ? { corridor: input.corridor.map((knot) => ({ ...knot })) }
+      : {}),
+    ...(input.gateFractions ? { gateFractions: [...input.gateFractions] } : {}),
+    ...(input.sectorFractions
+      ? { sectorFractions: [...input.sectorFractions] as const }
+      : {}),
   };
   if (
     def.schema !== 1 ||
@@ -167,6 +185,45 @@ export function createTrack(input: TrackDefinition = academy) {
     throw Error('Track must close smoothly');
   if (!(def.startDistance >= 0 && def.startDistance < length))
     throw Error('Invalid start distance');
+  const corridor = prepareCorridor(def.corridor, length, def.width, def.runoff);
+  if (
+    def.corridor &&
+    segments.some(
+      (seg) =>
+        Math.abs(seg.curvature) * (corridor.maxOuter + def.barrierThickness) >=
+        1,
+    )
+  )
+    throw Error('Road corridor collapses on a bend');
+  const gateFractions =
+    def.gateFractions ??
+    Array.from({ length: def.gateCount }, (_, i) => i / def.gateCount);
+  if (
+    def.gateFractions &&
+    (gateFractions.length !== def.gateCount ||
+      gateFractions[0] !== 0 ||
+      gateFractions.some(
+        (f, i) =>
+          !Number.isFinite(f) ||
+          f < 0 ||
+          f >= 1 ||
+          (i > 0 && f <= gateFractions[i - 1]),
+      ))
+  )
+    throw Error('Invalid directed gate order');
+  if (
+    def.sectorFractions &&
+    !(
+      def.sectorFractions[0] > 0 &&
+      def.sectorFractions[0] < def.sectorFractions[1] &&
+      def.sectorFractions[1] < 1
+    )
+  )
+    throw Error('Invalid sector boundaries');
+  const dimensions = (s: number) =>
+    corridor.at(wrap(requireFinite(s, 'distance') + def.startDistance, length));
+  const lateralLimits = (s: number, side: number) =>
+    sidesAt(dimensions(s), side);
   function sample(s: number, lateral = 0) {
     const t = wrap(requireFinite(s, 'distance') + def.startDistance, length);
     const seg =
@@ -207,6 +264,16 @@ export function createTrack(input: TrackDefinition = academy) {
         )
           t = seg.length;
       }
+      if (def.corridor && hint !== undefined) {
+        const window = Math.min(24, length / 4);
+        const start = seg.offset - def.startDistance;
+        const nearStart =
+          start + Math.round((hint - start - seg.length / 2) / length) * length;
+        const min = Math.max(0, hint - window - nearStart);
+        const max = Math.min(seg.length, hint + window - nearStart);
+        if (min > max) continue;
+        t = Math.max(min, Math.min(max, t));
+      }
       t = Math.max(0, Math.min(seg.length, t));
       const pose = at(seg, t),
         off = difference(p, pose.position),
@@ -230,6 +297,35 @@ export function createTrack(input: TrackDefinition = academy) {
     return result;
   }
   const stations = segments.flatMap((seg) => {
+    if (def.corridor) {
+      const end = seg.offset + seg.length;
+      const breaks = [
+        seg.offset,
+        ...corridor.boundaries.filter((x) => x > seg.offset && x < end),
+        end,
+      ];
+      const k = Math.abs(seg.curvature);
+      const speedBound =
+        1 + k * (corridor.maxOuter + def.barrierThickness) + corridor.slope;
+      const accelBound =
+        k *
+        (1 +
+          k * (corridor.maxOuter + def.barrierThickness) +
+          2 * corridor.slope);
+      const step = Math.min(
+        1 / speedBound,
+        accelBound ? Math.sqrt((8 * 0.02) / accelBound) : 1,
+      );
+      return breaks.slice(0, -1).flatMap((start, i) => {
+        const span = breaks[i + 1] - start;
+        const count = Math.ceil(span / step);
+        if (count > 20000) throw Error('Excessive corridor tessellation');
+        return Array.from(
+          { length: count },
+          (_, n) => start - def.startDistance + (span * n) / count,
+        );
+      });
+    }
     const maxStep = seg.curvature
       ? Math.min(
           1 / (1 + Math.abs(seg.curvature) * (edge + def.barrierThickness)),
@@ -248,11 +344,15 @@ export function createTrack(input: TrackDefinition = academy) {
       (_, i) => seg.offset - def.startDistance + (seg.length * i) / count,
     );
   });
+  if (def.corridor && stations.length > 20000)
+    throw Error('Excessive corridor tessellation');
   const barriers: Barrier[] = [];
   for (const side of [-1, 1]) {
-    const inner = stations.map((s) => sample(s, side * edge).position),
+    const outerAt = (s: number) =>
+      def.corridor ? lateralLimits(s, side).limit : edge;
+    const inner = stations.map((s) => sample(s, side * outerAt(s)).position),
       outer = stations.map(
-        (s) => sample(s, side * (edge + def.barrierThickness)).position,
+        (s) => sample(s, side * (outerAt(s) + def.barrierThickness)).position,
       );
     for (let i = 0; i < stations.length; i++) {
       const j = (i + 1) % stations.length;
@@ -276,11 +376,55 @@ export function createTrack(input: TrackDefinition = academy) {
       });
     }
   }
+  let roadBoundaries: BoundaryLine[] | undefined;
+  if (def.corridor) {
+    const rings = [-1, 1].flatMap((side) => [
+      stations.map(
+        (s) => sample(s, side * lateralLimits(s, side).edge).position,
+      ),
+      stations.map(
+        (s) => sample(s, side * lateralLimits(s, side).limit).position,
+      ),
+      stations.map(
+        (s) =>
+          sample(
+            s,
+            side * (lateralLimits(s, side).limit + def.barrierThickness),
+          ).position,
+      ),
+    ]);
+    const boundaries = [stations.map((s) => sample(s).position), ...rings].map(
+      ringLines,
+    );
+    for (const [i, lines] of boundaries.entries()) {
+      for (let j = 0; j < lines.length; j++) {
+        const [a, b] = lines[j];
+        for (let k = j + 2; k < lines.length; k++)
+          if ((k + 1) % lines.length !== j && intersects(a, b, ...lines[k]))
+            throw Error('Self-intersecting corridor edge');
+        for (let k = i + 1; k < boundaries.length; k++)
+          for (const [c, d] of boundaries[k])
+            if (intersects(a, b, c, d))
+              throw Error('Crossing corridor borders');
+      }
+    }
+    roadBoundaries = [...boundaries[1], ...boundaries[4]];
+  }
+  const contains = roadBoundaries && asphaltFromBoundaries(roadBoundaries);
   const surfaceQuery: SurfaceQuery = (p) =>
-    project(p).distance <= def.width / 2 + 1e-9 ? 'asphalt' : 'grass';
-  const gates = Array.from({ length: def.gateCount }, (_, i) =>
-    sample((i * length) / def.gateCount),
-  );
+    (contains ? contains(p) : project(p).distance <= def.width / 2 + 1e-9)
+      ? 'asphalt'
+      : 'grass';
+  const gateStations = def.gateFractions
+    ? gateFractions.map((f) => f * length)
+    : Array.from(
+        { length: def.gateCount },
+        (_, i) => (i * length) / def.gateCount,
+      );
+  const sectorStations = def.sectorFractions
+    ? def.sectorFractions.map((f) => f * length)
+    : [length / 3, (2 * length) / 3];
+  const gates = gateStations.map((s) => sample(s));
   return {
     def,
     length,
@@ -291,6 +435,11 @@ export function createTrack(input: TrackDefinition = academy) {
     barriers,
     gates,
     surfaceQuery,
+    dimensions,
+    lateralLimits,
+    gateStations,
+    sectorStations,
+    roadBoundaries,
   };
 }
 export type Track = ReturnType<typeof createTrack>;

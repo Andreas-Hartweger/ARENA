@@ -53,20 +53,35 @@ export function wallIndex(track: Track) {
     polygon(w.id, [w.a, w.b, w.outerB, w.outerA]),
   );
   const root = tree(all.slice());
+  const road = track.roadBoundaries?.map(([a, b], i) =>
+    polygon(String(i), [a, b]),
+  );
+  const roadTree = road && tree(road);
+  function query(root: Node, box: Bounds) {
+    const hits: Polygon[] = [];
+    function visit(n: Node) {
+      if (!overlaps(box, n.box)) return;
+      if (n.leaves) {
+        for (const p of n.leaves) if (overlaps(box, p)) hits.push(p);
+      } else n.children?.forEach(visit);
+    }
+    visit(root);
+    return hits;
+  }
   return {
     all,
     roadBoundaries: compileRoadBoundaries(track),
-    query(box: Bounds) {
-      const hits: Polygon[] = [];
-      function visit(n: Node) {
-        if (!overlaps(box, n.box)) return;
-        if (n.leaves) {
-          for (const p of n.leaves) if (overlaps(box, p)) hits.push(p);
-        } else n.children?.forEach(visit);
-      }
-      visit(root);
-      return hits;
-    },
+    query: (box: Bounds) => query(root, box),
+    ...(roadTree
+      ? {
+          queryRoad: (box: Bounds): RoadBoundary[] =>
+            query(roadTree, box).map(({ points: [a, b] }) => ({
+              kind: 'line',
+              a,
+              b,
+            })),
+        }
+      : {}),
   };
 }
 function segment(ray: Ray, a: Vector2, b: Vector2) {
@@ -111,7 +126,9 @@ type RoadBoundary =
       length: number;
     };
 
-function compileRoadBoundaries(track: Track) {
+function compileRoadBoundaries(track: Track): RoadBoundary[] {
+  if (track.roadBoundaries)
+    return track.roadBoundaries.map(([a, b]) => ({ kind: 'line', a, b }));
   const edges: RoadBoundary[] = [];
   for (const piece of track.segments) {
     const start = track.sample(piece.offset - track.def.startDistance);
@@ -220,7 +237,14 @@ export function measure(
   const roots = roadEdges(
     track,
     extended,
-    reference ? undefined : index.roadBoundaries,
+    reference
+      ? undefined
+      : (index.queryRoad?.(
+          bounds([
+            extended.origin,
+            shift(extended.origin, extended.direction, extended.range),
+          ]),
+        ) ?? index.roadBoundaries),
   ).map((t) => t - probeSpan);
   for (let i = 0; i < roots.length; i++) {
     if (roots[i] < -tolerance) continue;

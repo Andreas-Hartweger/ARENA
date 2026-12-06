@@ -89,15 +89,13 @@ export function recordTravel(
       shift(move.from, delta, i / count),
       result.s,
     );
+    const limits = track.lateralLimits(projection.s, projection.lateral);
     const cuttingInside =
       projection.s > result.s + 1e-8 &&
       projection.lateral * projection.curvature > 0 &&
-      projection.distance > track.def.width / 2 + 1e-7;
+      projection.distance > limits.edge + 1e-7;
     result.s = projection.s;
-    if (
-      cuttingInside ||
-      projection.distance > track.def.width / 2 + track.def.runoff + 1e-7
-    ) {
+    if (cuttingInside || projection.distance > limits.limit + 1e-7) {
       // The race validator rejects this travel before resolving its gates.
       facts?.push({
         kind: 'invalidate',
@@ -115,8 +113,9 @@ export function recordTravel(
       if (!((a < 0 && b >= 0) || (a >= 0 && b < 0))) return [];
       const t = a / (a - b),
         p = shift(move.from, delta, t);
-      return Math.abs(dot(difference(p, g.position), g.normal)) <=
-        track.def.width / 2
+      const lateral = dot(difference(p, g.position), g.normal);
+      return Math.abs(lateral) <=
+        track.lateralLimits(track.gateStations[index], lateral).edge
         ? [{ index, t, forward: b > a }]
         : [];
     })
@@ -149,7 +148,7 @@ export function recordTravel(
       result = { ...result, next: 1, started: time, valid: true, certified: 0 };
       facts?.push({ kind: 'start', time, station, ...pose });
     } else if (result.valid && h.index === result.next) {
-      result.certified = (h.index * track.length) / track.gates.length;
+      result.certified = track.gateStations[h.index];
       facts?.push({ kind: 'gate', time, gate: h.index });
       result.next = (h.index + 1) % track.gates.length;
     } else {

@@ -1,4 +1,9 @@
 import { TrialCapture } from './trialCapture';
+import {
+  captureSessionOwner,
+  type OwnerRef,
+  type SessionOwner,
+} from '../profiles/ownership';
 import { canonical } from '../ai/schema';
 import { TICKS_PER_SECOND } from '../core/ticks';
 import type { DriverCommand, WorldFrame } from '../game/world';
@@ -29,6 +34,7 @@ export class RaceSession {
   readonly #director;
   readonly #incidents;
   #trial: TrialCapture | null;
+  readonly owner?: SessionOwner;
   readonly id = crypto.randomUUID();
   #phase: RacePhase = 'ready';
   #paused = false;
@@ -42,10 +48,27 @@ export class RaceSession {
   #resetKeys = false;
   #published: RaceSnapshot;
   #result: RaceResult | null = null;
-  constructor(source: RaceConfig, models: RaceModels = new Map()) {
+  constructor(
+    source: RaceConfig,
+    models: RaceModels = new Map(),
+    owner?: OwnerRef,
+  ) {
     this.#runtime = createRaceWorld(source, models);
     this.#models = new Map(models);
     this.#source = this.#runtime.config;
+    if (owner) {
+      const actor = this.#source.roster.some((p) => p.driver.kind === 'human')
+        ? 'human'
+        : this.#source.roster.some((p) => p.driver.kind === 'neural')
+          ? 'ai'
+          : 'fixture';
+      this.owner = captureSessionOwner(
+        owner,
+        actor,
+        this.id,
+        this.#runtime.digest,
+      );
+    }
     const { world, track } = this.#runtime;
     this.#trial = ['singleTrial', 'continuousTrial'].includes(this.#source.mode)
       ? new TrialCapture(
@@ -60,6 +83,9 @@ export class RaceSession {
       world.frame,
       track.length,
       track.gates.length,
+      track.gateStations,
+      track.sectorStations,
+      this.#runtime.lapDeadline,
     );
     this.#incidents = new RaceIncidents(this.#director.drivers.values(), track);
     this.#published = this.#snapshot(world.frame);
@@ -156,7 +182,7 @@ export class RaceSession {
     const { world } = this.#runtime;
     switch (action.kind) {
       case 'restart':
-        return new RaceSession(this.#source, this.#models);
+        return new RaceSession(this.#source, this.#models, this.owner?.owner);
       case 'start':
         if (this.#phase !== 'ready') break;
         this.#transition('countdown');

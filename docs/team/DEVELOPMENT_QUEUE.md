@@ -1,8 +1,8 @@
 # Entwicklungswarteschlange
 
-## Aktive Arbeitsschritte · PF-001 und TRK-001
+## Aktive Arbeitsschritte · Profile und Strecken
 
-PRE-03B01 und die Organisationsgrundlage liegen vor. Der isolierte Runner, Wiederanlauf und die 18 gepaarten Ressourcenmessungen sind belegt. AC-03B-145 bleibt wegen fehlender Temperaturmessung teilbelegt. Die Arbeitsfolge führt jetzt zu den Profil- und Academy-Verträgen. [Organisation](../profiles-tracks/ORG-B01.md) · [Prüfregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
+Der technische Checkpoint umfasst Profilgrundlagen, Race-Scope-Persistenz, Academy-Registry und die öffentlichen Kandidaten Velocity und Apex. Die Profilstrecke arbeitet an Statistik, Rekorden, Backup und Datencenter. TRK-005 benötigt einen unabhängigen H1/H2-Verwahrungsnachweis vor dem öffentlichen technischen Freeze. AC-03B-145 bleibt wegen des fehlenden Temperaturwerts teilbelegt. [Checkpoint](../profiles-tracks/FOUNDATION_CHECKPOINT.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
 
 ## Batch 02D · Abgenommen
 

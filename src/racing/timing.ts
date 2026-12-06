@@ -34,10 +34,21 @@ export class DriverTiming {
   #sectorEnds: number[] = [];
   readonly length: number;
   readonly gates: number;
-  constructor(id: string, startStation: number, length: number, gates: number) {
+  readonly #gateStations?: readonly number[];
+  readonly #sectorStations?: readonly number[];
+  constructor(
+    id: string,
+    startStation: number,
+    length: number,
+    gates: number,
+    gateStations?: readonly number[],
+    sectorStations?: readonly number[],
+  ) {
     this.id = id;
     this.length = length;
     this.gates = gates;
+    this.#gateStations = gateStations;
+    this.#sectorStations = sectorStations;
     this.progressM = this.#position = this.#physicalEnd = startStation;
   }
   invalidate(reason: string) {
@@ -80,7 +91,8 @@ export class DriverTiming {
             : Math.max(
                 0,
                 Math.min(
-                  (this.#nextGate * this.length) / this.gates,
+                  this.#gateStations?.[this.#nextGate] ??
+                    (this.#nextGate * this.length) / this.gates,
                   this.#position,
                 ),
               );
@@ -89,7 +101,9 @@ export class DriverTiming {
         if (this.valid && f.delta > 0) {
           while (this.#sectorEnds.length < 2) {
             const line =
-              this.#origin + ((this.#sectorEnds.length + 1) * this.length) / 3;
+              this.#origin +
+              (this.#sectorStations?.[this.#sectorEnds.length] ??
+                ((this.#sectorEnds.length + 1) * this.length) / 3);
             if (f.fromS > line || f.toS < line) break;
             this.#sectorEnds.push(
               previousTime +

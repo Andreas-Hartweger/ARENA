@@ -4,7 +4,7 @@ import { signature } from '../ai/schema';
 import type { DriverOptions } from '../ai/driver';
 import { SeededRandom } from '../core/random';
 import { DriveWorld } from '../game/world';
-import { createTrack } from '../tracks/track';
+import { getPublicTrack } from '../tracks/registry';
 import { startGrid } from '../tracks/grid';
 import { GT_01 } from '../vehicles/vehicleDefinition';
 import { createVehicle } from '../vehicles/vehicle';
@@ -45,7 +45,8 @@ export function createRaceWorld(
   models: RaceModels = new Map(),
 ) {
   const { config, digest } = prepareRaceConfig(source);
-  const track = createTrack();
+  const course = getPublicTrack(config.contracts.track, config.contracts.route);
+  const track = course.geometry;
   const grid = startGrid(
     track,
     config.roster.length,
@@ -98,5 +99,5 @@ export function createRaceWorld(
     true,
     config.mode === 'singleTrial' || config.mode === 'continuousTrial',
   );
-  return { config, digest, track, world };
+  return { config, digest, track, world, lapDeadline: course.lapDeadline };
 }

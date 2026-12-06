@@ -17,21 +17,31 @@ export class RaceDirector {
     frame: WorldFrame,
     length: number,
     gates: number,
+    gateStations?: readonly number[],
+    sectorStations?: readonly number[],
+    lapDeadline = 120,
   ) {
     this.config = config;
     this.drivers = new Map(
       frame.cars.map((c) => [
         c.id,
-        new DriverTiming(c.id, c.lap.s, length, gates),
+        new DriverTiming(
+          c.id,
+          c.lap.s,
+          length,
+          gates,
+          gateStations,
+          sectorStations,
+        ),
       ]),
     );
     this.#targetTime =
       config.objective.kind === 'timed' ? config.objective.minutes * 60 : null;
     this.#mainDeadline =
       config.mode === 'singleTrial'
-        ? 120
+        ? lapDeadline
         : config.objective.kind === 'laps'
-          ? 120 * config.objective.laps + 120
+          ? lapDeadline * config.objective.laps + lapDeadline
           : this.#targetTime === null
             ? Infinity
             : this.#targetTime + 120;
