@@ -58,27 +58,27 @@ AC-03B-056,TRK-002,D18.1.11,Track Environment and Boundary System,Deko ohne Coll
 AC-03B-057,TRK-002,D18.1.12,Track Compute Architecture,"Vergleich gegen vollständige Referenz, kein verlorener Treffer.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-058,TRK-001,D18.1.13,Procedural Worlds and Road Network Framework,Erweiterungsschnittstellen und Roadmap statt Fake-Features.,Technical / Dokumentation Zukunft,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-059,TRK-003,D18.2.1,High-Speed Technical Circuit,Validierte Strecke weist alle Charakterelemente auf.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-060,TRK-003,D18.2.2,Zielwert 1200 Meter,Länge im Bereich oder DR; nicht künstlich skalieren.,Technical Pflicht,Offen,
+AC-03B-060,TRK-003,D18.2.2,Zielwert 1200 Meter,Länge im Bereich oder DR; nicht künstlich skalieren.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-061,TRK-003,D18.2.3,Asymmetrischer sektorbasierter Velocity-Entwurf,"Geschlossener kreativer Entwurf, keine Selbstkreuzung.",Technical Pflicht,Offen,
-AC-03B-062,TRK-003,D18.2.4,High-Speed Straight Layout,Geradenlänge und tatsächliche Referenzgeschwindigkeit belegen.,Technical Pflicht,Offen,
-AC-03B-063,TRK-003,D18.2.5,Velocity Corner and Braking Layout,"Kurvenradien, Übergänge und Bremsfahrt dokumentieren.",Technical Pflicht,Offen,
+AC-03B-062,TRK-003,D18.2.4,High-Speed Straight Layout,Geradenlänge und tatsächliche Referenzgeschwindigkeit belegen.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-063,TRK-003,D18.2.5,Velocity Corner and Braking Layout,"Kurvenradien, Übergänge und Bremsfahrt dokumentieren.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-064,TRK-003,D18.2.6,Velocity Width Profile,Breitenfunktion und Offset-Prüfung.,Technical Pflicht,Offen,
-AC-03B-065,TRK-003,D18.2.7,Velocity Racing Interaction Layout,Mehrfahrzeugfixture mit physisch möglichen Linien.,Technical Pflicht,Offen,
-AC-03B-066,TRK-003,D18.2.8,Velocity Starting Grid Contract,Jede OBB samt Abstand gültig; keine Overlap.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-067,TRK-003,D18.2.9,Velocity Runoff and Collision Boundary Layout,High-speed schräger Kontakt und Wandreiben prüfen.,Technical Pflicht,Offen,
+AC-03B-065,TRK-003,D18.2.7,Velocity Racing Interaction Layout,Mehrfahrzeugfixture mit physisch möglichen Linien.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-066,TRK-003,D18.2.8,Velocity Starting Grid Contract,Jede OBB samt Abstand gültig; keine Overlap.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-067,TRK-003,D18.2.9,Velocity Runoff and Collision Boundary Layout,High-speed schräger Kontakt und Wandreiben prüfen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-068,TRK-003,D18.2.10,Velocity Timing and Route Integrity Layout,Gates/Route/Sektorzeiten auch bei schneller Überfahrt gültig.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-069,TRK-003,D18.2.11,Track Direction and Route Variant Framework,Reverse nicht als normale gültige Runde zählen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-070,AI-B01,D18.2.12,Velocity Generalization and Transfer Research Program,"Zero-shot Hash vor/nach identisch, Lernlinie getrennt.",Technical Pflicht,Offen,
 AC-03B-071,TRK-006,D18.2.13,Velocity Track Acceptance and Freeze Gate,"Technische Referenzfahrt und Manifest, kein unbewiesenes Modelllabel.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-072,TRK-004,D18.3.1,Technical Precision Circuit,Technische Charakterelemente nachweisen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-073,TRK-004,D18.3.2,Zielwert 950 Meter,Bogenlänge im Bereich oder DR.,Technical Pflicht,Offen,
+AC-03B-073,TRK-004,D18.3.2,Zielwert 950 Meter,Bogenlänge im Bereich oder DR.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-074,TRK-004,D18.3.3,Apex Technical Circuit,"Layout geschlossen, unterscheidet sich grundlegend von Academy/Velocity.",Technical Pflicht,Offen,
 AC-03B-075,TRK-004,D18.3.4,Multi-Radius Corner System,Innenoffset bleibt regulär; Testfahrt.,Technical Pflicht,Offen,
 AC-03B-076,TRK-004,D18.3.5,Apex Chicane and Transition Layout,Kontrollierte Richtungswechsel ohne unmögliche Manöver.,Technical Pflicht,Offen,
 AC-03B-077,TRK-004,D18.3.6,Apex Variable Width Profile,Engstelle geometrisch korrekt und sensorisch vorhersehbar.,Technical Pflicht,Offen,
-AC-03B-078,TRK-004,D18.3.7,Apex Acceleration Layout,Geraden und Beschleunigungs-/Bremsmöglichkeiten belegen.,Technical Pflicht,Offen,
-AC-03B-079,TRK-004,D18.3.8,Technical Race Interaction Layout,Kontrollierte Begegnung auf geeigneten Abschnitten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-080,TRK-004,D18.3.9,Apex Grid Contract,"Grid-OBBs, Abstände und Starts validiert.",Technical Pflicht,Offen,
+AC-03B-078,TRK-004,D18.3.7,Apex Acceleration Layout,Geraden und Beschleunigungs-/Bremsmöglichkeiten belegen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-079,TRK-004,D18.3.8,Technical Race Interaction Layout,Kontrollierte Begegnung auf geeigneten Abschnitten.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-080,TRK-004,D18.3.9,Apex Grid Contract,"Grid-OBBs, Abstände und Starts validiert.",Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-081,TRK-004,D18.3.10,Apex Runoff and Contact Layout,"Kein unzulässiger Offset, Recovery sicher.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-082,TRK-004,D18.3.11,Apex Timing and Route Integrity Layout,Kein Shortcut durch Haarnadel oder Gras.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-083,AI-B01,D18.3.12,Apex Precision and Generalization Research Program,Unveränderte Modelle vergleichen und Regression ausweisen.,Technical Pflicht,Offen,
