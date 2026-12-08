@@ -133,33 +133,51 @@ export async function playerRaces(
     limit > 200
   )
     throw Error('Ungültige Seitengröße.');
+  const refs = await playerRaceIndex(store, player);
+  return {
+    items: await Promise.all(
+      refs
+        .slice(offset, offset + limit)
+        .map((meta) => readRaceIndexEntry(store, player, meta.id)),
+    ),
+    next: offset + limit < refs.length ? offset + limit : null,
+  };
+}
+
+async function playerRaceIndex(store: PlayerStore, player: PlayerId) {
   await readPlayer(store, player);
-  const refs = (await store.list('settings'))
+  const owner = 'settings:' + player;
+  return (await store.list('settings'))
     .filter(
       (r) =>
         (!r.imported || r.restored) &&
         r.id.startsWith(scopePrefix) &&
-        r.refs.includes('settings:' + player),
+        r.refs.includes(owner),
     )
     .sort(
       (a, b) =>
         b.created - a.created || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
     );
-  const matches: RaceScope[] = [];
-  for (const meta of refs) {
-    const row = await store.get(meta.id);
-    if (!row || (row.meta.imported && !row.meta.restored)) continue;
-    const scope = decodeScope(row);
-    if (ownedByPlayer(scope.session.owner, player)) matches.push(scope);
-  }
-  return {
-    items: await Promise.all(
-      matches
-        .slice(offset, offset + limit)
-        .map((scope) => scopedResult(store, scope)),
-    ),
-    next: offset + limit < matches.length ? offset + limit : null,
-  };
+}
+
+async function readRaceIndexEntry(
+  store: PlayerStore,
+  player: PlayerId,
+  key: string,
+) {
+  const row = await store.get(key);
+  if (!row || (row.meta.imported && !row.meta.restored))
+    throw Error('Sitzungsliste änderte sich. Seite neu laden.');
+  const scope = decodeScope(row);
+  if (!ownedByPlayer(scope.session.owner, player))
+    throw Error('Rennresultat fehlt.');
+  return scopedResult(store, scope);
+}
+
+export async function* playerRaceHistory(store: PlayerStore, player: PlayerId) {
+  const refs = await playerRaceIndex(store, player);
+  for (const meta of refs)
+    yield await readRaceIndexEntry(store, player, meta.id);
 }
 
 export async function migrateLegacyRaces(
@@ -281,18 +299,9 @@ export async function savePlayerAttempt(
 
 export async function playerStatistics(store: PlayerStore, player: PlayerId) {
   const facts: PlayerRaceFact[] = [];
-  let offset: number | null = 0;
-  while (offset !== null) {
-    const page: Awaited<ReturnType<typeof playerRaces>> = await playerRaces(
-      store,
-      player,
-      { offset, limit: 200 },
-    );
-    for (const result of page.items) {
-      const fact = playerRaceFact(result);
-      if (fact) facts.push(fact);
-    }
-    offset = page.next;
+  for await (const result of playerRaceHistory(store, player)) {
+    const fact = playerRaceFact(result);
+    if (fact) facts.push(fact);
   }
   for (const meta of await store.list('settings')) {
     if (

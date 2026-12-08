@@ -24,6 +24,7 @@ import {
 
 import {
   migrateLegacyRaces,
+  raceScopeObject,
   playerRaces,
   readPlayerRace,
 } from '../../src/profiles/raceData';
@@ -264,4 +265,48 @@ it('restores a selective profile and race atomically, and rejects ID conflicts',
     restoreProfileBackup(destination, preview, true),
   ).rejects.toThrow(/Konflikt/);
   expect(destination.revision).toBe(conflicts);
+});
+
+it('paginates 1,000 scoped witnesses in stable order without reading unrelated pages', async () => {
+  class Reads extends ProfileFixture {
+    reads = 0;
+    override async get(id: string) {
+      this.reads++;
+      return super.get(id);
+    }
+  }
+  const db = new Reads();
+  const a = await addPlayer(db, 'Owner');
+  const b = await addPlayer(db, 'Other');
+  const template = completedDrive().result!;
+  const objects: StoredObject[] = [];
+  for (let i = 0; i < 1000; i++) {
+    const session = crypto.randomUUID();
+    const row = jsonObject(
+      'record',
+      'record:race:' + session,
+      { ...template, session },
+      [],
+      true,
+    );
+    row.meta.created = 1_800_000_000_000 + i;
+    const owner = captureSessionOwner(
+      { kind: 'profile', id: a.id },
+      'human',
+      session,
+      template.configDigest,
+    );
+    objects.push(row, raceScopeObject(owner, row));
+  }
+  await db.commit(objects);
+  db.reads = 0;
+  const first = await playerRaces(db, a.id);
+  expect(first.next).toBe(50);
+  expect(first.items).toHaveLength(50);
+  expect('record:race:' + first.items[0].session).toBe(objects[1998].meta.id);
+  expect(db.reads).toBe(101);
+  const last = await playerRaces(db, a.id, { offset: 950 });
+  expect(last.next).toBeNull();
+  expect('record:race:' + last.items.at(-1)?.session).toBe(objects[0].meta.id);
+  expect((await playerRaces(db, b.id)).items).toHaveLength(0);
 });

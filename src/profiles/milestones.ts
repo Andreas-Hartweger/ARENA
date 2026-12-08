@@ -1,10 +1,9 @@
 import { checkLapWitness } from '../racing/resultValidation';
 import { lapId } from '../racing/lapIndex';
 import { eligibleLaps } from '../racing/results';
-import type { RaceResult } from '../racing/contracts';
 import { decode } from '../storage/objects';
 import type { RunIndex, Checkpoint } from '../storage/checkpoint';
-import { playerRaces } from './raceData';
+import { playerRaceHistory } from './raceData';
 import type { PlayerId, MilestoneRef } from './ownership';
 import type { PlayerStore } from './playerStore';
 import { readTrainingOwner } from './trainingOwner';
@@ -26,26 +25,20 @@ export async function milestonesForPlayer(
       witness,
     });
   };
-  let offset: number | null = 0;
-  while (offset !== null) {
-    const page: { items: RaceResult[]; next: number | null } =
-      await playerRaces(store, player, { offset, limit: 200 });
-    for (const result of page.items) {
-      const fact = playerRaceFact(result);
-      if (!fact || !fact.started) continue;
-      const human = result.config.roster.find((p) => p.driver.kind === 'human');
-      const lap = eligibleLaps(result).find((l) => l.driver === human?.id);
-      if (lap) {
-        const witness = await store.get(lapId(lap));
-        if (witness) {
-          checkLapWitness(result, lap, witness);
-          add('first-valid-lap', witness.meta.id);
-        }
+  for await (const result of playerRaceHistory(store, player)) {
+    const fact = playerRaceFact(result);
+    if (!fact || !fact.started) continue;
+    const human = result.config.roster.find((p) => p.driver.kind === 'human');
+    const lap = eligibleLaps(result).find((l) => l.driver === human?.id);
+    if (lap) {
+      const witness = await store.get(lapId(lap));
+      if (witness) {
+        checkLapWitness(result, lap, witness);
+        add('first-valid-lap', witness.meta.id);
       }
-      if (fact.eligible && fact.verdict === 'finished' && fact.rank === 1)
-        add('first-race-win', 'record:race:' + fact.session);
     }
-    offset = page.next;
+    if (fact.eligible && fact.verdict === 'finished' && fact.rank === 1)
+      add('first-race-win', 'record:race:' + fact.session);
   }
   for (const meta of await store.list('settings')) {
     if (
