@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+  deletePlayer,
+  previewPlayerDeletion,
+} from '../../src/profiles/playerDeletion';
 import { defaultDraft } from '../../src/runtime/runConfig';
 import {
   createModel,
@@ -13,6 +17,7 @@ import {
 } from '../../src/profiles/ownership';
 import {
   addPlayer,
+  changePlayerLifecycle,
   ensureDefaultPlayer,
   listPlayers,
   modelAccess,
@@ -271,6 +276,57 @@ it('commits results and their frozen ownership once and rejects cross-profile an
   const guest = completedDrive({ kind: 'guest' });
   await expect(saveRace(db, guest)).rejects.toThrow();
   expect((await playerRaces(db, a.id)).items).toHaveLength(1);
+});
+
+it('previews profile deletion, protects retained dependencies, and fences a confirmed removal', async () => {
+  const db = new ProfileFixture();
+  const active = await ensureDefaultPlayer(db);
+  const disposable = await addPlayer(db, 'Delete');
+  const owner = { kind: 'profile', id: disposable.id } as const;
+  const race = completedDrive(owner);
+  const result = await saveRace(db, race);
+  const keep = await saveRace(
+    db,
+    completedDrive({ kind: 'profile', id: active.id }),
+  );
+  await expect(previewPlayerDeletion(db, active.id)).rejects.toThrow();
+  const archived = await changePlayerLifecycle(
+    db,
+    disposable.id,
+    disposable.revision,
+    'archived',
+  );
+  await expect(previewPlayerDeletion(db, disposable.id)).rejects.toThrow();
+  await changePlayerLifecycle(db, disposable.id, archived.revision, 'trash');
+
+  const pinned = jsonObject('pin', 'pin:fixture', {}, [result], true, true);
+  await db.commit([pinned]);
+  const blocked = await previewPlayerDeletion(db, disposable.id);
+  expect(blocked.retained).toEqual([{ id: pinned.meta.id, kind: 'pin' }]);
+  await expect(
+    deletePlayer(db, disposable.id, blocked.revision),
+  ).rejects.toThrow();
+  expect(await db.get(result)).toBeDefined();
+
+  const separate = new ProfileFixture();
+  const other = await addPlayer(separate, 'Delete');
+  const otherResult = await saveRace(
+    separate,
+    completedDrive({ kind: 'profile', id: other.id }),
+  );
+  const toKeep = await saveRace(separate, completedDrive());
+  await changePlayerLifecycle(separate, other.id, other.revision, 'trash');
+  const stale = await previewPlayerDeletion(separate, other.id);
+  await addPlayer(separate, 'Late');
+  await expect(
+    deletePlayer(separate, other.id, stale.revision),
+  ).rejects.toThrow();
+  const current = await previewPlayerDeletion(separate, other.id);
+  expect(current.remove).toContain(otherResult);
+  await deletePlayer(separate, other.id, current.revision);
+  expect(await separate.get(otherResult)).toBeUndefined();
+  expect(await separate.get(toKeep)).toBeDefined();
+  expect(await db.get(keep)).toBeDefined();
 });
 
 it('migrates only explicitly attributable legacy results without modifying original bytes', async () => {

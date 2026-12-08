@@ -2,7 +2,7 @@
 
 ## Aktive Arbeitsschritte · Profile und Strecken
 
-Der technische Checkpoint umfasst Profilgrundlagen, Race-Scope-Persistenz, Academy-Registry und die öffentlichen Kandidaten Velocity und Apex. Die Profilstrecke arbeitet an Statistik, Rekorden, Backup und Datencenter. TRK-005 benötigt einen unabhängigen H1/H2-Verwahrungsnachweis vor dem öffentlichen technischen Freeze. AC-03B-145 bleibt wegen des fehlenden Temperaturwerts teilbelegt. [Checkpoint](../profiles-tracks/FOUNDATION_CHECKPOINT.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
+Der technische Checkpoint umfasst Profilgrundlagen, Race-Scope-Persistenz, Academy-Registry und die öffentlichen Kandidaten Velocity und Apex. Die Profilstrecke hat Profilhistorie, Modellfreigabe und Löschvorschau geprüft. Vollständige Transfer- und Lebenszyklusprüfungen stehen aus. TRK-005 benötigt einen unabhängigen H1/H2-Verwahrungsnachweis vor dem öffentlichen technischen Freeze. AC-03B-145 bleibt wegen des fehlenden Temperaturwerts teilbelegt. [Checkpoint](../profiles-tracks/FOUNDATION_CHECKPOINT.md) · [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)
 
 ## Batch 02D · Abgenommen
 

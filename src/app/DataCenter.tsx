@@ -25,6 +25,10 @@ import { playerRaces, playerStatistics } from '../profiles/raceData';
 import type { RaceResult } from '../racing/contracts';
 import type { PlayerId } from '../profiles/ownership';
 import { milestonesForPlayer } from '../profiles/milestones';
+import {
+  deletePlayer,
+  previewPlayerDeletion,
+} from '../profiles/playerDeletion';
 import { profiles } from '../storage/library';
 import '../styles/training.css';
 
@@ -123,6 +127,9 @@ export default function DataCenter() {
   const [preview, setPreview] = useState<Awaited<
     ReturnType<typeof previewProfileBackup>
   > | null>(null);
+  const [deletion, setDeletion] = useState<Awaited<
+    ReturnType<typeof previewPlayerDeletion>
+  > | null>(null);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -171,6 +178,7 @@ export default function DataCenter() {
   const preferences = data?.preferences;
   const stats = data?.stats;
   const reload = async (id?: PlayerId, offset = 0) => {
+    setDeletion(null);
     setData(await loadData(id, offset));
     setRename('');
   };
@@ -341,6 +349,60 @@ export default function DataCenter() {
                   <option value="trash">Papierkorb</option>
                 </select>
               </label>
+              {profile.lifecycle === 'trash' ? (
+                <button
+                  disabled={busy}
+                  onClick={() =>
+                    void run(async () => {
+                      setDeletion(
+                        await database(false, (db) =>
+                          previewPlayerDeletion(db, profile.id),
+                        ),
+                      );
+                    })
+                  }
+                >
+                  Löschung prüfen
+                </button>
+              ) : null}
+              {deletion?.player === profile.id ? (
+                <section aria-label="Löschvorschau">
+                  <h2>Löschvorschau für {profile.displayName}</h2>
+                  <p>
+                    {number.format(deletion.remove.length)} Objekte,{' '}
+                    {number.format(deletion.bytes)} Byte
+                  </p>
+                  {deletion.retained.length > 0 ? (
+                    <>
+                      <p>Diese Abhängigkeiten verhindern die Löschung.</p>
+                      <ul>
+                        {deletion.retained.map(({ id, kind }) => (
+                          <li key={id}>
+                            {kind} · {id}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                  <button
+                    disabled={busy || deletion.retained.length > 0}
+                    onClick={() =>
+                      void run(async () => {
+                        await database(true, (db) =>
+                          deletePlayer(db, profile.id, deletion.revision),
+                        );
+                        await reload();
+                        setNotice('Spielerprofil endgültig gelöscht.');
+                      })
+                    }
+                  >
+                    Profil endgültig löschen
+                  </button>
+                  <button disabled={busy} onClick={() => setDeletion(null)}>
+                    Vorschau schließen
+                  </button>
+                </section>
+              ) : null}
             </>
           ) : null}
         </section>

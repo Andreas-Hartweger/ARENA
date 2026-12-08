@@ -17,6 +17,10 @@ Im Edge-Prüfprofil erschien ein frisch initialisiertes Modell beim Eigentümer.
 
 SHA-256 des Modell-Browsernachweises `6f8a98509094ba62a3412917f3537c7f98b21ba82325fb01d1ee74697b3cce3a`.
 
+## 08.12.2026 · Löschvorschau
+
+Das Datencenter zeigt Umfang und Referenzsperren eines Profils im Papierkorb vor der ausdrücklichen Bestätigung an. Für eine Löschung prüft der D13-Schreibvorgang die Vorschau-Revision erneut. Bestätigte Abschlüsse der eigenen Rennhistorie und dazugehörige Einstellungen können zusammen entfernt werden. Verbleibende Verweise, insbesondere geschützte Objekte und Abhängigkeiten aus Modellfreigaben, Trainingsläufen oder Serien, sperren die Löschung. Der Test belegt Archivschutz, Referenzsperre, Ablehnung einer veralteten Vorschau, erfolgreiche atomare Löschung und Erhalt fremder Ergebnisse. Die Prüfung umfasst Testdaten im Speicher; vollständige Lebenszyklusprüfung auf der Browserdatenbank und Bereinigung blockierender Abhängigkeiten stehen aus. [Prüfung](../../tests/profiles/playerStore.test.ts)
+
 ## Entwicklungsstand
 
 Die Profilstatistik trennt menschliche Aktivität und Rennwertung. Das Nenner-Orakel bestätigt zwei Siege und vier reguläre Abschlüsse in acht gewerteten Starts bei zwei getrennt ausgewiesenen technischen Fehlern. Sitzungsbesitz wird beim Renn- und Trainingsstart gebunden. Die Meilensteine leiten sich aus gespeicherten Zeugen ab. Vollständige Browserfencing-, Lebenszyklus-, Altbestands-, Modus- und Restore-Grenzprüfungen stehen noch aus.
@@ -25,6 +29,6 @@ Die ältere Academy-Referenzfahrt für die zwei archivierten Genome reproduziert
 
 Die Historienprüfung mit 1.000 Ergebnis-Fixtures bestätigt stabile Seiten und getrennte Profile. Für 100 Resultate der ersten Seite liest die Abfrage 101 Datensätze inklusive Seitenindex. Die getrennte Trace-Aufbewahrung bleibt bei AC-03B-027 offen.
 
-`npm run check` bestand mit 320 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
+`npm run check` bestand mit 321 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
 
 SHA-256 des Browserprotokolls `4d99a318a019c5e22a22aee524438da4b1306727bc04a71286ce3864fd6e182b`.
