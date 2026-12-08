@@ -28,6 +28,36 @@ export function validateResult(result: RaceResult) {
     if (Math.abs(ticks / 60 - result.elapsedSeconds) > 1e-8)
       throw Error('Invalid race resource receipt');
   }
+  if (result.activity) {
+    const activity = result.activity;
+    if (
+      activity.schema !== 'arena.human-driving.v1' ||
+      typeof activity.started !== 'boolean' ||
+      !result.config.roster.some((p) => p.driver.kind === 'human') ||
+      Object.keys(activity).length !== 5
+    )
+      throw Error('Invalid human activity receipt');
+    bounded(
+      activity.ticks,
+      0,
+      Math.round(result.elapsedSeconds * 60),
+      'human ticks',
+      true,
+    );
+    bounded(
+      activity.invalidLaps,
+      0,
+      Number.MAX_SAFE_INTEGER,
+      'invalid laps',
+      true,
+    );
+    bounded(activity.distanceM, 0, Number.MAX_SAFE_INTEGER, 'human distance');
+    if (
+      !activity.started &&
+      (activity.ticks || activity.distanceM || activity.invalidLaps)
+    )
+      throw Error('Human activity predates green light');
+  }
   const ids = new Set(result.config.roster.map((p) => p.id));
   for (const rows of [result.standings, result.drivers]) {
     if (

@@ -1,3 +1,9 @@
+import {
+  readTrainingOwner,
+  trainingOwner,
+  trainingOwnerObject,
+} from '../profiles/trainingOwner';
+import type { PlayerId, SessionOwner } from '../profiles/ownership';
 import { ChartHistory, type ChartMetric } from './history';
 import {
   Evolution,
@@ -45,6 +51,7 @@ export type Learning = NonNullable<
 export interface RunState {
   phase: Phase;
   runId: string;
+  owner?: SessionOwner;
   sessionId: string;
   seq: number;
   segment: number;
@@ -84,6 +91,7 @@ export class TrainingController {
   #saveMs = 0;
   #commits = 0;
   #session = '';
+  #owner?: SessionOwner;
   #waitingRows?: EvaluationRow[];
   #pendingSave?: () => Promise<void>;
   #learning?: Learning;
@@ -148,6 +156,7 @@ export class TrainingController {
     return {
       phase: this.#phase,
       runId: this.#draft?.options.runId ?? '',
+      ...(this.#owner ? { owner: this.#owner } : {}),
       sessionId: this.#session,
       seq: this.#seq,
       segment: this.#counts?.segment ?? 0,
@@ -360,6 +369,7 @@ export class TrainingController {
     source?: Genome,
     queueUpdate?: StoredObject,
     researchRunId?: string,
+    player?: PlayerId,
   ) {
     if (!['Draft', 'Completed', 'Cancelled', 'Faulted'].includes(this.#phase))
       throw Error('Ein Trainingslauf ist aktiv.');
@@ -367,7 +377,7 @@ export class TrainingController {
     this.#phase = 'Validating';
     this.#emit();
     try {
-      await this.#initialize(input, source, queueUpdate, researchRunId);
+      await this.#initialize(input, source, queueUpdate, researchRunId, player);
     } catch (error) {
       if (this.#phase === 'Validating') {
         this.#phase = previous;
@@ -381,6 +391,7 @@ export class TrainingController {
     source?: Genome,
     queueUpdate?: StoredObject,
     researchRunId?: string,
+    player?: PlayerId,
   ) {
     for (const item of await this.#db.list())
       if (item.kind === 'run') {
@@ -425,6 +436,9 @@ export class TrainingController {
       draft.weights,
     );
     this.#init(draft);
+    this.#owner = player
+      ? trainingOwner(player, draft.options.runId!, draft)
+      : undefined;
     this.#e = evolution;
     this.#managedEstimate = estimated.total;
     this.#makePool(allocation.workers);
@@ -439,6 +453,8 @@ export class TrainingController {
         this.#dispatch();
       },
       queueUpdate,
+      undefined,
+      this.#owner ? trainingOwnerObject(this.#owner) : undefined,
     );
   }
   #dispatch() {
@@ -556,6 +572,7 @@ export class TrainingController {
       stopped: string | null;
       nextScenarios?: Draft['scenarios'];
     },
+    initialOwner?: StoredObject,
   ) {
     const manual = this.#saveRequested;
     this.#saveRequested = false;
@@ -694,7 +711,12 @@ export class TrainingController {
     }
     const commit = async () => {
       const started = performance.now();
-      await this.#db.commit(queueUpdate ? [...objects, queueUpdate] : objects, {
+      const updates = [
+        ...objects,
+        ...(queueUpdate ? [queueUpdate] : []),
+        ...(initialOwner ? [initialOwner] : []),
+      ];
+      await this.#db.commit(updates, {
         replace: [
           'run:' + draft.options.runId,
           ...(queueUpdate ? [queueUpdate.meta.id] : []),
@@ -962,8 +984,10 @@ export class TrainingController {
     if (!['Draft', 'Completed', 'Cancelled', 'Faulted'].includes(this.#phase))
       throw Error('Ein Trainingslauf ist aktiv.');
     cp.counters.activeMs += additional;
+    const priorOwner = await readTrainingOwner(this.#db, header.runId);
     let destination = index,
-      history = cp.history;
+      history = cp.history,
+      recoveredOwner = priorOwner;
     if (fork) {
       const b = boundary(
         evolution,
@@ -978,11 +1002,20 @@ export class TrainingController {
         false,
         lapRecords,
       );
-      await this.#db.commit(b.objects);
+      recoveredOwner =
+        priorOwner?.owner.kind === 'profile'
+          ? trainingOwner(priorOwner.owner.id, cp.runId, cp.draft)
+          : undefined;
+      await this.#db.commit(
+        recoveredOwner
+          ? [...b.objects, trainingOwnerObject(recoveredOwner)]
+          : b.objects,
+      );
       destination = b.index;
       history = b.checkpoint.history;
     }
     this.#init(cp.draft);
+    this.#owner = recoveredOwner;
     this.#original = cp.original;
     this.#e = evolution;
     this.#counts = cp.counters;

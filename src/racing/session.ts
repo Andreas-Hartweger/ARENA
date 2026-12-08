@@ -1,4 +1,6 @@
+import type { PlayerPreferences } from '../profiles/playerStore';
 import { TrialCapture } from './trialCapture';
+import type { DrivingActivity } from '../profiles/statistics';
 import {
   captureSessionOwner,
   type OwnerRef,
@@ -35,11 +37,21 @@ export class RaceSession {
   readonly #incidents;
   #trial: TrialCapture | null;
   readonly owner?: SessionOwner;
+  readonly preferences?: PlayerPreferences;
   readonly id = crypto.randomUUID();
   #phase: RacePhase = 'ready';
   #paused = false;
   #remaining = countdown;
   #vehicleTicks = 0;
+  #humanDriver?: string;
+  #timingActive = false;
+  #activity: DrivingActivity = {
+    schema: 'arena.human-driving.v1',
+    started: false,
+    ticks: 0,
+    distanceM: 0,
+    invalidLaps: 0,
+  };
   #eventSeq = 0;
   #commandSeq = 0;
   #events: RaceEvent[] = [];
@@ -52,11 +64,22 @@ export class RaceSession {
     source: RaceConfig,
     models: RaceModels = new Map(),
     owner?: OwnerRef,
+    preferences?: PlayerPreferences,
   ) {
     this.#runtime = createRaceWorld(source, models);
     this.#models = new Map(models);
     this.#source = this.#runtime.config;
+    if (
+      preferences &&
+      (owner?.kind !== 'profile' || owner.id !== preferences.player)
+    )
+      throw Error('Fahreinstellungen gehören zu einem anderen Profil.');
+    if (preferences)
+      this.preferences = freezeTree(structuredClone(preferences));
     if (owner) {
+      this.#humanDriver = this.#source.roster.find(
+        (p) => p.driver.kind === 'human',
+      )?.id;
       const actor = this.#source.roster.some((p) => p.driver.kind === 'human')
         ? 'human'
         : this.#source.roster.some((p) => p.driver.kind === 'neural')
@@ -118,6 +141,9 @@ export class RaceSession {
   get result() {
     return this.#result;
   }
+  get activity() {
+    return this.owner && this.#humanDriver ? { ...this.#activity } : undefined;
+  }
   get config() {
     return this.#source;
   }
@@ -160,6 +186,7 @@ export class RaceSession {
       config: this.#source,
       configDigest: this.#runtime.digest,
       elapsedSeconds: this.#runtime.world.timeSeconds,
+      ...(this.activity ? { activity: this.activity } : {}),
       work: {
         worldTicks: this.#runtime.world.frame.index,
         vehicleTicks: this.#vehicleTicks,
@@ -182,7 +209,12 @@ export class RaceSession {
     const { world } = this.#runtime;
     switch (action.kind) {
       case 'restart':
-        return new RaceSession(this.#source, this.#models, this.owner?.owner);
+        return new RaceSession(
+          this.#source,
+          this.#models,
+          this.owner?.owner,
+          this.preferences,
+        );
       case 'start':
         if (this.#phase !== 'ready') break;
         this.#transition('countdown');
@@ -254,6 +286,9 @@ export class RaceSession {
             break;
           this.#input.set(action.driver, {
             kind: 'keyboard',
+            ...(this.preferences
+              ? { sensitivity: this.preferences.steeringSensitivity }
+              : {}),
             sample: {
               ...sample,
               buttons: { ...sample.buttons },
@@ -342,10 +377,34 @@ export class RaceSession {
       this.#published = this.#snapshot(this.#runtime.world.frame);
     return { sequence: command.sequence, restart };
   }
+  #measureHuman(frame: WorldFrame) {
+    if (!this.#humanDriver || !frame.evaluation) return;
+    const index = frame.cars.findIndex((car) => car.id === this.#humanDriver);
+    if (index < 0) return;
+    let { distanceM, invalidLaps } = this.#activity;
+    for (const fact of frame.evaluation[index].travel) {
+      if (fact.kind === 'move') distanceM += fact.distance;
+      if (fact.kind === 'start') this.#timingActive = true;
+      if (fact.kind === 'finish') this.#timingActive = false;
+      if (fact.kind === 'invalidate') {
+        distanceM += fact.uncreditedDistance ?? 0;
+        if (this.#timingActive) invalidLaps++;
+        this.#timingActive = false;
+      }
+    }
+    this.#activity = {
+      ...this.#activity,
+      ticks: this.#activity.ticks + 1,
+      distanceM,
+      invalidLaps,
+    };
+  }
   #advance() {
     const { world } = this.#runtime;
     const committedDigest = this.#eventDigest;
     const committedLength = this.#events.length;
+    const priorActivity = this.#activity,
+      priorTiming = this.#timingActive;
     try {
       const commands = new Map<string, DriverCommand>();
       for (const [id, command] of this.#input) {
@@ -394,6 +453,7 @@ export class RaceSession {
         this.#emit(e.time, e.data);
         if (e.data.kind === 'phase') this.#phase = e.data.phase;
       }
+      this.#measureHuman(frame);
       if (this.#director.completed) this.#complete();
       this.#published = this.#snapshot(frame);
     } catch (error) {
@@ -401,6 +461,8 @@ export class RaceSession {
       this.#events.length = committedLength;
       this.#eventSeq = this.#published.lastEvent;
       this.#eventDigest = committedDigest;
+      this.#activity = priorActivity;
+      this.#timingActive = priorTiming;
       this.#trial = null;
       this.#phase = 'fault';
       this.#paused = false;
@@ -422,7 +484,10 @@ export class RaceSession {
     if (this.#paused) return this.#published;
     if (this.#phase === 'countdown') {
       this.#remaining--;
-      if (this.#remaining === 0) this.#transition('racing');
+      if (this.#remaining === 0) {
+        this.#transition('racing');
+        this.#activity = { ...this.#activity, started: true };
+      }
       this.#published = this.#snapshot(this.#runtime.world.frame);
     } else if (this.#active()) this.#advance();
     return this.#published;

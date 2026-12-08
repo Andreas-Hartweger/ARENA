@@ -1,3 +1,11 @@
+import type { RaceSession } from '../racing/session';
+import { closedMarker } from '../racing/sessionJournal';
+import {
+  playerRaceCategory,
+  playerRaceFact,
+  summarizePlayerActivity,
+  type PlayerRaceFact,
+} from './statistics';
 import { validateResult } from '../racing/resultValidation';
 import type { RaceResult } from '../racing/contracts';
 import {
@@ -19,6 +27,7 @@ import { readPlayer, type PlayerStore } from './playerStore';
 const resultPrefix = 'record:race:';
 const scopePrefix = 'settings:race-scope:';
 const migrationKey = 'settings:race-scope-migration';
+const attemptPrefix = 'settings:race-attempt:';
 const sessionPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 
 type RaceScope = {
@@ -60,7 +69,7 @@ export function raceScopeObject(owner: SessionOwner, result: StoredObject) {
   return entry;
 }
 
-function decodeScope(row: StoredObject): RaceScope {
+export function decodeScope(row: StoredObject): RaceScope {
   const scope = decode<RaceScope>(row);
   if (
     row.meta.kind !== 'settings' ||
@@ -79,7 +88,11 @@ function decodeScope(row: StoredObject): RaceScope {
 
 async function scopedResult(store: Pick<StorePort, 'get'>, scope: RaceScope) {
   const row = await store.get(scope.result);
-  if (!row || row.meta.imported || row.meta.checksum !== scope.checksum)
+  if (
+    !row ||
+    (row.meta.imported && !row.meta.restored) ||
+    row.meta.checksum !== scope.checksum
+  )
     throw Error('Ergebnisnachweis fehlt oder stimmt nicht überein.');
   const result = decode<RaceResult>(row);
   if (
@@ -100,7 +113,8 @@ export async function readPlayerRace(
   const row = await store.get(
     scopePrefix + resultId(session).slice(resultPrefix.length),
   );
-  const scope = row && !row.meta.imported && decodeScope(row);
+  const scope =
+    row && (!row.meta.imported || row.meta.restored) && decodeScope(row);
   if (!scope || !ownedByPlayer(scope.session.owner, player))
     throw Error('Rennresultat fehlt.');
   return scopedResult(store, scope);
@@ -123,7 +137,7 @@ export async function playerRaces(
   const refs = (await store.list('settings'))
     .filter(
       (r) =>
-        !r.imported &&
+        (!r.imported || r.restored) &&
         r.id.startsWith(scopePrefix) &&
         r.refs.includes('settings:' + player),
     )
@@ -134,7 +148,7 @@ export async function playerRaces(
   const matches: RaceScope[] = [];
   for (const meta of refs) {
     const row = await store.get(meta.id);
-    if (!row || row.meta.imported) continue;
+    if (!row || (row.meta.imported && !row.meta.restored)) continue;
     const scope = decodeScope(row);
     if (ownedByPlayer(scope.session.owner, player)) matches.push(scope);
   }
@@ -208,4 +222,100 @@ export async function migrateLegacyRaces(
     { expectedRevision: revision },
   );
   return { migrated: plan.count, reused: false } as const;
+}
+
+export async function raceScopeBelongsTo(
+  store: Pick<StorePort, 'get'>,
+  session: string,
+  player: PlayerId,
+) {
+  resultId(session);
+  const scope = await store.get(scopePrefix + session);
+  return (
+    !!scope &&
+    (!scope.meta.imported || scope.meta.restored) &&
+    ownedByPlayer(decodeScope(scope).session.owner, player)
+  );
+}
+
+export async function savePlayerAttempt(
+  store: StorePort,
+  session: RaceSession,
+) {
+  const identity = session.owner;
+  const activity = session.activity;
+  const phase = session.snapshot.phase;
+  if (
+    !identity ||
+    identity.owner.kind !== 'profile' ||
+    !activity ||
+    (phase !== 'fault' && phase !== 'cancelled')
+  )
+    return;
+  const category = playerRaceCategory(session.config);
+  const fact: PlayerRaceFact = {
+    session: session.id,
+    category,
+    verdict: phase === 'fault' ? 'fault' : 'abandoned',
+    rank: null,
+    started: activity.started,
+    eligible: category === 'race',
+    activity,
+    validLaps: 0,
+    contactClusters: 0,
+    overtakes: 0,
+  };
+  await store.commit(
+    [
+      jsonObject(
+        'settings',
+        attemptPrefix + session.id,
+        { schema: 'arena.race-attempt.v1', owner: identity, fact },
+        ['settings:' + identity.owner.id],
+        true,
+      ),
+    ],
+    { remove: await closedMarker(store, session.id) },
+  );
+}
+
+export async function playerStatistics(store: PlayerStore, player: PlayerId) {
+  const facts: PlayerRaceFact[] = [];
+  let offset: number | null = 0;
+  while (offset !== null) {
+    const page: Awaited<ReturnType<typeof playerRaces>> = await playerRaces(
+      store,
+      player,
+      { offset, limit: 200 },
+    );
+    for (const result of page.items) {
+      const fact = playerRaceFact(result);
+      if (fact) facts.push(fact);
+    }
+    offset = page.next;
+  }
+  for (const meta of await store.list('settings')) {
+    if (
+      meta.imported ||
+      !meta.id.startsWith(attemptPrefix) ||
+      !meta.refs.includes('settings:' + player)
+    )
+      continue;
+    const row = await store.get(meta.id);
+    if (!row || row.meta.imported) continue;
+    const attempt = decode<{
+      schema: string;
+      owner: SessionOwner;
+      fact: PlayerRaceFact;
+    }>(row);
+    if (
+      attempt.schema !== 'arena.race-attempt.v1' ||
+      attempt.owner.sessionId !== attempt.fact.session ||
+      meta.id !== attemptPrefix + attempt.fact.session ||
+      !ownedByPlayer(attempt.owner.owner, player)
+    )
+      throw Error('Ungültiger Abbruchbeleg.');
+    facts.push(attempt.fact);
+  }
+  return summarizePlayerActivity(facts);
 }

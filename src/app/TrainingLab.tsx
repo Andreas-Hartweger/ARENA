@@ -200,6 +200,7 @@ export default function TrainingLab({
             {name}
           </a>
         ))}
+        <a href="#/data">Datencenter</a>
       </nav>
       <div className="lab-page">
         <div className="page-title">

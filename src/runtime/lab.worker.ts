@@ -1,3 +1,4 @@
+import { activePlayer } from '../profiles/playerStore';
 import { cloneOfficial } from '../storage/capabilities';
 import {
   availableOfficial,
@@ -90,7 +91,8 @@ async function start(
         hardware,
       )
     : undefined;
-  await controller.start(d, source?.genome, queueUpdate);
+  const player = await activePlayer(db);
+  await controller.start(d, source?.genome, queueUpdate, undefined, player?.id);
 }
 async function terminal() {
   if (active()) return;

@@ -11,9 +11,11 @@ import {
   ghostLimits,
 } from './ghost';
 import type { TrialCapture } from './trialCapture';
+import type { PlayerId } from '../profiles/ownership';
 import {
   historicalBestLaps,
   indexedBestLap,
+  readBestLap,
   bestObject,
   indexVersion,
   pointer,
@@ -64,6 +66,7 @@ export async function prepareBestLaps(
   db: StorePort,
   laps: readonly Lap[],
   trial: TrialCapture | null,
+  player?: PlayerId,
 ) {
   const groups = new Map<string, Lap[]>();
   for (const l of laps) {
@@ -74,7 +77,7 @@ export async function prepareBestLaps(
   const values: StoredObject[] = [],
     replace: string[] = [],
     remove: string[] = [];
-  const historical = await historicalBestLaps(db);
+  const historical = player ? null : await historicalBestLaps(db);
   if (historical) {
     values.push(jsonObject('settings', indexVersion, { version: 2 }, [], true));
     replace.push(indexVersion);
@@ -88,7 +91,9 @@ export async function prepareBestLaps(
   for (const [context, group] of groups) {
     const old = historical
       ? (historical.get(context) ?? null)
-      : await indexedBestLap(db, context);
+      : player
+        ? await readBestLap(db, context, player)
+        : await indexedBestLap(db, context);
     const best = group.reduce((a, b) => (b.seconds < a.seconds ? b : a)),
       improves = !old || best.seconds < old.seconds;
     const sectors = [...(old?.sectors ?? [null, null, null])];
@@ -129,7 +134,8 @@ export async function prepareBestLaps(
           prior &&
           !prior.meta.protected &&
           !(await db.list()).some(
-            (m) => m.id !== pointer(context) && m.refs.includes(old.ghost!),
+            (m) =>
+              m.id !== pointer(context, player) && m.refs.includes(old.ghost!),
           )
         )
           remove.push(old.ghost);
@@ -143,8 +149,8 @@ export async function prepareBestLaps(
       sectors,
       ghost,
     };
-    values.push(bestObject(pb));
-    replace.push(pointer(context));
+    values.push(bestObject(pb, player));
+    replace.push(pointer(context, player));
   }
   return { values, options: { replace, remove } };
 }

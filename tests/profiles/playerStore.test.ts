@@ -32,16 +32,23 @@ import { RaceSession } from '../../src/racing/session';
 import { saveRace } from '../../src/racing/persistence';
 import type { OwnerRef } from '../../src/profiles/ownership';
 
+import {
+  exportProfileBackup,
+  previewProfileBackup,
+  restoreProfileBackup,
+} from '../../src/profiles/backup';
+
 class ProfileFixture implements PlayerStore {
   objects = new Map<string, StoredObject>();
   revision = 0;
+  staged = new Map<string, Map<string, StoredObject>>();
   async status() {
     return {
       owner: 'fixture',
       epoch: 1,
       revision: this.revision,
       total: 0,
-      budget: 1024,
+      budget: 1024 ** 3,
     };
   }
   async list(kind?: StoredObject['meta']['kind']) {
@@ -52,7 +59,25 @@ class ProfileFixture implements PlayerStore {
   async get(id: string) {
     return structuredClone(this.objects.get(id));
   }
-  async commit(rows: readonly StoredObject[], options: WriteOptions = {}) {
+  async stage(id: string, row: StoredObject) {
+    const batch = this.staged.get(id) ?? new Map<string, StoredObject>();
+    batch.set(row.meta.id, structuredClone(row));
+    this.staged.set(id, batch);
+  }
+  async discardStage(id: string) {
+    this.staged.delete(id);
+  }
+  async commit(
+    values: readonly StoredObject[],
+    options: WriteOptions = {},
+    batch?: { id: string; keys: readonly string[] },
+  ) {
+    const rows = [...values];
+    for (const key of batch?.keys ?? []) {
+      const row = this.staged.get(batch!.id)?.get(key);
+      if (!row) throw Error('Missing staged object');
+      rows.push(row);
+    }
     if (
       options.expectedRevision !== undefined &&
       options.expectedRevision !== this.revision
@@ -207,4 +232,36 @@ it('migrates only explicitly attributable legacy results without modifying origi
   await saveRace(unknown, legacy);
   await migrateLegacyRaces(unknown);
   expect((await playerRaces(unknown, unrelated.id)).items).toEqual([]);
+});
+
+it('restores a selective profile and race atomically, and rejects ID conflicts', async () => {
+  const source = new ProfileFixture();
+  const a = await addPlayer(source, 'Exportiert');
+  await addPlayer(source, 'Privat');
+  const race = completedDrive({ kind: 'profile', id: a.id });
+  await saveRace(source, race);
+  const archive = await exportProfileBackup(source, a.id);
+  const destination = new ProfileFixture();
+  let preview = await previewProfileBackup(destination, archive, 8);
+  expect(preview.profiles).toBe(1);
+  expect(destination.objects.size).toBe(0);
+  await expect(
+    restoreProfileBackup(destination, preview, false),
+  ).rejects.toThrow();
+  expect(destination.objects.size).toBe(0);
+  await restoreProfileBackup(destination, preview, true);
+  expect((await listPlayers(destination)).map((p) => p.id)).toEqual([a.id]);
+  expect(await readPlayerRace(destination, a.id, race.id)).toEqual(race.result);
+  const revision = destination.revision;
+  preview = await previewProfileBackup(destination, archive, 8);
+  await restoreProfileBackup(destination, preview, true);
+  expect(destination.revision).toBe(revision);
+  await renamePlayer(destination, a.id, a.revision, 'Anderer Inhalt');
+  preview = await previewProfileBackup(destination, archive, 8);
+  expect(preview.conflicts).toContain('settings:' + a.id);
+  const conflicts = destination.revision;
+  await expect(
+    restoreProfileBackup(destination, preview, true),
+  ).rejects.toThrow(/Konflikt/);
+  expect(destination.revision).toBe(conflicts);
 });

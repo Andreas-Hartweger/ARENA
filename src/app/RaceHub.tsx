@@ -22,6 +22,7 @@ import type { BestLap } from '../racing/bestLaps';
 import {
   raceClient,
   raceChoices,
+  currentRacePlayer,
   localResults,
   localInterruptions,
   localBestLaps,
@@ -36,6 +37,8 @@ export default function RaceHub({ route }: { route: string }) {
     [choices, setChoices] = useState<RaceChoice[]>([]),
     [selected, setSelected] = useState<string[]>([]),
     [comparisonId, setComparisonId] = useState('');
+  const [guest, setGuest] = useState(false);
+  const [playerName, setPlayerName] = useState('');
   const [session, setSession] = useState(raceClient.session),
     [results, setResults] = useState<RaceResult[]>([]),
     [series, setSeries] = useState<RaceSeries[]>([]),
@@ -54,13 +57,15 @@ export default function RaceHub({ route }: { route: string }) {
   useEffect(() => {
     let active = true;
     const update = async () => {
-      const plans = await localSeries();
+      const profile = await currentRacePlayer();
+      if (active) setPlayerName(profile?.displayName ?? '');
+      const plans = await localSeries(profile?.id);
       if (active) setSeries(plans);
       if (route === 'records') {
         const [r, b, i] = await Promise.all([
-          localResults(),
-          localBestLaps(),
-          localInterruptions(),
+          localResults(profile?.id),
+          localBestLaps(profile?.id),
+          localInterruptions(profile?.id),
         ]);
         if (active) {
           setResults(r);
@@ -68,12 +73,12 @@ export default function RaceHub({ route }: { route: string }) {
           setBests(b);
         }
       } else {
-        const c = await raceChoices();
+        const c = await raceChoices(profile?.id);
         if (
           route === 'challenges' ||
           (!session && ['singleTrial', 'continuousTrial'].includes(setup.mode))
         ) {
-          const b = await localBestLaps();
+          const b = await localBestLaps(profile?.id);
           if (active) setBests(b);
         }
         if (active) {
@@ -142,6 +147,7 @@ export default function RaceHub({ route }: { route: string }) {
             !challenge
             ? comparison
             : undefined,
+          guest ? { kind: 'guest' } : 'active',
         ),
       );
       if (route === 'challenges') location.hash = '/racing';
@@ -215,9 +221,25 @@ export default function RaceHub({ route }: { route: string }) {
         <a href="#/models">Modelle</a>
         <a href="#/training">Trainingslabor</a>
         <a href="#/">First Drive</a>
+        <a href="#/data">Datencenter</a>
       </nav>
       <div className="lab-page">
         {error && <p role="alert">{error}</p>}
+        {!session && route === 'racing' ? (
+          <div>
+            {playerName && !guest ? (
+              <span>Fahrprofil {playerName} </span>
+            ) : null}
+            <label>
+              <input
+                type="checkbox"
+                checked={guest}
+                onChange={(event) => setGuest(event.target.checked)}
+              />{' '}
+              Als Gast fahren
+            </label>
+          </div>
+        ) : null}
         {route === 'records' ? (
           <>
             {interrupted.map((m) => (

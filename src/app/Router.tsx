@@ -4,6 +4,7 @@ const FirstDrive = lazy(() =>
 );
 const TrainingLab = lazy(() => import('./TrainingLab'));
 const RaceHub = lazy(() => import('./RaceHub'));
+const DataCenter = lazy(() => import('./DataCenter'));
 export function Router() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -11,6 +12,14 @@ export function Router() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  if (hash === '#/data')
+    return (
+      <Suspense
+        fallback={<main role="status">Datencenter wird geladen …</main>}
+      >
+        <DataCenter />
+      </Suspense>
+    );
   if (/^#\/(racing|records|challenges)(?:\?|$)/.test(hash))
     return (
       <Suspense

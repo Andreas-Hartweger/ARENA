@@ -1,5 +1,7 @@
 import { decode, jsonObject, type StorePort } from '../storage/objects';
 import type { RaceResult } from './contracts';
+import { raceScopeBelongsTo } from '../profiles/raceData';
+import type { PlayerId } from '../profiles/ownership';
 import { eligibleLaps } from './results';
 import { validateResult, checkLapWitness } from './resultValidation';
 
@@ -16,15 +18,19 @@ export interface BestLap {
 export const lapId = (l: Lap) =>
   'record:race:' + l.session + ':' + l.driver + ':' + l.lap;
 const prefix = 'settings:race-pb:';
-export const pointer = (context: string) => prefix + context;
+const playerPrefix = (player: PlayerId) =>
+  'settings:race-pb-owner:' + player + ':';
+export const pointer = (context: string, player?: PlayerId) =>
+  (player ? playerPrefix(player) : prefix) + context;
 export const indexVersion = 'settings:race-lap-index-v2';
-export function bestObject(pb: BestLap) {
+export function bestObject(pb: BestLap, player?: PlayerId) {
   return jsonObject(
     'settings',
-    pointer(pb.context),
+    pointer(pb.context, player),
     pb,
     [
       pb.record,
+      ...(player ? ['settings:' + player] : []),
       ...pb.sectors.flatMap((s) => (s ? [s.record] : [])),
       ...(pb.ghost ? [pb.ghost] : []),
     ],
@@ -53,9 +59,10 @@ function applyLap(old: BestLap | undefined, l: Lap): BestLap {
   return pb;
 }
 // Old lap objects stay immutable. Resolve their verified parent to distinguish each clone's own grid slot.
-export async function historicalBestLaps(db: StorePort) {
+export async function historicalBestLaps(db: StorePort, player?: PlayerId) {
   const stamp = await db.get(indexVersion);
   if (
+    !player &&
     stamp &&
     !stamp.meta.imported &&
     decode<{ version: number }>(stamp).version === 2
@@ -76,7 +83,13 @@ export async function historicalBestLaps(db: StorePort) {
     validateResult(result);
     if (meta.id !== 'record:race:' + result.session)
       throw Error('Invalid race parent');
+    if (player && !(await raceScopeBelongsTo(db, result.session, player)))
+      continue;
+    if (!player && (await db.get('settings:race-scope:' + result.session)))
+      continue;
+    const human = result.config.roster.find((p) => p.driver.kind === 'human');
     for (const l of eligibleLaps(result)) {
+      if (player && l.driver !== human?.id) continue;
       const witness = await db.get(lapId(l));
       if (!witness || witness.meta.imported) continue;
       if (
@@ -91,6 +104,7 @@ export async function historicalBestLaps(db: StorePort) {
   }
   // An existing pointer wins an exact tie, including its ghost and sector witnesses.
   // A formerly pooled field pointer is eligible only in the witness driver's own slot.
+  if (player) return index;
   for (const m of all.filter(
     (m) => !m.imported && m.kind === 'settings' && m.id.startsWith(prefix),
   )) {
@@ -134,8 +148,12 @@ export async function historicalBestLaps(db: StorePort) {
   }
   return index;
 }
-export async function indexedBestLap(db: StorePort, context: string) {
-  const row = await db.get(pointer(context));
+export async function indexedBestLap(
+  db: StorePort,
+  context: string,
+  player?: PlayerId,
+) {
+  const row = await db.get(pointer(context, player));
   if (!row || row.meta.imported) return null;
   const pb = decode<BestLap>(row);
   if (pb.schema !== 'arena.race.pb.v2') return null;
@@ -147,6 +165,12 @@ export async function indexedBestLap(db: StorePort, context: string) {
   const parent = await db.get(src.meta.refs[0]);
   if (!parent || parent.meta.imported) throw Error('Sitzungsbeleg fehlt.');
   const race = decode<RaceResult>(parent);
+  if (
+    player &&
+    (!row.meta.refs.includes('settings:' + player) ||
+      !(await raceScopeBelongsTo(db, race.session, player)))
+  )
+    throw Error('Bestzeit gehört zu einem anderen Profil.');
   const lap = eligibleLaps(race).find(
     (l) =>
       lapId(l) === pb.record &&
@@ -157,11 +181,30 @@ export async function indexedBestLap(db: StorePort, context: string) {
   checkLapWitness(race, lap, src);
   return pb;
 }
-export async function readBestLap(db: StorePort, context: string) {
+export async function readBestLap(
+  db: StorePort,
+  context: string,
+  player?: PlayerId,
+) {
+  if (player) {
+    const current = await indexedBestLap(db, context, player);
+    return (
+      current ?? (await historicalBestLaps(db, player))?.get(context) ?? null
+    );
+  }
   const old = await historicalBestLaps(db);
   return old ? (old.get(context) ?? null) : indexedBestLap(db, context);
 }
-export async function allBestLaps(db: StorePort) {
+export async function allBestLaps(db: StorePort, player?: PlayerId) {
+  if (player) {
+    const rebuilt = await historicalBestLaps(db, player);
+    const results = [...(rebuilt?.values() ?? [])];
+    return Promise.all(
+      results.map(
+        async (row) => (await indexedBestLap(db, row.context, player)) ?? row,
+      ),
+    );
+  }
   const old = await historicalBestLaps(db);
   if (old) return [...old.values()];
   const list = (await db.list()).filter(

@@ -1,8 +1,8 @@
 # Aktuelle Übergabe · Batch 03B
 
-## Aktueller Entwicklungsstand · PRE-03B01 abgeschlossen
+## Aktueller Entwicklungsstand · Profile und Strecken
 
-Der 03B-Worktree führt das unveränderte v0.13-Paket, die vorläufige Teamübergabe und den Prüfabschluss. A bestätigte den Abschluss seiner Bewertung im 03B-Hauptchat. Technisches Nachreview, PR-CI und Main-CI sind an den jeweiligen SHA gebunden. Die lokale Baseline und der API-Abgleich sind archiviert. S17-42 bleibt für Academy-Solo qualifiziert. Die Rennfreigabe bleibt nach 13/24 Finalfällen offen. Die Warteschlange steht auf ORG-B01. Forschungsbudgetverbrauch von 03B liegt bei null. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [Warteschlange](DEVELOPMENT_QUEUE.md)
+Der 03B-Branch führt den Übergang, die Runner-Qualifikation und die Profil- und Streckengrundlagen. A übernimmt TRK-005. Die öffentliche Streckenabnahme und Forschung benötigen As unabhängige Prüfsummen und den bestätigten Verwahrungsnachweis. Die Profilentwicklung und ihre Prüfungen sind davon unabhängig. [Arbeitsstand](DEVELOPMENT_QUEUE.md) · [Prüfweg für A](../profiles-tracks/HOLDOUT_HANDOVER.md)
 
 ## Übergabe · Batch 02D
 

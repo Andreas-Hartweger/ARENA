@@ -118,7 +118,10 @@ export async function listPlayers(store: PlayerStore) {
   const rows = await store.list('settings');
   return Promise.all(
     rows
-      .filter((r) => r.id.startsWith('settings:player:') && !r.imported)
+      .filter(
+        (r) =>
+          r.id.startsWith('settings:player:') && (!r.imported || r.restored),
+      )
       .sort((a, b) => a.created - b.created || a.id.localeCompare(b.id))
       .map((r) =>
         readPlayer(store, r.id.slice('settings:'.length) as PlayerId),
@@ -136,33 +139,75 @@ export async function addPlayer(
   return p;
 }
 
+export async function activePlayer(store: PlayerStore) {
+  const existing = await store.get(defaultKey);
+  if (!existing) return null;
+  const pointer = decode<{ schema: string; id: PlayerId }>(existing);
+  if (
+    pointer.schema !== 'arena.default-player.v1' ||
+    !validPlayerId(pointer.id)
+  )
+    throw Error('Ungültiges Standardprofil.');
+  return readPlayer(store, pointer.id);
+}
+
+function activeObject(id: PlayerId) {
+  return jsonObject(
+    'settings',
+    defaultKey,
+    { schema: 'arena.default-player.v1', id },
+    [playerKey(id)],
+    true,
+  );
+}
+
+export async function selectPlayer(store: PlayerStore, id: PlayerId) {
+  const { revision } = await store.status();
+  const player = await readPlayer(store, id);
+  if (player.lifecycle !== 'active') throw Error('Spielerprofil ist inaktiv.');
+  await store.commit([activeObject(id)], {
+    expectedRevision: revision,
+    replace: [defaultKey],
+  });
+  return player;
+}
+
 export async function ensureDefaultPlayer(store: PlayerStore) {
   const { revision } = await store.status();
-  const existing = await store.get(defaultKey);
-  if (existing) {
-    const pointer = decode<{ schema: string; id: PlayerId }>(existing);
-    if (
-      pointer.schema !== 'arena.default-player.v1' ||
-      !validPlayerId(pointer.id)
-    )
-      throw Error('Ungültiges Standardprofil.');
-    return readPlayer(store, pointer.id);
-  }
+  const current = await activePlayer(store);
+  if (current) return current;
   const p = newPlayer('Spieler');
-  await store.commit(
-    [
-      playerObject(p),
-      jsonObject(
-        'settings',
-        defaultKey,
-        { schema: 'arena.default-player.v1', id: p.id },
-        [playerKey(p.id)],
-        true,
-      ),
-    ],
-    { expectedRevision: revision },
-  );
+  await store.commit([playerObject(p), activeObject(p.id)], {
+    expectedRevision: revision,
+  });
   return p;
+}
+
+export async function changePlayerLifecycle(
+  store: PlayerStore,
+  id: PlayerId,
+  expected: number,
+  lifecycle: Lifecycle,
+) {
+  const { revision } = await store.status();
+  const player = await readPlayer(store, id);
+  if (player.revision !== expected)
+    throw Error('Spielerprofil wurde inzwischen geändert.');
+  if (lifecycle !== 'active' && (await activePlayer(store))?.id === id)
+    throw Error('Zuerst ein anderes Profil auswählen.');
+  if (
+    lifecycle !== 'active' &&
+    (await store.get('settings:race-pending'))?.meta.refs.includes(
+      playerKey(id),
+    )
+  )
+    throw Error('Eine aktive Rennsitzung verwendet dieses Profil.');
+  const next = { ...player, lifecycle, revision: player.revision + 1 };
+  await store.commit([playerObject(next)], {
+    expectedRevision: revision,
+    replace: [playerKey(id)],
+  });
+  return next;
 }
 
 export async function renamePlayer(
@@ -197,7 +242,7 @@ function defaultPreferences(player: PlayerId): PlayerPreferences {
   };
 }
 
-function checkPreferences(p: PlayerPreferences, id: PlayerId) {
+export function checkPreferences(p: PlayerPreferences, id: PlayerId) {
   if (
     p.schema !== 'arena.player-preferences.v1' ||
     p.player !== id ||

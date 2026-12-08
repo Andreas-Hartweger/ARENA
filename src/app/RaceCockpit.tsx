@@ -26,7 +26,9 @@ export function RaceCockpit({
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [snap, setSnap] = useState(session.snapshot),
-    [camera, setCamera] = useState<CameraMode>('Übersicht'),
+    [camera, setCamera] = useState<CameraMode>(
+      session.preferences?.camera ?? 'Übersicht',
+    ),
     [selected, setSelected] = useState(session.config.roster[0].id),
     [rate, setRate] = useState(
       session.config.execution === 'accelerated' ? 5 : 1,
@@ -217,7 +219,12 @@ export function RaceCockpit({
     setStore('Speicherung läuft …');
     raceClient.save().then(
       () => {
-        if (here) setStore('Gespeichert');
+        if (here)
+          setStore(
+            session.owner?.owner.kind === 'guest'
+              ? 'Gastfahrt abgeschlossen'
+              : 'Gespeichert',
+          );
       },
       (e) => {
         if (here) {
@@ -229,7 +236,7 @@ export function RaceCockpit({
     return () => {
       here = false;
     };
-  }, [snap.phase]);
+  }, [snap.phase, session.owner?.owner.kind]);
   const driver = selected === 'leader' ? snap.standings[0].id : selected,
     car = snap.frame.cars.find((c) => c.id === driver);
   const send = (kind: 'pause' | 'resume' | 'step' | 'finish' | 'recover') => {

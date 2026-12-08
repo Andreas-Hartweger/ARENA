@@ -109,6 +109,7 @@ export function App() {
           <a href="#/racing">Spielmodi</a>
           <a href="#/training">Trainingslabor</a>
           <a href="#/models">Modelle</a>
+          <a href="#/data">Datencenter</a>
         </nav>
         <div className="session">
           <b /> {error ? 'ANGEHALTEN' : hud?.paused ? 'PAUSE' : 'TRAINING'}{' '}

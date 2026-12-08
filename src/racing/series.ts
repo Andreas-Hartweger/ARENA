@@ -1,3 +1,4 @@
+import { validPlayerId, type PlayerId } from '../profiles/ownership';
 import { canonical } from '../ai/schema';
 import { fingerprint } from '../runtime/fingerprint';
 import { decode, jsonObject, type StorePort } from '../storage/objects';
@@ -10,8 +11,13 @@ export interface RaceSeries {
   planHash: string;
   plan: RaceConfig[];
   results: string[];
+  owner?: PlayerId;
 }
-export function createSeries(base: RaceConfig, count: number): RaceSeries {
+export function createSeries(
+  base: RaceConfig,
+  count: number,
+  owner?: PlayerId,
+): RaceSeries {
   if (
     base.mode !== 'aiRace' ||
     !Number.isInteger(count) ||
@@ -35,13 +41,20 @@ export function createSeries(base: RaceConfig, count: number): RaceSeries {
     planHash: fingerprint(canonical(plan)),
     plan,
     results: [],
+    ...(owner ? { owner } : {}),
   };
 }
 export function seriesObject(s: RaceSeries) {
   const refs = s.plan[0].roster.flatMap((p) =>
     p.driver.kind === 'neural' ? [p.driver.version] : [],
   );
-  return jsonObject('series', s.id, s, [...refs, ...s.results], true);
+  return jsonObject(
+    'series',
+    s.id,
+    s,
+    [...refs, ...s.results, ...(s.owner ? ['settings:' + s.owner] : [])],
+    true,
+  );
 }
 export async function readSeries(db: Pick<StorePort, 'get'>, id: string) {
   const obj = await db.get(id);
@@ -56,6 +69,9 @@ export async function readSeries(db: Pick<StorePort, 'get'>, id: string) {
   if (
     s.schema !== 'arena.race.series.v1' ||
     s.id !== id ||
+    (s.owner !== undefined &&
+      (!validPlayerId(s.owner) ||
+        !obj.meta.refs.includes('settings:' + s.owner))) ||
     !Array.isArray(s.plan) ||
     s.plan.length < 2 ||
     s.plan.length > 32 ||

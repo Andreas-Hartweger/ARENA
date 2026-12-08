@@ -28,7 +28,16 @@ export async function saveRace(
     p.driver.kind === 'neural' ? [p.driver.version] : [],
   );
   const eligible = eligibleLaps(result);
-  const best = await prepareBestLaps(db, eligible, session.trial);
+  const player =
+    session.owner?.owner.kind === 'profile'
+      ? session.owner.owner.id
+      : undefined;
+  const human =
+    player && result.config.roster.find((p) => p.driver.kind === 'human');
+  const personal = player
+    ? eligible.filter((lap) => lap.driver === (human && human.id))
+    : eligible;
+  const best = await prepareBestLaps(db, personal, session.trial, player);
   const laps = eligible.map((lap) =>
     jsonObject(
       'record',

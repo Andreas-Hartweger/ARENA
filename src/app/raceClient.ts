@@ -1,3 +1,12 @@
+import { playerRaces, savePlayerAttempt } from '../profiles/raceData';
+import type { OwnerRef, PlayerId } from '../profiles/ownership';
+import {
+  activePlayer,
+  ensureDefaultPlayer,
+  modelAccess,
+  readPlayer,
+  readPlayerPreferences,
+} from '../profiles/playerStore';
 import {
   startMarker,
   recoverInterrupted,
@@ -41,7 +50,16 @@ import { readRace, saveRace } from '../racing/persistence';
 import type { RaceChoice } from '../racing/modes';
 import { decode } from '../storage/objects';
 
-export async function raceChoices(): Promise<RaceChoice[]> {
+export async function currentRacePlayer() {
+  const db = await TrainingDatabase.open();
+  try {
+    return await activePlayer(db);
+  } finally {
+    db.close();
+  }
+}
+
+export async function raceChoices(player?: PlayerId): Promise<RaceChoice[]> {
   const db = await TrainingDatabase.open();
   try {
     const rows: RaceChoice[] = [];
@@ -65,6 +83,15 @@ export async function raceChoices(): Promise<RaceChoice[]> {
         for (const [i, id] of p.versions.entries()) {
           if (rows.some((v) => v.version === id)) continue;
           const raw = await db.get(id);
+          if (raw && player) {
+            const access = await modelAccess(db, id);
+            if (
+              access.kind === 'profile' &&
+              access.access.owner !== player &&
+              !access.access.sharedWith.includes(player)
+            )
+              continue;
+          }
           if (raw)
             rows.push({
               name: p.name + ' · V' + (i + 1),
@@ -78,9 +105,10 @@ export async function raceChoices(): Promise<RaceChoice[]> {
     db.close();
   }
 }
-export async function localResults() {
+export async function localResults(player?: PlayerId) {
   const db = await TrainingDatabase.open();
   try {
+    if (player) return (await playerRaces(db, player)).items;
     const records = (await db.list('record')).filter(
       (m) => !m.imported && /^record:race:[a-f0-9-]{36}$/.test(m.id),
     );
@@ -89,15 +117,15 @@ export async function localResults() {
     db.close();
   }
 }
-export async function localBestLaps() {
+export async function localBestLaps(player?: PlayerId) {
   const db = await TrainingDatabase.open();
   try {
-    return await allBestLaps(db);
+    return await allBestLaps(db, player);
   } finally {
     db.close();
   }
 }
-export async function localInterruptions() {
+export async function localInterruptions(player?: PlayerId) {
   const db = await TrainingDatabase.open();
   try {
     if (!raceClient.session && (await db.get(pendingSession))) {
@@ -110,11 +138,17 @@ export async function localInterruptions() {
       }
       if (owns) await recoverInterrupted(db);
     }
-    return await Promise.all(
+    const rows = await Promise.all(
       (await db.list('settings'))
         .filter((r) => !r.imported && r.id.startsWith(interruptedPrefix))
         .map(async (r) => decode<SessionMarker>((await db.get(r.id))!)),
     );
+    return player
+      ? rows.filter(
+          (m) =>
+            m.owner?.owner.kind === 'profile' && m.owner.owner.id === player,
+        )
+      : rows;
   } finally {
     try {
       await db.release();
@@ -123,12 +157,17 @@ export async function localInterruptions() {
     }
   }
 }
-export async function localSeries() {
+export async function localSeries(player?: PlayerId) {
   const db = await TrainingDatabase.open();
   try {
     return await Promise.all(
       (await db.list('series'))
-        .filter((m) => !m.imported && m.id.startsWith('series:race:'))
+        .filter(
+          (m) =>
+            !m.imported &&
+            m.id.startsWith('series:race:') &&
+            (!player || m.refs.includes('settings:' + player)),
+        )
         .map((m) => readSeries(db, m.id)),
     );
   } finally {
@@ -155,6 +194,7 @@ class RaceClient {
     challenge?: Challenge,
     localModelsOnly = false,
     comparison?: RaceChoice,
+    requestedOwner?: OwnerRef | 'active',
   ) {
     if (this.#starting || this.#saving || this.#store)
       throw Error('Die aktuelle Sitzung zuerst abschließen oder verwerfen.');
@@ -176,15 +216,30 @@ class RaceClient {
       db = await TrainingDatabase.open();
       await db.acquire('race:' + crypto.randomUUID());
       await recoverInterrupted(db);
+      const owner: OwnerRef | undefined =
+        requestedOwner === 'active'
+          ? { kind: 'profile', id: (await ensureDefaultPlayer(db)).id }
+          : requestedOwner;
+      if (
+        owner?.kind === 'profile' &&
+        (await readPlayer(db, owner.id)).lifecycle !== 'active'
+      )
+        throw Error('Spielerprofil ist inaktiv.');
+      const player = owner?.kind === 'profile' ? owner.id : undefined;
+      if (owner?.kind === 'guest' && (seriesRequest || challenge))
+        throw Error(
+          'Gastfahrten werden ohne Serie oder Herausforderung gefahren.',
+        );
       const series =
         typeof seriesRequest === 'string'
           ? await readSeries(db, seriesRequest)
           : typeof seriesRequest === 'number'
-            ? createSeries(config, seriesRequest)
+            ? createSeries(config, seriesRequest, player)
             : null;
       if (
         series &&
-        canonical(series.plan[series.results.length]) !== canonical(config)
+        (series.owner !== player ||
+          canonical(series.plan[series.results.length]) !== canonical(config))
       )
         throw Error('Seriencursor oder Startkonfiguration hat sich geändert.');
       if (challenge) await validateChallengeSource(db, challenge, config);
@@ -202,16 +257,39 @@ class RaceClient {
           await installReleasedModel(db, 'Starter', starter);
         if (!localModelsOnly)
           await loadHistoricalBenchmark(db, p.driver.version);
+        if (player) {
+          const access = await modelAccess(db, p.driver.version);
+          if (
+            access.kind === 'profile' &&
+            access.access.owner !== player &&
+            !access.access.sharedWith.includes(player)
+          )
+            throw Error(
+              'Diese Modellversion ist für das Profil nicht freigegeben.',
+            );
+        }
         const ref = await readVersion(db, p.driver.version);
         models.set(p.driver.version, ref.genome);
       }
-      const session = new RaceSession(config, models);
+      const session = new RaceSession(
+        config,
+        models,
+        owner,
+        player ? await readPlayerPreferences(db, player) : undefined,
+      );
       this.references.clear();
       this.referenceError = '';
       if (session.trial)
         for (const lap of [1, 2]) {
           const context = recordContext(config, config.roster[0], lap),
-            pb = await readBestLap(db, context);
+            pb =
+              owner?.kind === 'guest'
+                ? null
+                : await readBestLap(
+                    db,
+                    context,
+                    owner?.kind === 'profile' ? owner.id : undefined,
+                  );
           const target = comparison
             ? await readBestLap(db, comparisonContext(config, comparison, lap))
             : pb;
@@ -247,7 +325,7 @@ class RaceClient {
         ...(series && typeof seriesRequest === 'number'
           ? [seriesObject(series)]
           : []),
-        startMarker(session, series),
+        ...(owner?.kind === 'guest' ? [] : [startMarker(session, series)]),
       ]);
       this.series = series;
       this.challenge = challenge;
@@ -300,9 +378,10 @@ class RaceClient {
       this.#saving
     )
       throw Error('Keine aktive Übung.');
-    const config = this.session.config;
+    const config = this.session.config,
+      owner = this.session.owner?.owner;
     await this.discard();
-    return this.start(config);
+    return this.start(config, undefined, undefined, false, undefined, owner);
   }
   async save() {
     if (this.committed) return this.committed;
@@ -310,6 +389,12 @@ class RaceClient {
     const db = this.#store,
       s = this.session;
     if (!s || !db) throw Error('Rennsitzung fehlt.');
+    if (s.owner?.owner.kind === 'guest') {
+      if (!s.result) throw Error('Gastsitzung ist noch aktiv.');
+      this.committed = 'guest:' + s.id;
+      await this.#release();
+      return this.committed;
+    }
     this.#saving = saveRace(db, s, this.series?.id, this.challenge)
       .then(async (id) => {
         this.committed = id;
@@ -334,6 +419,7 @@ class RaceClient {
     )
       this.send({ kind: 'cancel' });
     if (this.#store && this.session) {
+      await savePlayerAttempt(this.#store, this.session);
       const remove = await closedMarker(this.#store, this.session.id);
       if (remove.length) await this.#store.commit([], { remove });
     }

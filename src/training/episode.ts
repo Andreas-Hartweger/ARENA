@@ -90,6 +90,10 @@ export function scenario(digest: Digest, options: ScenarioOptions = {}) {
   );
   if (!(Number.isFinite(task.progressM) && task.progressM > 0))
     throw Error('Invalid progress threshold');
+  if (options.track && /^h[12](?:$|[-.])/i.test(options.track.id))
+    throw Error(
+      'Independent holdout geometry is unavailable to the regular evaluator',
+    );
   const track = options.track
     ? createTrack(options.track)
     : getPublicTrack().geometry;

@@ -1,4 +1,5 @@
 import type { RaceMetrics } from './incidents';
+import type { DrivingActivity } from '../profiles/statistics';
 import type { LapTime } from './timing';
 import type { KeyboardSample } from '../input/keyboardControls';
 import type { ControlInput } from '../input/controlInput';
@@ -144,6 +145,7 @@ export interface RaceResult {
   readonly config: RaceConfig;
   readonly configDigest: string;
   readonly elapsedSeconds: number;
+  readonly activity?: DrivingActivity;
   readonly work?: { worldTicks: number; vehicleTicks: number };
   readonly standings: readonly RaceStanding[];
   readonly eventDigest: string;

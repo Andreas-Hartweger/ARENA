@@ -16,7 +16,7 @@ import {
   type StoredObject,
 } from './objects';
 import type { TrainingDatabase } from './database';
-type TransferStore = Pick<
+export type TransferStore = Pick<
   TrainingDatabase,
   'list' | 'get' | 'commit' | 'status' | 'stage' | 'discardStage'
 >;
@@ -463,6 +463,7 @@ export async function importPackage(
   db: TransferStore,
   preview: Awaited<ReturnType<typeof previewPackage>>,
   variant = false,
+  restoreProfileData = false,
 ) {
   if (
     variant &&
@@ -473,6 +474,10 @@ export async function importPackage(
     );
   if (preview.conflicts.length && !variant)
     throw Error('ID-Konflikt. Eigenständige Variante erforderlich.');
+  if (restoreProfileData && (preview.manifest.type !== 'backup' || variant))
+    throw Error(
+      'Für diese Profilwiederherstellung ist eine eindeutige Sicherung erforderlich.',
+    );
   const id = crypto.randomUUID(),
     mapping = new Map<string, string>(),
     m = preview.manifest;
@@ -565,6 +570,7 @@ export async function importPackage(
       row.meta = {
         ...row.meta,
         imported: true,
+        ...(restoreProfileData && e.role !== 'queue' ? { restored: true } : {}),
         sourceChecksum: e.sha256,
         root: m.roots.includes(e.id) || row.meta.root,
         protected: e.role === 'checkpoint' && e.protected,

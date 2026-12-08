@@ -27,6 +27,7 @@ export interface ObjectMeta {
   created: number;
   trashedAt?: number;
   imported?: boolean;
+  restored?: boolean;
   sourceChecksum?: string;
 }
 export interface StoredObject {

@@ -1,0 +1,508 @@
+import { useEffect, useState } from 'react';
+import { TrainingDatabase } from '../storage/database';
+import {
+  exportProfileBackup,
+  previewProfileBackup,
+  restoreProfileBackup,
+} from '../profiles/backup';
+import {
+  activePlayer,
+  addPlayer,
+  changePlayerLifecycle,
+  ensureDefaultPlayer,
+  listPlayers,
+  readPlayerPreferences,
+  renamePlayer,
+  savePlayerPreferences,
+  selectPlayer,
+  type PlayerPreferences,
+  type PlayerProfile,
+} from '../profiles/playerStore';
+import { playerRaces, playerStatistics } from '../profiles/raceData';
+import type { RaceResult } from '../racing/contracts';
+import type { PlayerId } from '../profiles/ownership';
+import '../styles/training.css';
+
+async function database<T>(
+  write: boolean,
+  work: (store: TrainingDatabase) => Promise<T>,
+) {
+  const db = await TrainingDatabase.open();
+  try {
+    if (write) await db.acquire('data-center:' + crypto.randomUUID());
+    return await work(db);
+  } finally {
+    try {
+      if (write) await db.release();
+    } finally {
+      db.close();
+    }
+  }
+}
+
+async function loadData(id?: PlayerId, offset = 0) {
+  return database(false, async (db) => {
+    const [players, active, status] = await Promise.all([
+      listPlayers(db),
+      activePlayer(db),
+      db.status(),
+    ]);
+    const chosen = players.find((p) => p.id === id) ?? active ?? players[0];
+    const [stats, history, preferences] = chosen
+      ? await Promise.all([
+          playerStatistics(db, chosen.id),
+          playerRaces(db, chosen.id, { offset }),
+          readPlayerPreferences(db, chosen.id),
+        ])
+      : ([null, { items: [] as RaceResult[], next: null }, null] as const);
+    return {
+      players,
+      active,
+      chosen,
+      stats,
+      history,
+      preferences,
+      status,
+      offset,
+    };
+  });
+}
+
+function download(file: Blob, label: string) {
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = label;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+const percent = new Intl.NumberFormat('de-AT', {
+  style: 'percent',
+  maximumFractionDigits: 1,
+});
+const number = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 });
+
+export default function DataCenter() {
+  const [data, setData] = useState<Awaited<ReturnType<typeof loadData>> | null>(
+    null,
+  );
+  const [preview, setPreview] = useState<Awaited<
+    ReturnType<typeof previewProfileBackup>
+  > | null>(null);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [draftName, setDraftName] = useState('');
+  const [rename, setRename] = useState('');
+  const [estimate, setEstimate] = useState<StorageEstimate | null>(null);
+  useEffect(() => {
+    let active = true;
+    async function initial() {
+      const first = await loadData();
+      if (!active) return;
+      if (!first.players.length) {
+        await database(true, ensureDefaultPlayer);
+        if (!active) return;
+      }
+      const updated = first.players.length ? first : await loadData();
+      if (active) setData(updated);
+    }
+    void initial().catch((e) => {
+      if (active) setError(String(e));
+    });
+    void navigator.storage
+      ?.estimate()
+      .then((value) => {
+        if (active) setEstimate(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      await action();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const profile = data?.chosen;
+  const preferences = data?.preferences;
+  const stats = data?.stats;
+  const reload = async (id?: PlayerId, offset = 0) => {
+    setData(await loadData(id, offset));
+    setRename('');
+  };
+  const changePreferences = (next: PlayerPreferences) =>
+    run(async () => {
+      await database(true, (db) => savePlayerPreferences(db, next));
+      await reload(next.player);
+    });
+  const create = () =>
+    run(async () => {
+      const p = await database(true, (db) => addPlayer(db, draftName));
+      setDraftName('');
+      await reload(p.id);
+    });
+  const updateName = (p: PlayerProfile) =>
+    run(async () => {
+      await database(true, (db) => renamePlayer(db, p.id, p.revision, rename));
+      await reload(p.id);
+    });
+  const exportBackup = (id?: PlayerId) =>
+    run(async () => {
+      const blob = await database(true, (db) => exportProfileBackup(db, id));
+      download(
+        blob,
+        'ARENA-' + (id ? 'Profil' : 'Sicherung') + '.arena-backup',
+      );
+      setNotice(
+        'Sicherung zum Download übergeben. Die externe Datei wird von ARENA nicht überwacht.',
+      );
+    });
+
+  return (
+    <main className="lab-shell">
+      <header className="lab-head">
+        <a href="#/" className="wordmark" aria-label="ARENA First Drive">
+          <i />
+          ARENA
+        </a>
+        <span className="edition">DATENCENTER</span>
+      </header>
+      <nav aria-label="Datencenter">
+        <a href="#/racing">Spielmodi</a>
+        <a href="#/records">Ergebnisse</a>
+        <a href="#/training">Trainingslabor</a>
+        <a href="#/data" aria-current="page">
+          Datencenter
+        </a>
+      </nav>
+      <div className="lab-page" aria-busy={busy}>
+        {error ? <p role="alert">{error}</p> : null}
+        {notice ? <p role="status">{notice}</p> : null}
+        <section>
+          <h1>Spielerprofile</h1>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void create();
+            }}
+          >
+            <label>
+              Neuer Profilname{' '}
+              <input
+                value={draftName}
+                maxLength={64}
+                onChange={(event) => setDraftName(event.target.value)}
+                required
+              />
+            </label>
+            <button type="submit" disabled={busy || !draftName.trim()}>
+              Profil erstellen
+            </button>
+          </form>
+          {data ? (
+            <label>
+              Ansicht{' '}
+              <select
+                value={profile?.id ?? ''}
+                disabled={busy}
+                onChange={(event) => {
+                  const id = event.target.value as PlayerId;
+                  void run(() => reload(id));
+                }}
+              >
+                {!profile ? <option value="">Kein Profil</option> : null}
+                {data.players.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.displayName}
+                    {p.lifecycle === 'active'
+                      ? ''
+                      : p.lifecycle === 'archived'
+                        ? ' · Archiv'
+                        : ' · Papierkorb'}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : !error ? (
+            <p role="status">Profile werden geladen …</p>
+          ) : null}
+          {profile ? (
+            <>
+              <p>
+                {data?.active?.id === profile.id
+                  ? 'Aktives Fahrprofil'
+                  : 'Profilansicht'}
+              </p>
+              <button
+                disabled={
+                  busy ||
+                  profile.lifecycle !== 'active' ||
+                  profile.id === data?.active?.id
+                }
+                onClick={() =>
+                  void run(async () => {
+                    await database(true, (db) => selectPlayer(db, profile.id));
+                    await reload(profile.id);
+                  })
+                }
+              >
+                Als Fahrprofil wählen
+              </button>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void updateName(profile);
+                }}
+              >
+                <label>
+                  Neuer Name{' '}
+                  <input
+                    value={rename}
+                    maxLength={64}
+                    onChange={(event) => setRename(event.target.value)}
+                  />
+                </label>
+                <button
+                  type="submit"
+                  disabled={
+                    busy || !rename.trim() || profile.lifecycle === 'trash'
+                  }
+                >
+                  Umbenennen
+                </button>
+              </form>
+              <label>
+                Profilstatus{' '}
+                <select
+                  value={profile.lifecycle}
+                  disabled={busy || profile.id === data?.active?.id}
+                  onChange={(event) => {
+                    const state = event.target
+                      .value as PlayerProfile['lifecycle'];
+                    void run(async () => {
+                      await database(true, (db) =>
+                        changePlayerLifecycle(
+                          db,
+                          profile.id,
+                          profile.revision,
+                          state,
+                        ),
+                      );
+                      await reload(profile.id);
+                    });
+                  }}
+                >
+                  <option value="active">Aktiv</option>
+                  <option value="archived">Archiviert</option>
+                  <option value="trash">Papierkorb</option>
+                </select>
+              </label>
+            </>
+          ) : null}
+        </section>
+
+        {preferences && profile?.lifecycle === 'active' ? (
+          <section>
+            <h2>Fahreinstellungen</h2>
+            <label>
+              Kamera{' '}
+              <select
+                value={preferences.camera}
+                disabled={busy}
+                onChange={(event) =>
+                  void changePreferences({
+                    ...preferences,
+                    camera: event.target.value as PlayerPreferences['camera'],
+                  })
+                }
+              >
+                <option>Follow</option>
+                <option>Übersicht</option>
+                <option>Frei</option>
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={preferences.reducedMotion}
+                disabled={busy}
+                onChange={(event) =>
+                  void changePreferences({
+                    ...preferences,
+                    reducedMotion: event.target.checked,
+                  })
+                }
+              />{' '}
+              Bewegung reduzieren
+            </label>
+          </section>
+        ) : null}
+
+        {stats && data ? (
+          <section>
+            <h2>Fahrstatistik</h2>
+            <dl>
+              <dt>Siegquote</dt>
+              <dd>
+                {stats.winRate === null ? '—' : percent.format(stats.winRate)} (
+                {stats.wins}/{stats.eligibleStarts})
+              </dd>
+              <dt>Abschlussquote</dt>
+              <dd>
+                {stats.completionRate === null
+                  ? '—'
+                  : percent.format(stats.completionRate)}{' '}
+                ({stats.completions}/{stats.eligibleStarts})
+              </dd>
+              <dt>Simulierte Fahrzeit</dt>
+              <dd>
+                {stats.simulatedSeconds === null
+                  ? '—'
+                  : number.format(stats.simulatedSeconds) + ' s'}
+              </dd>
+              <dt>Gefahrene Distanz</dt>
+              <dd>
+                {stats.humanDistanceM === null
+                  ? '—'
+                  : number.format(stats.humanDistanceM) + ' m'}
+              </dd>
+            </dl>
+            <h3>Sitzungen</h3>
+            {data.history.items.length ? (
+              <ul>
+                {data.history.items.map((row) => (
+                  <li key={row.session}>
+                    {row.config.mode} · {row.config.contracts.track} ·{' '}
+                    {number.format(row.elapsedSeconds)} s
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Für dieses Profil sind keine Ergebnisse gespeichert.</p>
+            )}
+            <button
+              type="button"
+              disabled={busy || data.offset === 0}
+              onClick={() =>
+                void run(() =>
+                  reload(profile?.id, Math.max(0, data.offset - 50)),
+                )
+              }
+            >
+              Zurück
+            </button>
+            <button
+              type="button"
+              disabled={busy || data.history.next === null}
+              onClick={() =>
+                void run(() => reload(profile?.id, data.history.next ?? 0))
+              }
+            >
+              Weiter
+            </button>
+          </section>
+        ) : null}
+
+        <section>
+          <h2>Sicherung und Wiederherstellung</h2>
+          {data ? (
+            <p>
+              Verwaltet {number.format(data.status.total / 2 ** 20)} MiB von{' '}
+              {number.format(data.status.budget / 2 ** 20)} MiB.
+              {estimate?.quota
+                ? ' Browser-Quota ' +
+                  number.format(estimate.quota / 2 ** 20) +
+                  ' MiB.'
+                : ''}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            disabled={busy || !profile}
+            onClick={() => void exportBackup(profile?.id)}
+          >
+            Profil sichern
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void exportBackup()}
+          >
+            Alle Daten sichern
+          </button>
+          <label>
+            Sicherungsdatei{' '}
+            <input
+              type="file"
+              accept=".arena-backup,.zip"
+              disabled={busy}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                setPreview(null);
+                if (file)
+                  void run(async () =>
+                    setPreview(
+                      await database(false, (db) =>
+                        previewProfileBackup(
+                          db,
+                          file,
+                          navigator.hardwareConcurrency,
+                        ),
+                      ),
+                    ),
+                  );
+              }}
+            />
+          </label>
+          {preview ? (
+            <div>
+              <p>
+                {preview.profiles} Profile · {preview.objects} Objekte ·{' '}
+                {number.format(preview.bytes / 2 ** 20)} MiB
+              </p>
+              {preview.conflicts.length ? (
+                <p role="alert">
+                  ID-Konflikte bei {preview.conflicts.length} Objekten.
+                </p>
+              ) : null}
+              <button
+                type="button"
+                disabled={busy || !!preview.conflicts.length}
+                onClick={() =>
+                  void run(async () => {
+                    await database(true, (db) =>
+                      restoreProfileBackup(db, preview, true),
+                    );
+                    setPreview(null);
+                    await reload(profile?.id);
+                    setNotice('Sicherung wiederhergestellt.');
+                  })
+                }
+              >
+                Jetzt wiederherstellen
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setPreview(null)}
+              >
+                Vorschau verwerfen
+              </button>
+            </div>
+          ) : null}
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -27,15 +27,34 @@ export interface PublicTrack extends TrackReference {
   readonly geometry: Track;
 }
 
+export function geometryFingerprint(
+  track: Track,
+  route: string,
+  algorithm: string,
+) {
+  const definition = Object.fromEntries(
+    Object.entries(track.def).filter(
+      ([key]) => key !== 'name' && key !== 'colors',
+    ),
+  );
+  return fingerprint(
+    canonical({
+      algorithm,
+      route,
+      definition,
+      gates: track.gates,
+      barriers: track.barriers,
+      ...(track.roadBoundaries ? { roadBoundaries: track.roadBoundaries } : {}),
+    }),
+  );
+}
+
 function trackEntry(
   input: TrackDefinition,
   geometryAlgorithm: string,
   lapDeadline: number,
 ): PublicTrack {
   const route = input.id + '.forward.v1';
-  const geometryDefinition = Object.fromEntries(
-    Object.entries(input).filter(([key]) => key !== 'name' && key !== 'colors'),
-  );
   let geometry: Track | undefined;
   let hash: string | undefined;
   const compiled = () => (geometry ??= freezeTree(createTrack(input)));
@@ -56,18 +75,10 @@ function trackEntry(
       return compiled().sectorStations;
     },
     get geometryHash() {
-      const current = compiled();
-      return (hash ??= fingerprint(
-        canonical({
-          algorithm: geometryAlgorithm,
-          route,
-          definition: geometryDefinition,
-          gates: current.gates,
-          barriers: current.barriers,
-          ...(current.roadBoundaries
-            ? { roadBoundaries: current.roadBoundaries }
-            : {}),
-        }),
+      return (hash ??= geometryFingerprint(
+        compiled(),
+        route,
+        geometryAlgorithm,
       ));
     },
   });

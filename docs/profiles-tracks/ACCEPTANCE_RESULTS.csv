@@ -8,7 +8,7 @@ AC-03B-006,PF-001,D17.1.6,Scoped Settings Registry,Geräteworker beim Import neu
 AC-03B-007,PF-001,D17.1.7,Guest Access Contract,Gastfahrt verändert keine fremden Rekorde.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-008,PF-006,D17.1.8,Profile Lifecycle System,Löschvorschau zeigt gemeinsame Abhängigkeiten.,Technical Pflicht,Offen,
 AC-03B-009,PF-001,D17.1.9,Player Progression Extension Framework,Keine erfundenen Fortschritte; Extension-Schema versioniert.,Technical / Dokumentation Zukunft,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-010,PF-001,D17.1.10,Local-to-Network Identity Framework,Import erzeugt keine Online-Verifizierung.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-010,PF-001,D17.1.10,Local-to-Network Identity Framework,Import erzeugt keine Online-Verifizierung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-011,PF-002,D17.2.1,ARENA Data Architecture Framework,Referenzen konsistent über Registry und API.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-012,PF-002,D17.2.2,Derived Statistics Architecture,Rebuild aus gleichen Resultaten ergibt gleiche Werte.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-013,PF-002,D17.2.3,Gameplay Persistence Contract,"Crash vor Commit kein Teilergebnis, nach Commit genau einmal.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -17,7 +17,7 @@ AC-03B-015,PF-002,D17.2.5,Schema Evolution and Migration Contract,Unterbrechung 
 AC-03B-016,PF-002,D17.2.6,Storage Budget and Retention Framework,Quota-Fehler ohne Verlust geschützter Daten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-017,PF-002,D17.2.7,Profile Data Namespace Contract,Cross-profile Zugriffe ohne Freigabe zurückweisen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-018,PF-002,D17.2.8,Data Integrity and Quarantine System,Beschädigter Ghost lässt gültigen Rekord getrennt erhalten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-019,PF-002,D17.2.9,Installation and User Data Separation Framework,Kopie des Spielordners nicht als Backup deklarieren.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-019,PF-002,D17.2.9,Installation and User Data Separation Framework,Kopie des Spielordners nicht als Backup deklarieren.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-020,PF-002,D17.2.10,Profile and Gameplay Data API,UI und Headless nutzen dieselben autoritativen Datenverträge.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-021,PF-002,D17.2.11,Scalable ARENA Data Platform Framework,Adaptergrenzen dokumentiert; keine zusätzliche DB ohne Bedarf.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-022,PF-003,D17.3.1,Player Performance Registry,Fixture mit bekannten Ereignissen liefert exakte Kennzahlen.,Technical Pflicht,Offen,
@@ -48,7 +48,7 @@ AC-03B-046,TRK-001,D18.1.1,Drei hochwertige und grundlegend unterschiedliche Ren
 AC-03B-047,TRK-001,D18.1.2,Historical Track Reference Contract,Historische Referenzvektoren vor/nach Integration gleich.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-048,TRK-001,D18.1.3,Track and Route Registry,Identische Registry-Referenz in Physik/Render/Sensor/Timing.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-049,TRK-002,D18.1.4,Track Geometry Framework,Neue Kurvenkombinationen validieren; kein versteckter Academy-Umbau.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-050,TRK-001,D18.1.5,World Scale and Track Dimensions Contract,Skalierung ändert physische Länge nachvollziehbar; kein Pixelmaß.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-050,TRK-001,D18.1.5,World Scale and Track Dimensions Contract,Skalierung ändert physische Länge nachvollziehbar; kein Pixelmaß.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-051,TRK-002,D18.1.6,Variable Track Width System,Breitenübergang in Render/Sensor/Material gleich.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-052,TRK-002,D18.1.7,Route Certification and Sector Layout System,Abkürzungen und nahe Segmente ohne Fortschrittsgewinn.,Technical Pflicht,Offen,
 AC-03B-053,TRK-007,D18.1.8,Track-Specific Grid and Capacity Contract,"Alle Start-OBBs gültig; 16 nur bei Beleg, 8 Pflichtziel nicht still senken.",Technical Pflicht,Offen,
@@ -56,7 +56,7 @@ AC-03B-054,TRK-007,D18.1.9,Track Selection and Capability System,Inkompatibles M
 AC-03B-055,TRK-007,D18.1.10,Track Intelligence Compatibility and Capability System,Academy-Zertifikat gibt keinen Velocity-Race-Status.,Technical Pflicht,Offen,
 AC-03B-056,TRK-002,D18.1.11,Track Environment and Boundary System,Deko ohne Collider verändert Sensorik/Physik nicht.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-057,TRK-002,D18.1.12,Track Compute Architecture,"Vergleich gegen vollständige Referenz, kein verlorener Treffer.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-058,TRK-001,D18.1.13,Procedural Worlds and Road Network Framework,Erweiterungsschnittstellen und Roadmap statt Fake-Features.,Technical / Dokumentation Zukunft,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-058,TRK-001,D18.1.13,Procedural Worlds and Road Network Framework,Erweiterungsschnittstellen und Roadmap statt Fake-Features.,Technical / Dokumentation Zukunft,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-059,TRK-003,D18.2.1,High-Speed Technical Circuit,Validierte Strecke weist alle Charakterelemente auf.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-060,TRK-003,D18.2.2,Zielwert 1200 Meter,Länge im Bereich oder DR; nicht künstlich skalieren.,Technical Pflicht,Offen,
 AC-03B-061,TRK-003,D18.2.3,Asymmetrischer sektorbasierter Velocity-Entwurf,"Geschlossener kreativer Entwurf, keine Selbstkreuzung.",Technical Pflicht,Offen,
@@ -64,7 +64,7 @@ AC-03B-062,TRK-003,D18.2.4,High-Speed Straight Layout,Geradenlänge und tatsäch
 AC-03B-063,TRK-003,D18.2.5,Velocity Corner and Braking Layout,"Kurvenradien, Übergänge und Bremsfahrt dokumentieren.",Technical Pflicht,Offen,
 AC-03B-064,TRK-003,D18.2.6,Velocity Width Profile,Breitenfunktion und Offset-Prüfung.,Technical Pflicht,Offen,
 AC-03B-065,TRK-003,D18.2.7,Velocity Racing Interaction Layout,Mehrfahrzeugfixture mit physisch möglichen Linien.,Technical Pflicht,Offen,
-AC-03B-066,TRK-003,D18.2.8,Velocity Starting Grid Contract,Jede OBB samt Abstand gültig; keine Overlap.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-066,TRK-003,D18.2.8,Velocity Starting Grid Contract,Jede OBB samt Abstand gültig; keine Overlap.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-067,TRK-003,D18.2.9,Velocity Runoff and Collision Boundary Layout,High-speed schräger Kontakt und Wandreiben prüfen.,Technical Pflicht,Offen,
 AC-03B-068,TRK-003,D18.2.10,Velocity Timing and Route Integrity Layout,Gates/Route/Sektorzeiten auch bei schneller Überfahrt gültig.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-069,TRK-003,D18.2.11,Track Direction and Route Variant Framework,Reverse nicht als normale gültige Runde zählen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -77,7 +77,7 @@ AC-03B-075,TRK-004,D18.3.4,Multi-Radius Corner System,Innenoffset bleibt regulä
 AC-03B-076,TRK-004,D18.3.5,Apex Chicane and Transition Layout,Kontrollierte Richtungswechsel ohne unmögliche Manöver.,Technical Pflicht,Offen,
 AC-03B-077,TRK-004,D18.3.6,Apex Variable Width Profile,Engstelle geometrisch korrekt und sensorisch vorhersehbar.,Technical Pflicht,Offen,
 AC-03B-078,TRK-004,D18.3.7,Apex Acceleration Layout,Geraden und Beschleunigungs-/Bremsmöglichkeiten belegen.,Technical Pflicht,Offen,
-AC-03B-079,TRK-004,D18.3.8,Technical Race Interaction Layout,Kontrollierte Begegnung auf geeigneten Abschnitten.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-079,TRK-004,D18.3.8,Technical Race Interaction Layout,Kontrollierte Begegnung auf geeigneten Abschnitten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-080,TRK-004,D18.3.9,Apex Grid Contract,"Grid-OBBs, Abstände und Starts validiert.",Technical Pflicht,Offen,
 AC-03B-081,TRK-004,D18.3.10,Apex Runoff and Contact Layout,"Kein unzulässiger Offset, Recovery sicher.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-082,TRK-004,D18.3.11,Apex Timing and Route Integrity Layout,Kein Shortcut durch Haarnadel oder Gras.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -89,20 +89,20 @@ AC-03B-087,TRK-002,D18.4.3,Adaptive Geometry Tessellation Contract,Worst-case Gr
 AC-03B-088,TRK-002,D18.4.4,Track Offset and Width Function Contract,Offset- und Breitenfunktion einschließlich Naht prüfen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-089,TRK-002,D18.4.5,Track Topology and Clearance Validation System,Überlappende Straße oder Barriere wird abgewiesen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-090,TRK-002,D18.4.6,Route-Aware Projection and Localization Contract,"Haarnadel, rückwärts, Seam, Teleport und Mehrdeutigkeit testen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-091,TRK-002,D18.4.7,Directed Gate and Swept Crossing Contract,"Schnelle Querung, Rückwärtsquerung und Solver-Korrektur testen.",Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-092,TRK-002,D18.4.8,Track-Normalized Evaluation Contract,"Academy F unverändert, andere Route korrekt normiert.",Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-091,TRK-002,D18.4.7,Directed Gate and Swept Crossing Contract,"Schnelle Querung, Rückwärtsquerung und Solver-Korrektur testen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-092,TRK-002,D18.4.8,Track-Normalized Evaluation Contract,"Academy F unverändert, andere Route korrekt normiert.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-093,TRK-002,D18.4.9,Track Material and Tire Contact Contract,Geteilte Vorder-/Hinterachs-Materialwerte und Übergang prüfen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-094,TRK-002,D18.4.10,Cross-Track Perception Integrity Contract,"Ray-Referenz, Route-Preview, Occlusion und Masken testen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-095,TRK-002,D18.4.11,Spatial Query and Geometry Acceleration System,Identische Treffer und Reihenfolge über Fixture-Stichprobe.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-096,TRK-006,D18.4.12,Cross-Track Vehicle Dynamics and Collision Verification System,Grenzfälle bei maximal freigegebener Geschwindigkeit prüfen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-097,TRK-006,D18.4.13,Track Geometry and Physical Driveability Acceptance Suite,Konstruktionsfehler zurückweisen; gültige vollständige Referenzrunde.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-098,TRK-002,D18.4.14,Track Fingerprint Provenance and Compatibility Contract,Änderung physischer Kante ändert Identität; reine Deko nicht.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-099,TRK-002,D18.4.15,Layered Road Network and Elevation Geometry Framework,"Roadmap und versionierte Erweiterungsgrenzen, keine Fake-3D.",Technical / Dokumentation Zukunft,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-099,TRK-002,D18.4.15,Layered Road Network and Elevation Geometry Framework,"Roadmap und versionierte Erweiterungsgrenzen, keine Fake-3D.",Technical / Dokumentation Zukunft,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-100,AI-B02,D18.5.1,General Driving Intelligence Research Program,"Getrennte Capability-Evidenz, keine Universalbehauptung.",Technical Pflicht,Offen,
 AC-03B-101,AI-B02,D18.5.2,Anti-Memorization and Generalization Protocol,Feature-Audit und disjunkte Holdouts.,Technical Pflicht,Offen,
 AC-03B-102,AI-B01,D18.5.3,Zero-Shot Baseline and Historical Model Protocol,"Hash vor/nach gleich, alle Fälle einschließlich Fehler dokumentiert.",Technical Pflicht,Offen,
 AC-03B-103,AI-B02,D18.5.4,Multi-Track Dataset and Geometry Split Contract,"Manifeste, effektive Zustands-/Geometriehashes und Zugriffstest.",Technical Pflicht,Offen,
-AC-03B-104,TRK-005,D18.5.5,Unseen Geometry Holdout Suite,Separater Custody-Nachweis und keine Train-Zugriffe.,Technical Pflicht,Offen,
+AC-03B-104,TRK-005,D18.5.5,Unseen Geometry Holdout Suite,Separater Custody-Nachweis und keine Train-Zugriffe.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/HOLDOUT_HANDOVER.md
 AC-03B-105,AI-B02,D18.5.6,Multi-Track Scenario Diversity System,Deduplizierung und gültige OBB/Route/Materialzustände.,Technical Pflicht,Offen,
 AC-03B-106,AI-B02,D18.5.7,Track-Specific Task Deadline Contract,Timeout/NoProgress und Referenzfahrt; keine nachträgliche Verlängerung.,Technical Pflicht,Offen,
 AC-03B-107,AI-B02,D18.5.8,Model Transfer and Lineage Contract,"Originalhash erhalten, neue IDs und Herkunft.",Technical Pflicht,Offen,
@@ -145,7 +145,7 @@ AC-03B-143,ORG-B01,D18.6.4,Worktree isolation negative,Runner SHA/digest unverä
 AC-03B-144,ORG-B01,D18.6.5,Runner lifecycle,Kurzer Prozess nach Codex-Task-Ende status/read/exit prüfen; wenn nicht unterstützt transparent blockieren.,Technical Pflicht,Belegt,docs/profiles-tracks/ORG-B01.md
 AC-03B-145,ORG-B01,D18.6.6,Concurrent resource benchmark,"6/8/14 eligible workers solo vs build+tests, gleiche digest, RAM/CPU/thermics/task time; keine Überbuchung.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/ORG-B01.md
 AC-03B-146,ORG-B01,D18.6.7,Usage measurement,"Compact report vs raw logging, falls Usage-Daten vorhanden Vergleich; kein behaupteter Prozentgewinn.",Technical Pflicht,Belegt,docs/profiles-tracks/ORG-B01.md
-AC-03B-147,PF-001,D17.1.4,Official model protection,Versuch immutable official version zu überschreiben oder mit Profil zu löschen wird verweigert.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
+AC-03B-147,PF-001,D17.1.4,Official model protection,Versuch immutable official version zu überschreiben oder mit Profil zu löschen wird verweigert.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-148,PF-002,D17.2.3,Concurrent writer fencing,"Zwei Tabs mit gleicher revision; nur gültiger writer veröffentlicht, stale rejects.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-149,PF-002,D17.2.5,Migration crash injection,"Crash vor/nach staged publish, vorheriges Schema sicher, retry idempotent, unknown future schema read-only.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-150,PF-003,D17.3.2,Statistical denominator oracle,"2 Siege, 2 reguläre Verluste, 2 DNF, 1 DSQ, 1 freiwillig nach GO, 2 Faults: 2/8 Siegquote, 4/8 regulär beendet; technische Faults separat.",Technical Pflicht,Offen,
@@ -168,7 +168,7 @@ AC-03B-166,TRK-002,D18.4.10,Perception oracle,"16 rays and seven preview distanc
 AC-03B-167,TRK-002,D18.4.11,Index candidate parity,"Deterministic tie, nearest/occluded/range endpoint, exhaustive oracle matched; no false negatives.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-168,TRK-003,D18.2.8,Velocity grid validation,"Grid for 8 + conditional16; OBB separation/inside road, legal approach, valid start trajectory.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-169,TRK-004,D18.3.9,Apex grid validation,"8 + conditional16 geometry and shared collision tests, no invented capacity.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-170,TRK-005,D18.5.5,Holdout custody negative,Train/Dev loaders cannot resolve H1/H2; independent hashes prior freeze; technical fixtures segregated.,Technical Pflicht,Offen,
+AC-03B-170,TRK-005,D18.5.5,Holdout custody negative,Train/Dev loaders cannot resolve H1/H2; independent hashes prior freeze; technical fixtures segregated.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/HOLDOUT_HANDOVER.md
 AC-03B-171,TRK-006,D18.4.12,High-speed and multi-contact,"Oblique wall scrape, vehicle spin, contact chain, max approved speed; finite state, no artificial progress/energy gain.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-172,TRK-006,D18.4.9,Split axle material,One axle grass other asphalt in width transition; existing grip transition and sensor reflect material.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-173,TRK-006,D18.4.13,Driveability all new routes,"Valid certified full reference lap V/X/H1/H2, timing and physical limits; privileged fixture labelled.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
