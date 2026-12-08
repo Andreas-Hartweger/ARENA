@@ -11,10 +11,13 @@ import {
   changePlayerLifecycle,
   ensureDefaultPlayer,
   listPlayers,
+  modelAccess,
   readPlayerPreferences,
   renamePlayer,
   savePlayerPreferences,
   selectPlayer,
+  setModelAccess,
+  type ModelAccess,
   type PlayerPreferences,
   type PlayerProfile,
 } from '../profiles/playerStore';
@@ -22,6 +25,7 @@ import { playerRaces, playerStatistics } from '../profiles/raceData';
 import type { RaceResult } from '../racing/contracts';
 import type { PlayerId } from '../profiles/ownership';
 import { milestonesForPlayer } from '../profiles/milestones';
+import { profiles } from '../storage/library';
 import '../styles/training.css';
 
 async function database<T>(
@@ -39,6 +43,22 @@ async function database<T>(
       db.close();
     }
   }
+}
+
+async function ownedVersions(db: TrainingDatabase, owner: PlayerId) {
+  const versions: { label: string; access: ModelAccess }[] = [];
+  for (const model of await profiles(db)) {
+    if (model.archived || model.trashedAt !== null) continue;
+    for (const [index, id] of model.versions.entries()) {
+      const current = await modelAccess(db, id);
+      if (current.kind === 'profile' && current.access.owner === owner)
+        versions.push({
+          label: model.name + ' · V' + (index + 1),
+          access: current.access,
+        });
+    }
+  }
+  return versions;
 }
 
 async function loadData(id?: PlayerId, offset = 0) {
@@ -66,6 +86,10 @@ async function loadData(id?: PlayerId, offset = 0) {
       preferences,
       milestones,
       status,
+      models:
+        chosen && chosen.id === active?.id
+          ? await ownedVersions(db, chosen.id)
+          : [],
       offset,
     };
   });
@@ -320,6 +344,53 @@ export default function DataCenter() {
             </>
           ) : null}
         </section>
+
+        {data &&
+        profile &&
+        data.models.length > 0 &&
+        data.players.length > 1 ? (
+          <section>
+            <h2>Modellfreigaben</h2>
+            {data.models.map(({ label, access }) => (
+              <fieldset key={access.version} disabled={busy}>
+                <legend>{label}</legend>
+                {data.players
+                  .filter((p) => p.id !== profile.id)
+                  .map((other) => {
+                    const shared = access.sharedWith.includes(other.id);
+                    return (
+                      <label key={other.id}>
+                        <input
+                          type="checkbox"
+                          checked={shared}
+                          disabled={!shared && other.lifecycle !== 'active'}
+                          onChange={(event) => {
+                            const next = event.target.checked
+                              ? [...access.sharedWith, other.id]
+                              : access.sharedWith.filter(
+                                  (id) => id !== other.id,
+                                );
+                            void run(async () => {
+                              await database(true, (db) =>
+                                setModelAccess(
+                                  db,
+                                  access.version,
+                                  profile.id,
+                                  next,
+                                ),
+                              );
+                              await reload(profile.id);
+                            });
+                          }}
+                        />
+                        {other.displayName}
+                      </label>
+                    );
+                  })}
+              </fieldset>
+            ))}
+          </section>
+        ) : null}
 
         {preferences && profile?.lifecycle === 'active' ? (
           <section>

@@ -9,6 +9,14 @@ Edge lief in einem isolierten Playwright-Profil. Der statische Build wurde für 
 - Das ausgewählte Profil wurde als `.arena-backup` exportiert. An der zweiten Origin zeigte die Vorschau ein Profil und vier Objekte. Nach ausdrücklicher Bestätigung erschienen die Fahrt und Kameraeinstellung im wiederhergestellten Profil. Der Konsolencheck der Ziel-Origin meldete keine Fehler.
 - Der Unit-Test ergänzt wiederholten Import derselben Bytes und atomare Ablehnung eines abweichenden Inhalts bei gleicher ID. Die optionale Übernahme einer kollidierenden Sicherung als eigenständige Variante steht noch aus. [Profil- und Backupprüfungen](../../tests/profiles/playerStore.test.ts) · [Browserprotokoll](evidence/profile-browser.zip)
 
+## 08.12.2026 · Modellbesitz und Freigabe
+
+Neue Bibliotheksmodelle und ihre Versionen schreiben die Zugriffsreferenz zusammen mit den Modellobjekten. Ein Champion eines profilgebundenen Laufs kann nur beim ursprünglichen Spielerprofil in ein eigenes Modell gespeichert werden. Historische Versionen ohne Besitzer behalten ihre Zuordnung; zum Speichern neuer Versionen in einem profilgebundenen Lauf kann ein eigener Klon angelegt werden. Installationsmodelle bleiben schreibgeschützt.
+
+Im Edge-Prüfprofil erschien ein frisch initialisiertes Modell beim Eigentümer. Beim zweiten Profil war die Bibliothek zunächst leer. Nach der Freigabe von V1 im Datencenter erschien dieselbe Version im zweiten Profil. Nach dem Widerruf war dessen Bibliothek wieder leer. Die Browserkonsole meldete beim Freigabe- und Widerrufslauf null Fehler. Der Unit-Test bestätigt unveränderte Gewichtsreferenz und die getrennten Schreibrechte. Getrennte Laufzustände für das gemeinsam genutzte Modell und der vollständige selektive Transfer geteilter Modelle stehen noch zur Abnahme aus. [Browsernachweis](evidence/profile-model-browser.zip)
+
+SHA-256 des Modell-Browsernachweises `6f8a98509094ba62a3412917f3537c7f98b21ba82325fb01d1ee74697b3cce3a`.
+
 ## Entwicklungsstand
 
 Die Profilstatistik trennt menschliche Aktivität und Rennwertung. Das Nenner-Orakel bestätigt zwei Siege und vier reguläre Abschlüsse in acht gewerteten Starts bei zwei getrennt ausgewiesenen technischen Fehlern. Sitzungsbesitz wird beim Renn- und Trainingsstart gebunden. Die Meilensteine leiten sich aus gespeicherten Zeugen ab. Vollständige Browserfencing-, Lebenszyklus-, Altbestands-, Modus- und Restore-Grenzprüfungen stehen noch aus.
@@ -17,6 +25,6 @@ Die ältere Academy-Referenzfahrt für die zwei archivierten Genome reproduziert
 
 Die Historienprüfung mit 1.000 Ergebnis-Fixtures bestätigt stabile Seiten und getrennte Profile. Für 100 Resultate der ersten Seite liest die Abfrage 101 Datensätze inklusive Seitenindex. Die getrennte Trace-Aufbewahrung bleibt bei AC-03B-027 offen.
 
-`npm run check` bestand mit 319 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
+`npm run check` bestand mit 320 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
 
 SHA-256 des Browserprotokolls `4d99a318a019c5e22a22aee524438da4b1306727bc04a71286ce3864fd6e182b`.

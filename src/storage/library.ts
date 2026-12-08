@@ -1,3 +1,10 @@
+import type { PlayerId } from '../profiles/ownership';
+import {
+  canUseModel,
+  modelAccess,
+  modelAccessObject,
+  readPlayer,
+} from '../profiles/playerStore';
 import { Genome, model } from '../training/genome';
 import { type Draft, preflight } from '../runtime/runConfig';
 import { fingerprint } from '../runtime/fingerprint';
@@ -228,7 +235,12 @@ export async function createModel(
     origin?: Version['origin'];
   },
   hardware?: number,
+  owner?: PlayerId,
 ) {
+  if (owner && (await readPlayer(db, owner)).lifecycle !== 'active')
+    throw Error('Das Spielerprofil ist inaktiv.');
+  if (owner && source && !(await canUseModel(db, source.id, owner)))
+    throw Error('Das Ausgangsmodell ist für dieses Profil nicht freigegeben.');
   const { m } = preflight(draft, fingerprint, hardware),
     id = 'model:' + crypto.randomUUID();
   if (
@@ -264,6 +276,7 @@ export async function createModel(
     preferred: version.id,
     versions: [version.id],
   };
+  if (owner) objects.push(modelAccessObject(version.id, owner));
   await db.commit([...objects, profileObject(profile)]);
   return profile;
 }
@@ -275,8 +288,20 @@ export async function saveVersion(
   role: Version['role'],
   source: string,
   record?: Omit<PerformanceRecord, 'version' | 'genome'>,
+  owner?: PlayerId,
 ) {
   const p = decode<Profile>(await entry(db, profileId, 'profile'));
+  const access = await modelAccess(db, p.active);
+  if (
+    access.kind === 'installation' ||
+    (access.kind === 'profile' && access.access.owner !== owner) ||
+    (owner && access.kind === 'legacyUnassigned')
+  )
+    throw Error(
+      'Zum Speichern wird ein eigenes Modell des Spielerprofils benötigt.',
+    );
+  if (owner && (await readPlayer(db, owner)).lifecycle !== 'active')
+    throw Error('Das Spielerprofil ist inaktiv.');
   const active = await readVersion(db, p.active);
   if (
     active.genome.model.key !== g.model.key ||
@@ -298,6 +323,7 @@ export async function saveVersion(
   );
   p.versions.push(v.version.id);
   const writes: StoredObject[] = [...v.objects];
+  if (owner) writes.push(modelAccessObject(v.version.id, owner));
   if (record) {
     if (
       !Number.isSafeInteger(record.sampleCount) ||
@@ -370,6 +396,46 @@ export async function profiles(db: StorePort) {
       result.push(decode<Profile>(await entry(db, m.id, 'profile')));
   return result;
 }
+export async function visibleModels(db: StorePort, player?: PlayerId) {
+  const result: Profile[] = [];
+  for (const profile of await profiles(db)) {
+    const versions: string[] = [];
+    for (const id of profile.versions)
+      if (await canUseModel(db, id, player)) versions.push(id);
+    if (versions.length === 0) continue;
+    const active = versions.includes(profile.active)
+      ? profile.active
+      : versions[0];
+    const preferred = versions.includes(profile.preferred)
+      ? profile.preferred
+      : active;
+    const records = [];
+    for (const id of profile.records ?? []) {
+      const row = await db.get(id);
+      if (row && row.meta.refs.some((ref) => versions.includes(ref)))
+        records.push(id);
+    }
+    result.push({ ...profile, versions, active, preferred, records });
+  }
+  return result;
+}
+
+export async function requireModelEditor(
+  db: StorePort,
+  profile: string,
+  player?: PlayerId,
+) {
+  const target = decode<Profile>(await entry(db, profile, 'profile'));
+  const access = await modelAccess(db, target.active);
+  if (
+    access.kind === 'installation' ||
+    (access.kind === 'profile' && access.access.owner !== player)
+  )
+    throw Error(
+      'Das Modell ist schreibgeschützt oder gehört einem anderen Spielerprofil.',
+    );
+}
+
 export function compareParameters(a: Genome, b: Genome) {
   if (a.model.key !== b.model.key)
     throw Error('Unterschiedliche Parameterzuordnung.');

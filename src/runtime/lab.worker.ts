@@ -1,4 +1,8 @@
-import { activePlayer } from '../profiles/playerStore';
+import {
+  activePlayer,
+  canUseModel,
+  ensureDefaultPlayer,
+} from '../profiles/playerStore';
 import { cloneOfficial } from '../storage/capabilities';
 import {
   availableOfficial,
@@ -15,6 +19,8 @@ import {
   editProfile,
   describeVersion,
   profiles,
+  requireModelEditor,
+  visibleModels,
   readVersion,
   saveVersion,
   type PerformanceRecord,
@@ -63,6 +69,11 @@ const active = () =>
   !['Draft', 'Completed', 'Cancelled', 'Faulted'].includes(
     controller.snapshot.phase,
   );
+async function requireModelAccess(version: string) {
+  const player = await activePlayer(db);
+  if (!(await canUseModel(db, version, player?.id)))
+    throw Error('Die Modellversion ist für dieses Profil nicht freigegeben.');
+}
 async function start(
   d: Parameters<typeof controller.start>[0],
   waiting?: QueueState,
@@ -81,6 +92,7 @@ async function start(
         'Festplattenbudget reicht für drei Checkpoints und den neuen Schreibstand nicht aus. Population verkleinern oder das Budget im Speicher anpassen.',
       );
   }
+  if (d.sourceVersion) await requireModelAccess(d.sourceVersion);
   const source = d.sourceVersion
     ? await readVersion(db, d.sourceVersion)
     : undefined;
@@ -91,8 +103,8 @@ async function start(
         hardware,
       )
     : undefined;
-  const player = await activePlayer(db);
-  await controller.start(d, source?.genome, queueUpdate, undefined, player?.id);
+  const player = await ensureDefaultPlayer(db);
+  await controller.start(d, source?.genome, queueUpdate, undefined, player.id);
 }
 async function terminal() {
   if (active()) return;
@@ -160,6 +172,7 @@ async function handle(c: LabCommand) {
     case 'currentDraft':
       return controller.draft;
     case 'version': {
+      await requireModelAccess(c.id);
       const { version, manifest } = await describeVersion(db, c.id);
       const records = [];
       for (const m of await db.list())
@@ -185,6 +198,8 @@ async function handle(c: LabCommand) {
       };
     }
     case 'compatibility': {
+      await requireModelAccess(c.version);
+      if (c.other) await requireModelAccess(c.other);
       const a = await describeVersion(db, c.version),
         other = c.other ? await describeVersion(db, c.other) : undefined;
       const manifest = a.manifest,
@@ -379,11 +394,19 @@ async function handle(c: LabCommand) {
       await acquire();
       if (!(await installedOfficial(db, 'Starter')) && releaseCatalog.Starter)
         await installReleasedModel(db, 'Starter', releaseCatalog.Starter);
-      return cloneOfficial(db, 'Starter', c.name, hardware);
+      return cloneOfficial(
+        db,
+        'Starter',
+        c.name,
+        hardware,
+        (await ensureDefaultPlayer(db)).id,
+      );
     case 'library':
-      return profiles(db);
+      return visibleModels(db, (await activePlayer(db))?.id);
     case 'create': {
       await acquire();
+      const player = await ensureDefaultPlayer(db);
+      if (c.source) await requireModelAccess(c.source);
       const v = c.source ? await readVersion(db, c.source) : undefined;
       return createModel(
         db,
@@ -391,10 +414,12 @@ async function handle(c: LabCommand) {
         c.draft,
         v ? { genome: v.genome, id: v.version.id, origin: 'clone' } : undefined,
         hardware,
+        player.id,
       );
     }
     case 'profile':
       await acquire();
+      await requireModelEditor(db, c.id, (await activePlayer(db))?.id);
       return editProfile(db, c.id, c.changes);
     case 'champion': {
       await acquire();
@@ -403,20 +428,39 @@ async function handle(c: LabCommand) {
         d = controller.draft;
       if (!best || !d) throw Error('Noch kein bestätigter Champion.');
       const { scenarios } = preflight(d, fingerprint, hardware);
-      return saveVersion(db, c.profile, best.genome, d, role, best.id, {
-        purpose: 'training',
-        value: best.value,
-        metric: best.metric,
-        contract: best.contract,
-        sampleCount: best.scenarios,
-        seed: d.options.master ?? 42,
-        track: scenarios[best.scenario].track.def.name,
-        vehicle: 'GT-01',
-        runtime,
-        verified: true,
-      });
+      const owner = controller.snapshot.owner?.owner;
+      if (
+        owner?.kind === 'profile' &&
+        owner.id !== (await activePlayer(db))?.id
+      )
+        throw Error(
+          'Zum Speichern muss das ursprüngliche Spielerprofil ausgewählt sein.',
+        );
+      return saveVersion(
+        db,
+        c.profile,
+        best.genome,
+        d,
+        role,
+        best.id,
+        {
+          purpose: 'training',
+          value: best.value,
+          metric: best.metric,
+          contract: best.contract,
+          sampleCount: best.scenarios,
+          seed: d.options.master ?? 42,
+          track: scenarios[best.scenario].track.def.name,
+          vehicle: 'GT-01',
+          runtime,
+          verified: true,
+        },
+        owner?.kind === 'profile' ? owner.id : undefined,
+      );
     }
     case 'compare': {
+      await requireModelAccess(c.a);
+      await requireModelAccess(c.b);
       const a = await readVersion(db, c.a),
         b = await readVersion(db, c.b);
       return compareParameters(a.genome, b.genome);
@@ -424,6 +468,7 @@ async function handle(c: LabCommand) {
     case 'drive': {
       if (active())
         throw Error('Vergleichsfahrt nach dem aktiven Lauf verfügbar.');
+      await requireModelAccess(c.version);
       const v = await readVersion(db, c.version),
         { scenarios } = preflight(c.draft, fingerprint, hardware);
       return evaluate(scenarios[0], v.genome.brain(), {

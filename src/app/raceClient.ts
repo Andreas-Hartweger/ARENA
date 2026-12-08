@@ -3,7 +3,7 @@ import type { OwnerRef, PlayerId } from '../profiles/ownership';
 import {
   activePlayer,
   ensureDefaultPlayer,
-  modelAccess,
+  canUseModel,
   readPlayer,
   readPlayerPreferences,
 } from '../profiles/playerStore';
@@ -83,16 +83,7 @@ export async function raceChoices(player?: PlayerId): Promise<RaceChoice[]> {
         for (const [i, id] of p.versions.entries()) {
           if (rows.some((v) => v.version === id)) continue;
           const raw = await db.get(id);
-          if (raw && player) {
-            const access = await modelAccess(db, id);
-            if (
-              access.kind === 'profile' &&
-              access.access.owner !== player &&
-              !access.access.sharedWith.includes(player)
-            )
-              continue;
-          }
-          if (raw)
+          if (raw && (await canUseModel(db, id, player)))
             rows.push({
               name: p.name + ' · V' + (i + 1),
               version: id,
@@ -257,17 +248,10 @@ class RaceClient {
           await installReleasedModel(db, 'Starter', starter);
         if (!localModelsOnly)
           await loadHistoricalBenchmark(db, p.driver.version);
-        if (player) {
-          const access = await modelAccess(db, p.driver.version);
-          if (
-            access.kind === 'profile' &&
-            access.access.owner !== player &&
-            !access.access.sharedWith.includes(player)
-          )
-            throw Error(
-              'Diese Modellversion ist für das Profil nicht freigegeben.',
-            );
-        }
+        if (!(await canUseModel(db, p.driver.version, player)))
+          throw Error(
+            'Diese Modellversion ist für das Profil nicht freigegeben.',
+          );
         const ref = await readVersion(db, p.driver.version);
         models.set(p.driver.version, ref.genome);
       }

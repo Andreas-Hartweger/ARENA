@@ -1,4 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { defaultDraft } from '../../src/runtime/runConfig';
+import {
+  createModel,
+  readVersion,
+  requireModelEditor,
+  saveVersion,
+  visibleModels,
+} from '../../src/storage/library';
 import {
   captureSessionOwner,
   ownedByPlayer,
@@ -172,6 +180,57 @@ describe('local profile contracts', () => {
     await expect(
       setModelAccess(db, version.meta.id, b.id, []),
     ).rejects.toThrow();
+  });
+
+  it('commits private models and versions with ownership while sharing only the selected version', async () => {
+    const db = new ProfileFixture();
+    const a = await ensureDefaultPlayer(db);
+    const b = await addPlayer(db, 'Second');
+    const draft = defaultDraft();
+    const model = await createModel(db, 'Personal', draft, undefined, 8, a.id);
+    expect(await visibleModels(db, b.id)).toEqual([]);
+    expect(await visibleModels(db)).toEqual([]);
+    await setModelAccess(db, model.active, a.id, [b.id]);
+    expect(await visibleModels(db, b.id)).toEqual([{ ...model, records: [] }]);
+    await expect(requireModelEditor(db, model.id, b.id)).rejects.toThrow();
+
+    const { genome } = await readVersion(db, model.active);
+    const revision = db.revision;
+    await expect(
+      saveVersion(
+        db,
+        model.id,
+        genome,
+        draft,
+        'champion',
+        'candidate',
+        undefined,
+        b.id,
+      ),
+    ).rejects.toThrow();
+    expect(db.revision).toBe(revision);
+    const next = await saveVersion(
+      db,
+      model.id,
+      genome,
+      draft,
+      'champion',
+      'candidate',
+      undefined,
+      a.id,
+    );
+    expect(await modelAccess(db, next.id)).toMatchObject({
+      kind: 'profile',
+      access: { owner: a.id, sharedWith: [] },
+    });
+    expect(next.genome).toBe(
+      (await readVersion(db, model.active)).version.genome,
+    );
+    expect((await visibleModels(db, b.id))[0].versions).toEqual([model.active]);
+    expect((await visibleModels(db, a.id))[0].versions).toEqual([
+      model.active,
+      next.id,
+    ]);
   });
 
   it('freezes the actor separately from the owner and gives guests no profile', async () => {

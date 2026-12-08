@@ -108,7 +108,10 @@ function newPlayer(displayName: string, avatarRef?: string): PlayerProfile {
   };
 }
 
-export async function readPlayer(store: PlayerStore, id: PlayerId) {
+export async function readPlayer(
+  store: Pick<PlayerStore, 'get'>,
+  id: PlayerId,
+) {
   const row = validPlayerId(id) && (await store.get(playerKey(id)));
   if (!row) throw Error('Spielerprofil fehlt.');
   return checkPlayer(row);
@@ -337,7 +340,10 @@ export async function readDevicePreferences(
       } as const);
 }
 
-export async function modelAccess(store: PlayerStore, version: string) {
+export async function modelAccess(
+  store: Pick<PlayerStore, 'get'>,
+  version: string,
+) {
   const object = await store.get(version);
   if (object?.meta.kind !== 'version') throw Error('Modellversion fehlt.');
   if (object.meta.protected) return { kind: 'installation' } as const;
@@ -372,19 +378,48 @@ export async function setModelAccess(
       'Die Modellversion ist schreibgeschützt oder gehört einem anderen Profil.',
     );
   const sharing = [...new Set(sharedWith)].filter((id) => id !== player).sort();
-  const ids = [player, ...sharing];
-  for (const id of ids)
+  const previous = current.kind === 'profile' ? current.access.sharedWith : [];
+  const checked = [player, ...sharing.filter((id) => !previous.includes(id))];
+  for (const id of checked)
     if ((await readPlayer(store, id)).lifecycle !== 'active')
       throw Error('Ein beteiligtes Spielerprofil ist inaktiv.');
-  const key = accessKey(version);
+  const value = modelAccessObject(version, player, sharing);
+  await store.commit([value], {
+    expectedRevision: revision,
+    replace: [value.meta.id],
+  });
+}
+
+export function modelAccessObject(
+  version: string,
+  owner: PlayerId,
+  sharedWith: readonly PlayerId[] = [],
+) {
   const data: ModelAccess = {
     schema: 'arena.player-model.v1',
     version,
-    owner: player,
-    sharedWith: sharing,
+    owner,
+    sharedWith,
   };
-  await store.commit(
-    [jsonObject('settings', key, data, [version, ...ids.map(playerKey)], true)],
-    { expectedRevision: revision, replace: [key] },
+  return jsonObject(
+    'settings',
+    accessKey(version),
+    data,
+    [version, ...[owner, ...sharedWith].map(playerKey)],
+    true,
+  );
+}
+
+export async function canUseModel(
+  store: Pick<PlayerStore, 'get'>,
+  version: string,
+  player?: PlayerId,
+) {
+  const current = await modelAccess(store, version);
+  return (
+    current.kind !== 'profile' ||
+    (player !== undefined &&
+      (current.access.owner === player ||
+        current.access.sharedWith.includes(player)))
   );
 }

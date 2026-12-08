@@ -1,3 +1,4 @@
+import type { PlayerId } from '../profiles/ownership';
 import { canonical } from '../ai/schema';
 import { sha256 } from '../runtime/fingerprint';
 import {
@@ -203,6 +204,7 @@ export async function cloneOfficial(
   role: Capability,
   name: string,
   hardware?: number,
+  owner?: PlayerId,
 ) {
   const row = await currentOfficial(db, role);
   if (!row) throw Error('Kein freigegebenes Modell für diese Rolle.');
@@ -213,6 +215,7 @@ export async function cloneOfficial(
     v.manifest.draft,
     { genome: v.genome, id: v.version.id, origin: 'clone' },
     hardware,
+    owner,
   );
 }
 export async function rollbackOfficial(db: StorePort, role: Capability) {
