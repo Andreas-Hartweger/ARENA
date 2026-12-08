@@ -9,7 +9,11 @@ import type { RaceConfig } from '../racing/contracts';
 import { GT_01 } from '../vehicles/vehicleDefinition';
 import { interpolateAngle, interpolatePosition } from '../core/math';
 
-export function raceView(canvas: HTMLCanvasElement, config: RaceConfig) {
+export function raceView(
+  canvas: HTMLCanvasElement,
+  config: RaceConfig,
+  reducedMotion = false,
+) {
   const track = getPublicTrack(
       config.contracts.track,
       config.contracts.route,
@@ -142,7 +146,9 @@ export function raceView(canvas: HTMLCanvasElement, config: RaceConfig) {
         mesh.update(state.steeringAngleRad, current.input.brake > 0);
       }
       const target = now.cars.find((c) => c.id === id) ?? now.cars[0];
-      if (mode === 'Follow' && target)
+      if (mode === 'Follow' && target && reducedMotion)
+        center = target.state.positionM;
+      else if (mode === 'Follow' && target)
         center = follow(
           center,
           target.state.positionM,

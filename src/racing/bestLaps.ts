@@ -35,7 +35,7 @@ export async function readGhost(db: Pick<StorePort, 'get'>, pb: BestLap) {
   const row = await db.get(pb.ghost);
   if (
     !row ||
-    row.meta.imported ||
+    (row.meta.imported && !row.meta.restored) ||
     row.meta.kind !== 'trace' ||
     !row.meta.refs.includes(pb.record)
   )

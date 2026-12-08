@@ -26,3 +26,9 @@ it('serves the historical Academy geometry without introducing another race or t
   ).toBe(entry.geometry);
   expect(() => getPublicTrack('h1.v1', 'h1.forward.v1')).toThrow();
 });
+
+it.each(['h1', 'h2', 'H1.v1'])('keeps %s out of general evaluation', (id) => {
+  expect(() =>
+    scenario(fingerprint, { track: { ...createTrack().def, id } }),
+  ).toThrow(/holdout/);
+});

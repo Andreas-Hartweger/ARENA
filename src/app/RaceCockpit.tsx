@@ -52,7 +52,12 @@ export function RaceCockpit({
     const headless = session.config.execution === 'headless';
     let view: ReturnType<typeof raceView> | undefined;
     try {
-      if (!headless) view = raceView(canvas.current!, session.config);
+      if (!headless)
+        view = raceView(
+          canvas.current!,
+          session.config,
+          session.preferences?.reducedMotion,
+        );
     } catch (e) {
       setError(String(e));
       return;

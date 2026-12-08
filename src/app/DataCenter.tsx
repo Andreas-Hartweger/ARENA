@@ -21,6 +21,7 @@ import {
 import { playerRaces, playerStatistics } from '../profiles/raceData';
 import type { RaceResult } from '../racing/contracts';
 import type { PlayerId } from '../profiles/ownership';
+import { milestonesForPlayer } from '../profiles/milestones';
 import '../styles/training.css';
 
 async function database<T>(
@@ -48,13 +49,14 @@ async function loadData(id?: PlayerId, offset = 0) {
       db.status(),
     ]);
     const chosen = players.find((p) => p.id === id) ?? active ?? players[0];
-    const [stats, history, preferences] = chosen
+    const [stats, history, preferences, milestones] = chosen
       ? await Promise.all([
           playerStatistics(db, chosen.id),
           playerRaces(db, chosen.id, { offset }),
           readPlayerPreferences(db, chosen.id),
+          milestonesForPlayer(db, chosen.id),
         ])
-      : ([null, { items: [] as RaceResult[], next: null }, null] as const);
+      : ([null, { items: [] as RaceResult[], next: null }, null, []] as const);
     return {
       players,
       active,
@@ -62,6 +64,7 @@ async function loadData(id?: PlayerId, offset = 0) {
       stats,
       history,
       preferences,
+      milestones,
       status,
       offset,
     };
@@ -81,6 +84,12 @@ const percent = new Intl.NumberFormat('de-AT', {
   style: 'percent',
   maximumFractionDigits: 1,
 });
+const milestoneLabels: Record<string, string> = {
+  'first-valid-lap': 'Erste gültige Runde',
+  'first-race-win': 'Erster regulärer Sieg',
+  'first-trained-valid-lap':
+    'Erste gültige Runde eines selbst trainierten Modells',
+};
 const number = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 });
 
 export default function DataCenter() {
@@ -378,6 +387,18 @@ export default function DataCenter() {
                   : number.format(stats.humanDistanceM) + ' m'}
               </dd>
             </dl>
+            {data.milestones.length ? (
+              <div>
+                <h3>Meilensteine</h3>
+                <ul>
+                  {data.milestones.map(({ ref }) => (
+                    <li key={ref.milestoneId}>
+                      {milestoneLabels[ref.milestoneId]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             <h3>Sitzungen</h3>
             {data.history.items.length ? (
               <ul>

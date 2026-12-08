@@ -3,10 +3,10 @@ AC-03B-001,PF-001,D17.1.1,Local Player Profile System,Zwei Profile erstellen; ge
 AC-03B-002,PF-001,D17.1.2,Player Identity System,Umbenennen ändert keine Referenzen.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-003,PF-001,D17.1.3,Human and AI Identity Framework,KI-Sieg zählt nicht als menschlicher Sieg.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-004,PF-001,D17.1.4,Model Ownership and Sharing System,"Gemeinsame Gewichte, getrennte Zustände und Eigentümer.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-005,PF-006,D17.1.5,Profile Session Ownership System,Profilwechsel während Training ändert keine Zuordnung.,Technical Pflicht,Offen,
+AC-03B-005,PF-006,D17.1.5,Profile Session Ownership System,Profilwechsel während Training ändert keine Zuordnung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-006,PF-001,D17.1.6,Scoped Settings Registry,Geräteworker beim Import neu validieren; Profileinstellungen isoliert.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-007,PF-001,D17.1.7,Guest Access Contract,Gastfahrt verändert keine fremden Rekorde.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-008,PF-006,D17.1.8,Profile Lifecycle System,Löschvorschau zeigt gemeinsame Abhängigkeiten.,Technical Pflicht,Offen,
+AC-03B-008,PF-006,D17.1.8,Profile Lifecycle System,Löschvorschau zeigt gemeinsame Abhängigkeiten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-009,PF-001,D17.1.9,Player Progression Extension Framework,Keine erfundenen Fortschritte; Extension-Schema versioniert.,Technical / Dokumentation Zukunft,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-010,PF-001,D17.1.10,Local-to-Network Identity Framework,Import erzeugt keine Online-Verifizierung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-011,PF-002,D17.2.1,ARENA Data Architecture Framework,Referenzen konsistent über Registry und API.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -20,30 +20,30 @@ AC-03B-018,PF-002,D17.2.8,Data Integrity and Quarantine System,Beschädigter Gho
 AC-03B-019,PF-002,D17.2.9,Installation and User Data Separation Framework,Kopie des Spielordners nicht als Backup deklarieren.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-020,PF-002,D17.2.10,Profile and Gameplay Data API,UI und Headless nutzen dieselben autoritativen Datenverträge.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-021,PF-002,D17.2.11,Scalable ARENA Data Platform Framework,Adaptergrenzen dokumentiert; keine zusätzliche DB ohne Bedarf.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-022,PF-003,D17.3.1,Player Performance Registry,Fixture mit bekannten Ereignissen liefert exakte Kennzahlen.,Technical Pflicht,Offen,
-AC-03B-023,PF-003,D17.3.2,Statistical Eligibility and Denominator Contract,10 Starts mit gemischten Status; technische Fehler keine Niederlage.,Technical Pflicht,Offen,
-AC-03B-024,PF-003,D17.3.3,Activity Time and Distance Accounting,"Pause, Beschleunigung, KI-Handover und Recovery erzeugen keine fiktive Distanz.",Technical Pflicht,Offen,
-AC-03B-025,PF-004,D17.3.4,Profile Record and Compatibility System,Unterschiedliche Physik/Route/Assistenz getrennt.,Technical Pflicht,Offen,
+AC-03B-022,PF-003,D17.3.1,Player Performance Registry,Fixture mit bekannten Ereignissen liefert exakte Kennzahlen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-023,PF-003,D17.3.2,Statistical Eligibility and Denominator Contract,10 Starts mit gemischten Status; technische Fehler keine Niederlage.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-024,PF-003,D17.3.3,Activity Time and Distance Accounting,"Pause, Beschleunigung, KI-Handover und Recovery erzeugen keine fiktive Distanz.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-025,PF-004,D17.3.4,Profile Record and Compatibility System,Unterschiedliche Physik/Route/Assistenz getrennt.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-026,PF-004,D17.3.5,Player Performance History System,Fahrzeugwechsel erzeugt keinen falschen Verbesserungstrend.,Technical Pflicht,Offen,
-AC-03B-027,PF-004,D17.3.6,Session History and Query System,"1000 Fixtures seitenweise, entfernte Traces als fehlend.",Technical Pflicht,Offen,
-AC-03B-028,PF-003,D17.3.7,Player AI Engineering Performance System,Reimport zählt keine Episoden erneut.,Technical Pflicht,Offen,
-AC-03B-029,PF-004,D17.3.8,Milestone and Achievement Framework,Doppelter Commit vergibt Auszeichnung einmal.,Technical Pflicht,Offen,
-AC-03B-030,PF-004,D17.3.9,Personal Goal and Progression Framework,Challenge-Status aus Evidenz statt erfundenem Level.,Technical Pflicht,Offen,
-AC-03B-031,PF-004,D17.3.10,Local Performance Comparison System,Zwei Profile nur gleiche Rekordkategorie vergleichen.,Technical Pflicht,Offen,
-AC-03B-032,PF-003,D17.3.11,Legacy Profile Attribution Contract,Migration zweimal; gleiche IDs und Statistiken.,Technical Pflicht,Offen,
-AC-03B-033,PF-003,D17.3.12,Driver Intelligence and Analytics Framework,Roadmap und Messdatenherkunft dokumentiert.,Technical / Dokumentation Zukunft,Offen,
-AC-03B-034,PF-005,D17.4.1,Selective and Full Backup System,Voll- und selektiver Export/Import in isoliertem Speicher.,Technical Pflicht,Offen,
+AC-03B-027,PF-004,D17.3.6,Session History and Query System,"1000 Fixtures seitenweise, entfernte Traces als fehlend.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-028,PF-003,D17.3.7,Player AI Engineering Performance System,Reimport zählt keine Episoden erneut.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-029,PF-004,D17.3.8,Milestone and Achievement Framework,Doppelter Commit vergibt Auszeichnung einmal.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-030,PF-004,D17.3.9,Personal Goal and Progression Framework,Challenge-Status aus Evidenz statt erfundenem Level.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-031,PF-004,D17.3.10,Local Performance Comparison System,Zwei Profile nur gleiche Rekordkategorie vergleichen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-032,PF-003,D17.3.11,Legacy Profile Attribution Contract,Migration zweimal; gleiche IDs und Statistiken.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-033,PF-003,D17.3.12,Driver Intelligence and Analytics Framework,Roadmap und Messdatenherkunft dokumentiert.,Technical / Dokumentation Zukunft,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-034,PF-005,D17.4.1,Selective and Full Backup System,Voll- und selektiver Export/Import in isoliertem Speicher.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-035,PF-005,D17.4.2,Backup Scheduling and Safety System,Fehlende Quota blockiert riskante Migration; kein falsches externes Backup.,Technical Pflicht,Offen,
-AC-03B-036,PF-005,D17.4.3,Backup Dependency Closure Contract,Selektives Profil mit fehlendem Modell meldet Referenzzustand.,Technical Pflicht,Offen,
-AC-03B-037,PF-005,D17.4.4,Backup Integrity and Import Security Contract,"Manipulierte Prüfsumme, Pfad, Größenlimit und unbekannte Typen ablehnen.",Technical Pflicht,Offen,
-AC-03B-038,PF-005,D17.4.5,Restore Preflight and Impact Preview,Abbruch der Vorschau hinterlässt Original unverändert.,Technical Pflicht,Offen,
-AC-03B-039,PF-005,D17.4.6,Identity Conflict and Restore Merge Protocol,Doppelt importieren und abweichenden Hash testen.,Technical Pflicht,Offen,
+AC-03B-036,PF-005,D17.4.3,Backup Dependency Closure Contract,Selektives Profil mit fehlendem Modell meldet Referenzzustand.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-037,PF-005,D17.4.4,Backup Integrity and Import Security Contract,"Manipulierte Prüfsumme, Pfad, Größenlimit und unbekannte Typen ablehnen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-038,PF-005,D17.4.5,Restore Preflight and Impact Preview,Abbruch der Vorschau hinterlässt Original unverändert.,Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-039,PF-005,D17.4.6,Identity Conflict and Restore Merge Protocol,Doppelt importieren und abweichenden Hash testen.,Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-040,PF-005,D17.4.7,Data Lifecycle and Deletion System,"Archiv bleibt wiederherstellbar, endgültig gelöscht nicht vortäuschen.",Technical Pflicht,Offen,
 AC-03B-041,PF-005,D17.4.8,Storage Protection and Garbage Collection Contract,GC unter Speicherdruck schützt Champion und aktiven CP.,Technical Pflicht,Offen,
 AC-03B-042,PF-005,D17.4.9,Crash Recovery and Durable State Contract,Crash vor/nach Generations- und Resultatcommit isoliert prüfen.,Technical Pflicht,Offen,
-AC-03B-043,PF-005,D17.4.10,Cross-Installation Data Transfer System,"Restore auf isoliertem Origin, andere Workerzahl, unveränderte Genome.",Technical Pflicht,Offen,
-AC-03B-044,PF-006,D17.4.11,ARENA Data Management Center,Externe Download-Datei nicht als erreichbares Backup ausgeben.,Technical Pflicht,Offen,
-AC-03B-045,PF-005,D17.4.12,Backup Migration and Data Recovery Acceptance Gate,Vollständiger Restore-Audit mit Hashes und Fehlerfällen.,Technical Pflicht,Offen,
+AC-03B-043,PF-005,D17.4.10,Cross-Installation Data Transfer System,"Restore auf isoliertem Origin, andere Workerzahl, unveränderte Genome.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-044,PF-006,D17.4.11,ARENA Data Management Center,Externe Download-Datei nicht als erreichbares Backup ausgeben.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-045,PF-005,D17.4.12,Backup Migration and Data Recovery Acceptance Gate,Vollständiger Restore-Audit mit Hashes und Fehlerfällen.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-046,TRK-001,D18.1.1,Drei hochwertige und grundlegend unterschiedliche Rennstrecken,"Registry genau drei öffentliche Foundation-Strecken, H1/H2 intern.",Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-047,TRK-001,D18.1.2,Historical Track Reference Contract,Historische Referenzvektoren vor/nach Integration gleich.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-048,TRK-001,D18.1.3,Track and Route Registry,Identische Registry-Referenz in Physik/Render/Sensor/Timing.,Technical Pflicht,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -127,8 +127,8 @@ AC-03B-125,ORG-B01,D18.6.5,Standalone Research Runner and Supervision Contract,P
 AC-03B-126,ORG-B01,D18.6.6,Compute Arbitration and Resource Scheduling Contract,"Gepaarte Concurrent-Benchmarks, identische Ergebnisse.",Technical Pflicht,Belegt,docs/profiles-tracks/ORG-B01.md
 AC-03B-127,ORG-B01,D18.6.7,Agent Efficiency and Usage Accounting Contract,Keine Polling-Schleife durch LLM; keine behauptete Ersparnis ohne Beleg.,Technical Pflicht,Belegt,docs/profiles-tracks/ORG-B01.md
 AC-03B-128,PF-006,D18.6.8,Player Identity and Session Ownership Acceptance Gate,Aktive Session behält Besitzer bei Wechsel/Löschen.,Technical Pflicht,Offen,
-AC-03B-129,PF-004,D18.6.9,Player Statistics and Record Integrity Suite,Fixture-Aggregation vor/nach Reimport und Löschung.,Technical Pflicht,Offen,
-AC-03B-130,PF-005,D18.6.10,Data Migration Backup and Recovery Acceptance Gate,Fehlerfälle lassen alte Daten intakt.,Technical Pflicht,Offen,
+AC-03B-129,PF-004,D18.6.9,Player Statistics and Record Integrity Suite,Fixture-Aggregation vor/nach Reimport und Löschung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-130,PF-005,D18.6.10,Data Migration Backup and Recovery Acceptance Gate,Fehlerfälle lassen alte Daten intakt.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-131,TRK-001,D18.6.11,Academy Historical Reference and Migration Gate,"Golden trajectories, Gates, Sensor, Fitness, Calibration vergleichen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-132,TRK-006,D18.6.12,Track Construction Validation and Freeze Pipeline,"Validierungsbericht pro Geometrie, Freeze vor Forschung.",Technical Pflicht,Offen,
 AC-03B-133,TRK-006,D18.6.13,Cross-Track Physics Perception and Route Integrity Gate,Vollständige Referenzabfrage und deterministische Fahrt.,Technical Pflicht,Offen,
@@ -148,15 +148,15 @@ AC-03B-146,ORG-B01,D18.6.7,Usage measurement,"Compact report vs raw logging, fal
 AC-03B-147,PF-001,D17.1.4,Official model protection,Versuch immutable official version zu überschreiben oder mit Profil zu löschen wird verweigert.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-148,PF-002,D17.2.3,Concurrent writer fencing,"Zwei Tabs mit gleicher revision; nur gültiger writer veröffentlicht, stale rejects.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-149,PF-002,D17.2.5,Migration crash injection,"Crash vor/nach staged publish, vorheriges Schema sicher, retry idempotent, unknown future schema read-only.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-150,PF-003,D17.3.2,Statistical denominator oracle,"2 Siege, 2 reguläre Verluste, 2 DNF, 1 DSQ, 1 freiwillig nach GO, 2 Faults: 2/8 Siegquote, 4/8 regulär beendet; technische Faults separat.",Technical Pflicht,Offen,
-AC-03B-151,PF-003,D17.3.3,Distance oracle,"Akzeptierte Bewegung 10+2m, 100m teleport, 1m solver, Pause: Distanz12m; keine KI-Zeit im human counter.",Technical Pflicht,Offen,
-AC-03B-152,PF-004,D17.3.4,Record compatibility and Ghost,Unterschiedliche TrackVersion/Vehicle/Rules/Assistance nicht mischen; beschädigter Ghost verändert PB nicht.,Technical Pflicht,Offen,
-AC-03B-153,PF-004,D17.3.8,Delete/reimport milestone,"Gelöschte Resultate aus persönlicher Aggregation entfernen; Research Evidence unberührt, Restore idempotent.",Technical Pflicht,Offen,
+AC-03B-150,PF-003,D17.3.2,Statistical denominator oracle,"2 Siege, 2 reguläre Verluste, 2 DNF, 1 DSQ, 1 freiwillig nach GO, 2 Faults: 2/8 Siegquote, 4/8 regulär beendet; technische Faults separat.",Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-151,PF-003,D17.3.3,Distance oracle,"Akzeptierte Bewegung 10+2m, 100m teleport, 1m solver, Pause: Distanz12m; keine KI-Zeit im human counter.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-152,PF-004,D17.3.4,Record compatibility and Ghost,Unterschiedliche TrackVersion/Vehicle/Rules/Assistance nicht mischen; beschädigter Ghost verändert PB nicht.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-153,PF-004,D17.3.8,Delete/reimport milestone,"Gelöschte Resultate aus persönlicher Aggregation entfernen; Research Evidence unberührt, Restore idempotent.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-154,PF-005,D17.4.4,Malicious archive battery,Traversal/duplicate/case alias/unknown version/nested/executable/CRC SHA mismatch/oversized entries reject before publish.,Technical Pflicht,Offen,
-AC-03B-155,PF-005,D17.4.5,Insufficient staging quota,"Atomare Ablehnung, kein Löschen geschützter Daten, vorheriger DB digest gleich.",Technical Pflicht,Offen,
-AC-03B-156,PF-005,D17.4.6,Dependency remap,Same ID different hash → conflict; opt-in clone remaps every reference atomically.,Technical Pflicht,Offen,
+AC-03B-155,PF-005,D17.4.5,Insufficient staging quota,"Atomare Ablehnung, kein Löschen geschützter Daten, vorheriger DB digest gleich.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-156,PF-005,D17.4.6,Dependency remap,Same ID different hash → conflict; opt-in clone remaps every reference atomically.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-157,PF-005,D17.4.9,Durable CP roundtrip,"Actual protected CP export/restore same canonical population/hash, resume same next generation; imported queue disabled.",Technical Pflicht,Offen,
-AC-03B-158,PF-006,D18.6.8,Mode ownership sweep,"FreeDrive Practice TT PvAI AIvAI Custom Challenges Training; owner snapshot correct, profile switch doesn't reassign.",Technical Pflicht,Offen,
+AC-03B-158,PF-006,D18.6.8,Mode ownership sweep,"FreeDrive Practice TT PvAI AIvAI Custom Challenges Training; owner snapshot correct, profile switch doesn't reassign.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-159,TRK-001,D18.6.11,Academy golden parity,"G0/G31/champ/fastest available exact same-runtime vectors, calibration and historical geometry fingerprint unchanged; missing documented.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-160,TRK-002,D18.4.2,Seam continuity negative,Position/tangent mismatch >1e-6 rejected; closed smooth new candidate valid.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-161,TRK-002,D18.4.3,Tessellation bound,Actual edge segment <=1m and deviation <=.02m; adaptive difficult widths.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md

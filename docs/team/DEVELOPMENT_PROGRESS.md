@@ -230,3 +230,7 @@ Der isolierte Windows-Supervisor überstand das Ende seines Startprozesses. Der 
 ### Profile und Streckenkandidaten
 
 Die getrennten Spieler- und Geräteeinstellungen, der unveränderliche Sitzungsbesitzer, atomare Rennspeicherung und die additive Altbestandmigration sind als technische Grundlagen implementiert. Die Registry kompiliert Academy unverändert und je einen Kandidaten für Velocity und Apex. Ein technischer Testfahrer absolvierte auf beiden Kandidaten gültige Runden ohne Kontakte. 312 Tests und Produktionsbuild bestanden. [Entwicklungscheckpoint](../profiles-tracks/FOUNDATION_CHECKPOINT.md)
+
+## 08.12.2026 · Profilintegration und unabhängige Streckenprüfung
+
+Der Datencenter-Browserlauf auf zwei getrennten Origins belegt Profilwechsel, Fahrzeiterfassung, isolierte Historie und Wiederherstellung. Der Validator ist an A übergeben. Vollständige Prüfungen und noch offene Pflichtpunkte stehen im Register. [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md) · [H1/H2-Übergabe](../profiles-tracks/HOLDOUT_HANDOVER.md)

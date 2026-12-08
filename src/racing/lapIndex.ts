@@ -91,7 +91,11 @@ export async function historicalBestLaps(db: StorePort, player?: PlayerId) {
     for (const l of eligibleLaps(result)) {
       if (player && l.driver !== human?.id) continue;
       const witness = await db.get(lapId(l));
-      if (!witness || witness.meta.imported) continue;
+      if (
+        !witness ||
+        (witness.meta.imported && !(player && witness.meta.restored))
+      )
+        continue;
       if (
         witness.meta.kind !== 'record' ||
         witness.meta.refs.length !== 1 ||
@@ -112,7 +116,12 @@ export async function historicalBestLaps(db: StorePort, player?: PlayerId) {
     const lookup = async (id: string) => {
       if (!m.refs.includes(id)) return;
       const src = await db.get(id);
-      if (!src || src.meta.imported || src.meta.refs.length !== 1) return;
+      if (
+        !src ||
+        (src.meta.imported && !(player && src.meta.restored)) ||
+        src.meta.refs.length !== 1
+      )
+        return;
       const parent = await db.get(src.meta.refs[0]);
       if (!parent || parent.meta.imported) return;
       const result = decode<RaceResult>(parent);
@@ -154,16 +163,22 @@ export async function indexedBestLap(
   player?: PlayerId,
 ) {
   const row = await db.get(pointer(context, player));
-  if (!row || row.meta.imported) return null;
+  if (!row || (row.meta.imported && !(player && row.meta.restored)))
+    return null;
   const pb = decode<BestLap>(row);
   if (pb.schema !== 'arena.race.pb.v2') return null;
   if (pb.context !== context || !row.meta.refs.includes(pb.record))
     throw Error('Ungültiger Bestzeitverweis.');
   const src = await db.get(pb.record);
-  if (!src || src.meta.imported || src.meta.refs.length !== 1)
+  if (
+    !src ||
+    (src.meta.imported && !(player && src.meta.restored)) ||
+    src.meta.refs.length !== 1
+  )
     throw Error('Bestzeitenbeleg fehlt.');
   const parent = await db.get(src.meta.refs[0]);
-  if (!parent || parent.meta.imported) throw Error('Sitzungsbeleg fehlt.');
+  if (!parent || (parent.meta.imported && !(player && parent.meta.restored)))
+    throw Error('Sitzungsbeleg fehlt.');
   const race = decode<RaceResult>(parent);
   if (
     player &&

@@ -201,3 +201,7 @@ Der Auftrag für 03B v0.13 liegt vor. Der Vorgänger ist als `07f20ce` integrier
 ### 06.12.2026 · Entwicklungscheckpoint PRE-03B01
 
 Der technische Vorgängernachweis einschließlich der Bestätigung von A, des API-Abgleichs und der Baseline ist abgeschlossen. Die fünf lokalen Teamdateien und die v0.13-Spezifikation wurden auf den 03B-Branch übernommen. Der 03A-Merge `07f20ce` bildet die Basis. Der Warteschlangeneintrag ist ORG-B01. Für 03B gibt es noch keinen Trainingscheckpoint. [PRE-03B01](../profiles-tracks/PRE-03B01.md) · [Aktuelle Übergabe](HANDOVER_CURRENT.md)
+
+## 08.12.2026 · Lokaler 03B-Checkpoint
+
+As Verwahrung und Finalprüfung sind vereinbart. Der technische H1/H2-Prüfweg auf `772b69f` ist mit Beispieldateien geprüft. Der Browserbeleg für Profile und Sicherungen ist archiviert. [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md) · [H1/H2-Übergabe](../profiles-tracks/HOLDOUT_HANDOVER.md)

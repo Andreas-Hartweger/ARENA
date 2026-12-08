@@ -22,11 +22,11 @@ function rootsForPlayer(all: readonly ObjectMeta[], player: PlayerId) {
   const races = new Set<string>();
   for (const row of all) {
     if (
-      row.kind !== 'settings' ||
       !row.refs.includes(key) ||
-      !/^settings:(preferences:player:|race-scope:|race-pb-owner:|race-attempt:|model-access:)/.test(
-        row.id,
-      )
+      (!(row.kind === 'series' && row.id.startsWith('series:race:')) &&
+        !/^settings:(preferences:player:|race-scope:|race-pb-owner:|race-attempt:|model-access:|training-owner:)/.test(
+          row.id,
+        ))
     )
       continue;
     if (
