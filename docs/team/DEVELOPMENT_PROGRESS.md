@@ -234,3 +234,5 @@ Die getrennten Spieler- und Geräteeinstellungen, der unveränderliche Sitzungsb
 ## 08.12.2026 · Profilintegration und unabhängige Streckenprüfung
 
 Der Datencenter-Browserlauf auf zwei getrennten Origins belegt Profilwechsel, Fahrzeiterfassung, isolierte Historie und Wiederherstellung. Der Validator ist an A übergeben. Vollständige Prüfungen und noch offene Pflichtpunkte stehen im Register. [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md) · [H1/H2-Übergabe](../profiles-tracks/HOLDOUT_HANDOVER.md)
+
+Der anschließende lokale Stand besteht `npm run check` mit 332 Tests in 55 Dateien und Produktionsbuild. `npm run calibrate` reproduziert PRE-03B01 einschließlich 229 Beschleunigungs- und 137 Bremsticks. Die separaten Streckenversuche belegen acht Anfahrten je Strecke, Bremsung vor der ersten Kurve und ein kontaktfreies Überholmanöver. Die zwei Sicherheitsstopps auf Velocity sind als offene technische Prüfung dokumentiert. [Streckenversuche](../profiles-tracks/FOUNDATION_CHECKPOINT.md) · [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md)

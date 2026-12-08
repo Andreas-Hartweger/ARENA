@@ -205,3 +205,7 @@ Der technische Vorgängernachweis einschließlich der Bestätigung von A, des AP
 ## 08.12.2026 · Lokaler 03B-Checkpoint
 
 As Verwahrung und Finalprüfung sind vereinbart. Der technische H1/H2-Prüfweg auf `772b69f` ist mit Beispieldateien geprüft. Der Browserbeleg für Profile und Sicherungen ist archiviert. [Profilprüfungen](../profiles-tracks/PROFILE_CHECKPOINT.md) · [H1/H2-Übergabe](../profiles-tracks/HOLDOUT_HANDOVER.md)
+
+### 08.12.2026 · Lokale Prüfungen für 03B
+
+Die Laufzeit- und Streckenprüfungen sowie die Browserprotokolle zu Modellfreigabe und Lebenszyklus sind im 03B-Branch abgelegt. Das nächste externe Prüfergebnis ist As H1/H2-Protokoll von `772b69f` mit der unabhängigen Verwahrungsbestätigung. Vor dem Freeze bleiben zudem die offenen technischen Prüfungen im Arbeitsregister. [Aktuelle Übergabe](HANDOVER_CURRENT.md) · [Abnahmeregister](../profiles-tracks/ACCEPTANCE_RESULTS.csv)

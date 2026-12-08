@@ -6,7 +6,7 @@ AC-03B-004,PF-001,D17.1.4,Model Ownership and Sharing System,"Gemeinsame Gewicht
 AC-03B-005,PF-006,D17.1.5,Profile Session Ownership System,Profilwechsel während Training ändert keine Zuordnung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-006,PF-001,D17.1.6,Scoped Settings Registry,Geräteworker beim Import neu validieren; Profileinstellungen isoliert.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-007,PF-001,D17.1.7,Guest Access Contract,Gastfahrt verändert keine fremden Rekorde.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
-AC-03B-008,PF-006,D17.1.8,Profile Lifecycle System,Löschvorschau zeigt gemeinsame Abhängigkeiten.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
+AC-03B-008,PF-006,D17.1.8,Profile Lifecycle System,Löschvorschau zeigt gemeinsame Abhängigkeiten.,Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-009,PF-001,D17.1.9,Player Progression Extension Framework,Keine erfundenen Fortschritte; Extension-Schema versioniert.,Technical / Dokumentation Zukunft,Belegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-010,PF-001,D17.1.10,Local-to-Network Identity Framework,Import erzeugt keine Online-Verifizierung.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
 AC-03B-011,PF-002,D17.2.1,ARENA Data Architecture Framework,Referenzen konsistent über Registry und API.,Technical Pflicht,Teilbelegt,docs/profiles-tracks/FOUNDATION_CHECKPOINT.md
@@ -38,7 +38,7 @@ AC-03B-036,PF-005,D17.4.3,Backup Dependency Closure Contract,Selektives Profil m
 AC-03B-037,PF-005,D17.4.4,Backup Integrity and Import Security Contract,"Manipulierte Prüfsumme, Pfad, Größenlimit und unbekannte Typen ablehnen.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-038,PF-005,D17.4.5,Restore Preflight and Impact Preview,Abbruch der Vorschau hinterlässt Original unverändert.,Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-039,PF-005,D17.4.6,Identity Conflict and Restore Merge Protocol,Doppelt importieren und abweichenden Hash testen.,Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
-AC-03B-040,PF-005,D17.4.7,Data Lifecycle and Deletion System,"Archiv bleibt wiederherstellbar, endgültig gelöscht nicht vortäuschen.",Technical Pflicht,Offen,
+AC-03B-040,PF-005,D17.4.7,Data Lifecycle and Deletion System,"Archiv bleibt wiederherstellbar, endgültig gelöscht nicht vortäuschen.",Technical Pflicht,Belegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md
 AC-03B-041,PF-005,D17.4.8,Storage Protection and Garbage Collection Contract,GC unter Speicherdruck schützt Champion und aktiven CP.,Technical Pflicht,Offen,
 AC-03B-042,PF-005,D17.4.9,Crash Recovery and Durable State Contract,Crash vor/nach Generations- und Resultatcommit isoliert prüfen.,Technical Pflicht,Offen,
 AC-03B-043,PF-005,D17.4.10,Cross-Installation Data Transfer System,"Restore auf isoliertem Origin, andere Workerzahl, unveränderte Genome.",Technical Pflicht,Teilbelegt,docs/profiles-tracks/PROFILE_CHECKPOINT.md

@@ -2,7 +2,7 @@
 
 ## Aktueller Entwicklungsstand · Profile und Strecken
 
-Der 03B-Branch führt den Übergang, die Runner-Qualifikation und die Profil- und Streckengrundlagen. A übernimmt TRK-005. Die öffentliche Streckenabnahme und Forschung benötigen As unabhängige Prüfsummen und den bestätigten Verwahrungsnachweis. Die Profilentwicklung und ihre Prüfungen sind davon unabhängig. [Arbeitsstand](DEVELOPMENT_QUEUE.md) · [Prüfweg für A](../profiles-tracks/HOLDOUT_HANDOVER.md)
+Der 03B-Branch führt den Übergang, die Runner-Qualifikation und die Profil- und Streckengrundlagen. A übernimmt TRK-005. Die öffentliche Streckenabnahme und Forschung benötigen As unabhängige Prüfsummen und den bestätigten Verwahrungsnachweis. Die lokalen Prüfungen belegen Profiltransfer, Freigabe und Widerruf von Modellversionen, Archiv und Profil-Löschvorschau. Offen sind unter anderem Kopierimport mit Referenzumschreibung, vollständige Modus- und Restore-Prüfungen samt Shared-Modellen sowie der dokumentierte Sicherheitsstopp bei schrägem Wandkontakt auf Velocity. Das 03B-Forschungsbudget bleibt unverbraucht. [Arbeitsstand](DEVELOPMENT_QUEUE.md) · [Prüfweg für A](../profiles-tracks/HOLDOUT_HANDOVER.md)
 
 ## Übergabe · Batch 02D
 

@@ -329,6 +329,35 @@ it('previews profile deletion, protects retained dependencies, and fences a conf
   expect(await db.get(keep)).toBeDefined();
 });
 
+it('lists a retained shared model as a profile deletion dependency', async () => {
+  const db = new ProfileFixture();
+  const owner = await ensureDefaultPlayer(db);
+  const partner = await addPlayer(db, 'Shared model recipient');
+  const model = await createModel(
+    db,
+    'Shared model',
+    defaultDraft(),
+    undefined,
+    8,
+    owner.id,
+  );
+  await setModelAccess(db, model.active, owner.id, [partner.id]);
+  await changePlayerLifecycle(db, partner.id, partner.revision, 'trash');
+  const preview = await previewPlayerDeletion(db, partner.id);
+  expect(preview.retained).toEqual([
+    expect.objectContaining({
+      kind: 'settings',
+      id: expect.stringMatching(/^settings:model-access:/),
+    }),
+  ]);
+  await expect(
+    deletePlayer(db, partner.id, preview.revision),
+  ).rejects.toThrow();
+  expect((await visibleModels(db, owner.id)).map(({ id }) => id)).toEqual([
+    model.id,
+  ]);
+});
+
 it('migrates only explicitly attributable legacy results without modifying original bytes', async () => {
   const legacy = completedDrive();
   const db = new ProfileFixture();

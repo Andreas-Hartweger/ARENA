@@ -19,7 +19,9 @@ SHA-256 des Modell-Browsernachweises `6f8a98509094ba62a3412917f3537c7f98b21ba823
 
 ## 08.12.2026 · Löschvorschau
 
-Das Datencenter zeigt Umfang und Referenzsperren eines Profils im Papierkorb vor der ausdrücklichen Bestätigung an. Für eine Löschung prüft der D13-Schreibvorgang die Vorschau-Revision erneut. Bestätigte Abschlüsse der eigenen Rennhistorie und dazugehörige Einstellungen können zusammen entfernt werden. Verbleibende Verweise, insbesondere geschützte Objekte und Abhängigkeiten aus Modellfreigaben, Trainingsläufen oder Serien, sperren die Löschung. Der Test belegt Archivschutz, Referenzsperre, Ablehnung einer veralteten Vorschau, erfolgreiche atomare Löschung und Erhalt fremder Ergebnisse. Die Prüfung umfasst Testdaten im Speicher; vollständige Lebenszyklusprüfung auf der Browserdatenbank und Bereinigung blockierender Abhängigkeiten stehen aus. [Prüfung](../../tests/profiles/playerStore.test.ts)
+Das Datencenter zeigt Umfang und Referenzsperren eines Profils im Papierkorb vor der ausdrücklichen Bestätigung an. Für eine Löschung prüft der D13-Schreibvorgang die Vorschau-Revision erneut. Bestätigte Abschlüsse der eigenen Rennhistorie und dazugehörige Einstellungen können zusammen entfernt werden. Verbleibende Verweise, insbesondere geschützte Objekte und Abhängigkeiten aus Modellfreigaben, Trainingsläufen oder Serien, sperren die Löschung. Der Test belegt Archivschutz, Referenzsperre, Ablehnung einer veralteten Vorschau, erfolgreiche atomare Löschung und Erhalt fremder Ergebnisse. Im isolierten Edge-Profil ließ sich ein leeres Testprofil archivieren, reaktivieren und in den Papierkorb legen. Nach Schließen der Löschvorschau blieb es erhalten. Nach ausdrücklicher Bestätigung und Neuladen fehlte das Testprofil; das Standardprofil blieb erhalten. Die Konsole meldete null Fehler. Die Tests bestätigen zusätzlich die Sperre bei einer gemeinsamen Modellfreigabe. Die automatisierte Bereinigung blockierender Abhängigkeiten und der vollständige Lebenszyklus mit Trainingsdaten stehen aus. [Prüfung](../../tests/profiles/playerStore.test.ts) · [Browserprotokoll](evidence/profile-lifecycle-browser.zip)
+
+SHA-256 des Lebenszyklus-Browserprotokolls `74d5c7881fe296d0038806240a485ced6184cc4e6e4ec1022c42305d5e29c0ad`.
 
 ## 08.12.2026 · Selektive Modellsicherung
 
@@ -33,6 +35,6 @@ Die ältere Academy-Referenzfahrt für die zwei archivierten Genome reproduziert
 
 Die Historienprüfung mit 1.000 Ergebnis-Fixtures bestätigt stabile Seiten und getrennte Profile. Für 100 Resultate der ersten Seite liest die Abfrage 101 Datensätze inklusive Seitenindex. Die getrennte Trace-Aufbewahrung bleibt bei AC-03B-027 offen.
 
-`npm run check` bestand mit 322 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
+`npm run check` bestand mit 332 Tests in 55 Dateien und Produktionsbuild. Vite meldete die Größenwarnung für den Fahrzeug-Chunk. Der 03B-Forschungsbudgetverbrauch beträgt weiterhin null.
 
 SHA-256 des Browserprotokolls `4d99a318a019c5e22a22aee524438da4b1306727bc04a71286ce3864fd6e182b`.
