@@ -350,6 +350,43 @@ it('migrates only explicitly attributable legacy results without modifying origi
   expect((await playerRaces(unknown, unrelated.id)).items).toEqual([]);
 });
 
+it('transfers the owner library and weights of private models in a selective backup', async () => {
+  const source = new ProfileFixture();
+  const a = await addPlayer(source, 'Export');
+  const b = await addPlayer(source, 'Private');
+  const draft = defaultDraft();
+  const model = await createModel(
+    source,
+    'Exported model',
+    draft,
+    undefined,
+    8,
+    a.id,
+  );
+  const hidden = await createModel(
+    source,
+    'Excluded model',
+    draft,
+    undefined,
+    8,
+    b.id,
+  );
+  const { genome } = await readVersion(source, model.active);
+  const archive = await exportProfileBackup(source, a.id);
+  const target = new ProfileFixture();
+  const preview = await previewProfileBackup(target, archive, 8);
+  expect(preview.profiles).toBe(1);
+  await restoreProfileBackup(target, preview, true);
+  expect((await visibleModels(target, a.id)).map((row) => row.id)).toEqual([
+    model.id,
+  ]);
+  expect(await target.get(hidden.id)).toBeUndefined();
+  expect(await visibleModels(target, b.id)).toEqual([]);
+  expect((await readVersion(target, model.active)).genome.parameters()).toEqual(
+    genome.parameters(),
+  );
+});
+
 it('restores a selective profile and race atomically, and rejects ID conflicts', async () => {
   const source = new ProfileFixture();
   const a = await addPlayer(source, 'Exportiert');

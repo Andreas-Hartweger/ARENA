@@ -65,7 +65,7 @@ async function ownedVersions(db: TrainingDatabase, owner: PlayerId) {
   return versions;
 }
 
-async function loadData(id?: PlayerId, offset = 0) {
+async function loadData(id?: PlayerId) {
   return database(false, async (db) => {
     const [players, active, status] = await Promise.all([
       listPlayers(db),
@@ -76,7 +76,7 @@ async function loadData(id?: PlayerId, offset = 0) {
     const [stats, history, preferences, milestones] = chosen
       ? await Promise.all([
           playerStatistics(db, chosen.id),
-          playerRaces(db, chosen.id, { offset }),
+          playerRaces(db, chosen.id),
           readPlayerPreferences(db, chosen.id),
           milestonesForPlayer(db, chosen.id),
         ])
@@ -94,7 +94,7 @@ async function loadData(id?: PlayerId, offset = 0) {
         chosen && chosen.id === active?.id
           ? await ownedVersions(db, chosen.id)
           : [],
-      offset,
+      offset: 0,
     };
   });
 }
@@ -177,10 +177,20 @@ export default function DataCenter() {
   const profile = data?.chosen;
   const preferences = data?.preferences;
   const stats = data?.stats;
-  const reload = async (id?: PlayerId, offset = 0) => {
+  const reload = async (id?: PlayerId) => {
     setDeletion(null);
-    setData(await loadData(id, offset));
+    setData(await loadData(id));
     setRename('');
+  };
+  const showHistoryPage = async (player: PlayerId, offset: number) => {
+    const history = await database(false, (db) =>
+      playerRaces(db, player, { offset }),
+    );
+    setData((current) =>
+      current?.chosen?.id === player
+        ? { ...current, history, offset }
+        : current,
+    );
   };
   const changePreferences = (next: PlayerPreferences) =>
     run(async () => {
@@ -549,8 +559,9 @@ export default function DataCenter() {
               type="button"
               disabled={busy || data.offset === 0}
               onClick={() =>
+                profile &&
                 void run(() =>
-                  reload(profile?.id, Math.max(0, data.offset - 50)),
+                  showHistoryPage(profile.id, Math.max(0, data.offset - 50)),
                 )
               }
             >
@@ -560,7 +571,10 @@ export default function DataCenter() {
               type="button"
               disabled={busy || data.history.next === null}
               onClick={() =>
-                void run(() => reload(profile?.id, data.history.next ?? 0))
+                profile &&
+                void run(() =>
+                  showHistoryPage(profile.id, data.history.next ?? 0),
+                )
               }
             >
               Weiter

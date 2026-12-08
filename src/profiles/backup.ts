@@ -9,6 +9,7 @@ import { validPlayerId, type PlayerId } from './ownership';
 import {
   checkPlayer,
   checkPreferences,
+  modelAccess,
   validateDevicePreferences,
   type DevicePreferences,
   type ModelAccess,
@@ -16,7 +17,11 @@ import {
 } from './playerStore';
 import { decodeScope } from './raceData';
 
-function rootsForPlayer(all: readonly ObjectMeta[], player: PlayerId) {
+async function rootsForPlayer(
+  store: TransferStore,
+  all: readonly ObjectMeta[],
+  player: PlayerId,
+) {
   const key = 'settings:' + player;
   const roots = new Set([key]);
   const races = new Set<string>();
@@ -53,6 +58,25 @@ function rootsForPlayer(all: readonly ObjectMeta[], player: PlayerId) {
     )
       roots.add(row.id);
   }
+  const accessByVersion = new Map<string, ModelAccess>();
+  for (const row of all) {
+    if (!row.id.startsWith('settings:model-access:') || !roots.has(row.id))
+      continue;
+    const version = row.refs.find((ref) => ref.startsWith('version:'));
+    if (!version) throw Error('Modellreferenz der Profilsicherung fehlt.');
+    const access = await modelAccess(store, version);
+    if (access.kind === 'profile' && access.access.owner === player)
+      accessByVersion.set(version, access.access);
+  }
+  for (const row of all) {
+    if (row.kind !== 'profile') continue;
+    const versions = row.refs.filter((ref) => ref.startsWith('version:'));
+    if (
+      versions.length > 0 &&
+      versions.every((version) => accessByVersion.has(version))
+    )
+      roots.add(row.id);
+  }
   return [...roots].sort();
 }
 
@@ -62,7 +86,7 @@ export async function exportProfileBackup(
 ) {
   const rows = await store.list();
   const roots = player
-    ? rootsForPlayer(rows, player)
+    ? await rootsForPlayer(store, rows, player)
     : rows
         .filter(
           (r) => r.root && r.kind !== 'pin' && r.id !== 'settings:race-pending',
